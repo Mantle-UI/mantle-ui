@@ -468,7 +468,19 @@
                     "to": "/theming"
                 },
                 {
-                    "name": "Colors",
+                    "name": "Tokenized Styling",
+                    "to": "/theming/tokenized-styling"
+                },
+                {
+                    "name": "Token Reference",
+                    "to": "/theming/token-reference"
+                },
+                {
+                    "name": "Legacy CSS",
+                    "to": "/theming/legacy"
+                },
+                {
+                    "name": "Legacy Colors",
                     "to": "/colors"
                 },
                 {

@@ -22,7 +22,7 @@ export function AuraTokenReference() {
 
     return (
         <section aria-labelledby="aura-reference-heading">
-            <h3 id="aura-reference-heading">Aura token reference</h3>
+            <h2 id="aura-reference-heading">Browse Aura tokens</h2>
             <p>
                 Browse tokens by component or choose <strong>All tokens</strong> to search across Aura. The table shows resolved defaults. For example, <code>button.root.paddingX</code> becomes <code>components.button.root.paddingX</code> in a
                 preset, or just <code>root.paddingX</code> on a Button&apos;s <code>dt</code> prop.

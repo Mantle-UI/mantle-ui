@@ -27,14 +27,14 @@ const IconsDoc = () => {
     return (
         <div>
             <Head>
-                <title>Color System - MantleUI</title>
-                <meta name="description" content="Each MantleUI theme exports its own color palette." />
+                <title>Legacy Colors - MantleUI</title>
+                <meta name="description" content="CSS color variables used by static Mantle theme stylesheets." />
             </Head>
             <div className="doc">
                 <div className="doc-main">
                     <div className="doc-intro">
-                        <h1>Color System</h1>
-                        <p>Each MantleUI theme exports its own color palette.</p>
+                        <h1>Legacy Colors</h1>
+                        <p>CSS color variables used by static Mantle theme stylesheets.</p>
                     </div>
                     <DocSections docs={docs} />
                 </div>

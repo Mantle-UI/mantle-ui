@@ -1,4 +1,3 @@
-import { AuraTokenReference } from '@/components/doc/theming/auratokenreference';
 import { DocSectionCode } from '@/components/doc/common/docsectioncode';
 import { DocSectionText } from '@/components/doc/common/docsectiontext';
 import { MantleProvider } from '@/components/lib/api/Api';
@@ -6,6 +5,7 @@ import { Button } from '@/components/lib/button/Button';
 import { Checkbox } from '@/components/lib/checkbox/Checkbox';
 import { Dropdown } from '@/components/lib/dropdown/Dropdown';
 import { Aura, definePreset } from '@/components/lib/themes/themes';
+import Link from 'next/link';
 import { useState } from 'react';
 
 const violet = { 400: '#a78bfa', 500: '#8b5cf6', 600: '#7c3aed', 700: '#6d28d9' };
@@ -19,6 +19,13 @@ const tintedPanel = {
 };
 
 const code = {
+    tailwind: `
+@import "tailwindcss";
+
+@theme inline {
+    --color-brand: var(--mantle-primary-color);
+}
+`,
     setup: `
 import { MantleProvider } from '@mantle-ui/react/api';
 import { Aura, definePreset } from '@mantle-ui/react/themes';
@@ -50,6 +57,8 @@ export function Buttons() {
 }
 `,
     custom: `
+import { MantleProvider } from '@mantle-ui/react/api';
+import { Button } from '@mantle-ui/react/button';
 import { Aura, definePreset } from '@mantle-ui/react/themes';
 
 const BrandAura = definePreset(Aura, {
@@ -59,7 +68,13 @@ const BrandAura = definePreset(Aura, {
     }
 });
 
-// Pass BrandAura to MantleProvider as the preset.
+export default function App() {
+    return (
+        <MantleProvider value={{ theme: { preset: BrandAura } }}>
+            <Button label="Brand button" />
+        </MantleProvider>
+    );
+}
 `,
     dropdown: `
 import { Dropdown } from '@mantle-ui/react/dropdown';
@@ -120,7 +135,7 @@ export function TokenPresetsDoc(props) {
             <DocSectionText {...props}>
                 <p>
                     Aura provides the token values; Mantle components provide the CSS that uses them. Use MantleProvider to theme your app without editing CSS or loading a legacy stylesheet.{' '}
-                    <a href="#aura-reference-heading">Browse available tokens</a>.
+                    <Link href="/theming/token-reference/">Browse available tokens</Link>.
                 </p>
             </DocSectionText>
             <PresetExamples />
@@ -147,7 +162,16 @@ export function TokenPresetsDoc(props) {
                 This preset gives buttons the radius defined by your own <code>brand.actionRadius</code> token. No new CSS is needed because Button already uses <code>root.borderRadius</code>.
             </p>
             <DocSectionCode code={{ basic: code.custom }} hideToggleCode hideStackBlitz />
-            <AuraTokenReference />
+
+            <h3>Use Aura colors in Tailwind CSS</h3>
+            <p>
+                A Tailwind utility can read a Mantle CSS variable on a themed Mantle root or its descendants. For example, use <code>bg-[var(--mantle-primary-color)]</code> on app markup inside a themed Panel. MantleProvider does not add a DOM
+                wrapper, so a plain sibling outside a themed root will not inherit these variables. For document-wide tokens, use <code>applyPreset</code> instead of relying on provider scope.
+            </p>
+            <p>
+                With Tailwind CSS v4, use <code>@theme inline</code> to name the alias and use <code>bg-brand</code> or <code>text-brand</code>:
+            </p>
+            <DocSectionCode code={{ basic: code.tailwind }} lang="css" hideToggleCode hideStackBlitz />
             <details>
                 <summary>Advanced: custom tokens, runtime updates, and SSR</summary>
                 <p>
@@ -155,8 +179,8 @@ export function TokenPresetsDoc(props) {
                     for a provider-local theme change, or <code>applyPreset</code> to manage a document theme.
                 </p>
                 <p>
-                    For independent server-rendered React roots, use a distinct <code>identifierPrefix</code> per root and pass the same prefix to both rendering and hydration. Both built-in static Aura stylesheets are also available without a
-                    provider, but per-instance <code>dt</code> requires a token preset at runtime.
+                    For independent server-rendered React roots, use a distinct <code>identifierPrefix</code> per root and pass the same prefix to both rendering and hydration. Both static Aura stylesheets retain their legacy CSS compatibility and
+                    are available without a provider, but per-instance <code>dt</code> requires a token preset at runtime.
                 </p>
             </details>
         </>

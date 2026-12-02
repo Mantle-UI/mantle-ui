@@ -52,9 +52,36 @@ const NativeSelectionCss = `
 }
 `;
 
+// Scan line endings directly so whitespace cleanup remains linear.
+const trimTrailingCssWhitespace = (css) => {
+    const chunks = [];
+    let start = 0;
+
+    for (let index = 0; index <= css.length; index++) {
+        const character = css[index];
+
+        if (index < css.length && character !== '\n' && character !== '\r' && character !== '\u2028' && character !== '\u2029') {
+            continue;
+        }
+
+        let end = index;
+
+        while (end > start && (css[end - 1] === ' ' || css[end - 1] === '\t')) {
+            end--;
+        }
+
+        if (end !== index) {
+            chunks.push(css.slice(start, end));
+            start = index;
+        }
+    }
+
+    return chunks.length ? chunks.join('') + css.slice(start) : css;
+};
+
 /** Mantle component styles consume tokens; they do not depend on a particular preset. */
-export const createComponentStyles = ({ prefix = 'mantle', selector = ':root', legacyStatic = false } = {}) =>
-    [
+export const createComponentStyles = ({ prefix = 'mantle', selector = ':root', legacyStatic = false } = {}) => {
+    const css = [
         SharedAliasesCss({ prefix, selector, legacyStatic }) +
             ButtonAppearanceCss({ prefix, legacyStatic }) +
             InputTextAppearanceCss({ prefix, selector }) +
@@ -74,5 +101,7 @@ export const createComponentStyles = ({ prefix = 'mantle', selector = ':root', l
         legacyStatic ? '' : NativeSelectionCss
     ]
         .filter(Boolean)
-        .join('\n')
-        .replace(/[ \t]+$/gm, '');
+        .join('\n');
+
+    return trimTrailingCssWhitespace(css);
+};

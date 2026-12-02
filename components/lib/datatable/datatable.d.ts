@@ -1939,7 +1939,7 @@ interface DataTablePropsCellMultiple<TValue extends DataTableValueArray> extends
  * Defines valid properties in DataTable component. In addition to these, all properties of HTMLDivElement can be used in this component.
  * @group Properties
  */
-export type DataTableProps<TValue extends DataTableValueArray> = (DataTablePropsSingle<TValue> | DataTablePropsCellSingle<TValue> | DataTablePropsMultiple<TValue> | DataTablePropsCellMultiple<TValue>) & ComponentThemeProps;
+export type DataTableProps<TValue extends DataTableValueArray> = (DataTablePropsSingle<TValue> | DataTablePropsCellSingle<TValue> | DataTablePropsMultiple<TValue> | DataTablePropsCellMultiple<TValue>) & ComponentThemeProps<'datatable'>;
 
 /**
  * **MantleUI - DataTable<TValue**

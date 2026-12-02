@@ -70,7 +70,7 @@ export interface BreadCrumbPassThroughOptions {
  * Defines valid properties in BreadCrumb component. In addition to these, all properties of HTMLElement can be used in this component.
  * @group Properties
  */
-export interface BreadCrumbProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>, 'ref'>, ComponentThemeProps {
+export interface BreadCrumbProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>, 'ref'>, ComponentThemeProps<'breadcrumb'> {
     /**
      * An array of menuitems.
      */

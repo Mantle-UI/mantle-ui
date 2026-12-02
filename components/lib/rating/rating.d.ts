@@ -90,7 +90,7 @@ interface RatingChangeEvent extends FormEvent<number> {}
  * Defines valid properties in Rating component. In addition to these, all properties of HTMLDivElement can be used in this component.
  * @group Properties
  */
-export interface RatingProps extends Omit<React.DetailedHTMLProps<React.InputHTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'onChange' | 'ref'>, ComponentThemeProps {
+export interface RatingProps extends Omit<React.DetailedHTMLProps<React.InputHTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'onChange' | 'ref'>, ComponentThemeProps<'rating'> {
     /**
      * Value of the rating.
      */

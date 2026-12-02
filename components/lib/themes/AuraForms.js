@@ -74,6 +74,13 @@ const buttonTokens = () => ({
 });
 
 export const auraFormComponents = {
+    inputgroup: {
+        addon: {
+            background: '{selectionSurface.filled}',
+            color: '{formField.color}',
+            borderColor: '{formField.borderColor}'
+        }
+    },
     inputtext: {
         root: fieldTokens()
     },

@@ -5,6 +5,8 @@ import { Button } from '../../components/lib/button/Button';
 import { Calendar } from '../../components/lib/calendar/Calendar';
 import { Checkbox } from '../../components/lib/checkbox/Checkbox';
 import { Column } from '../../components/lib/column/Column';
+import { Dialog } from '../../components/lib/dialog/Dialog';
+import { ToggleButton } from '../../components/lib/togglebutton/ToggleButton';
 import { DataTable } from '../../components/lib/datatable/DataTable';
 import { InputNumber } from '../../components/lib/inputnumber/InputNumber';
 import { InputText } from '../../components/lib/inputtext/InputText';
@@ -32,6 +34,21 @@ export const stateSkinCases = [
     field('slider-range-hover', () => <Slider value={25} onChange={noop} />, '.p-slider-range', 'slider.range.hoverBackground', ['hover'], 'backgroundColor', '.p-slider'),
     field('slider-handle-active', () => <Slider value={25} onChange={noop} />, '.p-slider-handle', 'slider.handle.activeBackground', ['hover', 'active']),
     field('rating-selected-hover', () => <Rating value={2} onChange={noop} />, '.p-rating-item-active .p-rating-icon', 'rating.icon.activeHoverColor', ['hover'], 'color', '.p-rating-item-active'),
+    field(
+        'dialog-header-close-pressed',
+        () => (
+            <Dialog header="Dialog" appendTo="self" visible onHide={noop}>
+                Content
+            </Dialog>
+        ),
+        '.p-dialog-header-close',
+        'dialog.closeButton.activeBackground',
+        ['hover', 'active']
+    ),
+    field('selectbutton-unselected-hover', () => <SelectButton options={['One', 'Two']} value="One" onChange={noop} />, '.p-selectbutton .p-button:not(.p-highlight)', 'selectButton.button.hoverBackground'),
+    field('togglebutton-unselected-hover', () => <ToggleButton checked={false} onChange={noop} />, '.p-togglebutton:not(.p-highlight) > .p-button', 'toggleButton.root.hoverBackground'),
+    field('paginator-page-hover', () => <Paginator first={0} rows={10} totalRecords={40} onPageChange={noop} />, '.p-paginator-page:not(.p-highlight)', 'paginator.pageButton.hoverBackground'),
+    field('paginator-next-hover', () => <Paginator first={0} rows={10} totalRecords={40} onPageChange={noop} />, '.p-paginator-next', 'paginator.navigationButton.hoverBackground'),
     field('selectbutton-selected-hover', () => <SelectButton options={['One', 'Two']} value="One" onChange={noop} />, '.p-button.p-highlight', 'selectButton.button.selectedHoverBackground'),
     field('listbox-selected-hover', () => <ListBox options={['One', 'Two']} value="One" onChange={noop} />, '.p-listbox-item.p-highlight', 'listbox.option.selectedHoverBackground'),
     field(

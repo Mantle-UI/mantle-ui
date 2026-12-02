@@ -79,7 +79,7 @@ interface TriStateCheckboxChangeEvent extends FormEvent<boolean> {}
  * Defines valid properties in TriStateCheckbox component. In addition to these, all properties of HTMLDivElement can be used in this component.
  * @group Properties
  */
-export interface TriStateCheckboxProps extends Omit<React.DetailedHTMLProps<React.InputHTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'onChange' | 'value' | 'ref'>, ComponentThemeProps {
+export interface TriStateCheckboxProps extends Omit<React.DetailedHTMLProps<React.InputHTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'onChange' | 'value' | 'ref'>, ComponentThemeProps<'tristatecheckbox'> {
     /**
      * When present, it specifies that the component should automatically get focus on load.
      * @defaultValue false

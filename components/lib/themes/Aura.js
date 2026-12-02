@@ -136,6 +136,7 @@ const basePreset = {
         colorScheme: {
             light: {
                 colorSchemeValue: 'light',
+                selectionSurface: { subtle: '{zinc.50}', hover: '{zinc.100}', active: '{zinc.200}', filled: '{zinc.100}', selectedText: 'color-mix(in srgb, {primary.color} 30%, {text.color})', onAccent: '{zinc.950}' },
                 overlay: {
                     background: '{surface.0}',
                     borderColor: '{surface.200}',
@@ -181,6 +182,7 @@ const basePreset = {
             },
             dark: {
                 colorSchemeValue: 'dark',
+                selectionSurface: { subtle: '{surface.800}', hover: '{surface.700}', active: '{surface.600}', filled: '{surface.800}', selectedText: '{primary.color}', onAccent: '{primary.contrastColor}' },
                 overlay: {
                     background: '{surface.900}',
                     borderColor: '{surface.700}',
@@ -459,11 +461,11 @@ const basePreset = {
                 background: '{formField.background}',
                 borderColor: '{formField.borderColor}',
                 color: '{formField.color}',
-                hoverBackground: '{surface.100}',
+                hoverBackground: '{selectionSurface.hover}',
                 hoverBorderColor: '{formField.hoverBorderColor}',
                 selectedBackground: '{primary.color}',
                 selectedBorderColor: '{primary.color}',
-                selectedColor: '{primary.contrastColor}',
+                selectedColor: '{selectionSurface.onAccent}',
                 selectedHoverBackground: '{primary.hoverColor}',
                 selectedHoverBorderColor: '{primary.hoverColor}',
                 focusBorderColor: '{formField.focusBorderColor}',
@@ -475,11 +477,11 @@ const basePreset = {
                 background: '{formField.background}',
                 borderColor: '{formField.borderColor}',
                 color: '{formField.color}',
-                hoverBackground: '{surface.100}',
+                hoverBackground: '{selectionSurface.hover}',
                 hoverBorderColor: '{formField.hoverBorderColor}',
                 selectedBackground: '{primary.color}',
                 selectedBorderColor: '{primary.color}',
-                selectedColor: '{primary.contrastColor}',
+                selectedColor: '{selectionSurface.onAccent}',
                 selectedHoverBackground: '{primary.hoverColor}',
                 selectedHoverBorderColor: '{primary.hoverColor}',
                 focusBorderColor: '{formField.focusBorderColor}',

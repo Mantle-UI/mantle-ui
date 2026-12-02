@@ -99,7 +99,7 @@ export const auraNavigationComponents = {
             background: '{steps.root.background}',
             color: '{text.mutedColor}',
             borderColor: '{surface.border}',
-            hoverBackground: '{surface.100}',
+            hoverBackground: '{selectionSurface.hover}',
             hoverColor: '{text.color}',
             hoverBorderColor: '{surface.border}',
             activeBackground: '{primary.color}',

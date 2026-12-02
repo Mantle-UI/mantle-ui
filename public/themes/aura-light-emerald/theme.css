@@ -7169,6 +7169,12 @@
     --mantle-form-field-placeholder-color: #64748b;
     --mantle-disabled-opacity: 0.6;
     --mantle-color-scheme-value: light;
+    --mantle-selection-surface-subtle: #fafafa;
+    --mantle-selection-surface-hover: #f4f4f5;
+    --mantle-selection-surface-active: #e4e4e7;
+    --mantle-selection-surface-filled: #f4f4f5;
+    --mantle-selection-surface-selected-text: color-mix(in srgb, #10b981 30%, #334155);
+    --mantle-selection-surface-on-accent: #09090b;
     --mantle-overlay-background: #ffffff;
     --mantle-overlay-border-color: #e2e8f0;
     --mantle-overlay-color: #334155;
@@ -7273,7 +7279,7 @@
     --mantle-paginator-page-button-background: transparent;
     --mantle-paginator-page-button-color: #64748b;
     --mantle-paginator-page-button-border-color: transparent;
-    --mantle-paginator-page-button-hover-background: #f1f5f9;
+    --mantle-paginator-page-button-hover-background: #f4f4f5;
     --mantle-paginator-page-button-hover-color: #334155;
     --mantle-paginator-page-button-hover-border-color: transparent;
     --mantle-paginator-page-button-width: 2.5rem;
@@ -7285,14 +7291,14 @@
     --mantle-paginator-page-button-focus-ring-color: #10b981;
     --mantle-paginator-page-button-focus-ring-offset: 2px;
     --mantle-paginator-page-button-selected-background: color-mix(in srgb, #10b981, transparent 84%);
-    --mantle-paginator-page-button-selected-color: #10b981;
+    --mantle-paginator-page-button-selected-color: color-mix(in srgb, #10b981 30%, #334155);
     --mantle-paginator-page-button-selected-border-color: transparent;
     --mantle-paginator-page-button-selected-hover-background: color-mix(in srgb, #10b981, transparent 76%);
-    --mantle-paginator-page-button-selected-hover-color: #10b981;
+    --mantle-paginator-page-button-selected-hover-color: color-mix(in srgb, #10b981 30%, #334155);
     --mantle-paginator-navigation-button-background: transparent;
     --mantle-paginator-navigation-button-color: #64748b;
     --mantle-paginator-navigation-button-border-color: transparent;
-    --mantle-paginator-navigation-button-hover-background: #f1f5f9;
+    --mantle-paginator-navigation-button-hover-background: #f4f4f5;
     --mantle-paginator-navigation-button-hover-color: #334155;
     --mantle-paginator-navigation-button-hover-border-color: transparent;
     --mantle-paginator-navigation-button-width: 2.5rem;
@@ -7348,12 +7354,12 @@
     --mantle-datatable-row-background: #ffffff;
     --mantle-datatable-row-color: #334155;
     --mantle-datatable-row-border-color: #e2e8f0;
-    --mantle-datatable-row-striped-background: #f8fafc;
-    --mantle-datatable-row-hover-background: #f1f5f9;
+    --mantle-datatable-row-striped-background: #fafafa;
+    --mantle-datatable-row-hover-background: #f4f4f5;
     --mantle-datatable-row-hover-color: #334155;
-    --mantle-datatable-row-focus-background: #f1f5f9;
+    --mantle-datatable-row-focus-background: #f4f4f5;
     --mantle-datatable-row-selected-background: color-mix(in srgb, #10b981, transparent 84%);
-    --mantle-datatable-row-selected-color: #10b981;
+    --mantle-datatable-row-selected-color: color-mix(in srgb, #10b981 30%, #334155);
     --mantle-datatable-row-selected-hover-background: color-mix(in srgb, #10b981, transparent 76%);
     --mantle-datatable-row-selected-focus-background: color-mix(in srgb, #10b981, transparent 70%);
     --mantle-datatable-row-focus-ring-width: 1px;
@@ -7374,11 +7380,11 @@
     --mantle-datatable-column-header-background: #ffffff;
     --mantle-datatable-column-header-color: #334155;
     --mantle-datatable-column-header-border-color: #e2e8f0;
-    --mantle-datatable-column-header-hover-background: #f1f5f9;
+    --mantle-datatable-column-header-hover-background: #f4f4f5;
     --mantle-datatable-column-header-hover-color: #334155;
-    --mantle-datatable-column-header-selected-background: #f1f5f9;
-    --mantle-datatable-column-header-selected-color: #10b981;
-    --mantle-datatable-column-header-selected-hover-background: #e2e8f0;
+    --mantle-datatable-column-header-selected-background: #f4f4f5;
+    --mantle-datatable-column-header-selected-color: color-mix(in srgb, #10b981 30%, #334155);
+    --mantle-datatable-column-header-selected-hover-background: #e4e4e7;
     --mantle-datatable-column-header-padding-x: 0.75rem;
     --mantle-datatable-column-header-padding-y: 0.75rem;
     --mantle-datatable-column-header-font-weight: 600;
@@ -7389,20 +7395,20 @@
     --mantle-datatable-column-header-focus-ring-color: #10b981;
     --mantle-datatable-column-header-focus-ring-offset: -1px;
     --mantle-datatable-cell-border-color: #e2e8f0;
-    --mantle-datatable-cell-hover-background: #f1f5f9;
+    --mantle-datatable-cell-hover-background: #f4f4f5;
     --mantle-datatable-cell-hover-color: #334155;
     --mantle-datatable-cell-padding-x: 0.75rem;
     --mantle-datatable-cell-padding-y: 0.75rem;
     --mantle-datatable-cell-border-width: 0 0 1px 0;
     --mantle-datatable-cell-selected-background: color-mix(in srgb, #10b981, transparent 84%);
-    --mantle-datatable-cell-selected-color: #10b981;
-    --mantle-datatable-cell-editing-background: #f1f5f9;
+    --mantle-datatable-cell-selected-color: color-mix(in srgb, #10b981 30%, #334155);
+    --mantle-datatable-cell-editing-background: #f4f4f5;
     --mantle-datatable-cell-focus-ring-width: 1px;
     --mantle-datatable-cell-focus-ring-style: solid;
     --mantle-datatable-cell-focus-ring-color: #10b981;
     --mantle-datatable-cell-focus-ring-offset: -1px;
     --mantle-datatable-sort-icon-color: #64748b;
-    --mantle-datatable-sort-icon-selected-color: #10b981;
+    --mantle-datatable-sort-icon-selected-color: color-mix(in srgb, #10b981 30%, #334155);
     --mantle-datatable-sort-icon-size: 1rem;
     --mantle-datatable-sort-badge-background: #10b981;
     --mantle-datatable-sort-badge-color: #ffffff;
@@ -7416,7 +7422,7 @@
     --mantle-datatable-loading-icon-size: 2rem;
     --mantle-datatable-toggler-background: transparent;
     --mantle-datatable-toggler-color: #64748b;
-    --mantle-datatable-toggler-hover-background: #f1f5f9;
+    --mantle-datatable-toggler-hover-background: #f4f4f5;
     --mantle-datatable-toggler-hover-color: #334155;
     --mantle-datatable-toggler-size: 2rem;
     --mantle-datatable-toggler-border-radius: 50%;
@@ -7451,7 +7457,7 @@
     --mantle-datatable-row-expansion-color: #334155;
     --mantle-datatable-row-expansion-padding-x: 0.75rem;
     --mantle-datatable-row-expansion-padding-y: 0.75rem;
-    --mantle-datatable-row-group-background: #f8fafc;
+    --mantle-datatable-row-group-background: #fafafa;
     --mantle-datatable-row-group-color: #334155;
     --mantle-datatable-row-group-border-color: #e2e8f0;
     --mantle-datatable-row-group-padding-x: 0.75rem;
@@ -7459,7 +7465,7 @@
     --mantle-datatable-row-group-font-weight: 600;
     --mantle-datatable-row-editor-background: transparent;
     --mantle-datatable-row-editor-color: #64748b;
-    --mantle-datatable-row-editor-hover-background: #f1f5f9;
+    --mantle-datatable-row-editor-hover-background: #f4f4f5;
     --mantle-datatable-row-editor-hover-color: #334155;
     --mantle-datatable-row-editor-size: 2rem;
     --mantle-datatable-row-editor-border-radius: 50%;
@@ -7483,7 +7489,7 @@
     --mantle-datatable-filter-focus-ring-offset: 2px;
     --mantle-datatable-filter-button-background: transparent;
     --mantle-datatable-filter-button-color: #64748b;
-    --mantle-datatable-filter-button-hover-background: #f1f5f9;
+    --mantle-datatable-filter-button-hover-background: #f4f4f5;
     --mantle-datatable-filter-button-hover-color: #334155;
     --mantle-datatable-filter-button-size: 2rem;
     --mantle-datatable-filter-button-border-radius: 50%;
@@ -7503,12 +7509,12 @@
     --mantle-datatable-filter-panel-gap: 0.75rem;
     --mantle-datatable-filter-option-background: transparent;
     --mantle-datatable-filter-option-color: #334155;
-    --mantle-datatable-filter-option-hover-background: #f1f5f9;
+    --mantle-datatable-filter-option-hover-background: #f4f4f5;
     --mantle-datatable-filter-option-hover-color: #334155;
-    --mantle-datatable-filter-option-focus-background: #f1f5f9;
+    --mantle-datatable-filter-option-focus-background: #f4f4f5;
     --mantle-datatable-filter-option-focus-color: #334155;
     --mantle-datatable-filter-option-selected-background: color-mix(in srgb, #10b981, transparent 84%);
-    --mantle-datatable-filter-option-selected-color: #10b981;
+    --mantle-datatable-filter-option-selected-color: color-mix(in srgb, #10b981 30%, #334155);
     --mantle-datatable-filter-option-selected-hover-background: color-mix(in srgb, #10b981, transparent 76%);
     --mantle-datatable-filter-option-selected-focus-background: color-mix(in srgb, #10b981, transparent 70%);
     --mantle-datatable-filter-option-border-radius: 4px;
@@ -7560,7 +7566,7 @@
     --mantle-message-error-background: color-mix(in srgb, #ef4444 12%, #ffffff);
     --mantle-message-error-border-color: #ef4444;
     --mantle-message-error-color: #b91c1c;
-    --mantle-message-secondary-background: #f1f5f9;
+    --mantle-message-secondary-background: #f4f4f5;
     --mantle-message-secondary-border-color: #cbd5e1;
     --mantle-message-secondary-color: #334155;
     --mantle-message-contrast-background: #334155;
@@ -7585,7 +7591,7 @@
     --mantle-tag-warning-color: #431407;
     --mantle-tag-danger-background: #ef4444;
     --mantle-tag-danger-color: #450a0a;
-    --mantle-tag-secondary-background: #f1f5f9;
+    --mantle-tag-secondary-background: #f4f4f5;
     --mantle-tag-secondary-color: #334155;
     --mantle-tag-contrast-background: #334155;
     --mantle-tag-contrast-color: #ffffff;
@@ -7611,7 +7617,7 @@
     --mantle-badge-warning-color: #431407;
     --mantle-badge-danger-background: #ef4444;
     --mantle-badge-danger-color: #450a0a;
-    --mantle-badge-secondary-background: #f1f5f9;
+    --mantle-badge-secondary-background: #f4f4f5;
     --mantle-badge-secondary-color: #334155;
     --mantle-badge-contrast-background: #334155;
     --mantle-badge-contrast-color: #ffffff;
@@ -7887,11 +7893,11 @@
     --mantle-select-button-button-background: #ffffff;
     --mantle-select-button-button-border-color: #cbd5e1;
     --mantle-select-button-button-color: #334155;
-    --mantle-select-button-button-hover-background: #f1f5f9;
+    --mantle-select-button-button-hover-background: #f4f4f5;
     --mantle-select-button-button-hover-border-color: #94a3b8;
     --mantle-select-button-button-selected-background: #10b981;
     --mantle-select-button-button-selected-border-color: #10b981;
-    --mantle-select-button-button-selected-color: #ffffff;
+    --mantle-select-button-button-selected-color: #09090b;
     --mantle-select-button-button-selected-hover-background: #059669;
     --mantle-select-button-button-selected-hover-border-color: #059669;
     --mantle-select-button-button-focus-border-color: #10b981;
@@ -7906,18 +7912,18 @@
     --mantle-select-button-button-focus-ring-offset: 2px;
     --mantle-select-button-root-gap: 0;
     --mantle-select-button-label-color: #334155;
-    --mantle-select-button-label-selected-color: #ffffff;
+    --mantle-select-button-label-selected-color: #09090b;
     --mantle-select-button-label-hover-color: #334155;
-    --mantle-select-button-label-selected-hover-color: #ffffff;
+    --mantle-select-button-label-selected-hover-color: #09090b;
     --mantle-select-button-label-font-weight: 500;
     --mantle-toggle-button-root-background: #ffffff;
     --mantle-toggle-button-root-border-color: #cbd5e1;
     --mantle-toggle-button-root-color: #334155;
-    --mantle-toggle-button-root-hover-background: #f1f5f9;
+    --mantle-toggle-button-root-hover-background: #f4f4f5;
     --mantle-toggle-button-root-hover-border-color: #94a3b8;
     --mantle-toggle-button-root-selected-background: #10b981;
     --mantle-toggle-button-root-selected-border-color: #10b981;
-    --mantle-toggle-button-root-selected-color: #ffffff;
+    --mantle-toggle-button-root-selected-color: #09090b;
     --mantle-toggle-button-root-selected-hover-background: #059669;
     --mantle-toggle-button-root-selected-hover-border-color: #059669;
     --mantle-toggle-button-root-focus-border-color: #10b981;
@@ -7931,12 +7937,12 @@
     --mantle-toggle-button-root-focus-ring-color: #10b981;
     --mantle-toggle-button-root-focus-ring-offset: 2px;
     --mantle-toggle-button-label-color: #334155;
-    --mantle-toggle-button-label-selected-color: #ffffff;
+    --mantle-toggle-button-label-selected-color: #09090b;
     --mantle-toggle-button-label-hover-color: #334155;
-    --mantle-toggle-button-label-selected-hover-color: #ffffff;
+    --mantle-toggle-button-label-selected-hover-color: #09090b;
     --mantle-toggle-button-label-font-weight: 500;
     --mantle-toggle-button-icon-color: #334155;
-    --mantle-toggle-button-icon-selected-color: #ffffff;
+    --mantle-toggle-button-icon-selected-color: #09090b;
     --mantle-toggle-button-icon-size: 1rem;
     --mantle-toggle-button-icon-gap: 0.5rem;
     --mantle-splitbutton-root-border-radius: 6px;
@@ -7990,9 +7996,9 @@
     --mantle-calendar-header-font-weight: 600;
     --mantle-calendar-navigation-button-color: #64748b;
     --mantle-calendar-navigation-button-hover-color: #334155;
-    --mantle-calendar-navigation-button-hover-background: #f1f5f9;
+    --mantle-calendar-navigation-button-hover-background: #f4f4f5;
     --mantle-calendar-navigation-button-active-color: #334155;
-    --mantle-calendar-navigation-button-active-background: #e2e8f0;
+    --mantle-calendar-navigation-button-active-background: #e4e4e7;
     --mantle-calendar-navigation-button-size: 2rem;
     --mantle-calendar-navigation-button-border-radius: 6px;
     --mantle-calendar-navigation-button-focus-color: #10b981;
@@ -8002,11 +8008,11 @@
     --mantle-calendar-dropdown-hover-background: #059669;
     --mantle-calendar-dropdown-width: 3rem;
     --mantle-calendar-day-color: #334155;
-    --mantle-calendar-day-hover-background: #f1f5f9;
+    --mantle-calendar-day-hover-background: #f4f4f5;
     --mantle-calendar-day-hover-color: #334155;
     --mantle-calendar-day-selected-background: #10b981;
     --mantle-calendar-day-selected-color: #022c22;
-    --mantle-calendar-day-today-background: #e2e8f0;
+    --mantle-calendar-day-today-background: #e4e4e7;
     --mantle-calendar-day-today-color: #334155;
     --mantle-calendar-day-other-month-color: #64748b;
     --mantle-calendar-day-size: 2.5rem;
@@ -8014,13 +8020,13 @@
     --mantle-calendar-day-focus-color: #10b981;
     --mantle-calendar-day-disabled-opacity: 0.6;
     --mantle-calendar-month-color: #334155;
-    --mantle-calendar-month-hover-background: #f1f5f9;
+    --mantle-calendar-month-hover-background: #f4f4f5;
     --mantle-calendar-month-selected-background: #10b981;
     --mantle-calendar-month-selected-color: #022c22;
     --mantle-calendar-month-padding: 0.5rem;
     --mantle-calendar-month-border-radius: 6px;
     --mantle-calendar-year-color: #334155;
-    --mantle-calendar-year-hover-background: #f1f5f9;
+    --mantle-calendar-year-hover-background: #f4f4f5;
     --mantle-calendar-year-selected-background: #10b981;
     --mantle-calendar-year-selected-color: #022c22;
     --mantle-calendar-year-padding: 0.5rem;
@@ -8035,9 +8041,9 @@
     --mantle-calendar-buttonbar-gap: 0.5rem;
     --mantle-calendar-buttonbar-button-background: transparent;
     --mantle-calendar-buttonbar-button-color: #334155;
-    --mantle-calendar-buttonbar-button-hover-background: #f1f5f9;
+    --mantle-calendar-buttonbar-button-hover-background: #f4f4f5;
     --mantle-calendar-buttonbar-button-hover-color: #334155;
-    --mantle-calendar-buttonbar-button-active-background: #e2e8f0;
+    --mantle-calendar-buttonbar-button-active-background: #e4e4e7;
     --mantle-calendar-buttonbar-button-active-color: #334155;
     --mantle-calendar-buttonbar-button-disabled-opacity: 0.6;
     --mantle-calendar-mask-background: rgba(0, 0, 0, 0.4);
@@ -8077,7 +8083,7 @@
     --mantle-colorpicker-handle-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
     --mantle-fileupload-root-border-radius: 6px;
     --mantle-fileupload-root-disabled-opacity: 0.6;
-    --mantle-fileupload-buttonbar-background: #f8fafc;
+    --mantle-fileupload-buttonbar-background: #fafafa;
     --mantle-fileupload-buttonbar-color: #334155;
     --mantle-fileupload-buttonbar-border-color: #e2e8f0;
     --mantle-fileupload-buttonbar-padding: 1rem;
@@ -8086,7 +8092,7 @@
     --mantle-fileupload-content-color: #334155;
     --mantle-fileupload-content-border-color: #e2e8f0;
     --mantle-fileupload-content-padding: 1rem;
-    --mantle-fileupload-content-highlight-background: #f1f5f9;
+    --mantle-fileupload-content-highlight-background: #f4f4f5;
     --mantle-fileupload-content-highlight-border-color: #10b981;
     --mantle-fileupload-file-color: #334155;
     --mantle-fileupload-file-border-color: #e2e8f0;
@@ -8103,7 +8109,7 @@
     --mantle-editor-root-focus-border-color: #10b981;
     --mantle-editor-root-invalid-border-color: #ef4444;
     --mantle-editor-root-disabled-opacity: 0.6;
-    --mantle-editor-toolbar-background: #f8fafc;
+    --mantle-editor-toolbar-background: #fafafa;
     --mantle-editor-toolbar-border-color: #e2e8f0;
     --mantle-editor-toolbar-padding: 0.5rem;
     --mantle-editor-content-background: #ffffff;
@@ -8115,11 +8121,14 @@
     --mantle-editor-tool-color: #64748b;
     --mantle-editor-tool-hover-color: #10b981;
     --mantle-editor-tool-active-color: #10b981;
-    --mantle-editor-tool-hover-background: #f1f5f9;
+    --mantle-editor-tool-hover-background: #f4f4f5;
     --mantle-editor-tooltip-background: #ffffff;
     --mantle-editor-tooltip-color: #334155;
     --mantle-editor-tooltip-border-color: #e2e8f0;
     --mantle-editor-tooltip-border-radius: 6px;
+    --mantle-inputgroup-addon-background: #f4f4f5;
+    --mantle-inputgroup-addon-color: #334155;
+    --mantle-inputgroup-addon-border-color: #cbd5e1;
     --mantle-inputmask-root-background: #ffffff;
     --mantle-inputmask-root-border-color: #cbd5e1;
     --mantle-inputmask-root-border-width: 1px;
@@ -8351,14 +8360,14 @@
     --mantle-multiselect-option-focus-background: color-mix(in srgb, #334155, transparent 90%);
     --mantle-multiselect-option-focus-color: #334155;
     --mantle-multiselect-option-selected-background: color-mix(in srgb, #10b981, transparent 84%);
-    --mantle-multiselect-option-selected-color: #10b981;
+    --mantle-multiselect-option-selected-color: color-mix(in srgb, #10b981 30%, #334155);
     --mantle-multiselect-option-selected-hover-background: color-mix(in srgb, #10b981, transparent 76%);
     --mantle-multiselect-option-selected-focus-background: color-mix(in srgb, #10b981, transparent 70%);
     --mantle-multiselect-option-border-radius: 4px;
     --mantle-multiselect-option-padding-x: 0.75rem;
     --mantle-multiselect-option-padding-y: 0.5rem;
     --mantle-multiselect-option-disabled-opacity: 0.6;
-    --mantle-multiselect-option-group-background: #f8fafc;
+    --mantle-multiselect-option-group-background: #fafafa;
     --mantle-multiselect-option-group-color: #64748b;
     --mantle-multiselect-option-group-font-weight: 600;
     --mantle-multiselect-option-group-padding-x: 0.75rem;
@@ -8366,7 +8375,7 @@
     --mantle-multiselect-empty-message-color: #64748b;
     --mantle-multiselect-empty-message-padding-x: 0.75rem;
     --mantle-multiselect-empty-message-padding-y: 0.5rem;
-    --mantle-multiselect-header-background: #f8fafc;
+    --mantle-multiselect-header-background: #fafafa;
     --mantle-multiselect-header-color: #334155;
     --mantle-multiselect-header-border-color: #e2e8f0;
     --mantle-multiselect-header-padding: 0.75rem;
@@ -8391,14 +8400,14 @@
     --mantle-multiselect-filter-icon-color: #64748b;
     --mantle-multiselect-close-button-color: #64748b;
     --mantle-multiselect-close-button-hover-color: #334155;
-    --mantle-multiselect-close-button-hover-background: #f1f5f9;
+    --mantle-multiselect-close-button-hover-background: #f4f4f5;
     --mantle-multiselect-close-button-size: 2rem;
     --mantle-multiselect-close-button-border-radius: 50%;
     --mantle-multiselect-close-button-focus-ring-width: 1px;
     --mantle-multiselect-close-button-focus-ring-style: solid;
     --mantle-multiselect-close-button-focus-ring-color: #10b981;
     --mantle-multiselect-close-button-focus-ring-offset: 2px;
-    --mantle-multiselect-token-background: #f1f5f9;
+    --mantle-multiselect-token-background: #f4f4f5;
     --mantle-multiselect-token-color: #334155;
     --mantle-multiselect-token-border-radius: 6px;
     --mantle-multiselect-token-padding-x: 0.5rem;
@@ -8443,7 +8452,7 @@
     --mantle-listbox-root-focus-ring-color: #10b981;
     --mantle-listbox-root-focus-ring-offset: 2px;
     --mantle-listbox-list-padding: 0.25rem;
-    --mantle-listbox-header-background: #f8fafc;
+    --mantle-listbox-header-background: #fafafa;
     --mantle-listbox-header-color: #334155;
     --mantle-listbox-header-border-color: #e2e8f0;
     --mantle-listbox-header-padding: 0.75rem;
@@ -8473,14 +8482,14 @@
     --mantle-listbox-option-focus-background: color-mix(in srgb, #334155, transparent 90%);
     --mantle-listbox-option-focus-color: #334155;
     --mantle-listbox-option-selected-background: color-mix(in srgb, #10b981, transparent 84%);
-    --mantle-listbox-option-selected-color: #10b981;
+    --mantle-listbox-option-selected-color: color-mix(in srgb, #10b981 30%, #334155);
     --mantle-listbox-option-selected-hover-background: color-mix(in srgb, #10b981, transparent 76%);
     --mantle-listbox-option-selected-focus-background: color-mix(in srgb, #10b981, transparent 70%);
     --mantle-listbox-option-border-radius: 4px;
     --mantle-listbox-option-padding-x: 0.75rem;
     --mantle-listbox-option-padding-y: 0.5rem;
     --mantle-listbox-option-disabled-opacity: 0.6;
-    --mantle-listbox-option-group-background: #f8fafc;
+    --mantle-listbox-option-group-background: #fafafa;
     --mantle-listbox-option-group-color: #64748b;
     --mantle-listbox-option-group-font-weight: 600;
     --mantle-listbox-option-group-padding-x: 0.75rem;
@@ -8514,7 +8523,7 @@
     --mantle-treeselect-panel-border-radius: 6px;
     --mantle-treeselect-panel-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
     --mantle-treeselect-panel-padding: 0.25rem;
-    --mantle-treeselect-header-background: #f8fafc;
+    --mantle-treeselect-header-background: #fafafa;
     --mantle-treeselect-header-color: #334155;
     --mantle-treeselect-header-border-color: #e2e8f0;
     --mantle-treeselect-header-padding: 0.75rem;
@@ -8539,14 +8548,14 @@
     --mantle-treeselect-filter-icon-color: #64748b;
     --mantle-treeselect-close-button-color: #64748b;
     --mantle-treeselect-close-button-hover-color: #334155;
-    --mantle-treeselect-close-button-hover-background: #f1f5f9;
+    --mantle-treeselect-close-button-hover-background: #f4f4f5;
     --mantle-treeselect-close-button-size: 2rem;
     --mantle-treeselect-close-button-border-radius: 50%;
     --mantle-treeselect-close-button-focus-ring-width: 1px;
     --mantle-treeselect-close-button-focus-ring-style: solid;
     --mantle-treeselect-close-button-focus-ring-color: #10b981;
     --mantle-treeselect-close-button-focus-ring-offset: 2px;
-    --mantle-treeselect-token-background: #f1f5f9;
+    --mantle-treeselect-token-background: #f4f4f5;
     --mantle-treeselect-token-color: #334155;
     --mantle-treeselect-token-border-radius: 6px;
     --mantle-treeselect-token-padding-x: 0.5rem;
@@ -8562,7 +8571,7 @@
     --mantle-treeselect-node-focus-background: color-mix(in srgb, #334155, transparent 90%);
     --mantle-treeselect-node-focus-color: #334155;
     --mantle-treeselect-node-selected-background: color-mix(in srgb, #10b981, transparent 84%);
-    --mantle-treeselect-node-selected-color: #10b981;
+    --mantle-treeselect-node-selected-color: color-mix(in srgb, #10b981 30%, #334155);
     --mantle-treeselect-node-selected-hover-background: color-mix(in srgb, #10b981, transparent 76%);
     --mantle-treeselect-node-selected-focus-background: color-mix(in srgb, #10b981, transparent 70%);
     --mantle-treeselect-node-border-radius: 4px;
@@ -8572,7 +8581,7 @@
     --mantle-treeselect-node-gap: 0.5rem;
     --mantle-treeselect-toggler-color: #64748b;
     --mantle-treeselect-toggler-hover-color: #334155;
-    --mantle-treeselect-toggler-hover-background: #f1f5f9;
+    --mantle-treeselect-toggler-hover-background: #f4f4f5;
     --mantle-treeselect-toggler-size: 2rem;
     --mantle-treeselect-toggler-border-radius: 50%;
     --mantle-treeselect-toggler-focus-ring-width: 1px;
@@ -8638,7 +8647,7 @@
     --mantle-cascadeselect-option-focus-background: color-mix(in srgb, #334155, transparent 90%);
     --mantle-cascadeselect-option-focus-color: #334155;
     --mantle-cascadeselect-option-selected-background: color-mix(in srgb, #10b981, transparent 84%);
-    --mantle-cascadeselect-option-selected-color: #10b981;
+    --mantle-cascadeselect-option-selected-color: color-mix(in srgb, #10b981 30%, #334155);
     --mantle-cascadeselect-option-selected-hover-background: color-mix(in srgb, #10b981, transparent 76%);
     --mantle-cascadeselect-option-selected-focus-background: color-mix(in srgb, #10b981, transparent 70%);
     --mantle-cascadeselect-option-border-radius: 4px;
@@ -8767,9 +8776,9 @@
     --mantle-dialog-footer-button-gap: 0.5rem;
     --mantle-dialog-close-button-background: transparent;
     --mantle-dialog-close-button-color: #64748b;
-    --mantle-dialog-close-button-hover-background: #f1f5f9;
+    --mantle-dialog-close-button-hover-background: #f4f4f5;
     --mantle-dialog-close-button-hover-color: #334155;
-    --mantle-dialog-close-button-active-background: #e2e8f0;
+    --mantle-dialog-close-button-active-background: #e4e4e7;
     --mantle-dialog-close-button-active-color: #334155;
     --mantle-dialog-close-button-size: 2rem;
     --mantle-dialog-close-button-border-radius: 50%;
@@ -8798,9 +8807,9 @@
     --mantle-sidebar-content-padding: 0 1.25rem 1.25rem;
     --mantle-sidebar-close-button-background: transparent;
     --mantle-sidebar-close-button-color: #64748b;
-    --mantle-sidebar-close-button-hover-background: #f1f5f9;
+    --mantle-sidebar-close-button-hover-background: #f4f4f5;
     --mantle-sidebar-close-button-hover-color: #334155;
-    --mantle-sidebar-close-button-active-background: #e2e8f0;
+    --mantle-sidebar-close-button-active-background: #e4e4e7;
     --mantle-sidebar-close-button-active-color: #334155;
     --mantle-sidebar-close-button-size: 2rem;
     --mantle-sidebar-close-button-border-radius: 50%;
@@ -8825,9 +8834,9 @@
     --mantle-overlaypanel-content-padding: 1.25rem;
     --mantle-overlaypanel-close-button-background: transparent;
     --mantle-overlaypanel-close-button-color: #64748b;
-    --mantle-overlaypanel-close-button-hover-background: #f1f5f9;
+    --mantle-overlaypanel-close-button-hover-background: #f4f4f5;
     --mantle-overlaypanel-close-button-hover-color: #334155;
-    --mantle-overlaypanel-close-button-active-background: #e2e8f0;
+    --mantle-overlaypanel-close-button-active-background: #e4e4e7;
     --mantle-overlaypanel-close-button-active-color: #334155;
     --mantle-overlaypanel-close-button-size: 2rem;
     --mantle-overlaypanel-close-button-border-radius: 50%;
@@ -8898,9 +8907,9 @@
     --mantle-confirmdialog-footer-button-gap: 0.5rem;
     --mantle-confirmdialog-close-button-background: transparent;
     --mantle-confirmdialog-close-button-color: #64748b;
-    --mantle-confirmdialog-close-button-hover-background: #f1f5f9;
+    --mantle-confirmdialog-close-button-hover-background: #f4f4f5;
     --mantle-confirmdialog-close-button-hover-color: #334155;
-    --mantle-confirmdialog-close-button-active-background: #e2e8f0;
+    --mantle-confirmdialog-close-button-active-background: #e4e4e7;
     --mantle-confirmdialog-close-button-active-color: #334155;
     --mantle-confirmdialog-close-button-size: 2rem;
     --mantle-confirmdialog-close-button-border-radius: 50%;
@@ -9285,11 +9294,11 @@
     --mantle-treetable-column-header-background: #ffffff;
     --mantle-treetable-column-header-color: #334155;
     --mantle-treetable-column-header-border-color: #e2e8f0;
-    --mantle-treetable-column-header-hover-background: #f1f5f9;
+    --mantle-treetable-column-header-hover-background: #f4f4f5;
     --mantle-treetable-column-header-hover-color: #334155;
-    --mantle-treetable-column-header-selected-background: #f1f5f9;
-    --mantle-treetable-column-header-selected-color: #10b981;
-    --mantle-treetable-column-header-selected-hover-background: #e2e8f0;
+    --mantle-treetable-column-header-selected-background: #f4f4f5;
+    --mantle-treetable-column-header-selected-color: color-mix(in srgb, #10b981 30%, #334155);
+    --mantle-treetable-column-header-selected-hover-background: #e4e4e7;
     --mantle-treetable-column-header-padding-x: 0.75rem;
     --mantle-treetable-column-header-padding-y: 0.75rem;
     --mantle-treetable-column-header-font-weight: 600;
@@ -9301,12 +9310,12 @@
     --mantle-treetable-row-background: #ffffff;
     --mantle-treetable-row-color: #334155;
     --mantle-treetable-row-border-color: #e2e8f0;
-    --mantle-treetable-row-striped-background: #f8fafc;
-    --mantle-treetable-row-hover-background: #f1f5f9;
+    --mantle-treetable-row-striped-background: #fafafa;
+    --mantle-treetable-row-hover-background: #f4f4f5;
     --mantle-treetable-row-hover-color: #334155;
-    --mantle-treetable-row-focus-background: #f1f5f9;
+    --mantle-treetable-row-focus-background: #f4f4f5;
     --mantle-treetable-row-selected-background: color-mix(in srgb, #10b981, transparent 84%);
-    --mantle-treetable-row-selected-color: #10b981;
+    --mantle-treetable-row-selected-color: color-mix(in srgb, #10b981 30%, #334155);
     --mantle-treetable-row-selected-hover-background: color-mix(in srgb, #10b981, transparent 76%);
     --mantle-treetable-row-selected-focus-background: color-mix(in srgb, #10b981, transparent 70%);
     --mantle-treetable-row-focus-ring-width: 1px;
@@ -9314,18 +9323,18 @@
     --mantle-treetable-row-focus-ring-color: #10b981;
     --mantle-treetable-row-focus-ring-offset: -1px;
     --mantle-treetable-cell-border-color: #e2e8f0;
-    --mantle-treetable-cell-hover-background: #f1f5f9;
+    --mantle-treetable-cell-hover-background: #f4f4f5;
     --mantle-treetable-cell-hover-color: #334155;
     --mantle-treetable-cell-padding-x: 0.75rem;
     --mantle-treetable-cell-padding-y: 0.75rem;
     --mantle-treetable-cell-border-width: 0 0 1px 0;
-    --mantle-treetable-cell-editing-background: #f1f5f9;
+    --mantle-treetable-cell-editing-background: #f4f4f5;
     --mantle-treetable-cell-focus-ring-width: 1px;
     --mantle-treetable-cell-focus-ring-style: solid;
     --mantle-treetable-cell-focus-ring-color: #10b981;
     --mantle-treetable-cell-focus-ring-offset: -1px;
     --mantle-treetable-sort-icon-color: #64748b;
-    --mantle-treetable-sort-icon-selected-color: #10b981;
+    --mantle-treetable-sort-icon-selected-color: color-mix(in srgb, #10b981 30%, #334155);
     --mantle-treetable-sort-icon-size: 1rem;
     --mantle-treetable-sort-badge-background: #10b981;
     --mantle-treetable-sort-badge-color: #ffffff;
@@ -9339,7 +9348,7 @@
     --mantle-treetable-loading-icon-size: 2rem;
     --mantle-treetable-toggler-background: transparent;
     --mantle-treetable-toggler-color: #64748b;
-    --mantle-treetable-toggler-hover-background: #f1f5f9;
+    --mantle-treetable-toggler-hover-background: #f4f4f5;
     --mantle-treetable-toggler-hover-color: #334155;
     --mantle-treetable-toggler-size: 2rem;
     --mantle-treetable-toggler-border-radius: 50%;
@@ -9413,9 +9422,9 @@
     --mantle-dataview-layout-button-background: #ffffff;
     --mantle-dataview-layout-button-color: #334155;
     --mantle-dataview-layout-button-border-color: #cbd5e1;
-    --mantle-dataview-layout-button-hover-background: #f1f5f9;
+    --mantle-dataview-layout-button-hover-background: #f4f4f5;
     --mantle-dataview-layout-button-hover-border-color: #94a3b8;
-    --mantle-dataview-layout-button-active-background: #e2e8f0;
+    --mantle-dataview-layout-button-active-background: #e4e4e7;
     --mantle-dataview-layout-button-active-border-color: #94a3b8;
     --mantle-dataview-layout-button-size: 2.5rem;
     --mantle-dataview-layout-button-padding: 0.5rem;
@@ -9480,12 +9489,12 @@
     --mantle-tree-footer-font-weight: 600;
     --mantle-tree-node-background: transparent;
     --mantle-tree-node-color: #334155;
-    --mantle-tree-node-hover-background: #f1f5f9;
+    --mantle-tree-node-hover-background: #f4f4f5;
     --mantle-tree-node-hover-color: #334155;
-    --mantle-tree-node-focus-background: #f1f5f9;
+    --mantle-tree-node-focus-background: #f4f4f5;
     --mantle-tree-node-focus-color: #334155;
     --mantle-tree-node-selected-background: color-mix(in srgb, #10b981, transparent 84%);
-    --mantle-tree-node-selected-color: #10b981;
+    --mantle-tree-node-selected-color: color-mix(in srgb, #10b981 30%, #334155);
     --mantle-tree-node-selected-hover-background: color-mix(in srgb, #10b981, transparent 76%);
     --mantle-tree-node-selected-focus-background: color-mix(in srgb, #10b981, transparent 70%);
     --mantle-tree-node-border-radius: 4px;
@@ -9501,11 +9510,11 @@
     --mantle-tree-node-dragover-color: #10b981;
     --mantle-tree-children-indent: 1rem;
     --mantle-tree-node-icon-color: #64748b;
-    --mantle-tree-node-icon-selected-color: #10b981;
+    --mantle-tree-node-icon-selected-color: color-mix(in srgb, #10b981 30%, #334155);
     --mantle-tree-node-icon-size: 1rem;
     --mantle-tree-toggler-background: transparent;
     --mantle-tree-toggler-color: #64748b;
-    --mantle-tree-toggler-hover-background: #f1f5f9;
+    --mantle-tree-toggler-hover-background: #f4f4f5;
     --mantle-tree-toggler-hover-color: #334155;
     --mantle-tree-toggler-size: 2rem;
     --mantle-tree-toggler-border-radius: 50%;
@@ -9559,7 +9568,7 @@
     --mantle-tree-droppoint-active-background: #10b981;
     --mantle-tree-droppoint-size: 0.5rem;
     --mantle-orderlist-root-gap: 1rem;
-    --mantle-orderlist-header-background: #f8fafc;
+    --mantle-orderlist-header-background: #fafafa;
     --mantle-orderlist-header-color: #334155;
     --mantle-orderlist-header-border-color: #e2e8f0;
     --mantle-orderlist-header-padding-x: 0.75rem;
@@ -9577,12 +9586,12 @@
     --mantle-orderlist-list-focus-ring-offset: 2px;
     --mantle-orderlist-item-background: transparent;
     --mantle-orderlist-item-color: #334155;
-    --mantle-orderlist-item-hover-background: #f1f5f9;
+    --mantle-orderlist-item-hover-background: #f4f4f5;
     --mantle-orderlist-item-hover-color: #334155;
-    --mantle-orderlist-item-focus-background: #f1f5f9;
+    --mantle-orderlist-item-focus-background: #f4f4f5;
     --mantle-orderlist-item-focus-color: #334155;
     --mantle-orderlist-item-selected-background: color-mix(in srgb, #10b981, transparent 84%);
-    --mantle-orderlist-item-selected-color: #10b981;
+    --mantle-orderlist-item-selected-color: color-mix(in srgb, #10b981 30%, #334155);
     --mantle-orderlist-item-selected-hover-background: color-mix(in srgb, #10b981, transparent 76%);
     --mantle-orderlist-item-selected-focus-background: color-mix(in srgb, #10b981, transparent 70%);
     --mantle-orderlist-item-border-radius: 4px;
@@ -9630,7 +9639,7 @@
     --mantle-orderlist-droppoint-active-background: #10b981;
     --mantle-orderlist-droppoint-size: 0.5rem;
     --mantle-picklist-root-gap: 1rem;
-    --mantle-picklist-header-background: #f8fafc;
+    --mantle-picklist-header-background: #fafafa;
     --mantle-picklist-header-color: #334155;
     --mantle-picklist-header-border-color: #e2e8f0;
     --mantle-picklist-header-padding-x: 0.75rem;
@@ -9648,12 +9657,12 @@
     --mantle-picklist-list-focus-ring-offset: 2px;
     --mantle-picklist-item-background: transparent;
     --mantle-picklist-item-color: #334155;
-    --mantle-picklist-item-hover-background: #f1f5f9;
+    --mantle-picklist-item-hover-background: #f4f4f5;
     --mantle-picklist-item-hover-color: #334155;
-    --mantle-picklist-item-focus-background: #f1f5f9;
+    --mantle-picklist-item-focus-background: #f4f4f5;
     --mantle-picklist-item-focus-color: #334155;
     --mantle-picklist-item-selected-background: color-mix(in srgb, #10b981, transparent 84%);
-    --mantle-picklist-item-selected-color: #10b981;
+    --mantle-picklist-item-selected-color: color-mix(in srgb, #10b981 30%, #334155);
     --mantle-picklist-item-selected-hover-background: color-mix(in srgb, #10b981, transparent 76%);
     --mantle-picklist-item-selected-focus-background: color-mix(in srgb, #10b981, transparent 70%);
     --mantle-picklist-item-border-radius: 4px;
@@ -9700,12 +9709,12 @@
     --mantle-picklist-source-list-background: #ffffff;
     --mantle-picklist-source-list-color: #334155;
     --mantle-picklist-source-list-border-color: #cbd5e1;
-    --mantle-picklist-source-header-background: #f8fafc;
+    --mantle-picklist-source-header-background: #fafafa;
     --mantle-picklist-source-header-color: #334155;
     --mantle-picklist-target-list-background: #ffffff;
     --mantle-picklist-target-list-color: #334155;
     --mantle-picklist-target-list-border-color: #cbd5e1;
-    --mantle-picklist-target-header-background: #f8fafc;
+    --mantle-picklist-target-header-background: #fafafa;
     --mantle-picklist-target-header-color: #334155;
     --mantle-virtualscroller-root-background: #ffffff;
     --mantle-virtualscroller-root-color: #334155;
@@ -10033,7 +10042,7 @@
     --mantle-steps-number-background: #ffffff;
     --mantle-steps-number-color: #64748b;
     --mantle-steps-number-border-color: #e2e8f0;
-    --mantle-steps-number-hover-background: #f1f5f9;
+    --mantle-steps-number-hover-background: #f4f4f5;
     --mantle-steps-number-hover-color: #334155;
     --mantle-steps-number-hover-border-color: #e2e8f0;
     --mantle-steps-number-active-background: #10b981;
@@ -10090,7 +10099,7 @@
     --mantle-tabmenu-inkbar-height: 2px;
     --mantle-tabmenu-inkbar-border-radius: 4px;
     --mantle-tabmenu-inkbar-transition-duration: 0.2s;
-    --mantle-chip-root-background: #f1f5f9;
+    --mantle-chip-root-background: #f4f4f5;
     --mantle-chip-root-color: #334155;
     --mantle-chip-root-border-radius: 1.5rem;
     --mantle-chip-root-padding-x: 0.75rem;
@@ -10157,7 +10166,7 @@
     --mantle-messages-error-background: color-mix(in srgb, #ef4444 12%, #ffffff);
     --mantle-messages-error-border-color: #ef4444;
     --mantle-messages-error-color: #b91c1c;
-    --mantle-messages-secondary-background: #f1f5f9;
+    --mantle-messages-secondary-background: #f4f4f5;
     --mantle-messages-secondary-border-color: #cbd5e1;
     --mantle-messages-secondary-color: #334155;
     --mantle-messages-contrast-background: #334155;
@@ -10206,7 +10215,7 @@
     --mantle-toast-error-background: color-mix(in srgb, #ef4444 12%, #ffffff);
     --mantle-toast-error-border-color: #ef4444;
     --mantle-toast-error-color: #b91c1c;
-    --mantle-toast-secondary-background: #f1f5f9;
+    --mantle-toast-secondary-background: #f4f4f5;
     --mantle-toast-secondary-border-color: #cbd5e1;
     --mantle-toast-secondary-color: #334155;
     --mantle-toast-contrast-background: #334155;
@@ -10297,7 +10306,7 @@
     --mantle-carousel-indicator-active-hover-background: #059669;
     --mantle-carousel-indicator-width: 2rem;
     --mantle-carousel-indicator-height: 0.5rem;
-    --mantle-carousel-indicator-border-radius: 4px;
+    --mantle-carousel-indicator-border-radius: 0;
     --mantle-carousel-indicator-transition-duration: 0.2s;
     --mantle-carousel-indicator-focus-ring-width: 1px;
     --mantle-carousel-indicator-focus-ring-style: solid;
@@ -12085,6 +12094,12 @@
 .p-autocomplete.p-autocomplete-dd .p-autocomplete-input:disabled,
 .p-autocomplete.p-autocomplete-dd .p-autocomplete-multiple-container.p-disabled {
     opacity: 1;
+}
+
+.p-inputgroup > .p-inputgroup-addon {
+    background: var(--mantle-inputgroup-addon-background);
+    color: var(--mantle-inputgroup-addon-color);
+    border-color: var(--mantle-inputgroup-addon-border-color);
 }
 
 .p-inputgroup > .p-inputtext.p-inputtext,
@@ -18530,6 +18545,10 @@ color: var(--mantle-virtualscroller-loading-color); width: var(--mantle-virtuals
 }
 
 .p-galleria-mask {
+    --maskbg: var(--mantle-galleria-mask-background);
+}
+
+.p-galleria-mask.p-galleria-visible {
     background: var(--mantle-galleria-mask-background);
     color: var(--mantle-galleria-mask-color);
     transition-duration: var(--mantle-galleria-mask-transition-duration);
@@ -19030,7 +19049,7 @@ color: var(--mantle-virtualscroller-loading-color); width: var(--mantle-virtuals
     opacity: var(--mantle-speeddial-root-disabled-opacity);
 }
 
-.p-speeddial .p-speeddial-button.p-button.p-button-icon-only {
+.p-speeddial .p-speeddial-button.p-button.p-button-rounded.p-button-icon-only {
     background: var(--mantle-speeddial-button-background);
     color: var(--mantle-speeddial-button-color);
     border: 0;
@@ -19041,17 +19060,17 @@ color: var(--mantle-virtualscroller-loading-color); width: var(--mantle-virtuals
     transition: background var(--mantle-speeddial-button-transition-duration), color var(--mantle-speeddial-button-transition-duration), transform 250ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.p-speeddial .p-speeddial-button.p-button.p-button-icon-only:enabled:hover {
+.p-speeddial .p-speeddial-button.p-button.p-button-rounded.p-button-icon-only:enabled:hover {
     background: var(--mantle-speeddial-button-hover-background);
     color: var(--mantle-speeddial-button-hover-color);
 }
 
-.p-speeddial .p-speeddial-button.p-button.p-button-icon-only:enabled:active {
+.p-speeddial .p-speeddial-button.p-button.p-button-rounded.p-button-icon-only:enabled:active {
     background: var(--mantle-speeddial-button-active-background);
     color: var(--mantle-speeddial-button-active-color);
 }
 
-.p-speeddial .p-speeddial-button.p-button.p-button-icon-only:enabled:focus-visible {
+.p-speeddial .p-speeddial-button.p-button.p-button-rounded.p-button-icon-only:enabled:focus-visible {
     outline: var(--mantle-speeddial-button-focus-ring-width) var(--mantle-speeddial-button-focus-ring-style) var(--mantle-speeddial-button-focus-ring-color);
     outline-offset: var(--mantle-speeddial-button-focus-ring-offset);
     box-shadow: none;
@@ -19330,6 +19349,7 @@ color: var(--mantle-virtualscroller-loading-color); width: var(--mantle-virtuals
     .p-button.p-button-lg { font-size: var(--mantle-button-large-font-size); padding: var(--mantle-button-large-padding-y) var(--mantle-button-large-padding-x); }
     .p-splitbutton.p-disabled { opacity: var(--mantle-splitbutton-root-disabled-opacity); }
     .p-splitbutton.p-disabled > .p-button { opacity: 1; }
+    .p-splitbutton > .p-splitbutton-defaultbutton.p-button.p-button { border-inline-end-width: 0; }
     .p-splitbutton > .p-button.p-button:first-child { border-radius: var(--mantle-splitbutton-root-border-radius) 0 0 var(--mantle-splitbutton-root-border-radius); }
     .p-splitbutton > .p-button.p-button:last-child { border-radius: 0 var(--mantle-splitbutton-root-border-radius) var(--mantle-splitbutton-root-border-radius) 0; }
     .p-splitbutton .p-splitbutton-menubutton { width: var(--mantle-splitbutton-menu-button-width); }

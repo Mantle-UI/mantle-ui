@@ -229,7 +229,7 @@ interface ContentPropsMessage {
  * Defines valid properties in Dialog component.
  * @group Properties
  */
-export interface DialogProps extends ComponentThemeProps {
+export interface DialogProps extends ComponentThemeProps<'dialog'> {
     /**
      * DOM element instance where the overlay panel should be mounted. Valid values are any DOM Element and 'self'. The self value is used to render a component where it is located.
      * @defaultValue document.body

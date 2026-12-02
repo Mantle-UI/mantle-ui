@@ -424,7 +424,7 @@ interface FileUploadRemoveEvent {
  * Defines valid properties in FileUpload component.
  * @group Properties
  */
-interface FileUploadProps extends ComponentThemeProps {
+interface FileUploadProps extends ComponentThemeProps<'fileupload'> {
     /**
      * Unique identifier of the element.
      */

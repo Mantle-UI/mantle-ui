@@ -8,6 +8,7 @@ export const SpecialFormsCss = ({ prefix = 'mantle' } = {}) => {
     .p-button.p-button-lg { font-size: ${variable('button-large-font-size')}; padding: ${variable('button-large-padding-y')} ${variable('button-large-padding-x')}; }
     .p-splitbutton.p-disabled { opacity: ${variable('splitbutton-root-disabled-opacity')}; }
     .p-splitbutton.p-disabled > .p-button { opacity: 1; }
+    .p-splitbutton > .p-splitbutton-defaultbutton.p-button.p-button { border-inline-end-width: 0; }
     .p-splitbutton > .p-button.p-button:first-child { border-radius: ${variable('splitbutton-root-border-radius')} 0 0 ${variable('splitbutton-root-border-radius')}; }
     .p-splitbutton > .p-button.p-button:last-child { border-radius: 0 ${variable('splitbutton-root-border-radius')} ${variable('splitbutton-root-border-radius')} 0; }
     .p-splitbutton .p-splitbutton-menubutton { width: ${variable('splitbutton-menu-button-width')}; }

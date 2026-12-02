@@ -88,7 +88,7 @@ interface SelectButtonChangeEvent extends FormEvent {}
  * Defines valid properties in SelectButton component. In addition to these, all properties of HTMLDivElement can be used in this component.
  * @group Properties
  */
-export interface SelectButtonProps extends Omit<React.DetailedHTMLProps<React.InputHTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'unselectable' | 'onChange' | 'ref' | 'pt'>, ComponentThemeProps {
+export interface SelectButtonProps extends Omit<React.DetailedHTMLProps<React.InputHTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'unselectable' | 'onChange' | 'ref' | 'pt'>, ComponentThemeProps<'selectButton'> {
     /**
      * Value of the component.
      */

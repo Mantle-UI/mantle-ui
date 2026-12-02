@@ -89,7 +89,7 @@ export interface TerminalPassThroughOptions {
  * Defines valid properties in Terminal component. In addition to these, all properties of HTMLDivElement can be used in this component.
  * @group Properties
  */
-export interface TerminalProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref'>, ComponentThemeProps {
+export interface TerminalProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref'>, ComponentThemeProps<'terminal'> {
     /**
      * Initial text to display on terminal.
      */

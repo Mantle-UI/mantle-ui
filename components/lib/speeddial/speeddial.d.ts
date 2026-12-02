@@ -111,7 +111,7 @@ interface SpeedDialButtonOptions {
  * Defines valid properties in SpeedDial component. In addition to these, all properties of HTMLDivElement can be used in this component.
  * @group Properties
  */
-export interface SpeedDialProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref'>, ComponentThemeProps {
+export interface SpeedDialProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref'>, ComponentThemeProps<'speeddial'> {
     /**
      * MenuModel instance to define the action items.
      */

@@ -204,7 +204,7 @@ interface GalleriaItemChangeEvent {
  * Defines valid properties in Galleria component. In addition to these, all properties of HTMLDivElement can be used in this component.
  * @group Properties
  */
-export interface GalleriaProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref' | 'pt'>, ComponentThemeProps {
+export interface GalleriaProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref' | 'pt'>, ComponentThemeProps<'galleria'> {
     /**
      * An array of objects to display.
      */

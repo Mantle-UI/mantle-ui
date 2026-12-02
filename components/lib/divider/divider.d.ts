@@ -46,7 +46,7 @@ export interface DividerPassThroughOptions {
  * Defines valid properties in Divider component. In addition to these, all properties of HTMLDivElement can be used in this component.
  * @group Properties
  */
-export interface DividerProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref'>, ComponentThemeProps {
+export interface DividerProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref'>, ComponentThemeProps<'divider'> {
     /**
      * Alignment of the content, options are "left", "center", "right" for horizontal layout and "top", "center", "bottom" for vertical.
      */

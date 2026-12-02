@@ -65,7 +65,7 @@ export interface ScrollTopState {
  * Defines valid properties in ScrollTop component.
  * @group Properties
  */
-export interface ScrollTopProps extends ComponentThemeProps {
+export interface ScrollTopProps extends ComponentThemeProps<'scrolltop'> {
     /**
      * Target of the ScrollTop, valid values are "window" and "parent".
      * @defaultValue window

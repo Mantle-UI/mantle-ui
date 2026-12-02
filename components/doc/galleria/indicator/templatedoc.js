@@ -16,7 +16,7 @@ export function IndicatorTemplateDoc(props) {
     };
 
     const indicatorTemplate = (index) => {
-        return <span style={{ color: '#ffffff', cursor: 'pointer' }}>{index + 1}</span>;
+        return <span style={{ color: 'var(--galleria-template-indicator-color, #fff)', cursor: 'pointer' }}>{index + 1}</span>;
     };
 
     const code = {
@@ -123,7 +123,7 @@ export default function IndicatorTemplateDemo() {
                 <Galleria
                     value={images}
                     style={{ maxWidth: '640px' }}
-                    className="custom-indicator-gallerisa"
+                    className="custom-indicator-galleria"
                     showThumbnails={false}
                     showIndicators
                     changeItemOnIndicatorHover

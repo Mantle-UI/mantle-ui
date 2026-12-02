@@ -4,15 +4,15 @@ import { DocSectionText } from '@/components/doc/common/docsectiontext';
 export function NormalizeDoc(props) {
     const code = {
         basic: `
-@layer normalize, primereact;
+@layer normalize, primereact, mantle;
 
-@import "normalize.css" layer(normalize-reset);
+@import "normalize.css" layer(normalize);
 `
     };
 
     return (
         <DocSectionText {...props}>
-            <p>Normalize is another utility to reset CSS of the standard elements. While importing the CSS file, assign it to a layer and define the layer order with primereact coming after the normalized layer.</p>
+            <p>Import Normalize into a lower-priority layer to keep its defaults from overriding Mantle’s layered component rules.</p>
             <DocSectionCode code={code} hideToggleCode importCode hideStackBlitz />
         </DocSectionText>
     );

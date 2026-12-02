@@ -123,7 +123,7 @@ export interface MenuState {
  * Defines valid properties in Menu component. In addition to these, all properties of HTMLDivElement can be used in this component.
  * @group Properties
  */
-export interface MenuProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref'>, ComponentThemeProps {
+export interface MenuProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref'>, ComponentThemeProps<'menu'> {
     /**
      * An array of menuitems.
      */

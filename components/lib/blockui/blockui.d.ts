@@ -58,7 +58,7 @@ export interface BlockUIState {
  * Defines valid properties in BlockUI component. In addition to these, all properties of HTMLDivElement can be used in this component.
  * @group Properties
  */
-export interface BlockUIProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref'>, ComponentThemeProps {
+export interface BlockUIProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref'>, ComponentThemeProps<'blockui'> {
     /**
      * Whether to automatically manage layering.
      * @defaultValue true

@@ -22,9 +22,9 @@ const maskTokens = () => ({
 const closeButtonTokens = () => ({
     background: 'transparent',
     color: '{text.mutedColor}',
-    hoverBackground: '{surface.100}',
+    hoverBackground: '{selectionSurface.hover}',
     hoverColor: '{text.color}',
-    activeBackground: '{surface.200}',
+    activeBackground: '{selectionSurface.active}',
     activeColor: '{text.color}',
     size: '2rem',
     borderRadius: '50%',

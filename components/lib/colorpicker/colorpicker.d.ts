@@ -175,7 +175,7 @@ interface ColorPickerChangeEvent extends FormEvent<string | ColorPickerRGBType |
  * Defines valid properties in ColorPicker component. In addition to these, all properties of HTMLInputElement can be used in this component.
  * @group Properties
  */
-export interface ColorPickerProps extends Omit<React.DetailedHTMLProps<React.InputHTMLAttributes<HTMLInputElement>, HTMLInputElement>, 'onChange' | 'value' | 'ref'>, ComponentThemeProps {
+export interface ColorPickerProps extends Omit<React.DetailedHTMLProps<React.InputHTMLAttributes<HTMLInputElement>, HTMLInputElement>, 'onChange' | 'value' | 'ref'>, ComponentThemeProps<'colorpicker'> {
     /**
      * Enables opacity selection and transparency previews. With alpha enabled, hex values are emitted as
      * lowercase RRGGBBAA without a leading # and rgb/hsb objects include an a field from 0 to 1.

@@ -1,3 +1,7 @@
+.custom-indicator-galleria .p-galleria-indicator.p-highlight {
+    --galleria-template-indicator-color: var(--primary-color);
+}
+
 .galleria-demo {
     .custom-galleria {
         &.fullscreen {

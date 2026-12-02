@@ -66,7 +66,7 @@ export interface CardPassThroughOptions {
  * Defines valid properties in Card component. In addition to these, all properties of HTMLDivElement can be used in this component.
  * @group Properties
  */
-export interface CardProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref' | 'title'>, ComponentThemeProps {
+export interface CardProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref' | 'title'>, ComponentThemeProps<'card'> {
     /**
      * Header of the card.
      */

@@ -74,6 +74,51 @@ describe('Aura component skins', () => {
         expect(asset.slice(0, -overrides.length)).toContain('--font-feature-settings:');
     });
 
+    it.each(['light', 'dark'])('maps neutral and interactive surfaces to the %s scheme', (scheme) => {
+        const tokens = resolvePreset(Aura, scheme);
+        const dark = scheme === 'dark';
+        const panel = dark ? '#27272a' : '#fafafa';
+        const hover = dark ? '#3f3f46' : '#f4f4f5';
+
+        for (const path of [
+            'listbox.header.background',
+            'multiselect.header.background',
+            'treeselect.header.background',
+            'datatable.row.stripedBackground',
+            'treetable.row.stripedBackground',
+            'orderlist.header.background',
+            'picklist.source.headerBackground',
+            'picklist.target.headerBackground'
+        ]) {
+            expect(tokens[path]).toBe(panel);
+        }
+
+        for (const path of [
+            'selectButton.button.hoverBackground',
+            'toggleButton.root.hoverBackground',
+            'paginator.pageButton.hoverBackground',
+            'paginator.navigationButton.hoverBackground',
+            'datatable.row.hoverBackground',
+            'treetable.row.hoverBackground',
+            'orderlist.item.hoverBackground',
+            'picklist.item.hoverBackground',
+            'tree.node.hoverBackground'
+        ]) {
+            expect(tokens[path]).toBe(hover);
+        }
+
+        expect(tokens['inputgroup.addon.borderColor']).toBe(tokens['inputtext.root.borderColor']);
+    });
+
+    it.each(['light', 'dark'])('preserves rectangular Carousel indicators and round Galleria indicators in %s mode', (scheme) => {
+        const tokens = resolvePreset(Aura, scheme);
+
+        expect(tokens['carousel.indicator.width']).toBe('2rem');
+        expect(tokens['carousel.indicator.height']).toBe('0.5rem');
+        expect(tokens['carousel.indicator.borderRadius']).toBe('0');
+        expect(tokens['galleria.indicator.borderRadius']).toBe('50%');
+    });
+
     it('uses existing token paths in the real component browser fixture', () => {
         const tokens = resolvePreset(Aura);
 

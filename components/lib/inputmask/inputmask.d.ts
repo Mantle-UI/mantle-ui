@@ -42,7 +42,7 @@ interface InputMaskChangeEvent extends FormEvent<string> {}
  * Defines valid properties in InputMask component. In addition to these, all properties of {@link inputtext} can be used in this component.
  * @group Properties
  */
-export interface InputMaskProps extends Omit<InputTextProps, 'onChange' | 'pt'>, ComponentThemeProps {
+export interface InputMaskProps extends Omit<InputTextProps, 'onChange' | 'pt'>, ComponentThemeProps<'inputmask'> {
     /**
      * Mask pattern.
      */

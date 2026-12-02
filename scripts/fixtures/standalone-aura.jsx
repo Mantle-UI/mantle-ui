@@ -7,6 +7,13 @@ import { RadioButton } from '../../components/lib/radiobutton/RadioButton';
 import { Button } from '../../components/lib/button/Button';
 import { Dropdown } from '../../components/lib/dropdown/Dropdown';
 import { InputText } from '../../components/lib/inputtext/InputText';
+import { Column } from '../../components/lib/column/Column';
+import { DataTable } from '../../components/lib/datatable/DataTable';
+import { TreeTable } from '../../components/lib/treetable/TreeTable';
+import { Galleria } from '../../components/lib/galleria/Galleria';
+import { SpeedDial } from '../../components/lib/speeddial/SpeedDial';
+import { SplitButton } from '../../components/lib/splitbutton/SplitButton';
+import { Panel } from '../../components/lib/panel/Panel';
 import { Aura, definePreset } from '../../components/lib/themes/themes';
 
 const assertions = [];
@@ -15,6 +22,7 @@ const isStatic = documentRoot.dataset.staticTheme === 'true';
 const dark = documentRoot.dataset.testGroup === 'dark';
 const root = createRoot(document.getElementById('app'));
 const select = React.createRef();
+const gallery = React.createRef();
 
 const assert = (name, actual, expected) => {
     assertions.push({ name, actual, expected, passed: actual === expected });
@@ -47,8 +55,39 @@ const run = async () => {
                 <Checkbox inputId="theme-checkbox" checked />
                 <RadioButton inputId="theme-radio" checked />
                 <InputText id="field" placeholder="Field" />
+                <Panel>
+                    <div className="p-inputgroup">
+                        <span className="p-inputgroup-addon" id="field-addon">
+                            @
+                        </span>
+                        <InputText id="group-field" />
+                    </div>
+                </Panel>
+                <div id="speed">
+                    <SpeedDial model={[{ label: 'Action' }]} visible />
+                </div>
+                <div id="split">
+                    <SplitButton label="Save" model={[{ label: 'Delete' }]} />
+                </div>
+                <div id="split-outlined">
+                    <SplitButton label="Save" severity="success" outlined model={[{ label: 'Delete' }]} />
+                </div>
+                <DataTable id="striped-data" stripedRows value={[{ name: 'Even' }, { name: 'Odd' }]}>
+                    <Column field="name" />
+                </DataTable>
+                <TreeTable
+                    id="striped-tree"
+                    stripedRows
+                    value={[
+                        { key: 'even', data: { name: 'Even' } },
+                        { key: 'odd', data: { name: 'Odd' } }
+                    ]}
+                >
+                    <Column field="name" expander />
+                </TreeTable>
                 <InputText id="invalid" invalid />
                 <Dropdown id="dropdown" options={['One', 'Two']} placeholder="Choose" ref={select} />
+                <Galleria ref={gallery} fullScreen value={['One']} item={(item) => <span>{item}</span>} showThumbnails={false} />
             </MantleProvider>
         )
     );
@@ -62,6 +101,28 @@ const run = async () => {
     if (isStatic) {
         assert('static theme retains its document font', css('html').fontFamily.includes('Inter var'), true);
         assert('static theme retains a foreground surface for headings', css('html').getPropertyValue('--surface-900').trim(), dark ? '#ffffff' : '#111827');
+    }
+
+    assert('input group add-on uses the correct neutral background', css('#field-addon').backgroundColor, dark ? 'rgb(39, 39, 42)' : 'rgb(244, 244, 245)');
+    const trigger = css('#speed .p-speeddial-button');
+    const action = css('#speed .p-speeddial-action');
+    assert('speed dial trigger is square before rounding', trigger.width, trigger.height);
+    assert('speed dial trigger is circular', trigger.borderRadius, '50%');
+    assert('speed dial action is square before rounding', action.width, action.height);
+    assert('speed dial action is circular', action.borderRadius, '50%');
+    for (const id of ['split', 'split-outlined']) {
+        const a = document.querySelector('#' + id + ' .p-splitbutton-defaultbutton');
+        const b = document.querySelector('#' + id + ' .p-splitbutton-menubutton');
+        assert(id + ' buttons meet without overlapping', a.getBoundingClientRect().right, b.getBoundingClientRect().left);
+        assert(id + ' has no duplicated seam border', getComputedStyle(a).borderRightWidth, '0px');
+        assert(id + ' has square inside corners', getComputedStyle(b).borderTopLeftRadius, '0px');
+    }
+
+    for (const id of ['striped-data', 'striped-tree']) {
+        const first = css('#' + id + ' tbody > tr:first-child');
+        const second = css('#' + id + ' tbody > tr:nth-child(2)');
+        assert(id + ' has a visible alternating row', first.backgroundColor !== second.backgroundColor, true);
+        assert(id + ' has a scheme-appropriate stripe', second.backgroundColor, dark ? 'rgb(39, 39, 42)' : 'rgb(250, 250, 250)');
     }
 
     assert('light/dark choice flows to button', css('#button').colorScheme, dark ? 'dark' : 'light');
@@ -79,6 +140,18 @@ const run = async () => {
     assert('field is rounded on both sides', css('#field').borderTopRightRadius, css('#field').borderTopLeftRadius);
     assert('invalid field has a different border color', css('#field').borderLeftColor !== css('#invalid').borderLeftColor, true);
     assert('dropdown owns the border, not the label', css('#dropdown .p-dropdown-label').borderLeftWidth, '0px');
+
+    const galleryMask = '.p-galleria-mask';
+    const settle = () => new Promise((resolve) => setTimeout(resolve, 350));
+
+    await settle();
+    assert('closed fullscreen Galleria never dims the document', css(galleryMask).backgroundColor, 'rgba(0, 0, 0, 0)');
+    flushSync(() => gallery.current.show());
+    await settle();
+    assert('open fullscreen Galleria dims the document', css(galleryMask).backgroundColor, 'rgba(0, 0, 0, 0.9)');
+    flushSync(() => gallery.current.hide());
+    await settle();
+    assert('closing fullscreen Galleria clears the backdrop', css(galleryMask).backgroundColor, 'rgba(0, 0, 0, 0)');
 
     flushSync(() => select.current.show());
     await new Promise((resolve) => setTimeout(resolve, 120));

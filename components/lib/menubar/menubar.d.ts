@@ -141,7 +141,7 @@ export interface MenubarContext {
  * Defines valid properties in Menubar component. In addition to these, all properties of HTMLDivElement can be used in this component.
  * @group Properties
  */
-export interface MenubarProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref'>, ComponentThemeProps {
+export interface MenubarProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref'>, ComponentThemeProps<'menubar'> {
     /**
      * An array of menuitems.
      */

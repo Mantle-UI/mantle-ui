@@ -689,7 +689,7 @@ export type { TerminalPassThroughType, TerminalState, TerminalPassThroughMethodO
 export { TerminalService } from './terminalservice/terminalservice';
 export type { TerminalServiceOptions } from './terminalservice/terminalservice';
 export { definePreset, resolvePreset, createThemeCss, createPresetCss, createComponentThemeCss, applyPreset, usePreset, removePreset, updatePreset, updatePrimaryPalette, updateSurfacePalette, $dt, Aura, Theme } from './themes/themes';
-export type { MantleThemeCssContext, MantleThemeCss, MantleComponentTokens, ComponentThemeProps, MantleThemePreset, MantleThemeOptions, DesignToken } from './themes/themes';
+export type { AuraTokenPath, MantleThemeCssContext, MantleThemeCss, MantleComponentTokens, MantleTokenPath, ComponentThemeProps, MantleThemePreset, MantleThemeOptions, DesignToken } from './themes/themes';
 export { TieredMenu } from './tieredmenu/tieredmenu';
 export type { TieredMenuPassThroughType, TieredMenuPassThroughTransitionType, TieredMenuPassThroughMethodOptions, TieredMenuPassThroughOptions, TieredMenuState, TieredMenuContext, TieredMenuProps } from './tieredmenu/tieredmenu';
 export { Timeline } from './timeline/timeline';

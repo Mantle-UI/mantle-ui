@@ -50,7 +50,7 @@ export interface TagPassThroughOptions {
  * Defines valid properties in Tag component. In addition to these, all properties of HTMLSpanElement can be used in this component.
  * @group Properties
  */
-export interface TagProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLSpanElement>, HTMLSpanElement>, 'ref'>, ComponentThemeProps {
+export interface TagProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLSpanElement>, HTMLSpanElement>, 'ref'>, ComponentThemeProps<'tag'> {
     /**
      * Value to display inside the tag.
      */

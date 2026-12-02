@@ -85,7 +85,7 @@ export const AdvancedCss = ({ prefix = 'mantle' } = {}) => {
         rule('.p-scrolltop .p-scrolltop-icon', `    color: ${variable('scrolltop.icon.color')};\n    width: ${variable('scrolltop.icon.size')};\n    height: ${variable('scrolltop.icon.size')};\n    font-size: ${variable('scrolltop.icon.size')};`),
         rule('.p-speeddial.p-speeddial-linear', `    gap: ${variable('speeddial.root.gap')};`),
         rule('.p-speeddial.p-disabled', `    opacity: ${variable('speeddial.root.disabledOpacity')};`),
-        actionCss({ selector: '.p-speeddial .p-speeddial-button.p-button.p-button-icon-only', name: 'speeddial.button', variable, rotation: true }),
+        actionCss({ selector: '.p-speeddial .p-speeddial-button.p-button.p-button-rounded.p-button-icon-only', name: 'speeddial.button', variable, rotation: true }),
         rule(
             '.p-speeddial.p-speeddial-opened .p-speeddial-button.p-button.p-button-icon-only:enabled:not(:hover):not(:active)',
             `    background: ${variable('speeddial.button.openedBackground')};\n    color: ${variable('speeddial.button.openedColor')};`

@@ -1,41 +1,52 @@
 import { DocSectionCode } from '@/components/doc/common/docsectioncode';
 import { DocSectionText } from '@/components/doc/common/docsectiontext';
+import { MantleProvider } from '@/components/lib/api/Api';
 import { InputSwitch } from '@/components/lib/inputswitch/InputSwitch';
+import { Aura } from '@/components/lib/themes/themes';
 import Link from 'next/link';
 import { useState } from 'react';
 
 export function SpecificityDoc(props) {
     const [checked, setChecked] = useState(false);
     const css = `
-        .my-switch-slider {
-            border-radius: 0;
+        @layer mantle {
+            .layer-demo .my-switch-slider {
+                outline-offset: 6px;
+            }
         }
 
-        .my-switch-slider:before {
-            border-radius: 0;
+        .my-switch-slider {
+            outline: 1px dashed currentColor;
+            outline-offset: 2px;
         }
     `;
 
     const code = {
         basic: `
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { MantleProvider } from '@mantle-ui/react/api';
 import { InputSwitch } from '@mantle-ui/react/inputswitch';
+import { Aura } from '@mantle-ui/react/themes';
 
 export function SpecificityDemo() {
     const [checked, setChecked] = useState(false);
     const css = \`
-        .my-switch-slider {
-            border-radius: 0;
+        @layer mantle {
+            .layer-demo .my-switch-slider {
+                outline-offset: 6px;
+            }
         }
 
-        .my-switch-slider:before {
-            border-radius: 0;
+        .my-switch-slider {
+            outline: 1px dashed currentColor;
+            outline-offset: 2px;
         }
     \`;
 
     return (
-        <div className="card">
+        <MantleProvider value={{ theme: { preset: Aura, options: { cssLayer: true } } }}>
             <InputSwitch
+                className="layer-demo"
                 checked={checked}
                 onChange={(e) => setChecked(e.value)}
                 pt={{
@@ -45,7 +56,7 @@ export function SpecificityDemo() {
                 }}
             />
             <style>{css}</style>
-        </div>
+        </MantleProvider>
     );
 }
 `
@@ -53,32 +64,56 @@ export function SpecificityDemo() {
 
     return (
         <DocSectionText {...props}>
-            <p className="notification">A CSS layer is utilized in styled mode only, in unstyled mode the built-in CSS classes are not included and as a result no layer is defined. This documentation only applies to styled mode.</p>
             <p>
-                The <i>@layer</i> is a standard CSS feature to define cascade layers for a customizable order of precedence. If you need to become more familiar with layers, visit the documentation at&nbsp;
-                <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@layer">MDN</a> to begin with. In styled mode, MantleUI wraps the built-in style classes under the <i>primereact</i> cascade layer to make the library styles easy to override.
-                CSS in your app without a layer has the highest CSS specificity, so you'll be able to override styles regardless of the location or how strong a class is written.
+                CSS layers control which rules win when they set the same property. In normal author CSS, unlayered rules take precedence over layered rules, and later layers take precedence over earlier ones. Selector specificity is compared only
+                after layer precedence. For <code>!important</code> declarations, layer precedence is reversed. See the <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@layer">CSS layer reference</a> for details.
             </p>
+            <div className="grid m-0 mt-3 mb-4">
+                <div className="col-12 lg:col-4 p-2">
+                    <dl className="surface-card border-1 surface-border border-round-lg h-full m-0 p-3">
+                        <dt className="font-semibold mb-2">Aura via MantleProvider</dt>
+                        <dd className="m-0 line-height-3">
+                            Unlayered by default. Set <code>theme.options.cssLayer: true</code> to use <code>mantle</code>, or pass <code>{"{ name: 'app-mantle' }"}</code> to name the layer. The same setting applies to <code>dt</code> styles.
+                        </dd>
+                    </dl>
+                </div>
+                <div className="col-12 lg:col-4 p-2">
+                    <dl className="surface-card border-1 surface-border border-round-lg h-full m-0 p-3">
+                        <dt className="font-semibold mb-2">Legacy styled mode</dt>
+                        <dd className="m-0 line-height-3">
+                            Shared structure and legacy theme rules generally use <code>primereact</code>. The provider option does not change imported stylesheets.
+                        </dd>
+                    </dl>
+                </div>
+                <div className="col-12 lg:col-4 p-2">
+                    <dl className="surface-card border-1 surface-border border-round-lg h-full m-0 p-3">
+                        <dt className="font-semibold mb-2">Unstyled mode</dt>
+                        <dd className="m-0 line-height-3">Mantle skips its styled-mode rules. You decide whether to layer your own CSS.</dd>
+                    </dl>
+                </div>
+            </div>
             <p>
-                For example, let's assume you need to remove the rounded borders of the InputSwitch component defined by the theme in use. In order to achieve this, <i>.p-inputswitch .p-inputswitch-slider</i> selector needs to be overriden. Without
-                the layers, we'd have to write a stronger css or use <i>!important</i> however, with layers, this does not present an issue as your CSS can always override MantleUI with a more straightforward class name such as&nbsp;
-                <i>my-switch-slider</i>. Another advantage of this approach is that it does not force you to figure out the built-in class names of the components.
+                This example puts Aura in <code>mantle</code> and uses <code>pt</code> to attach a custom class to the switch slider. The outline sits 2px from the slider because the unlayered rule wins over the more specific 6px rule in{' '}
+                <code>mantle</code>. Use <Link href="/theming/tokenized-styling/">design tokens</Link> when you want to change the theme’s values instead.
             </p>
             <div className="card flex justify-content-center">
-                <InputSwitch
-                    checked={checked}
-                    onChange={(e) => setChecked(e.value)}
-                    pt={{
-                        slider: {
-                            className: 'my-switch-slider'
-                        }
-                    }}
-                />
-                <style>{css}</style>
+                <MantleProvider value={{ theme: { preset: Aura, options: { cssLayer: true } } }}>
+                    <InputSwitch
+                        className="layer-demo"
+                        checked={checked}
+                        onChange={(e) => setChecked(e.value)}
+                        pt={{
+                            slider: {
+                                className: 'my-switch-slider'
+                            }
+                        }}
+                    />
+                    <style>{css}</style>
+                </MantleProvider>
             </div>
             <DocSectionCode code={code} hideToggleCode hideStackBlitz />
             <p>
-                Layers also make it possible to use CSS Modules, view the <Link href="/theming/legacy/#cssmodules">CSS Modules</Link> guide for examples.
+                The same layer rules apply to locally scoped classes. See the <Link href="/theming/legacy/#cssmodules">CSS Modules</Link> example.
             </p>
         </DocSectionText>
     );

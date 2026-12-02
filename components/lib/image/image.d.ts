@@ -150,7 +150,7 @@ export interface ImageState {
  * Defines valid properties in Image component. In addition to these, all properties of HTMLSpanElement can be used in this component.
  * @group Properties
  */
-export interface ImageProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLSpanElement>, HTMLSpanElement>, 'ref' | 'pt'>, ComponentThemeProps {
+export interface ImageProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLSpanElement>, HTMLSpanElement>, 'ref' | 'pt'>, ComponentThemeProps<'image'> {
     /**
      * Specifies an alternate text for an area, if the image cannot be displayed.
      */

@@ -162,7 +162,7 @@ export declare class SplitterPanel extends React.Component<SplitterPanelProps, a
  * Defines valid properties in Splitter component. In addition to these, all properties of HTMLDivElement can be used in this component.
  * @group Properties
  */
-export interface SplitterProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref'>, ComponentThemeProps {
+export interface SplitterProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref'>, ComponentThemeProps<'splitter'> {
     /**
      * Orientation of the panels, valid values are "horizontal" and "vertical".
      * @defaultValue horizontal

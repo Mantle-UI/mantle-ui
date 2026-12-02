@@ -166,7 +166,7 @@ interface CascadeSelectGroupChangeEvent extends CascadeSelectChangeEvent {}
  * Defines valid properties in CascadeSelect component. In addition to these, all properties of HTMLDivElement can be used in this component.
  * @group Properties
  */
-export interface CascadeSelectProps extends Omit<React.DetailedHTMLProps<React.InputHTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'onChange' | 'ref'>, ComponentThemeProps {
+export interface CascadeSelectProps extends Omit<React.DetailedHTMLProps<React.InputHTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'onChange' | 'ref'>, ComponentThemeProps<'cascadeselect'> {
     /**
      * Unique identifier of the element.
      */

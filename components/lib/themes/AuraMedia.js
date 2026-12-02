@@ -82,7 +82,7 @@ export const auraMediaComponents = {
         item: { padding: '0' },
         navigator: actionTokens(),
         indicators: { padding: '1rem', gap: '0.5rem' },
-        indicator: indicatorTokens()
+        indicator: { ...indicatorTokens(), borderRadius: '0' }
     },
     galleria: {
         root: surfaceTokens(),

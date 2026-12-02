@@ -331,7 +331,7 @@ interface VirtualScrollerLazyEvent extends VirtualScrollerChangeEvent {}
  * Defines valid properties in VirtualScroller component.
  * @group Properties
  */
-export interface VirtualScrollerProps extends ComponentThemeProps {
+export interface VirtualScrollerProps extends ComponentThemeProps<'virtualscroller'> {
     /**
      * Unique identifier of the element.
      */

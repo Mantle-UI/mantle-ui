@@ -249,7 +249,7 @@ interface ContentProps {
  * Defines valid properties in Toast component. In addition to these, all properties of HTMLDivElement can be used in this component.
  * @group Properties
  */
-export interface ToastProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref' | 'pt' | 'content'>, ComponentThemeProps {
+export interface ToastProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref' | 'pt' | 'content'>, ComponentThemeProps<'toast'> {
     /**
      * Base zIndex value to add to initial layering of MantleUI components which start from 1000.
      * @defaultValue 0

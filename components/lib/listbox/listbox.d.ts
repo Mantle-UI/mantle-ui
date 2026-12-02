@@ -253,7 +253,7 @@ interface ListBoxFilterOptions {
  * Defines valid properties in ListBox component. In addition to these, all properties of HTMLDivElement can be used in this component.
  * @group Properties
  */
-export interface ListBoxProps extends Omit<React.DetailedHTMLProps<React.InputHTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'onChange' | 'ref' | 'pt'>, ComponentThemeProps {
+export interface ListBoxProps extends Omit<React.DetailedHTMLProps<React.InputHTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'onChange' | 'ref' | 'pt'>, ComponentThemeProps<'listbox'> {
     /**
      * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
      */

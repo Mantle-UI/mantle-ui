@@ -9,7 +9,7 @@ export function TemplateDoc(props) {
     const itemRenderer = (item) => {
         if (item.root) {
             return (
-                <a className="flex align-items-center cursor-pointer px-3 py-2 overflow-hidden relative font-semibold text-lg uppercase p-ripple" style={{ borderRadius: '2rem' }}>
+                <a className="flex align-items-center cursor-pointer px-3 py-2 overflow-hidden relative font-semibold text-lg uppercase p-ripple" style={{ borderRadius: 'inherit' }}>
                     <span className={item.icon} />
                     <span className="ml-2">{item.label}</span>
                     <Ripple />
@@ -129,7 +129,7 @@ export default function TemplateDemo() {
     const itemRenderer = (item, options) => {
         if (item.root) {
             return (
-                <a className="flex align-items-center cursor-pointer px-3 py-2 overflow-hidden relative font-semibold text-lg uppercase p-ripple hover:surface-ground" style={{ borderRadius: '2rem' }} onClick={(e) => options.onClick(e)}>
+                <a className="flex align-items-center cursor-pointer px-3 py-2 overflow-hidden relative font-semibold text-lg uppercase p-ripple" style={{ borderRadius: 'inherit' }} onClick={(e) => options.onClick(e)}>
                     <span className={item.icon} />
                     <span className="ml-2">{item.label}</span>
                     <Ripple />
@@ -258,7 +258,7 @@ export default function TemplateDemo() {
     const itemRenderer = (item, options) => {
         if (item.root) {
             return (
-                <a className="flex align-items-center cursor-pointer px-3 py-2 overflow-hidden relative font-semibold text-lg uppercase p-ripple hover:surface-ground" style={{ borderRadius: '2rem' }} onClick={(e) => options.onClick(e)}>
+                <a className="flex align-items-center cursor-pointer px-3 py-2 overflow-hidden relative font-semibold text-lg uppercase p-ripple" style={{ borderRadius: 'inherit' }} onClick={(e) => options.onClick(e)}>
                     <span className={item.icon} />
                     <span className="ml-2">{item.label}</span>
                     <Ripple />
@@ -376,7 +376,7 @@ export default function TemplateDemo() {
         <>
             <DocSectionText {...props}>
                 <p>
-                    Custom content can be placed inside the megamenu using the <i>start</i> and <i>end</i> properties.
+                    Custom content can be placed inside the megamenu using the <i>start</i> and <i>end</i> properties. The top-level links inherit the menu item radius so their ripple follows the hover shape.
                 </p>
             </DocSectionText>
             <div className="card">

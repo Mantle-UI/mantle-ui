@@ -117,7 +117,7 @@ interface DockFooterTemplateOptions extends DockHeaderTemplateOptions {}
  * Defines valid properties in Dock component. In addition to these, all properties of HTMLDivElement can be used in this component.
  * @group Properties
  */
-export interface DockProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref'>, ComponentThemeProps {
+export interface DockProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref'>, ComponentThemeProps<'dock'> {
     /**
      * MenuModel instance to define the action items.
      */

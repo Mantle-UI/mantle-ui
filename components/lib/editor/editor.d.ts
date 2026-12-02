@@ -110,7 +110,7 @@ interface EditorSelectionChangeEvent {
  * Defines valid properties in Editor component. In addition to these, all properties of HTMLDivElement can be used in this component.
  * @group Properties
  */
-export interface EditorProps extends Omit<React.DetailedHTMLProps<React.InputHTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref'>, ComponentThemeProps {
+export interface EditorProps extends Omit<React.DetailedHTMLProps<React.InputHTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref'>, ComponentThemeProps<'editor'> {
     /**
      * Value of the content.
      */

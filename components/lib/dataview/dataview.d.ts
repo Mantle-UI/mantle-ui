@@ -210,7 +210,7 @@ export declare class DataViewLayoutOptions extends React.Component<DataViewLayou
  * Defines valid properties in DataView component. In addition to these, all properties of HTMLDivElement can be used in this component.
  * @group Properties
  */
-export interface DataViewProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref'>, ComponentThemeProps {
+export interface DataViewProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref'>, ComponentThemeProps<'dataview'> {
     /**
      * Header content of the component.
      */

@@ -131,7 +131,7 @@ interface StepsSelectEvent {
  * Defines valid properties in Steps component. In addition to these, all properties of HTMLDivElement can be used in this component.
  * @group Properties
  */
-export interface StepsProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'onSelect' | 'ref'>, ComponentThemeProps {
+export interface StepsProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'onSelect' | 'ref'>, ComponentThemeProps<'steps'> {
     /**
      * An array of menuitems.
      */

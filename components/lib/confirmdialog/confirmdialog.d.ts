@@ -159,7 +159,7 @@ interface ConfirmDialogOptions {
  * Defines valid properties in ConfirmDialog component. In addition to these, all properties of {@link dialog} can be used in this component.
  * @group Properties
  */
-export interface ConfirmDialogProps extends Omit<DialogProps, 'onHide' | 'footer' | 'pt'>, ComponentThemeProps {
+export interface ConfirmDialogProps extends Omit<DialogProps, 'onHide' | 'footer' | 'pt' | 'dt'>, ComponentThemeProps<'confirmdialog'> {
     /**
      * Optional key to match the key of the confirmation, useful to target a specific confirm dialog instance.
      */

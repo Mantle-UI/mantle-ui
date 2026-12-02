@@ -148,6 +148,10 @@ export function TokenPresetsDoc(props) {
             <p>
                 Only the second button gets wider padding. Use <code>dt</code> on the component instance; the first button keeps the preset value.
             </p>
+            <p>
+                The package’s declarations provide editor suggestions for built-in keys such as <code>root.paddingX</code> inside Button’s <code>dt</code>, across <code>definePreset</code> overrides, and for paths such as{' '}
+                <code>button.root.paddingX</code> in <code>$dt</code>. Custom paths still work when you add tokens with <code>extend</code>.
+            </p>
             <DocSectionCode code={{ basic: code.button }} hideToggleCode hideStackBlitz />
             <p>
                 <code>dt</code> (design tokens) changes appearance values. <code>pt</code> (Pass Through) sets DOM props on named parts, such as a class or an ARIA attribute.
@@ -158,6 +162,10 @@ export function TokenPresetsDoc(props) {
             </p>
             <DocSectionCode code={{ basic: code.dropdown }} hideToggleCode hideStackBlitz />
             <h3>4. Add a custom token</h3>
+            <p>
+                In your existing <code>MantleProvider</code>, replace <code>theme.preset: Aura</code> with <code>theme.preset: BrandAura</code>. Keep your other provider settings. <code>definePreset(Aura, ...)</code> creates a new preset that
+                inherits Aura and adds your overrides. The original <code>Aura</code> is unchanged.
+            </p>
             <p>
                 This preset gives buttons the radius defined by your own <code>brand.actionRadius</code> token. No new CSS is needed because Button already uses <code>root.borderRadius</code>.
             </p>

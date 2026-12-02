@@ -100,7 +100,7 @@ export interface TooltipState {
  * @extends {TooltipOptions}
  * @group Properties
  */
-export interface TooltipProps extends TooltipOptions, ComponentThemeProps {
+export interface TooltipProps extends TooltipOptions, ComponentThemeProps<'tooltip'> {
     /**
      * Unique identifier of the element.
      */

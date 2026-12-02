@@ -239,7 +239,7 @@ interface PickListFilterInputProps {
  * Defines valid properties in PickList component.
  * @group Properties
  */
-export interface PickListProps extends ComponentThemeProps {
+export interface PickListProps extends ComponentThemeProps<'picklist'> {
     /**
      * Unique identifier of the element.
      */

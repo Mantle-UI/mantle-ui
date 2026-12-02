@@ -266,7 +266,7 @@ export interface AccordionState {
  * Defines valid properties in Accordion component. In addition to these, all properties of HTMLDivElement can be used in this component.
  * @group Properties
  */
-export interface AccordionProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref'>, ComponentThemeProps {
+export interface AccordionProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref'>, ComponentThemeProps<'accordion'> {
     /**
      * Active index or indexes of the element. Use an array of numbers for multiple indexes.
      * The {@link multiple} prop must be set to true in order to specify multiple indexes.

@@ -144,7 +144,7 @@ interface ChipsChangeEvent extends FormEvent<string[]> {}
  * Defines valid properties in Chips component. In addition to these, all properties of HTMLDivElement can be used in this component.
  * @group Properties
  */
-export interface ChipsProps extends Omit<React.DetailedHTMLProps<React.InputHTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'onChange' | 'onFocus' | 'onBlur' | 'onKeyDown' | 'ref'>, ComponentThemeProps {
+export interface ChipsProps extends Omit<React.DetailedHTMLProps<React.InputHTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'onChange' | 'onFocus' | 'onBlur' | 'onKeyDown' | 'ref'>, ComponentThemeProps<'chips'> {
     /**
      * When present, it specifies that the component should automatically get focus on load.
      * @defaultValue false

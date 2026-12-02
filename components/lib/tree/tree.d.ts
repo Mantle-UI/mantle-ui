@@ -439,7 +439,7 @@ interface TreeNodeDoubleClickEvent extends TreeNodeClickEvent {}
  * Defines valid properties in TreeProps component.
  * @group Properties
  */
-export interface TreeProps extends ComponentThemeProps {
+export interface TreeProps extends ComponentThemeProps<'tree'> {
     /**
      * Unique identifier of the element.
      */

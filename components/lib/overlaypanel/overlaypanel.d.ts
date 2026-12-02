@@ -83,7 +83,7 @@ interface OverlayPanelBreakpoints {
  * Defines valid properties in OverlayPanel component. In addition to these, all properties of HTMLDivElement can be used in this component.
  * @group Properties
  */
-export interface OverlayPanelProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref'>, ComponentThemeProps {
+export interface OverlayPanelProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref'>, ComponentThemeProps<'overlaypanel'> {
     /**
      * Enables to hide the overlay when outside is clicked.
      * @defaultValue true

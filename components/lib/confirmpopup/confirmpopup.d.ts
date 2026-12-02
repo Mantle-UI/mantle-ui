@@ -170,7 +170,7 @@ interface ContentProps {
  * Defines valid properties in ConfirmPopup component.
  * @group Properties
  */
-export interface ConfirmPopupProps extends ComponentThemeProps {
+export interface ConfirmPopupProps extends ComponentThemeProps<'confirmpopup'> {
     /**
      * Unique tag key used to separate the confirmPopup components in the page.
      */

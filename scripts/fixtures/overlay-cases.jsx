@@ -65,7 +65,7 @@ export const overlayCases = [
     { name: 'confirmpopup', Component: ConfirmPopup, open: ({ target }) => confirmPopup({ target, message: 'Confirm?' }), root: query('.p-confirm-popup'), imperative: true },
     { name: 'toast', Component: Toast, props: { appendTo: () => document.body }, open: ({ api }) => api.current.show({ severity: 'info', summary: 'Info', sticky: true }), root: query('.p-toast') },
     { name: 'blockui', Component: BlockUI, props: { blocked: true, fullScreen: true }, root: query('.p-blockui-document') },
-    { name: 'galleria', Component: Galleria, props: { fullScreen: true, visible: true, value: [{ item: 'One' }], item: () => <span>One</span>, thumbnail: () => <span>One</span> }, root: query('.p-galleria-mask') },
+    { name: 'galleria', Component: Galleria, props: { fullScreen: true, value: [{ item: 'One' }], item: () => <span>One</span>, thumbnail: () => <span>One</span> }, open: show, root: query('.p-galleria-mask') },
     { name: 'image', Component: Image, props: { preview: true, src: 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7' }, open: show, root: query('.p-image-mask') },
     {
         name: 'columnfilter',

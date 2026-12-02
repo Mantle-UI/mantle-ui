@@ -17,9 +17,9 @@ const panel = () => ({ background: '{overlay.background}', color: '{overlay.colo
 const action = () => ({
     color: '{text.mutedColor}',
     hoverColor: '{text.color}',
-    hoverBackground: '{surface.100}',
+    hoverBackground: '{selectionSurface.hover}',
     activeColor: '{text.color}',
-    activeBackground: '{surface.200}',
+    activeBackground: '{selectionSurface.active}',
     size: '2rem',
     borderRadius: '{borderRadius.md}',
     focusColor: '{focusRing.color}',
@@ -50,11 +50,11 @@ export const auraSpecialFormComponents = {
         dropdown: { background: '{primary.color}', color: '{primary.contrastColor}', hoverBackground: '{primary.hoverColor}', width: '3rem' },
         day: {
             color: '{text.color}',
-            hoverBackground: '{surface.100}',
+            hoverBackground: '{selectionSurface.hover}',
             hoverColor: '{text.color}',
             selectedBackground: '{primary.color}',
             selectedColor: '{primary.950}',
-            todayBackground: '{surface.200}',
+            todayBackground: '{selectionSurface.active}',
             todayColor: '{text.color}',
             otherMonthColor: '{text.mutedColor}',
             size: '2.5rem',
@@ -62,14 +62,22 @@ export const auraSpecialFormComponents = {
             focusColor: '{focusRing.color}',
             disabledOpacity: '{disabledOpacity}'
         },
-        month: { color: '{text.color}', hoverBackground: '{surface.100}', selectedBackground: '{primary.color}', selectedColor: '{primary.950}', padding: '0.5rem', borderRadius: '{borderRadius.md}' },
-        year: { color: '{text.color}', hoverBackground: '{surface.100}', selectedBackground: '{primary.color}', selectedColor: '{primary.950}', padding: '0.5rem', borderRadius: '{borderRadius.md}' },
+        month: { color: '{text.color}', hoverBackground: '{selectionSurface.hover}', selectedBackground: '{primary.color}', selectedColor: '{primary.950}', padding: '0.5rem', borderRadius: '{borderRadius.md}' },
+        year: { color: '{text.color}', hoverBackground: '{selectionSurface.hover}', selectedBackground: '{primary.color}', selectedColor: '{primary.950}', padding: '0.5rem', borderRadius: '{borderRadius.md}' },
         timePicker: { color: '{text.color}', borderColor: '{surface.border}', padding: '0.5rem', gap: '0.5rem', fontSize: '1.125rem' },
         buttonbar: {
             borderColor: '{surface.border}',
             padding: '0.75rem 0 0',
             gap: '0.5rem',
-            button: { background: 'transparent', color: '{text.color}', hoverBackground: '{surface.100}', hoverColor: '{text.color}', activeBackground: '{surface.200}', activeColor: '{text.color}', disabledOpacity: '{disabledOpacity}' }
+            button: {
+                background: 'transparent',
+                color: '{text.color}',
+                hoverBackground: '{selectionSurface.hover}',
+                hoverColor: '{text.color}',
+                activeBackground: '{selectionSurface.active}',
+                activeColor: '{text.color}',
+                disabledOpacity: '{disabledOpacity}'
+            }
         },
         mask: { background: 'rgba(0, 0, 0, 0.4)' },
         colorScheme: {
@@ -109,16 +117,16 @@ export const auraSpecialFormComponents = {
     },
     fileupload: {
         root: { borderRadius: '{borderRadius.md}', disabledOpacity: '{disabledOpacity}' },
-        buttonbar: { background: '{surface.50}', color: '{text.color}', borderColor: '{surface.border}', padding: '1rem', gap: '0.5rem' },
-        content: { background: '{surface.card}', color: '{text.color}', borderColor: '{surface.border}', padding: '1rem', highlightBackground: '{surface.100}', highlightBorderColor: '{primary.color}' },
+        buttonbar: { background: '{selectionSurface.subtle}', color: '{text.color}', borderColor: '{surface.border}', padding: '1rem', gap: '0.5rem' },
+        content: { background: '{surface.card}', color: '{text.color}', borderColor: '{surface.border}', padding: '1rem', highlightBackground: '{selectionSurface.hover}', highlightBorderColor: '{primary.color}' },
         file: { color: '{text.color}', borderColor: '{surface.border}', padding: '0.75rem', gap: '1rem' },
         button: { background: '{button.root.background}', color: '{button.root.color}', hoverBackground: '{button.root.hoverBackground}', borderRadius: '{button.root.borderRadius}', focusColor: '{focusRing.color}', padding: '0.75rem 1rem' }
     },
     editor: {
         root: { borderColor: '{formField.borderColor}', borderRadius: '{formField.borderRadius}', focusBorderColor: '{formField.focusBorderColor}', invalidBorderColor: '{red.500}', disabledOpacity: '{disabledOpacity}' },
-        toolbar: { background: '{surface.50}', borderColor: '{surface.border}', padding: '0.5rem' },
+        toolbar: { background: '{selectionSurface.subtle}', borderColor: '{surface.border}', padding: '0.5rem' },
         content: { background: '{formField.background}', color: '{formField.color}', padding: '0.75rem', placeholderColor: '{formField.placeholderColor}', fontFamily: 'inherit', fontSize: '1rem' },
-        tool: { color: '{text.mutedColor}', hoverColor: '{primary.color}', activeColor: '{primary.color}', hoverBackground: '{surface.100}' },
+        tool: { color: '{text.mutedColor}', hoverColor: '{primary.color}', activeColor: '{primary.color}', hoverBackground: '{selectionSurface.hover}' },
         tooltip: { background: '{overlay.background}', color: '{overlay.color}', borderColor: '{overlay.borderColor}', borderRadius: '{borderRadius.md}' }
     }
 };

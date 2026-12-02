@@ -1,31 +1,8 @@
 import fs from 'fs';
 import path from 'path';
-import { createRequire } from 'module';
+import { loadModule } from './load-theme-source.mjs';
 
-const require = createRequire(import.meta.url);
-const babel = require('@babel/core');
 const projectRoot = path.resolve(import.meta.dirname, '..');
-
-const loadModule = (filePath) => {
-    const { code } = babel.transformFileSync(filePath, {
-        babelrc: false,
-        presets: [['@babel/preset-env', { targets: { node: 'current' } }]]
-    });
-    const module = { exports: {} };
-    const localRequire = (request) => {
-        if (!request.startsWith('.')) {
-            return require(request);
-        }
-
-        const resolvedPath = path.resolve(path.dirname(filePath), request.endsWith('.js') ? request : `${request}.js`);
-
-        return loadModule(resolvedPath);
-    };
-
-    new Function('exports', 'module', 'require', code)(module.exports, module, localRequire);
-
-    return module.exports;
-};
 
 const { Aura } = loadModule(path.join(projectRoot, 'components/lib/themes/Aura.js'));
 const { createThemeCss } = loadModule(path.join(projectRoot, 'components/lib/themes/Theme.js'));

@@ -106,7 +106,7 @@ interface InputNumberChangeEvent {
  * Defines valid properties in InputNumber component. In addition to these, all properties of HTMLSpanElement can be used in this component.
  * @group Properties
  */
-export interface InputNumberProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLSpanElement>, HTMLSpanElement>, 'onChange' | 'ref'>, ComponentThemeProps {
+export interface InputNumberProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLSpanElement>, HTMLSpanElement>, 'onChange' | 'ref'>, ComponentThemeProps<'inputnumber'> {
     /**
      * 	Value of the component.
      */

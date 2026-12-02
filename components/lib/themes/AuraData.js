@@ -4,7 +4,7 @@ const section = () => ({ background: '{surface.card}', color: '{text.color}', bo
 const content = () => ({ background: '{surface.card}', color: '{text.color}', paddingX: '0', paddingY: '0' });
 const emptyMessage = () => ({ color: '{text.mutedColor}', paddingX: '0.75rem', paddingY: '0.75rem' });
 const loading = () => ({ background: 'color-mix(in srgb, {surface.card}, transparent 25%)', color: '{primary.color}', iconSize: '2rem' });
-const iconButton = () => ({ background: 'transparent', color: '{text.mutedColor}', hoverBackground: '{surface.100}', hoverColor: '{text.color}', size: '2rem', borderRadius: '50%', focusRing: focusRing() });
+const iconButton = () => ({ background: 'transparent', color: '{text.mutedColor}', hoverBackground: '{selectionSurface.hover}', hoverColor: '{text.color}', size: '2rem', borderRadius: '50%', focusRing: focusRing() });
 const filter = (withIcon = true) => ({
     background: '{formField.background}',
     color: '{formField.color}',
@@ -22,12 +22,12 @@ const filter = (withIcon = true) => ({
 const item = () => ({
     background: 'transparent',
     color: '{text.color}',
-    hoverBackground: '{surface.100}',
+    hoverBackground: '{selectionSurface.hover}',
     hoverColor: '{text.color}',
-    focusBackground: '{surface.100}',
+    focusBackground: '{selectionSurface.hover}',
     focusColor: '{text.color}',
     selectedBackground: 'color-mix(in srgb, {primary.color}, transparent 84%)',
-    selectedColor: '{primary.color}',
+    selectedColor: '{selectionSurface.selectedText}',
     selectedHoverBackground: 'color-mix(in srgb, {primary.color}, transparent 76%)',
     selectedFocusBackground: 'color-mix(in srgb, {primary.color}, transparent 70%)',
     borderRadius: '{borderRadius.sm}',
@@ -69,12 +69,12 @@ const row = () => ({
     background: '{surface.card}',
     color: '{text.color}',
     borderColor: '{surface.border}',
-    stripedBackground: '{surface.50}',
-    hoverBackground: '{surface.100}',
+    stripedBackground: '{selectionSurface.subtle}',
+    hoverBackground: '{selectionSurface.hover}',
     hoverColor: '{text.color}',
-    focusBackground: '{surface.100}',
+    focusBackground: '{selectionSurface.hover}',
     selectedBackground: 'color-mix(in srgb, {primary.color}, transparent 84%)',
-    selectedColor: '{primary.color}',
+    selectedColor: '{selectionSurface.selectedText}',
     selectedHoverBackground: 'color-mix(in srgb, {primary.color}, transparent 76%)',
     selectedFocusBackground: 'color-mix(in srgb, {primary.color}, transparent 70%)',
     focusRing: { ...focusRing(), offset: '-1px' }
@@ -87,11 +87,11 @@ const table = (name) => ({
         background: `{${name}.header.background}`,
         color: `{${name}.header.color}`,
         borderColor: `{${name}.header.borderColor}`,
-        hoverBackground: '{surface.100}',
+        hoverBackground: '{selectionSurface.hover}',
         hoverColor: '{text.color}',
-        selectedBackground: '{surface.100}',
-        selectedColor: '{primary.color}',
-        selectedHoverBackground: '{surface.200}',
+        selectedBackground: '{selectionSurface.hover}',
+        selectedColor: '{selectionSurface.selectedText}',
+        selectedHoverBackground: '{selectionSurface.active}',
         paddingX: '0.75rem',
         paddingY: '0.75rem',
         fontWeight: '600',
@@ -108,10 +108,10 @@ const table = (name) => ({
         paddingY: '0.75rem',
         borderWidth: '0 0 {border.width} 0',
         ...(name === 'datatable' ? { selectedBackground: `{${name}.row.selectedBackground}`, selectedColor: `{${name}.row.selectedColor}` } : {}),
-        editingBackground: '{surface.100}',
+        editingBackground: '{selectionSurface.hover}',
         focusRing: { ...focusRing(), offset: '-1px' }
     },
-    sortIcon: { color: '{text.mutedColor}', selectedColor: '{primary.color}', size: '1rem' },
+    sortIcon: { color: '{text.mutedColor}', selectedColor: '{selectionSurface.selectedText}', size: '1rem' },
     sortBadge: { background: '{primary.color}', color: '{primary.contrastColor}', size: '1.25rem', borderRadius: '50%' },
     emptyMessage: emptyMessage(),
     loading: loading(),
@@ -122,7 +122,7 @@ const table = (name) => ({
 });
 const transferList = () => ({
     root: { gap: '1rem' },
-    header: { ...section(), background: '{surface.50}', borderRadius: '{borderRadius.md}' },
+    header: { ...section(), background: '{selectionSurface.subtle}', borderRadius: '{borderRadius.md}' },
     list: { background: '{formField.background}', color: '{formField.color}', borderColor: '{formField.borderColor}', borderRadius: '{borderRadius.md}', padding: '0.25rem', focusRing: focusRing() },
     item: item(),
     filterContainer: { background: '{surface.card}', borderColor: '{surface.border}', padding: '0.75rem' },
@@ -134,7 +134,7 @@ const paginatorButton = () => ({
     background: 'transparent',
     color: '{text.mutedColor}',
     borderColor: 'transparent',
-    hoverBackground: '{surface.100}',
+    hoverBackground: '{selectionSurface.hover}',
     hoverColor: '{text.color}',
     hoverBorderColor: 'transparent',
     width: '2.5rem',
@@ -150,7 +150,7 @@ export const auraDataComponents = {
         ...table('datatable'),
         size: { small: { paddingX: '0.5rem', paddingY: '0.5rem' }, large: { paddingX: '1rem', paddingY: '1rem' } },
         rowExpansion: { background: '{surface.card}', color: '{text.color}', paddingX: '0.75rem', paddingY: '0.75rem' },
-        rowGroup: { ...section(), background: '{surface.50}' },
+        rowGroup: { ...section(), background: '{selectionSurface.subtle}' },
         rowEditor: iconButton(),
         filter: filter(false),
         filterButton: { ...iconButton(), activeBackground: 'color-mix(in srgb, {primary.color}, transparent 84%)', activeColor: '{primary.color}', iconSize: '1rem' },
@@ -174,9 +174,9 @@ export const auraDataComponents = {
             background: '{formField.background}',
             color: '{formField.color}',
             borderColor: '{formField.borderColor}',
-            hoverBackground: '{surface.100}',
+            hoverBackground: '{selectionSurface.hover}',
             hoverBorderColor: '{formField.hoverBorderColor}',
-            activeBackground: '{surface.200}',
+            activeBackground: '{selectionSurface.active}',
             activeBorderColor: '{formField.hoverBorderColor}',
             selectedBackground: '{primary.color}',
             selectedColor: '{primary.contrastColor}',
@@ -192,7 +192,7 @@ export const auraDataComponents = {
         footer: section(),
         node: { ...item(), gap: '0.5rem', disabledColor: '{text.mutedColor}', dragoverBackground: 'color-mix(in srgb, {primary.color}, transparent 76%)', dragoverColor: '{primary.color}' },
         children: { indent: '1rem' },
-        nodeIcon: { color: '{text.mutedColor}', selectedColor: '{primary.color}', size: '1rem' },
+        nodeIcon: { color: '{text.mutedColor}', selectedColor: '{selectionSurface.selectedText}', size: '1rem' },
         toggler: iconButton(),
         checkbox: checkbox(),
         partialCheckbox: { background: '{primary.color}', borderColor: '{primary.color}', color: '{primary.contrastColor}' },
@@ -205,8 +205,8 @@ export const auraDataComponents = {
     orderlist: { ...transferList(), droppoint: { background: 'transparent', activeBackground: '{primary.color}', size: '0.5rem' } },
     picklist: {
         ...transferList(),
-        source: { listBackground: '{formField.background}', listColor: '{formField.color}', listBorderColor: '{formField.borderColor}', headerBackground: '{surface.50}', headerColor: '{text.color}' },
-        target: { listBackground: '{formField.background}', listColor: '{formField.color}', listBorderColor: '{formField.borderColor}', headerBackground: '{surface.50}', headerColor: '{text.color}' }
+        source: { listBackground: '{formField.background}', listColor: '{formField.color}', listBorderColor: '{formField.borderColor}', headerBackground: '{selectionSurface.subtle}', headerColor: '{text.color}' },
+        target: { listBackground: '{formField.background}', listColor: '{formField.color}', listBorderColor: '{formField.borderColor}', headerBackground: '{selectionSurface.subtle}', headerColor: '{text.color}' }
     },
     paginator: {
         root: { ...frame(), borderWidth: '1px', paddingX: '0.75rem', paddingY: '0.5rem', gap: '0.25rem' },
@@ -214,10 +214,10 @@ export const auraDataComponents = {
         pageButton: {
             ...paginatorButton(),
             selectedBackground: 'color-mix(in srgb, {primary.color}, transparent 84%)',
-            selectedColor: '{primary.color}',
+            selectedColor: '{selectionSurface.selectedText}',
             selectedBorderColor: 'transparent',
             selectedHoverBackground: 'color-mix(in srgb, {primary.color}, transparent 76%)',
-            selectedHoverColor: '{primary.color}'
+            selectedHoverColor: '{selectionSurface.selectedText}'
         },
         navigationButton: paginatorButton(),
         icon: { color: '{paginator.navigationButton.color}', hoverColor: '{paginator.navigationButton.hoverColor}', size: '1rem' },

@@ -24,7 +24,7 @@ const option = () => ({
     focusBackground: 'color-mix(in srgb, {overlay.color}, transparent 90%)',
     focusColor: '{overlay.color}',
     selectedBackground: 'color-mix(in srgb, {primary.color}, transparent 84%)',
-    selectedColor: '{primary.color}',
+    selectedColor: '{selectionSurface.selectedText}',
     selectedHoverBackground: 'color-mix(in srgb, {primary.color}, transparent 76%)',
     selectedFocusBackground: 'color-mix(in srgb, {primary.color}, transparent 70%)',
     borderRadius: '{borderRadius.sm}',
@@ -33,12 +33,12 @@ const option = () => ({
     disabledOpacity: '{disabledOpacity}'
 });
 
-const group = () => ({ background: '{surface.50}', color: '{text.mutedColor}', fontWeight: '600', paddingX: '0.75rem', paddingY: '0.5rem' });
+const group = () => ({ background: '{selectionSurface.subtle}', color: '{text.mutedColor}', fontWeight: '600', paddingX: '0.75rem', paddingY: '0.5rem' });
 const emptyMessage = () => ({ color: '{text.mutedColor}', paddingX: '0.75rem', paddingY: '0.5rem' });
-const header = () => ({ background: '{surface.50}', color: '{overlay.color}', borderColor: '{overlay.borderColor}', padding: '0.75rem', gap: '0.5rem' });
+const header = () => ({ background: '{selectionSurface.subtle}', color: '{overlay.color}', borderColor: '{overlay.borderColor}', padding: '0.75rem', gap: '0.5rem' });
 const filter = () => ({ ...formField(), placeholderColor: '{formField.placeholderColor}', paddingX: '{formField.paddingX}', paddingY: '{formField.paddingY}', iconColor: '{text.mutedColor}' });
-const closeButton = () => ({ color: '{text.mutedColor}', hoverColor: '{text.color}', hoverBackground: '{surface.100}', size: '2rem', borderRadius: '50%', focusRing: focusRing() });
-const token = () => ({ background: '{surface.100}', color: '{formField.color}', borderRadius: '{borderRadius.md}', paddingX: '0.5rem', paddingY: '0.25rem', gap: '0.5rem', margin: '0 0.25rem 0 0' });
+const closeButton = () => ({ color: '{text.mutedColor}', hoverColor: '{text.color}', hoverBackground: '{selectionSurface.hover}', size: '2rem', borderRadius: '50%', focusRing: focusRing() });
+const token = () => ({ background: '{selectionSurface.filled}', color: '{formField.color}', borderRadius: '{borderRadius.md}', paddingX: '0.5rem', paddingY: '0.25rem', gap: '0.5rem', margin: '0 0.25rem 0 0' });
 
 const checkbox = () => ({
     width: '1.375rem',
@@ -95,7 +95,7 @@ export const auraSelectionComponents = {
         token: token(),
         tree: { padding: '0.25rem', indent: '1rem' },
         node: { ...option(), gap: '0.5rem' },
-        toggler: { color: '{text.mutedColor}', hoverColor: '{text.color}', hoverBackground: '{surface.100}', size: '2rem', borderRadius: '50%', focusRing: focusRing() },
+        toggler: { color: '{text.mutedColor}', hoverColor: '{text.color}', hoverBackground: '{selectionSurface.hover}', size: '2rem', borderRadius: '50%', focusRing: focusRing() },
         nodeIcon: { color: '{text.mutedColor}', selectedColor: '{primary.color}' },
         checkbox: checkbox(),
         emptyMessage: emptyMessage()

@@ -135,7 +135,9 @@ export const MediaCss = ({ prefix = 'mantle' } = {}) => {
         indicatorsCss({ name: 'galleria', variable }),
         rule('.p-galleria .p-galleria-indicators', `    background: ${variable('galleria.indicators.background')};`),
         rule('.p-galleria.p-galleria-indicator-onitem .p-galleria-indicators', `    background: ${variable('galleria.indicators.onItemBackground')};`),
-        maskCss('.p-galleria-mask', 'galleria', variable),
+        // Fullscreen portals remain mounted while closed, without a backdrop.
+        rule('.p-galleria-mask', `    --maskbg: ${variable('galleria.mask.background')};`),
+        maskCss('.p-galleria-mask.p-galleria-visible', 'galleria', variable),
         rule(['.p-image', '.p-image > img'], `    border-radius: ${variable('image.root.borderRadius')};`),
         rule(
             '.p-image > .p-image-preview-indicator',

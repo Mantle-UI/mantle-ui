@@ -54,7 +54,7 @@ export interface IconFieldContext {
  * Defines valid properties in IconField component. In addition to these, all properties of HTMLInputElement can be used in this component.
  * @group Properties
  */
-export interface IconFieldProps extends Omit<React.DetailedHTMLProps<React.InputHTMLAttributes<HTMLInputElement>, HTMLInputElement>, 'iconPosition'>, ComponentThemeProps {
+export interface IconFieldProps extends Omit<React.DetailedHTMLProps<React.InputHTMLAttributes<HTMLInputElement>, HTMLInputElement>, 'iconPosition'>, ComponentThemeProps<'iconfield'> {
     /**
      * Position of the icon
      * @defaultValue right

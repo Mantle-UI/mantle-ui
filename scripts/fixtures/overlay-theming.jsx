@@ -87,7 +87,15 @@ const run = async () => {
         }
 
         if (testCase.consumesSurfaceBackground) {
-            assert(`${testCase.name}: native skin consumes dark surface token`, getComputedStyle(root).backgroundColor, 'rgb(24, 24, 27)');
+            const supportsFrost = CSS.supports('color', 'light-dark(white, black)') && CSS.supports('background', 'color-mix(in srgb, black, transparent)');
+            const reference = document.createElement('span');
+
+            reference.style.backgroundColor = supportsFrost ? 'color-mix(in srgb, #18181b 30%, transparent)' : '#18181b';
+            document.body.appendChild(reference);
+            const expected = getComputedStyle(reference).backgroundColor;
+
+            reference.remove();
+            assert(`${testCase.name}: dark surface is frosted where supported`, getComputedStyle(root).backgroundColor, expected);
         }
 
         if (testCase.extraRoot) {

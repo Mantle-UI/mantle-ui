@@ -74,7 +74,7 @@ interface InputOtpChangeEvent {
  * Defines valid properties in InputOtp component. In addition to these, all properties of HTMLInputElement can be used in this component.
  * @group Properties
  */
-export interface InputOtpProps extends Omit<React.DetailedHTMLProps<React.InputHTMLAttributes<HTMLInputElement>, HTMLInputElement>, 'onInput' | 'ref' | 'value' | 'size' | 'onChange'>, ComponentThemeProps {
+export interface InputOtpProps extends Omit<React.DetailedHTMLProps<React.InputHTMLAttributes<HTMLInputElement>, HTMLInputElement>, 'onInput' | 'ref' | 'value' | 'size' | 'onChange'>, ComponentThemeProps<'inputotp'> {
     /**
      * Specifies the value of the component.
      * @defaultValue null

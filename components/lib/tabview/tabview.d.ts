@@ -374,7 +374,7 @@ export interface TabViewPassThroughOptions {
  * Defines valid properties in TabView component. In addition to these, all properties of HTMLDivElement can be used in this component.
  * @group Properties
  */
-export interface TabViewProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref'>, ComponentThemeProps {
+export interface TabViewProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref'>, ComponentThemeProps<'tabview'> {
     /**
      * Active index of the TabView.
      * @defaultValue 0

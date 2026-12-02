@@ -70,7 +70,7 @@ interface KnobChangeEvent {
  * Defines valid properties in Knob component. In addition to these, all properties of HTMLDivElement can be used in this component.
  * @group Properties
  */
-export interface KnobProps extends Omit<React.DetailedHTMLProps<React.InputHTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'onChange' | 'ref'>, ComponentThemeProps {
+export interface KnobProps extends Omit<React.DetailedHTMLProps<React.InputHTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'onChange' | 'ref'>, ComponentThemeProps<'knob'> {
     /**
      * Unique identifier of the element.
      */

@@ -479,6 +479,12 @@ ${buttonCss({ prefix, token: 'autocomplete-dropdown', selector: '.p-autocomplete
     opacity: 1;
 }
 
+.p-inputgroup > .p-inputgroup-addon {
+    background: var(--${prefix}-inputgroup-addon-background);
+    color: var(--${prefix}-inputgroup-addon-color);
+    border-color: var(--${prefix}-inputgroup-addon-border-color);
+}
+
 .p-inputgroup > .p-inputtext.p-inputtext,
 .p-inputgroup > .p-inputwrapper > .p-inputtext.p-inputtext,
 .p-inputgroup > .p-float-label > .p-inputtext.p-inputtext {

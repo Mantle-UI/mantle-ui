@@ -60,7 +60,7 @@ export interface MobileNavItemSelectEvent {
  * Defines valid properties in MobileNav.
  * @group Properties
  */
-export interface MobileNavProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'onSelect' | 'ref'>, ComponentThemeProps {
+export interface MobileNavProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'onSelect' | 'ref'>, ComponentThemeProps<'mobilenav'> {
     /**
      * Tree of navigation items to display.
      * @defaultValue null

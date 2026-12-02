@@ -49,7 +49,7 @@ export interface FloatLabelPassThroughOptions {
  * Defines valid properties in FloatLabel component.
  * @group Properties
  */
-export interface FloatLabelProps extends ComponentThemeProps {
+export interface FloatLabelProps extends ComponentThemeProps<'floatlabel'> {
     /**
      * Used to get the child elements of the component.
      * @readonly

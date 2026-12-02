@@ -88,7 +88,7 @@ interface CustomRenderProps {
  * Defines valid properties in MeterGroup component. In addition to these, all properties of HTMLDivElement can be used in this component.
  * @group Properties
  */
-interface MeterGroupProps extends ComponentThemeProps {
+interface MeterGroupProps extends ComponentThemeProps<'metergroup'> {
     /**
      * Additional CSS classes to apply to the MeterGroup.
      */

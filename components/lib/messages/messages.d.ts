@@ -150,7 +150,7 @@ export interface MessagesMessage {
  * Defines valid properties in Messages component. In addition to these, all properties of HTMLDivElement can be used in this component.
  * @group Properties
  */
-export interface MessagesProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref' | 'pt'>, ComponentThemeProps {
+export interface MessagesProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref' | 'pt'>, ComponentThemeProps<'messages'> {
     /**
      * The properties of CSSTransition can be customized, except for "nodeRef" and "in" properties.
      */

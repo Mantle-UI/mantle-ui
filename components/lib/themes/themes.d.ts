@@ -1,9 +1,13 @@
+import type { AuraComponentShapes, AuraPrimitiveShape, AuraSemanticShape, AuraTokenPath } from './aura-tokens';
+
+export type { AuraTokenPath } from './aura-tokens';
+
 export interface MantleThemeCssContext {
     prefix: string;
     selector?: string;
     colorScheme?: 'light' | 'dark';
     /** Returns a CSS var() reference, respecting the configured prefix. */
-    dt(path: string, fallback?: string): string;
+    dt(path: MantleTokenPath, fallback?: string): string;
 }
 
 export type MantleThemeCss = string | ((options: MantleThemeCssContext) => string);
@@ -15,15 +19,30 @@ export interface MantleComponentTokens {
     [key: string]: unknown;
 }
 
-export interface ComponentThemeProps {
+/** Built-in paths are suggested; paths from custom presets and extend are also accepted. */
+export type MantleTokenPath = AuraTokenPath | (string & Record<never, never>);
+
+type AuraOverrides<Shape> = {
+    [Key in keyof Shape]?: Shape[Key] extends object ? AuraOverrides<Shape[Key]> : string | number | boolean | null;
+} & Record<string, unknown>;
+
+type AuraScheme<Shape, Scheme extends 'light' | 'dark'> = Shape extends { colorScheme: Record<Scheme, infer Values> } ? Values : Record<never, never>;
+type AuraLocalOverrides<Shape> = MantleComponentTokens &
+    AuraOverrides<Omit<Shape, 'colorScheme'>> & {
+        colorScheme?: { [Scheme in 'light' | 'dark']?: AuraOverrides<Omit<Shape, 'colorScheme'> & AuraScheme<Shape, Scheme>> };
+    };
+
+type AuraComponentOverrides = { [Name in keyof AuraComponentShapes]?: AuraLocalOverrides<AuraComponentShapes[Name]> };
+
+export interface ComponentThemeProps<Name extends string = string> {
     /** Component-only token overrides, scoped to this instance and its portal parts. Requires a token preset. */
-    dt?: MantleComponentTokens;
+    dt?: Name extends keyof AuraComponentShapes ? AuraLocalOverrides<AuraComponentShapes[Name]> : MantleComponentTokens;
 }
 
 export interface MantleThemePreset {
-    primitive?: Record<string, unknown>;
-    semantic?: Record<string, unknown>;
-    components?: Record<string, MantleComponentTokens>;
+    primitive?: AuraOverrides<AuraPrimitiveShape>;
+    semantic?: AuraOverrides<AuraSemanticShape>;
+    components?: AuraComponentOverrides & Record<string, MantleComponentTokens>;
     extend?: Record<string, unknown>;
     /** Composed with inherited consuming CSS when using definePreset. */
     css?: MantleThemeCss;
@@ -61,7 +80,7 @@ export declare function removePreset(options?: Pick<MantleThemeOptions, 'styleCo
 export declare function updatePreset(overrides: MantleThemePreset): MantleThemePreset;
 export declare function updatePrimaryPalette(palette: Record<string, string>): MantleThemePreset;
 export declare function updateSurfacePalette(palette: Record<string, string>, colorScheme?: 'light' | 'dark'): MantleThemePreset;
-export declare function $dt(path: string, fallback?: string): DesignToken;
+export declare function $dt(path: MantleTokenPath, fallback?: string): DesignToken;
 export declare const Theme: {
     readonly preset: MantleThemePreset | undefined;
     readonly options: MantleThemeOptions;

@@ -10,7 +10,7 @@ const filledSeverityTokens = () => ({
     info: { background: '{sky.500}', color: '{sky.950}' },
     warning: { background: '{orange.500}', color: '{orange.950}' },
     danger: { background: '{red.500}', color: '{red.950}' },
-    secondary: { background: '{surface.100}', color: '{text.color}' },
+    secondary: { background: '{selectionSurface.hover}', color: '{text.color}' },
     contrast: { background: '{text.color}', color: '{surface.overlay}' }
 });
 
@@ -39,7 +39,7 @@ const noticeSeverityTokens = () => ({
         color: '{red.700}',
         colorScheme: { dark: { color: '{red.500}' } }
     },
-    secondary: { background: '{surface.100}', borderColor: '{surface.300}', color: '{text.color}' },
+    secondary: { background: '{selectionSurface.hover}', borderColor: '{surface.300}', color: '{text.color}' },
     contrast: { background: '{text.color}', borderColor: '{text.color}', color: '{surface.overlay}' }
 });
 
@@ -68,7 +68,7 @@ export const auraFeedbackComponents = {
         ...filledSeverityTokens()
     },
     chip: {
-        root: { background: '{surface.100}', color: '{text.color}', borderRadius: '1.5rem', paddingX: '0.75rem', paddingY: '0', gap: '0.5rem' },
+        root: { background: '{selectionSurface.hover}', color: '{text.color}', borderRadius: '1.5rem', paddingX: '0.75rem', paddingY: '0', gap: '0.5rem' },
         label: { color: 'inherit', fontSize: '1rem', lineHeight: '1.5', marginY: '0.375rem' },
         icon: { color: 'inherit', size: '1rem' },
         image: { size: '2.25rem', borderRadius: '50%' },

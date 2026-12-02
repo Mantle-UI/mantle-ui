@@ -106,7 +106,7 @@ interface ContentProps {
  * Defines valid properties in Sidebar component. In addition to these, all properties of HTMLDivElement can be used in this component.
  * @group Properties
  */
-export interface SidebarProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref' | 'content'>, ComponentThemeProps {
+export interface SidebarProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref' | 'content'>, ComponentThemeProps<'sidebar'> {
     /**
      * Inline style of the mask.
      */

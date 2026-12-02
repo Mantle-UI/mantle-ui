@@ -32,7 +32,7 @@ describe('Aura token foundation', () => {
         const dark = resolvePreset(Aura, 'dark');
         const custom = resolvePreset(definePreset(Aura, { semantic: { primary: { 950: '#112233' } } }));
 
-        expect(light['calendar.day.hoverBackground']).toBe('#f1f5f9');
+        expect(light['calendar.day.hoverBackground']).toBe('#f4f4f5');
         expect(dark['calendar.day.hoverBackground']).toBe('#27272a');
         expect(dark['calendar.day.todayBackground']).toBe('#3f3f46');
         expect(dark['calendar.navigationButton.activeBackground']).toBe('#3f3f46');

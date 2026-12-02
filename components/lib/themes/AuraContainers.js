@@ -286,7 +286,7 @@ export const auraContainerCss = ({ prefix = 'mantle' } = {}) => `
 
 .p-accordion > .p-accordion-tab > .p-accordion-header > .p-accordion-header-link {
     background: var(--${prefix}-accordion-header-background);
-    border: 1px solid var(--${prefix}-accordion-header-border-color);
+    border: var(--${prefix}-border-width) var(--${prefix}-border-style) var(--${prefix}-accordion-header-border-color);
     border-radius: var(--${prefix}-accordion-header-border-radius);
     color: var(--${prefix}-accordion-header-color);
     font-weight: var(--${prefix}-accordion-header-font-weight);
@@ -332,7 +332,7 @@ export const auraContainerCss = ({ prefix = 'mantle' } = {}) => `
 
 .p-accordion > .p-accordion-tab > .p-toggleable-content > .p-accordion-content {
     background: var(--${prefix}-accordion-content-background);
-    border: 1px solid var(--${prefix}-accordion-content-border-color);
+    border: var(--${prefix}-border-width) var(--${prefix}-border-style) var(--${prefix}-accordion-content-border-color);
     border-top: 0;
     border-radius: 0 0 var(--${prefix}-accordion-content-border-radius) var(--${prefix}-accordion-content-border-radius);
     color: var(--${prefix}-accordion-content-color);
@@ -435,7 +435,7 @@ ${surfaceCss({ prefix, component: 'fieldset', selector: '.p-fieldset' })}
 
 .p-fieldset > .p-fieldset-legend {
     background: var(--${prefix}-fieldset-legend-background);
-    border: 1px solid var(--${prefix}-fieldset-legend-border-color);
+    border: var(--${prefix}-border-width) var(--${prefix}-border-style) var(--${prefix}-fieldset-legend-border-color);
     border-radius: var(--${prefix}-fieldset-legend-border-radius);
     color: var(--${prefix}-fieldset-legend-color);
     font-weight: var(--${prefix}-fieldset-legend-font-weight);
@@ -488,7 +488,7 @@ ${surfaceCss({ prefix, component: 'panel', selector: '.p-panel' })}
 
 .p-panel > .p-panel-header {
     background: var(--${prefix}-panel-header-background);
-    border-bottom: 1px solid var(--${prefix}-panel-header-border-color);
+    border-bottom: var(--${prefix}-border-width) var(--${prefix}-border-style) var(--${prefix}-panel-header-border-color);
     border-radius: var(--${prefix}-panel-header-border-radius) var(--${prefix}-panel-header-border-radius) 0 0;
     color: var(--${prefix}-panel-header-color);
     gap: var(--${prefix}-panel-header-gap);
@@ -549,7 +549,7 @@ ${surfaceCss({ prefix, component: 'panel', selector: '.p-panel' })}
 
 .p-panel > .p-panel-footer {
     background: var(--${prefix}-panel-footer-background);
-    border-top: 1px solid var(--${prefix}-panel-footer-border-color);
+    border-top: var(--${prefix}-border-width) var(--${prefix}-border-style) var(--${prefix}-panel-footer-border-color);
     border-radius: 0 0 var(--${prefix}-panel-root-border-radius) var(--${prefix}-panel-root-border-radius);
     color: var(--${prefix}-panel-footer-color);
     padding: var(--${prefix}-panel-footer-padding);

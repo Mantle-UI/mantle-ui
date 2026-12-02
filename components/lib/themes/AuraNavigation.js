@@ -147,7 +147,7 @@ const surfaceCss = ({ selector, name, variable }) =>
         selector,
         `    background: ${variable(`${name}.background`)};
     color: ${variable(`${name}.color`)};
-    border: 1px solid ${variable(`${name}.borderColor`)};
+    border: ${variable('border.width')} ${variable('border.style')} ${variable(`${name}.borderColor`)};
     border-radius: ${variable(`${name}.borderRadius`)};
     padding: ${variable(`${name}.padding`)};
     box-shadow: ${variable(`${name}.shadow`)};`
@@ -276,7 +276,8 @@ const controlCss = ({ root, name, selector, variable }) => {
     ].join('\n');
 };
 
-const separatorCss = ({ root, name, variable }) => rule(`${root} .p-menuitem-separator`, `    border: 0;\n    border-top: 1px solid ${variable(`${name}.separator.borderColor`)};\n    margin: ${variable(`${name}.separator.margin`)};`);
+const separatorCss = ({ root, name, variable }) =>
+    rule(`${root} .p-menuitem-separator`, `    border: 0;\n    border-top: ${variable('border.width')} ${variable('border.style')} ${variable(`${name}.separator.borderColor`)};\n    margin: ${variable(`${name}.separator.margin`)};`);
 
 const menuCss = ({ name, variable }) => {
     const root = `.p-${name}`;
@@ -344,7 +345,7 @@ const panelMenuCss = (variable) => {
     return [
         rule('.p-panelmenu', `    color: ${variable('panelmenu.root.color')};`),
         rule('.p-panelmenu .p-panelmenu-panel', `    margin: ${variable('panelmenu.panel.margin')};`),
-        rule(`${header} > .p-panelmenu-header-content`, `    border: 1px solid ${variable('panelmenu.header.borderColor')};\n    font-weight: ${variable('panelmenu.header.fontWeight')};`),
+        rule(`${header} > .p-panelmenu-header-content`, `    border: ${variable('border.width')} ${variable('border.style')} ${variable('panelmenu.header.borderColor')};\n    font-weight: ${variable('panelmenu.header.fontWeight')};`),
         linkCss({
             root: '.p-panelmenu',
             name: 'panelmenu',
@@ -362,7 +363,7 @@ const panelMenuCss = (variable) => {
         contentCss({ selector: '.p-panelmenu .p-panelmenu-content', name: 'panelmenu.content', variable }),
         rule(
             '.p-panelmenu .p-panelmenu-content',
-            `    border: 1px solid ${variable('panelmenu.content.borderColor')};\n    border-top: 0;\n    border-radius: 0 0 ${variable('panelmenu.content.borderRadius')} ${variable('panelmenu.content.borderRadius')};`
+            `    border: ${variable('border.width')} ${variable('border.style')} ${variable('panelmenu.content.borderColor')};\n    border-top: 0;\n    border-radius: 0 0 ${variable('panelmenu.content.borderRadius')} ${variable('panelmenu.content.borderRadius')};`
         ),
         linkCss({ root: '.p-panelmenu', name: 'panelmenu', variable, submenuIcon: true, activeItem: '[aria-expanded="true"]' }),
         rule('.p-panelmenu .p-panelmenu-content .p-panelmenu-root-list:focus-visible', focusCss('panelmenu.item', variable)),
@@ -387,7 +388,7 @@ const stepsCss = (variable) => {
         rule(paths.action, '    position: relative;'),
         rule(
             '.p-steps .p-steps-number',
-            `    background: ${variable('steps.number.background')};\n    color: ${variable('steps.number.color')};\n    border: 1px solid ${variable('steps.number.borderColor')};\n    border-radius: ${variable('steps.number.borderRadius')};\n    width: ${variable('steps.number.size')};\n    height: ${variable('steps.number.size')};\n    font-size: ${variable('steps.number.fontSize')};`
+            `    background: ${variable('steps.number.background')};\n    color: ${variable('steps.number.color')};\n    border: ${variable('border.width')} ${variable('border.style')} ${variable('steps.number.borderColor')};\n    border-radius: ${variable('steps.number.borderRadius')};\n    width: ${variable('steps.number.size')};\n    height: ${variable('steps.number.size')};\n    font-size: ${variable('steps.number.fontSize')};`
         ),
         rule(
             `${paths.enabledAction.replace('.p-steps-item', '.p-steps-item:not(.p-steps-current)')}:hover .p-steps-number`,

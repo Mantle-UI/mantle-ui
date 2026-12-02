@@ -3,6 +3,8 @@
 const fieldTokens = (overrides = {}) => ({
     background: '{formField.background}',
     borderColor: '{formField.borderColor}',
+    borderWidth: '{formField.borderWidth}',
+    borderStyle: '{formField.borderStyle}',
     borderRadius: '{formField.borderRadius}',
     color: '{formField.color}',
     paddingX: '{formField.paddingX}',
@@ -10,6 +12,7 @@ const fieldTokens = (overrides = {}) => ({
     hoverBorderColor: '{formField.hoverBorderColor}',
     focusBorderColor: '{formField.focusBorderColor}',
     placeholderColor: '{formField.placeholderColor}',
+    placeholderOpacity: '{formField.placeholderOpacity}',
     filledBackground: '{formField.filledBackground}',
     invalidBorderColor: '{red.500}',
     disabledOpacity: '{disabledOpacity}',
@@ -191,7 +194,7 @@ export const auraFormComponents = {
 const fieldCss = ({ prefix, token, invalidToken = token, selector, hoverSelector, focusSelector, invalidSelector, disabledSelector, filledSelector, placeholderSelector }) => `
 ${selector} {
     background: var(--${prefix}-${token}-background);
-    border: 1px solid var(--${prefix}-${token}-border-color);
+    border: var(--${prefix}-${token}-border-width) var(--${prefix}-${token}-border-style) var(--${prefix}-${token}-border-color);
     border-radius: var(--${prefix}-${token}-border-radius);
     color: var(--${prefix}-${token}-color);
     padding: var(--${prefix}-${token}-padding-y) var(--${prefix}-${token}-padding-x);
@@ -214,7 +217,7 @@ ${focusSelector} {
 
 ${placeholderSelector} {
     color: var(--${prefix}-${token}-placeholder-color);
-    opacity: 1;
+    opacity: var(--${prefix}-${token}-placeholder-opacity);
 }
 
 ${invalidSelector.replaceAll('.p-invalid', '.p-invalid.p-invalid.p-invalid').replaceAll('[aria-invalid="true"]', '[aria-invalid="true"][aria-invalid="true"][aria-invalid="true"]')} {
@@ -249,7 +252,7 @@ const nativeFieldCss = ({ prefix, token, invalidToken, selector, root }) => {
 const panelCss = ({ prefix, component, selector }) => `
 ${selector} {
     background: var(--${prefix}-${component}-panel-background);
-    border: 1px solid var(--${prefix}-${component}-panel-border-color);
+    border: var(--${prefix}-border-width) var(--${prefix}-border-style) var(--${prefix}-${component}-panel-border-color);
     border-radius: var(--${prefix}-${component}-panel-border-radius);
     box-shadow: var(--${prefix}-${component}-panel-shadow);
     color: var(--${prefix}-${component}-panel-color);
@@ -260,7 +263,7 @@ ${selector} {
 const buttonCss = ({ prefix, token, selector }) => `
 ${selector} {
     background: var(--${prefix}-${token}-background);
-    border: 1px solid var(--${prefix}-${token}-border-color);
+    border: var(--${prefix}-border-width) var(--${prefix}-border-style) var(--${prefix}-${token}-border-color);
     border-radius: var(--${prefix}-${token}-border-radius);
     color: var(--${prefix}-${token}-color);
     padding: var(--${prefix}-${token}-padding);
@@ -586,7 +589,7 @@ ${buttonCss({ prefix, token: 'autocomplete-dropdown', selector: '.p-autocomplete
 
 /* The joined input and trigger have one field boundary and focus indicator. */
 .p-autocomplete.p-autocomplete-dd {
-    border: 1px solid var(--${prefix}-autocomplete-input-border-color);
+    border: var(--${prefix}-border-width) var(--${prefix}-border-style) var(--${prefix}-autocomplete-input-border-color);
     border-radius: var(--${prefix}-autocomplete-input-border-radius);
     transition: border-color var(--${prefix}-autocomplete-input-transition-duration), box-shadow var(--${prefix}-autocomplete-input-transition-duration);
 }
@@ -641,23 +644,23 @@ ${buttonCss({ prefix, token: 'autocomplete-dropdown', selector: '.p-autocomplete
 }
 
 .p-autocomplete.p-autocomplete-dd > .p-autocomplete-input.p-inputtext {
-    border-top-left-radius: max(0px, calc(var(--${prefix}-autocomplete-input-border-radius) - 1px));
-    border-bottom-left-radius: max(0px, calc(var(--${prefix}-autocomplete-input-border-radius) - 1px));
+    border-top-left-radius: max(0px, calc(var(--${prefix}-autocomplete-input-border-radius) - var(--${prefix}-autocomplete-input-border-width)));
+    border-bottom-left-radius: max(0px, calc(var(--${prefix}-autocomplete-input-border-radius) - var(--${prefix}-border-width)));
 }
 
 .p-autocomplete.p-autocomplete-dd > .p-autocomplete-multiple-container.p-inputtext {
-    border-top-left-radius: max(0px, calc(var(--${prefix}-autocomplete-multiple-container-border-radius) - 1px));
-    border-bottom-left-radius: max(0px, calc(var(--${prefix}-autocomplete-multiple-container-border-radius) - 1px));
+    border-top-left-radius: max(0px, calc(var(--${prefix}-autocomplete-multiple-container-border-radius) - var(--${prefix}-border-width)));
+    border-bottom-left-radius: max(0px, calc(var(--${prefix}-autocomplete-multiple-container-border-radius) - var(--${prefix}-border-width)));
 }
 
 .p-autocomplete.p-autocomplete-dd > .p-autocomplete-dropdown.p-button.p-button.p-button {
-    border-top-right-radius: max(0px, calc(var(--${prefix}-autocomplete-input-border-radius) - 1px));
-    border-bottom-right-radius: max(0px, calc(var(--${prefix}-autocomplete-input-border-radius) - 1px));
+    border-top-right-radius: max(0px, calc(var(--${prefix}-autocomplete-input-border-radius) - var(--${prefix}-border-width)));
+    border-bottom-right-radius: max(0px, calc(var(--${prefix}-autocomplete-input-border-radius) - var(--${prefix}-border-width)));
 }
 
 .p-autocomplete.p-autocomplete-dd.p-autocomplete-multiple > .p-autocomplete-dropdown.p-button.p-button.p-button {
-    border-top-right-radius: max(0px, calc(var(--${prefix}-autocomplete-multiple-container-border-radius) - 1px));
-    border-bottom-right-radius: max(0px, calc(var(--${prefix}-autocomplete-multiple-container-border-radius) - 1px));
+    border-top-right-radius: max(0px, calc(var(--${prefix}-autocomplete-multiple-container-border-radius) - var(--${prefix}-border-width)));
+    border-bottom-right-radius: max(0px, calc(var(--${prefix}-autocomplete-multiple-container-border-radius) - var(--${prefix}-border-width)));
 }
 
 .p-autocomplete.p-autocomplete-dd:has(:disabled) {
@@ -705,7 +708,7 @@ ${optionCss({ prefix, component: 'mention', selector: mentionOption, selectedSel
 }
 
 .p-autocomplete-panel .p-autocomplete-footer {
-    border-top: 1px solid var(--${prefix}-autocomplete-footer-border-color);
+    border-top: var(--${prefix}-border-width) var(--${prefix}-border-style) var(--${prefix}-autocomplete-footer-border-color);
     color: var(--${prefix}-autocomplete-footer-color);
     padding: var(--${prefix}-autocomplete-footer-padding);
 }

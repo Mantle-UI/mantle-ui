@@ -162,37 +162,37 @@ const styles = `
         cursor: pointer;
     }
     .p-colorpicker-alpha-slider::-webkit-slider-runnable-track {
-        height: 0.75rem;
-        border-radius: 1rem;
-        background-image: linear-gradient(to right, rgba(var(--p-colorpicker-alpha-rgb, 255, 0, 0), 0), rgba(var(--p-colorpicker-alpha-rgb, 255, 0, 0), 1)), conic-gradient(#ddd 25%, #fff 0 50%, #ddd 0 75%, #fff 0);
-        background-size: 100% 100%, 8px 8px;
-        box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.35);
+        height: var(--p-colorpicker-alpha-track-height, 0.75rem);
+        border-radius: var(--p-colorpicker-alpha-track-radius, 1rem);
+        background-image: linear-gradient(to right, rgba(var(--p-colorpicker-alpha-rgb, 255, 0, 0), 0), rgba(var(--p-colorpicker-alpha-rgb, 255, 0, 0), 1)), conic-gradient(var(--p-colorpicker-alpha-checker-dark, #ddd) 25%, var(--p-colorpicker-alpha-checker-light, #fff) 0 50%, var(--p-colorpicker-alpha-checker-dark, #ddd) 0 75%, var(--p-colorpicker-alpha-checker-light, #fff) 0);
+        background-size: 100% 100%, var(--p-colorpicker-alpha-checker-size, 8px) var(--p-colorpicker-alpha-checker-size, 8px);
+        box-shadow: var(--p-colorpicker-alpha-track-shadow, inset 0 0 0 1px rgb(0 0 0 / 0.35));
     }
     .p-colorpicker-alpha-slider::-moz-range-track {
-        height: 0.75rem;
-        border-radius: 1rem;
-        background-image: linear-gradient(to right, rgba(var(--p-colorpicker-alpha-rgb, 255, 0, 0), 0), rgba(var(--p-colorpicker-alpha-rgb, 255, 0, 0), 1)), conic-gradient(#ddd 25%, #fff 0 50%, #ddd 0 75%, #fff 0);
-        background-size: 100% 100%, 8px 8px;
-        box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.35);
+        height: var(--p-colorpicker-alpha-track-height, 0.75rem);
+        border-radius: var(--p-colorpicker-alpha-track-radius, 1rem);
+        background-image: linear-gradient(to right, rgba(var(--p-colorpicker-alpha-rgb, 255, 0, 0), 0), rgba(var(--p-colorpicker-alpha-rgb, 255, 0, 0), 1)), conic-gradient(var(--p-colorpicker-alpha-checker-dark, #ddd) 25%, var(--p-colorpicker-alpha-checker-light, #fff) 0 50%, var(--p-colorpicker-alpha-checker-dark, #ddd) 0 75%, var(--p-colorpicker-alpha-checker-light, #fff) 0);
+        background-size: 100% 100%, var(--p-colorpicker-alpha-checker-size, 8px) var(--p-colorpicker-alpha-checker-size, 8px);
+        box-shadow: var(--p-colorpicker-alpha-track-shadow, inset 0 0 0 1px rgb(0 0 0 / 0.35));
     }
     .p-colorpicker-alpha-slider::-webkit-slider-thumb {
         appearance: none;
         -webkit-appearance: none;
-        width: 1rem;
-        height: 1rem;
-        margin-top: -0.125rem;
-        border: 1px solid #fff;
+        width: var(--p-colorpicker-alpha-thumb-size, 1rem);
+        height: var(--p-colorpicker-alpha-thumb-size, 1rem);
+        margin-top: calc((var(--p-colorpicker-alpha-track-height, 0.75rem) - var(--p-colorpicker-alpha-thumb-size, 1rem)) / 2);
+        border: 1px solid var(--p-colorpicker-alpha-thumb-border-color, #fff);
         border-radius: 50%;
-        background: #323232;
-        box-shadow: 0 0 0 1px #000;
+        background: var(--p-colorpicker-alpha-thumb-color, #323232);
+        box-shadow: var(--p-colorpicker-alpha-thumb-shadow, 0 0 0 1px #000);
     }
     .p-colorpicker-alpha-slider::-moz-range-thumb {
-        width: 1rem;
-        height: 1rem;
-        border: 1px solid #fff;
+        width: var(--p-colorpicker-alpha-thumb-size, 1rem);
+        height: var(--p-colorpicker-alpha-thumb-size, 1rem);
+        border: 1px solid var(--p-colorpicker-alpha-thumb-border-color, #fff);
         border-radius: 50%;
-        background: #323232;
-        box-shadow: 0 0 0 1px #000;
+        background: var(--p-colorpicker-alpha-thumb-color, #323232);
+        box-shadow: var(--p-colorpicker-alpha-thumb-shadow, 0 0 0 1px #000);
     }
     .p-colorpicker-alpha-slider::-moz-range-progress {
         background: transparent;
@@ -207,8 +207,8 @@ const styles = `
     }
     .p-colorpicker-alpha-preview,
     .p-colorpicker-alpha-enabled .p-colorpicker-preview {
-        background-image: linear-gradient(var(--p-colorpicker-preview-color), var(--p-colorpicker-preview-color)), conic-gradient(#ddd 25%, #fff 0 50%, #ddd 0 75%, #fff 0);
-        background-size: 100% 100%, 8px 8px;
+        background-image: linear-gradient(var(--p-colorpicker-preview-color), var(--p-colorpicker-preview-color)), conic-gradient(var(--p-colorpicker-alpha-checker-dark, #ddd) 25%, var(--p-colorpicker-alpha-checker-light, #fff) 0 50%, var(--p-colorpicker-alpha-checker-dark, #ddd) 0 75%, var(--p-colorpicker-alpha-checker-light, #fff) 0);
+        background-size: 100% 100%, var(--p-colorpicker-alpha-checker-size, 8px) var(--p-colorpicker-alpha-checker-size, 8px);
     }
 }
 `;

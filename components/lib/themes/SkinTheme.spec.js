@@ -99,6 +99,44 @@ describe('Aura component skins', () => {
         });
     });
 
+    it('resolves low-level visual overrides without changing default light and dark skins', () => {
+        const custom = definePreset(Aura, {
+            semantic: { border: { width: '3px', style: 'dashed' }, formField: { placeholderOpacity: '0.5' } },
+            components: {
+                inputtext: { root: { borderWidth: '5px' } },
+                overlaypanel: { arrow: { size: '13px' } },
+                colorpicker: { alpha: { swatchSize: '30px' } }
+            }
+        });
+
+        for (const scheme of ['light', 'dark']) {
+            const defaults = resolvePreset(Aura, scheme);
+            const overrides = resolvePreset(custom, scheme);
+
+            expect(defaults['inputtext.root.borderWidth']).toBe('1px');
+            expect(defaults['overlaypanel.arrow.size']).toBe('8px');
+            expect(defaults['colorpicker.alpha.swatchSize']).toBe('24px');
+            expect(overrides['inputtext.root.borderWidth']).toBe('5px');
+            expect(overrides['inputtext.root.borderStyle']).toBe('dashed');
+            expect(overrides['inputtext.root.placeholderOpacity']).toBe('0.5');
+            expect(overrides['inputtextarea.root.borderWidth']).toBe('3px');
+            expect(overrides['overlaypanel.arrow.size']).toBe('13px');
+            expect(overrides['colorpicker.alpha.swatchSize']).toBe('30px');
+        }
+
+        const scoped = postcss.parse(createPresetCss(custom, { selector: '.appearance-probe', prefix: 'probe' }));
+        const arrowSelectors = [];
+
+        scoped.walkRules((rule) => {
+            if (rule.selector.startsWith('.p-overlaypanel') && rule.selector.includes(':before')) {
+                arrowSelectors.push(rule.selector);
+            }
+        });
+
+        expect(arrowSelectors.length).toBeGreaterThan(0);
+        expect(arrowSelectors.every((selector) => selector.endsWith(':before') && selector.includes('.appearance-probe'))).toBe(true);
+    });
+
     it('recomputes component aliases after primitive, semantic and component overrides', () => {
         const preset = definePreset(Aura, {
             primitive: { emerald: { 500: '#112233' } },

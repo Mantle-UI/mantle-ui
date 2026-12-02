@@ -122,6 +122,10 @@ const MyAura = definePreset(Aura, {
                 dark-state changes and are removed on unmount or when dt is removed. Provider custom CSS applies within Mantle roots and their descendants; place custom content inside a Mantle container to keep it scoped.
             </p>
             <p>
+                For lower-level appearance changes, set <code>semantic.border.width</code> for common borders and table gridlines, or override <code>components.inputtext.root.borderWidth</code> for InputText only. Popup arrow size and ColorPicker
+                opacity-control styling also have their own tokens. When Aura does not define a token for the exact detail you want to change, add one with <code>extend</code> and use it in <code>css</code>.
+            </p>
+            <p>
                 Top-level extend defines shared tokens, and component extend adds tokens below the component name without an extra extend segment. CSS callbacks receive a dt accessor for variable references. definePreset composes consuming CSS with
                 additions instead of replacing Aura, and deduplicates repeated strings or callback identities. Custom CSS still follows the normal CSS cascade. CSS layers register primereact before the theme layer so delayed component mounts keep the
                 same precedence.

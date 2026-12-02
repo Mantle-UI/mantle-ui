@@ -106,7 +106,7 @@ const table = (name) => ({
         hoverColor: `{${name}.row.hoverColor}`,
         paddingX: '0.75rem',
         paddingY: '0.75rem',
-        borderWidth: '0 0 1px 0',
+        borderWidth: '0 0 {border.width} 0',
         ...(name === 'datatable' ? { selectedBackground: `{${name}.row.selectedBackground}`, selectedColor: `{${name}.row.selectedColor}` } : {}),
         editingBackground: '{surface.100}',
         focusRing: { ...focusRing(), offset: '-1px' }
@@ -245,7 +245,7 @@ export const auraDataCss = ({ prefix = 'mantle' } = {}) => {
     const sectionCss = (name, part, selector = `.p-${name} .p-${name}-${part}`) =>
         rule(
             selector,
-            `background: ${variable(`${name}.${part}.background`)}; color: ${variable(`${name}.${part}.color`)}; border: solid ${variable(`${name}.${part}.borderColor`)}; border-width: ${part === 'footer' ? '1px 0 0' : '0 0 1px'}; padding: ${variable(`${name}.${part}.paddingY`)} ${variable(`${name}.${part}.paddingX`)}; font-weight: ${variable(`${name}.${part}.fontWeight`)};`
+            `background: ${variable(`${name}.${part}.background`)}; color: ${variable(`${name}.${part}.color`)}; border: ${variable('border.style')} ${variable(`${name}.${part}.borderColor`)}; border-width: ${part === 'footer' ? `${variable('border.width')} 0 0` : `0 0 ${variable('border.width')}`}; padding: ${variable(`${name}.${part}.paddingY`)} ${variable(`${name}.${part}.paddingX`)}; font-weight: ${variable(`${name}.${part}.fontWeight`)};`
         );
     const contentCss = (name) =>
         rule(`.p-${name} .p-${name}-content`, `background: ${variable(`${name}.content.background`)}; color: ${variable(`${name}.content.color`)}; padding: ${variable(`${name}.content.paddingY`)} ${variable(`${name}.content.paddingX`)};`);
@@ -282,7 +282,7 @@ export const auraDataCss = ({ prefix = 'mantle' } = {}) => {
         return [
             rule(
                 selector,
-                `background: ${variable(`${path}.background`)}; color: ${variable(`${path}.color`)}; border: 1px solid ${variable(`${path}.borderColor`)}; border-radius: ${variable(`${path}.borderRadius`)}; padding: ${variable(`${path}.paddingY`)} ${withIcon ? `calc(${variable(`${path}.paddingX`)} + 1.5rem)` : variable(`${path}.paddingX`)} ${variable(`${path}.paddingY`)} ${variable(`${path}.paddingX`)};`
+                `background: ${variable(`${path}.background`)}; color: ${variable(`${path}.color`)}; border: ${variable('border.width')} ${variable('border.style')} ${variable(`${path}.borderColor`)}; border-radius: ${variable(`${path}.borderRadius`)}; padding: ${variable(`${path}.paddingY`)} ${withIcon ? `calc(${variable(`${path}.paddingX`)} + 1.5rem)` : variable(`${path}.paddingX`)} ${variable(`${path}.paddingY`)} ${variable(`${path}.paddingX`)};`
             ),
             rule(`${selector}:not(:disabled):not(.p-disabled):hover`, `border-color: ${variable(`${path}.hoverBorderColor`)};`),
             rule(`${selector}:not(:disabled):not(.p-disabled):focus-visible`, `border-color: ${variable(`${path}.focusBorderColor`)}; ${ring(`${path}.focusRing`)}`),
@@ -317,7 +317,7 @@ export const auraDataCss = ({ prefix = 'mantle' } = {}) => {
         return [
             rule(
                 selector,
-                `background: ${variable(`${path}.background`)}; border: 1px solid ${variable(`${path}.borderColor`)}; color: ${variable(`${path}.color`)}; border-radius: ${variable(`${path}.borderRadius`)}; width: ${variable(`${path}.size`)}; height: ${variable(`${path}.size`)}; padding: ${variable(`${path}.padding`)};`
+                `background: ${variable(`${path}.background`)}; border: ${variable('border.width')} ${variable('border.style')} ${variable(`${path}.borderColor`)}; color: ${variable(`${path}.color`)}; border-radius: ${variable(`${path}.borderRadius`)}; width: ${variable(`${path}.size`)}; height: ${variable(`${path}.size`)}; padding: ${variable(`${path}.padding`)};`
             ),
             rule(`${selector}:not(:disabled):hover`, `background: ${variable(`${path}.hoverBackground`)}; border-color: ${variable(`${path}.hoverBorderColor`)};`),
             rule(`${selector}:not(:disabled):active`, `background: ${variable(`${path}.activeBackground`)}; border-color: ${variable(`${path}.activeBorderColor`)};`),
@@ -336,7 +336,7 @@ export const auraDataCss = ({ prefix = 'mantle' } = {}) => {
             rule(root, `width: ${variable(`${path}.size`)}; height: ${variable(`${path}.size`)};`),
             rule(
                 `${root} > ${box}`,
-                `background: ${variable(`${path}.background`)}; color: ${variable(`${path}.color`)}; border: 2px solid ${variable(`${path}.borderColor`)}; border-radius: ${variable(`${path}.borderRadius`)}; width: ${variable(`${path}.size`)}; height: ${variable(`${path}.size`)};`
+                `background: ${variable(`${path}.background`)}; color: ${variable(`${path}.color`)}; border: ${variable('border.strong-width')} ${variable('border.style')} ${variable(`${path}.borderColor`)}; border-radius: ${variable(`${path}.borderRadius`)}; width: ${variable(`${path}.size`)}; height: ${variable(`${path}.size`)};`
             ),
             rule(`${root}:not(.p-disabled):not(.p-highlight):has(> .p-${component}-input:hover) > ${box}`, `border-color: ${variable(`${path}.hoverBorderColor`)};`),
             rule(`${root}.p-highlight > ${box}`, `background: ${variable(`${path}.checkedBackground`)}; color: ${variable(`${path}.checkedColor`)}; border-color: ${variable(`${path}.checkedBorderColor`)};`),
@@ -360,7 +360,7 @@ export const auraDataCss = ({ prefix = 'mantle' } = {}) => {
             sectionCss(name, 'footer'),
             rule(
                 headerCell,
-                `background: ${variable(`${name}.columnHeader.background`)}; color: ${variable(`${name}.columnHeader.color`)}; border: solid ${variable(`${name}.columnHeader.borderColor`)}; border-width: 0 0 1px; padding: ${variable(`${name}.columnHeader.paddingY`)} ${variable(`${name}.columnHeader.paddingX`)}; font-weight: ${variable(`${name}.columnHeader.fontWeight`)};`
+                `background: ${variable(`${name}.columnHeader.background`)}; color: ${variable(`${name}.columnHeader.color`)}; border: ${variable('border.style')} ${variable(`${name}.columnHeader.borderColor`)}; border-width: 0 0 ${variable('border.width')}; padding: ${variable(`${name}.columnHeader.paddingY`)} ${variable(`${name}.columnHeader.paddingX`)}; font-weight: ${variable(`${name}.columnHeader.fontWeight`)};`
             ),
             rule(`${headerCell}.p-sortable-column:not(.p-sortable-disabled):not(.p-highlight):hover`, `background: ${variable(`${name}.columnHeader.hoverBackground`)}; color: ${variable(`${name}.columnHeader.hoverColor`)};`),
             rule(`${headerCell}.p-highlight`, `background: ${variable(`${name}.columnHeader.selectedBackground`)}; color: ${variable(`${name}.columnHeader.selectedColor`)};`),
@@ -384,14 +384,14 @@ export const auraDataCss = ({ prefix = 'mantle' } = {}) => {
             // rows remain coherent while inline column widths remain intact.
             rule(
                 bodyCell,
-                `background: inherit; color: inherit; border: solid ${variable(`${name}.cell.borderColor`)}; border-width: ${variable(`${name}.cell.borderWidth`)}; padding: ${variable(`${name}.cell.paddingY`)} ${variable(`${name}.cell.paddingX`)};`
+                `background: inherit; color: inherit; border: ${variable('border.style')} ${variable(`${name}.cell.borderColor`)}; border-width: ${variable(`${name}.cell.borderWidth`)}; padding: ${variable(`${name}.cell.paddingY`)} ${variable(`${name}.cell.paddingX`)};`
             ),
             name === 'datatable' ? rule(`${bodyCell}.p-highlight`, `background: ${variable(`${name}.cell.selectedBackground`)}; color: ${variable(`${name}.cell.selectedColor`)};`) : '',
             rule(`${bodyCell}.p-selectable-cell:not(.p-highlight):hover`, `background: ${variable(`${name}.cell.hoverBackground`)}; color: ${variable(`${name}.cell.hoverColor`)};`),
             rule(`${bodyCell}.p-cell-editing`, `background: ${variable(`${name}.cell.editingBackground`)};`),
             rule([`${bodyCell}.p-selectable-cell:focus-visible`, `${bodyCell}.p-cell-editing:focus-within`], ring(`${name}.cell.focusRing`)),
             sectionCss(name, 'footer', footerCell),
-            rule([`${root}.p-${name}-gridlines .p-${name}-thead > tr > th`, `${root}.p-${name}-gridlines .p-${name}-tbody > tr > td`, `${root}.p-${name}-gridlines .p-${name}-tfoot > tr > td`], 'border-width: 1px;'),
+            rule([`${root}.p-${name}-gridlines .p-${name}-thead > tr > th`, `${root}.p-${name}-gridlines .p-${name}-tbody > tr > td`, `${root}.p-${name}-gridlines .p-${name}-tfoot > tr > td`], `border-width: ${variable('border.width')};`),
             rule(`${root} .p-sortable-column-icon`, `color: ${variable(`${name}.sortIcon.color`)}; width: ${variable(`${name}.sortIcon.size`)}; height: ${variable(`${name}.sortIcon.size`)}; font-size: ${variable(`${name}.sortIcon.size`)};`),
             rule(`${root} .p-sortable-column.p-highlight .p-sortable-column-icon`, `color: ${variable(`${name}.sortIcon.selectedColor`)};`),
             rule(
@@ -411,16 +411,19 @@ export const auraDataCss = ({ prefix = 'mantle' } = {}) => {
         [
             rule(`.p-${name}`, `gap: ${variable(`${name}.root.gap`)};`),
             sectionCss(name, 'header'),
-            rule(`.p-${name} .p-${name}-header`, `border: 1px solid ${variable(`${name}.header.borderColor`)}; border-top-left-radius: ${variable(`${name}.header.borderRadius`)}; border-top-right-radius: ${variable(`${name}.header.borderRadius`)};`),
+            rule(
+                `.p-${name} .p-${name}-header`,
+                `border: ${variable('border.width')} ${variable('border.style')} ${variable(`${name}.header.borderColor`)}; border-top-left-radius: ${variable(`${name}.header.borderRadius`)}; border-top-right-radius: ${variable(`${name}.header.borderRadius`)};`
+            ),
             rule(
                 `.p-${name} .p-${name}-list`,
-                `background: ${variable(`${name}.list.background`)}; color: ${variable(`${name}.list.color`)}; border: 1px solid ${variable(`${name}.list.borderColor`)}; border-radius: ${variable(`${name}.list.borderRadius`)}; padding: ${variable(`${name}.list.padding`)};`
+                `background: ${variable(`${name}.list.background`)}; color: ${variable(`${name}.list.color`)}; border: ${variable('border.width')} ${variable('border.style')} ${variable(`${name}.list.borderColor`)}; border-radius: ${variable(`${name}.list.borderRadius`)}; padding: ${variable(`${name}.list.padding`)};`
             ),
             rule(`.p-${name} .p-${name}-list:focus-visible`, ring(`${name}.list.focusRing`)),
             itemCss({ name, selector: `.p-${name} .p-${name}-item` }),
             rule(
                 `.p-${name} .p-${name}-filter-container`,
-                `background: ${variable(`${name}.filterContainer.background`)}; border: 1px solid ${variable(`${name}.filterContainer.borderColor`)}; padding: ${variable(`${name}.filterContainer.padding`)};`
+                `background: ${variable(`${name}.filterContainer.background`)}; border: ${variable('border.width')} ${variable('border.style')} ${variable(`${name}.filterContainer.borderColor`)}; padding: ${variable(`${name}.filterContainer.padding`)};`
             ),
             filterCss({ name, selector: `.p-${name} .p-${name}-filter-input.p-inputtext`, iconSelector: `.p-${name} .p-${name}-filter-icon`, withIcon: true }),
             rule(`.p-${name} .p-${name}-${name === 'picklist' ? 'buttons' : 'controls'}`, `gap: ${variable(`${name}.controls.gap`)};`),
@@ -434,7 +437,7 @@ export const auraDataCss = ({ prefix = 'mantle' } = {}) => {
         return [
             rule(
                 selector,
-                `background: ${variable(`${path}.background`)}; color: ${variable(`${path}.color`)}; border: 1px solid ${variable(`${path}.borderColor`)}; width: ${variable(`${path}.width`)}; height: ${variable(`${path}.height`)}; border-radius: ${variable(`${path}.borderRadius`)}; padding: 0;`
+                `background: ${variable(`${path}.background`)}; color: ${variable(`${path}.color`)}; border: ${variable('border.width')} ${variable('border.style')} ${variable(`${path}.borderColor`)}; width: ${variable(`${path}.width`)}; height: ${variable(`${path}.height`)}; border-radius: ${variable(`${path}.borderRadius`)}; padding: 0;`
             ),
             rule(`${selector}:not(:disabled):not(.p-disabled):hover`, `background: ${variable(`${path}.hoverBackground`)}; color: ${variable(`${path}.hoverColor`)}; border-color: ${variable(`${path}.hoverBorderColor`)};`),
             rule(`${selector}:not(:disabled):not(.p-disabled):focus-visible`, ring(`${path}.focusRing`)),
@@ -468,17 +471,17 @@ export const auraDataCss = ({ prefix = 'mantle' } = {}) => {
         rule(['.p-datatable .p-column-filter-menu-button-active', '.p-datatable .p-column-filter-menu-button-open'], `background: ${variable('datatable.filterButton.activeBackground')}; color: ${variable('datatable.filterButton.activeColor')};`),
         rule(
             '.p-column-filter-overlay',
-            `background: ${variable('datatable.filterPanel.background')}; color: ${variable('datatable.filterPanel.color')}; border: 1px solid ${variable('datatable.filterPanel.borderColor')}; border-radius: ${variable('datatable.filterPanel.borderRadius')}; box-shadow: ${variable('datatable.filterPanel.shadow')}; padding: ${variable('datatable.filterPanel.padding')};`
+            `background: ${variable('datatable.filterPanel.background')}; color: ${variable('datatable.filterPanel.color')}; border: ${variable('border.width')} ${variable('border.style')} ${variable('datatable.filterPanel.borderColor')}; border-radius: ${variable('datatable.filterPanel.borderRadius')}; box-shadow: ${variable('datatable.filterPanel.shadow')}; padding: ${variable('datatable.filterPanel.padding')};`
         ),
         rule('.p-column-filter-overlay .p-column-filter-constraint', `margin-bottom: ${variable('datatable.filterPanel.gap')};`),
         rule('.p-column-filter-overlay .p-column-filter-buttonbar', `gap: ${variable('datatable.filterPanel.gap')};`),
         itemCss({ name: 'datatable', part: 'filterOption', selector: '.p-column-filter-overlay .p-column-filter-row-item' }),
-        rule('.p-column-filter-overlay .p-column-filter-separator', `border: 0; border-top: 1px solid ${variable('datatable.filterSeparator.color')};`),
+        rule('.p-column-filter-overlay .p-column-filter-separator', `border: 0; border-top: ${variable('border.width')} ${variable('border.style')} ${variable('datatable.filterSeparator.color')};`),
         checkboxCss('datatable', '.p-datatable', 'radiobutton', true),
         rule('.p-datatable .p-datatable-reorderablerow-handle', `color: ${variable('datatable.rowReorderIcon.color')};`),
         // TableBody propagates its provider scope and row color scheme through
         // usePortalTheme when this helper is appended to document.body.
-        rule('.p-datatable-drag-selection-helper', `background: ${variable('datatable.dragSelection.background')}; border: 1px solid ${variable('datatable.dragSelection.borderColor')};`),
+        rule('.p-datatable-drag-selection-helper', `background: ${variable('datatable.dragSelection.background')}; border: ${variable('border.width')} ${variable('border.style')} ${variable('datatable.dragSelection.borderColor')};`),
         filterCss({ name: 'treetable', selector: '.p-treetable .p-treetable-thead .p-inputtext' }),
         rule(
             '.p-treetable .p-treetable-checkbox.p-indeterminate > .p-checkbox-box',
@@ -508,7 +511,7 @@ export const auraDataCss = ({ prefix = 'mantle' } = {}) => {
         rule('.p-datascroller .p-datascroller-list', `display: flex; flex-direction: column; gap: ${variable('datascroller.list.gap')};`),
         rule(
             '.p-datascroller .p-datascroller-list > [data-pc-section="item"]',
-            `color: ${variable('datascroller.item.color')}; border-bottom: 1px solid ${variable('datascroller.item.borderColor')}; padding: ${variable('datascroller.item.paddingY')} ${variable('datascroller.item.paddingX')};`
+            `color: ${variable('datascroller.item.color')}; border-bottom: ${variable('border.width')} ${variable('border.style')} ${variable('datascroller.item.borderColor')}; padding: ${variable('datascroller.item.paddingY')} ${variable('datascroller.item.paddingX')};`
         ),
         emptyCss('datascroller', '.p-datascroller .p-datascroller-list > [data-pc-section="emptymessage"]'),
         frameCss('tree'),
@@ -569,7 +572,7 @@ export const auraDataCss = ({ prefix = 'mantle' } = {}) => {
         rule('.p-paginator .p-paginator-current', `color: ${variable('paginator.current.color')}; padding: ${variable('paginator.current.paddingY')} ${variable('paginator.current.paddingX')};`),
         rule(
             '.p-paginator > .p-dropdown',
-            `background: ${variable('paginator.dropdown.background')}; color: ${variable('paginator.dropdown.color')}; border: 1px solid ${variable('paginator.dropdown.borderColor')}; border-radius: ${variable('paginator.dropdown.borderRadius')};`
+            `background: ${variable('paginator.dropdown.background')}; color: ${variable('paginator.dropdown.color')}; border: ${variable('border.width')} ${variable('border.style')} ${variable('paginator.dropdown.borderColor')}; border-radius: ${variable('paginator.dropdown.borderRadius')};`
         ),
         rule('.p-paginator > .p-dropdown:not(.p-disabled):hover', `border-color: ${variable('paginator.dropdown.hoverBorderColor')};`),
         rule('.p-paginator > .p-dropdown:not(.p-disabled).p-focus', `border-color: ${variable('paginator.dropdown.focusBorderColor')}; ${ring('paginator.dropdown.focusRing')}`),

@@ -107,12 +107,12 @@ export const auraOverlayComponents = {
         content: contentTokens('overlaypanel'),
         closeButton: closeButtonTokens(),
         closeIcon: { size: '1rem', color: 'inherit' },
-        arrow: { color: '{overlaypanel.root.background}', borderColor: '{overlaypanel.root.borderColor}' }
+        arrow: { color: '{overlaypanel.root.background}', borderColor: '{overlaypanel.root.borderColor}', size: '8px', outerSize: '10px', inset: '1.25rem', gap: '10px' }
     },
     tooltip: {
         root: surfaceTokens(),
         text: { padding: '0.5rem 0.75rem' },
-        arrow: { color: '{tooltip.root.background}' }
+        arrow: { color: '{tooltip.root.background}', thickness: '0.25em', depth: '0.25rem', offset: '0.25rem' }
     },
     confirmpopup: {
         root: surfaceTokens(),
@@ -120,7 +120,7 @@ export const auraOverlayComponents = {
         footer: { ...contentTokens('confirmpopup', '0 1.25rem 1.25rem'), buttonGap: '0.5rem' },
         icon: { color: '{text.mutedColor}', size: '1.5rem' },
         message: { color: '{confirmpopup.content.color}' },
-        arrow: { color: '{confirmpopup.root.background}', borderColor: '{confirmpopup.root.borderColor}' }
+        arrow: { color: '{confirmpopup.root.background}', borderColor: '{confirmpopup.root.borderColor}', size: '8px', outerSize: '10px', inset: '1.25rem', gap: '10px' }
     },
     confirmdialog: {
         ...dialogTokens('confirmdialog'),
@@ -200,7 +200,7 @@ const surfaceCss = ({ selector, name, variable, padding = false }) =>
     rule(
         selector,
         `    background: ${variable(`${name}.background`)};
-    border: 1px solid ${variable(`${name}.borderColor`)};
+    border: ${variable('border.width')} ${variable('border.style')} ${variable(`${name}.borderColor`)};
     border-radius: ${variable(`${name}.borderRadius`)};
     box-shadow: ${variable(`${name}.shadow`)};
     color: ${variable(`${name}.color`)};${padding ? `\n    padding: ${variable(`${name}.padding`)};` : ''}`
@@ -268,6 +268,10 @@ const dialogCss = ({ selector, name, maskSelector, variable }) =>
 
 const arrowCss = ({ selector, name, variable }) =>
     [
+        rule(`${selector}`, `    margin-top: ${variable(`${name}.arrow.gap`)};`),
+        rule(`${selector}.${selector.slice(1)}-flipped`, `    margin-top: calc(-1 * ${variable(`${name}.arrow.gap`)});${name === 'overlaypanel' ? ` margin-bottom: ${variable('overlaypanel.arrow.gap')};` : ''}`),
+        rule(`${selector}:before`, `    left: calc(var(--overlayArrowLeft, 0) + ${variable(`${name}.arrow.inset`)}); border-width: ${variable(`${name}.arrow.outerSize`)}; margin-left: calc(-1 * ${variable(`${name}.arrow.outerSize`)});`),
+        rule(`${selector}:after`, `    left: calc(var(--overlayArrowLeft, 0) + ${variable(`${name}.arrow.inset`)}); border-width: ${variable(`${name}.arrow.size`)}; margin-left: calc(-1 * ${variable(`${name}.arrow.size`)});`),
         rule(`${selector}:before`, `    border-style: solid;\n    border-color: transparent;\n    border-bottom-color: ${variable(`${name}.arrow.borderColor`)};`),
         rule(`${selector}:after`, `    border-style: solid;\n    border-color: transparent;\n    border-bottom-color: ${variable(`${name}.arrow.color`)};`),
         rule(`${selector}.${selector.slice(1)}-flipped:before`, `    border-bottom-color: transparent;\n    border-top-color: ${variable(`${name}.arrow.borderColor`)};`),
@@ -354,7 +358,7 @@ const menuCss = ({ name, variable, nested = false, direct = false }) => {
                   ],
             `    opacity: ${variable(`${name}.item.disabledOpacity`)};`
         ),
-        rule(`${root} ${separator}`, `    border: 0;\n    border-top: 1px solid ${variable(`${name}.separator.borderColor`)};\n    margin: ${variable(`${name}.separator.margin`)};`)
+        rule(`${root} ${separator}`, `    border: 0;\n    border-top: ${variable('border.width')} ${variable('border.style')} ${variable(`${name}.separator.borderColor`)};\n    margin: ${variable(`${name}.separator.margin`)};`)
     ].join('\n');
 };
 
@@ -420,10 +424,22 @@ export const auraOverlayCss = ({ prefix = 'mantle' } = {}) => {
         arrowCss({ selector: '.p-overlaypanel', name: 'overlaypanel', variable }),
         surfaceCss({ selector: '.p-tooltip .p-tooltip-text', name: 'tooltip.root', variable }),
         rule('.p-tooltip .p-tooltip-text', `    padding: ${variable('tooltip.text.padding')};`),
-        rule('.p-tooltip.p-tooltip-right .p-tooltip-arrow', `    border-right-color: ${variable('tooltip.arrow.color')};`),
-        rule('.p-tooltip.p-tooltip-left .p-tooltip-arrow', `    border-left-color: ${variable('tooltip.arrow.color')};`),
-        rule('.p-tooltip.p-tooltip-top .p-tooltip-arrow', `    border-top-color: ${variable('tooltip.arrow.color')};`),
-        rule('.p-tooltip.p-tooltip-bottom .p-tooltip-arrow', `    border-bottom-color: ${variable('tooltip.arrow.color')};`),
+        rule(
+            '.p-tooltip.p-tooltip-right .p-tooltip-arrow',
+            `    margin-top: calc(-1 * ${variable('tooltip.arrow.offset')}); border-width: ${variable('tooltip.arrow.thickness')} ${variable('tooltip.arrow.thickness')} ${variable('tooltip.arrow.thickness')} 0; border-right-color: ${variable('tooltip.arrow.color')};`
+        ),
+        rule(
+            '.p-tooltip.p-tooltip-left .p-tooltip-arrow',
+            `    margin-top: calc(-1 * ${variable('tooltip.arrow.offset')}); border-width: ${variable('tooltip.arrow.thickness')} 0 ${variable('tooltip.arrow.thickness')} ${variable('tooltip.arrow.depth')}; border-left-color: ${variable('tooltip.arrow.color')};`
+        ),
+        rule(
+            '.p-tooltip.p-tooltip-top .p-tooltip-arrow',
+            `    margin-left: calc(-1 * ${variable('tooltip.arrow.offset')}); border-width: ${variable('tooltip.arrow.thickness')} ${variable('tooltip.arrow.thickness')} 0; border-top-color: ${variable('tooltip.arrow.color')};`
+        ),
+        rule(
+            '.p-tooltip.p-tooltip-bottom .p-tooltip-arrow',
+            `    margin-left: calc(-1 * ${variable('tooltip.arrow.offset')}); border-width: 0 ${variable('tooltip.arrow.thickness')} ${variable('tooltip.arrow.depth')}; border-bottom-color: ${variable('tooltip.arrow.color')};`
+        ),
         surfaceCss({ selector: '.p-confirm-popup', name: 'confirmpopup.root', variable }),
         contentCss({ selector: '.p-confirm-popup .p-confirm-popup-content', name: 'confirmpopup.content', variable }),
         rule('.p-confirm-popup .p-confirm-popup-content', `    gap: ${variable('confirmpopup.content.gap')};`),
@@ -452,7 +468,7 @@ export const auraOverlayCss = ({ prefix = 'mantle' } = {}) => {
         contentCss({ selector: '.p-slidemenu .p-slidemenu-backward', name: 'slidemenu.backward', variable }),
         rule(
             '.p-slidemenu .p-slidemenu-backward',
-            `    border-top: 1px solid ${variable('slidemenu.backward.borderColor')};\n    transition: background ${variable('slidemenu.backward.transitionDuration')}, color ${variable('slidemenu.backward.transitionDuration')};`
+            `    border-top: ${variable('border.width')} ${variable('border.style')} ${variable('slidemenu.backward.borderColor')};\n    transition: background ${variable('slidemenu.backward.transitionDuration')}, color ${variable('slidemenu.backward.transitionDuration')};`
         ),
         rule('.p-slidemenu .p-slidemenu-backward:hover', `    background: ${variable('slidemenu.backward.hoverBackground')};\n    color: ${variable('slidemenu.backward.hoverColor')};`),
         rule('.p-slidemenu .p-slidemenu-backward:active', `    background: ${variable('slidemenu.backward.activeBackground')};\n    color: ${variable('slidemenu.backward.activeColor')};`),

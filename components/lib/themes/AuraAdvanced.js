@@ -199,7 +199,7 @@ export const auraAdvancedCss = ({ prefix = 'mantle' } = {}) => {
         rule('.p-organizationchart .p-organizationchart-table > tbody > tr > td', `    padding: ${variable('organizationchart.cell.padding')};`),
         rule(
             '.p-organizationchart .p-organizationchart-node-content',
-            `    background: ${variable('organizationchart.node.background')};\n    color: ${variable('organizationchart.node.color')};\n    border: 1px solid ${variable('organizationchart.node.borderColor')};\n    border-radius: ${variable('organizationchart.node.borderRadius')};\n    padding: ${variable('organizationchart.node.padding')};\n    transition: background ${variable('organizationchart.node.transitionDuration')}, color ${variable('organizationchart.node.transitionDuration')}, border-color ${variable('organizationchart.node.transitionDuration')};`
+            `    background: ${variable('organizationchart.node.background')};\n    color: ${variable('organizationchart.node.color')};\n    border: ${variable('border.width')} ${variable('border.style')} ${variable('organizationchart.node.borderColor')};\n    border-radius: ${variable('organizationchart.node.borderRadius')};\n    padding: ${variable('organizationchart.node.padding')};\n    transition: background ${variable('organizationchart.node.transitionDuration')}, color ${variable('organizationchart.node.transitionDuration')}, border-color ${variable('organizationchart.node.transitionDuration')};`
         ),
         rule('.p-organizationchart .p-organizationchart-selectable-node:not(.p-highlight):hover', `    background: ${variable('organizationchart.node.hoverBackground')};\n    color: ${variable('organizationchart.node.hoverColor')};`),
         rule(

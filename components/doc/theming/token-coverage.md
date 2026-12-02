@@ -191,3 +191,11 @@ The October ColorPicker and Dropdown checkpoints are preserved in the Aura branc
 In Aura, the optional opacity row participates in the panel layout below the selector and hue slider. Its text and focus outline use the panel color token. Both generated Aura stylesheets include the same rules as the provider CSS bridge. Legacy themes retain their existing panel layout.
 
 Run `npm run test:colorpicker:browser` with `MANTLE_TEST_THEME=aura-light-emerald` or `aura-dark-emerald` to reproduce the opacity, panel containment, keyboard, and contrast checks in Chromium.
+
+## Low-level appearance overrides
+
+Aura's component and instance tokens cover visual details beyond the skin itself. Shared `semantic.border` defaults control common strokes and table gridlines. Input fields can override their own border width, style, or placeholder opacity; button variants can override their backgrounds and borders; and popup and ColorPicker tokens expose arrow geometry and opacity-control appearance. Existing light, dark, and legacy defaults are retained.
+
+For example, override `components.overlaypanel.arrow.size` in a preset for every OverlayPanel, or pass `dt={{ arrow: { size: '12px', outerSize: '14px' } }}` to one OverlayPanel. Its arrow receives the override even when the panel is rendered into the document body. The browser fixture `node scripts/test-portal-theming.mjs appearance-tokens.jsx` checks the provider and can be run with `MANTLE_TEST_STATIC_THEME=light` or `dark` to check the static defaults.
+
+The compatibility stylesheet still supplies legacy and structural rules. Component state, positioning logic, and selected data values are not design tokens. To introduce a new visual choice without modifying Mantle, use `extend` for the value and `css` with the prefix-aware `dt()` helper to consume it; this also works with a scoped component override.

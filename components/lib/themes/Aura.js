@@ -104,6 +104,7 @@ const basePreset = {
     },
     semantic: {
         transitionDuration: '0.2s',
+        border: { width: '1px', strongWidth: '2px', style: 'solid' },
         focusRing: {
             width: '1px',
             style: 'solid',
@@ -124,6 +125,9 @@ const basePreset = {
             950: '{emerald.950}'
         },
         formField: {
+            placeholderOpacity: '1',
+            borderWidth: '{border.width}',
+            borderStyle: '{border.style}',
             paddingX: '0.75rem',
             paddingY: '0.75rem',
             borderRadius: '{borderRadius.md}',
@@ -246,41 +250,51 @@ const basePreset = {
                 iconOnlyWidth: '3rem',
                 iconOnlyPadding: '0.75rem'
             },
+            outlined: { background: 'transparent', borderColor: '{primary.color}' },
+            text: { background: 'transparent', borderColor: 'transparent' },
+            link: { background: 'transparent', borderColor: 'transparent' },
+            quiet: { color: '{primary.color}', hoverBorderColor: '{primary.color}', hoverBackground: 'color-mix(in srgb, {primary.color}, transparent 90%)' },
             secondary: {
                 background: '{slate.700}',
                 hoverBackground: '{slate.800}',
                 activeBackground: '{slate.900}',
-                color: '#ffffff'
+                color: '#ffffff',
+                quietHoverBackground: 'color-mix(in srgb, {button.secondary.background}, transparent 90%)'
             },
             success: {
                 background: '{green.500}',
                 hoverBackground: '{green.700}',
                 activeBackground: '{green.800}',
-                color: '{green.950}'
+                color: '{green.950}',
+                quietHoverBackground: 'color-mix(in srgb, {button.success.background}, transparent 90%)'
             },
             info: {
                 background: '{sky.500}',
                 hoverBackground: '{sky.700}',
                 activeBackground: '{sky.800}',
-                color: '{sky.950}'
+                color: '{sky.950}',
+                quietHoverBackground: 'color-mix(in srgb, {button.info.background}, transparent 90%)'
             },
             warning: {
                 background: '{orange.500}',
                 hoverBackground: '{orange.700}',
                 activeBackground: '{orange.800}',
-                color: '{orange.950}'
+                color: '{orange.950}',
+                quietHoverBackground: 'color-mix(in srgb, {button.warning.background}, transparent 90%)'
             },
             danger: {
                 background: '{red.500}',
                 hoverBackground: '{red.700}',
                 activeBackground: '{red.800}',
-                color: '{red.950}'
+                color: '{red.950}',
+                quietHoverBackground: 'color-mix(in srgb, {button.danger.background}, transparent 90%)'
             },
             help: {
                 background: '{purple.500}',
                 hoverBackground: '{purple.700}',
                 activeBackground: '{purple.800}',
-                color: '{purple.950}'
+                color: '{purple.950}',
+                quietHoverBackground: 'color-mix(in srgb, {button.help.background}, transparent 90%)'
             }
         },
         inputtext: {
@@ -467,7 +481,7 @@ ${selector} {
 
 .p-button:where(:not(.p-button-text):not(.p-button-link):not(.p-button-outlined)) {
     background: var(--${prefix}-button-root-background);
-    border: 1px solid var(--${prefix}-button-root-background);
+    border: var(--${prefix}-border-width) var(--${prefix}-border-style) var(--${prefix}-button-root-background);
     border-radius: var(--${prefix}-button-root-border-radius);
     color: var(--${prefix}-button-root-color);
     padding: var(--${prefix}-button-root-padding-y) var(--${prefix}-button-root-padding-x);
@@ -548,27 +562,29 @@ ${selector} {
     border-color: var(--${prefix}-button-root-active-background);
 }
 
-.p-button.p-button-outlined,
-.p-button.p-button-text,
-.p-button.p-button-link {
-    background: transparent;
-    color: var(--${prefix}-primary-color);
-}
-
 .p-button.p-button-outlined {
-    border-color: var(--${prefix}-primary-color);
+    background: var(--${prefix}-button-outlined-background);
+    color: var(--${prefix}-button-quiet-color);
+    border-color: var(--${prefix}-button-outlined-border-color);
 }
 
-.p-button.p-button-text,
+.p-button.p-button-text {
+    background: var(--${prefix}-button-text-background);
+    color: var(--${prefix}-button-quiet-color);
+    border-color: var(--${prefix}-button-text-border-color);
+}
+
 .p-button.p-button-link {
-    border-color: transparent;
+    background: var(--${prefix}-button-link-background);
+    color: var(--${prefix}-button-quiet-color);
+    border-color: var(--${prefix}-button-link-border-color);
 }
 
 .p-button.p-button-outlined:not(:disabled):hover,
 .p-button.p-button-text:not(:disabled):hover,
 .p-button.p-button-link:not(:disabled):hover {
-    background: color-mix(in srgb, var(--${prefix}-primary-color), transparent 90%);
-    border-color: var(--${prefix}-primary-color);
+    background: var(--${prefix}-button-quiet-hover-background);
+    border-color: var(--${prefix}-button-quiet-hover-border-color);
 }
 
 .p-button.p-button-secondary.p-button-text, .p-button.p-button-secondary.p-button-link, .p-button.p-button-secondary.p-button-outlined { color: var(--${prefix}-button-secondary-background); }
@@ -585,12 +601,12 @@ ${selector} {
 .p-button.p-button-danger.p-button-outlined { border-color: var(--${prefix}-button-danger-background); }
 .p-button.p-button-help.p-button-outlined { border-color: var(--${prefix}-button-help-background); }
 
-.p-button.p-button-secondary.p-button-text:not(:disabled):hover, .p-button.p-button-secondary.p-button-link:not(:disabled):hover, .p-button.p-button-secondary.p-button-outlined:not(:disabled):hover { background: color-mix(in srgb, var(--${prefix}-button-secondary-background), transparent 90%); border-color: var(--${prefix}-button-secondary-background); }
-.p-button.p-button-success.p-button-text:not(:disabled):hover, .p-button.p-button-success.p-button-link:not(:disabled):hover, .p-button.p-button-success.p-button-outlined:not(:disabled):hover { background: color-mix(in srgb, var(--${prefix}-button-success-background), transparent 90%); border-color: var(--${prefix}-button-success-background); }
-.p-button.p-button-info.p-button-text:not(:disabled):hover, .p-button.p-button-info.p-button-link:not(:disabled):hover, .p-button.p-button-info.p-button-outlined:not(:disabled):hover { background: color-mix(in srgb, var(--${prefix}-button-info-background), transparent 90%); border-color: var(--${prefix}-button-info-background); }
-.p-button.p-button-warning.p-button-text:not(:disabled):hover, .p-button.p-button-warning.p-button-link:not(:disabled):hover, .p-button.p-button-warning.p-button-outlined:not(:disabled):hover { background: color-mix(in srgb, var(--${prefix}-button-warning-background), transparent 90%); border-color: var(--${prefix}-button-warning-background); }
-.p-button.p-button-danger.p-button-text:not(:disabled):hover, .p-button.p-button-danger.p-button-link:not(:disabled):hover, .p-button.p-button-danger.p-button-outlined:not(:disabled):hover { background: color-mix(in srgb, var(--${prefix}-button-danger-background), transparent 90%); border-color: var(--${prefix}-button-danger-background); }
-.p-button.p-button-help.p-button-text:not(:disabled):hover, .p-button.p-button-help.p-button-link:not(:disabled):hover, .p-button.p-button-help.p-button-outlined:not(:disabled):hover { background: color-mix(in srgb, var(--${prefix}-button-help-background), transparent 90%); border-color: var(--${prefix}-button-help-background); }
+.p-button.p-button-secondary.p-button-text:not(:disabled):hover, .p-button.p-button-secondary.p-button-link:not(:disabled):hover, .p-button.p-button-secondary.p-button-outlined:not(:disabled):hover { background: var(--${prefix}-button-secondary-quiet-hover-background); border-color: var(--${prefix}-button-secondary-background); }
+.p-button.p-button-success.p-button-text:not(:disabled):hover, .p-button.p-button-success.p-button-link:not(:disabled):hover, .p-button.p-button-success.p-button-outlined:not(:disabled):hover { background: var(--${prefix}-button-success-quiet-hover-background); border-color: var(--${prefix}-button-success-background); }
+.p-button.p-button-info.p-button-text:not(:disabled):hover, .p-button.p-button-info.p-button-link:not(:disabled):hover, .p-button.p-button-info.p-button-outlined:not(:disabled):hover { background: var(--${prefix}-button-info-quiet-hover-background); border-color: var(--${prefix}-button-info-background); }
+.p-button.p-button-warning.p-button-text:not(:disabled):hover, .p-button.p-button-warning.p-button-link:not(:disabled):hover, .p-button.p-button-warning.p-button-outlined:not(:disabled):hover { background: var(--${prefix}-button-warning-quiet-hover-background); border-color: var(--${prefix}-button-warning-background); }
+.p-button.p-button-danger.p-button-text:not(:disabled):hover, .p-button.p-button-danger.p-button-link:not(:disabled):hover, .p-button.p-button-danger.p-button-outlined:not(:disabled):hover { background: var(--${prefix}-button-danger-quiet-hover-background); border-color: var(--${prefix}-button-danger-background); }
+.p-button.p-button-help.p-button-text:not(:disabled):hover, .p-button.p-button-help.p-button-link:not(:disabled):hover, .p-button.p-button-help.p-button-outlined:not(:disabled):hover { background: var(--${prefix}-button-help-quiet-hover-background); border-color: var(--${prefix}-button-help-background); }
 
 .p-button.p-button-secondary:not(.p-button-text):not(.p-button-link):not(.p-button-outlined),
 .p-button.p-button-success:not(.p-button-text):not(.p-button-link):not(.p-button-outlined),
@@ -711,7 +727,7 @@ ${selector} {
 
 .p-inputtext {
     background: var(--${prefix}-inputtext-root-background);
-    border: 1px solid var(--${prefix}-inputtext-root-border-color);
+    border: var(--${prefix}-border-width) var(--${prefix}-border-style) var(--${prefix}-inputtext-root-border-color);
     border-radius: var(--${prefix}-inputtext-root-border-radius);
     color: var(--${prefix}-inputtext-root-color);
     padding: var(--${prefix}-inputtext-root-padding-y) var(--${prefix}-inputtext-root-padding-x);
@@ -750,7 +766,7 @@ ${selector} {
 
 .p-dropdown {
     background: var(--${prefix}-dropdown-root-background);
-    border: 1px solid var(--${prefix}-dropdown-root-border-color);
+    border: var(--${prefix}-border-width) var(--${prefix}-border-style) var(--${prefix}-dropdown-root-border-color);
     border-radius: var(--${prefix}-dropdown-root-border-radius);
     color: var(--${prefix}-dropdown-root-color);
 }
@@ -903,7 +919,7 @@ ${selector} {
 
 .p-checkbox .p-checkbox-box {
     background: var(--${prefix}-checkbox-root-background);
-    border: 2px solid var(--${prefix}-checkbox-root-border-color);
+    border: var(--${prefix}-border-strong-width) var(--${prefix}-border-style) var(--${prefix}-checkbox-root-border-color);
     color: var(--${prefix}-checkbox-root-color);
     height: var(--${prefix}-checkbox-root-height);
     transition: background var(--${prefix}-transition-duration), border-color var(--${prefix}-transition-duration), box-shadow var(--${prefix}-transition-duration);
@@ -913,7 +929,7 @@ ${selector} {
 
 .p-radiobutton .p-radiobutton-box {
     background: var(--${prefix}-radiobutton-root-background);
-    border: 2px solid var(--${prefix}-radiobutton-root-border-color);
+    border: var(--${prefix}-border-strong-width) var(--${prefix}-border-style) var(--${prefix}-radiobutton-root-border-color);
     color: var(--${prefix}-radiobutton-root-color);
     border-radius: var(--${prefix}-radiobutton-root-border-radius);
     height: var(--${prefix}-radiobutton-root-height);
@@ -1015,7 +1031,7 @@ ${selector} {
    their structural Base CSS; these rules provide the shared token skin. */
 .p-dialog, .p-sidebar, .p-overlaypanel, .p-menu, .p-tieredmenu, .p-contextmenu, .p-megamenu, .p-listbox, .p-multiselect-panel, .p-datepicker {
     background: var(--${prefix}-overlay-root-background);
-    border: 1px solid var(--${prefix}-overlay-root-border-color);
+    border: var(--${prefix}-border-width) var(--${prefix}-border-style) var(--${prefix}-overlay-root-border-color);
     border-radius: var(--${prefix}-overlay-root-border-radius);
     box-shadow: var(--${prefix}-overlay-root-shadow);
     color: var(--${prefix}-overlay-root-color);

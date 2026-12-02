@@ -154,7 +154,7 @@ export const auraSelectionComponents = {
         },
         icon: { size: '0.875rem' }
     },
-    radiobutton: { root: { filledBackground: '{formField.filledBackground}', disabledOpacity: '{disabledOpacity}', focusRing: focusRing() }, icon: { size: '0.625rem', color: '{radiobutton.root.checkedColor}' } },
+    radiobutton: { root: { filledBackground: '{formField.filledBackground}', disabledOpacity: '{disabledOpacity}', focusRing: focusRing() }, icon: { size: '0.625rem', color: '{radiobutton.root.checkedColor}', borderRadius: '50%' } },
     inputswitch: { root: { disabledOpacity: '{disabledOpacity}', focusRing: focusRing() }, handle: { size: '1.25rem', offset: '0.25rem', borderRadius: '50%' } },
     selectButton: {
         root: { gap: '0' },
@@ -185,7 +185,7 @@ export const auraSelectionCss = ({ prefix = 'mantle' } = {}) => {
         return [
             rule(
                 selector,
-                `background: ${variable(`${path}.background`)}; border: 1px solid ${variable(`${path}.borderColor`)}; border-radius: ${variable(`${path}.borderRadius`)}; color: ${variable(`${path}.color`)}; transition: background ${variable(`${path}.transitionDuration`)}, border-color ${variable(`${path}.transitionDuration`)}, outline-color ${variable(`${path}.transitionDuration`)};`
+                `background: ${variable(`${path}.background`)}; border: ${variable('border.width')} ${variable('border.style')} ${variable(`${path}.borderColor`)}; border-radius: ${variable(`${path}.borderRadius`)}; color: ${variable(`${path}.color`)}; transition: background ${variable(`${path}.transitionDuration`)}, border-color ${variable(`${path}.transitionDuration`)}, outline-color ${variable(`${path}.transitionDuration`)};`
             ),
             rule(`${selector}:not(.p-disabled):not(:disabled):hover`, `border-color: ${variable(`${path}.hoverBorderColor`)};`),
             rule(`${selector}.p-variant-filled`, `background: ${variable(`${path}.filledBackground`)};`),
@@ -201,7 +201,7 @@ export const auraSelectionCss = ({ prefix = 'mantle' } = {}) => {
     const panelCss = (name) =>
         rule(
             name === 'cascadeselect' ? ['div.p-cascadeselect-panel', 'ul.p-cascadeselect-panel.p-cascadeselect-sublist'] : `.p-${name}-panel`,
-            `background: ${variable(`${name}.panel.background`)}; border: 1px solid ${variable(`${name}.panel.borderColor`)}; border-radius: ${variable(`${name}.panel.borderRadius`)}; color: ${variable(`${name}.panel.color`)}; box-shadow: ${variable(`${name}.panel.shadow`)}; padding: ${variable(`${name}.panel.padding`)};`
+            `background: ${variable(`${name}.panel.background`)}; border: ${variable('border.width')} ${variable('border.style')} ${variable(`${name}.panel.borderColor`)}; border-radius: ${variable(`${name}.panel.borderRadius`)}; color: ${variable(`${name}.panel.color`)}; box-shadow: ${variable(`${name}.panel.shadow`)}; padding: ${variable(`${name}.panel.padding`)};`
         );
     const selectCss = (name) =>
         [
@@ -252,7 +252,7 @@ export const auraSelectionCss = ({ prefix = 'mantle' } = {}) => {
     const headerCss = (name, container) =>
         rule(
             `${container} .p-${name}-header`,
-            `background: ${variable(`${name}.header.background`)}; color: ${variable(`${name}.header.color`)}; border-bottom: 1px solid ${variable(`${name}.header.borderColor`)}; padding: ${variable(`${name}.header.padding`)}; gap: ${variable(`${name}.header.gap`)};`
+            `background: ${variable(`${name}.header.background`)}; color: ${variable(`${name}.header.color`)}; border-bottom: ${variable('border.width')} ${variable('border.style')} ${variable(`${name}.header.borderColor`)}; padding: ${variable(`${name}.header.padding`)}; gap: ${variable(`${name}.header.gap`)};`
         );
 
     const filterCss = (name, container) => {
@@ -300,7 +300,7 @@ export const auraSelectionCss = ({ prefix = 'mantle' } = {}) => {
             rule(root, `width: ${variable(`${path}.width`)}; height: ${variable(`${path}.height`)};`),
             rule(
                 `${root} ${box}`,
-                `background: ${variable(`${path}.background`)}; border: 2px solid ${variable(`${path}.borderColor`)}; color: ${variable(`${path}.color`)}; width: ${variable(`${path}.width`)}; height: ${variable(`${path}.height`)}; border-radius: ${variable(`${path}.borderRadius`)}; transition: background ${variable(`${path}.transitionDuration`)}, border-color ${variable(`${path}.transitionDuration`)};`
+                `background: ${variable(`${path}.background`)}; border: ${variable('border.strong-width')} ${variable('border.style')} ${variable(`${path}.borderColor`)}; color: ${variable(`${path}.color`)}; width: ${variable(`${path}.width`)}; height: ${variable(`${path}.height`)}; border-radius: ${variable(`${path}.borderRadius`)}; transition: background ${variable(`${path}.transitionDuration`)}, border-color ${variable(`${path}.transitionDuration`)};`
             ),
             rule(`${filledRoot} ${box}`, `background: ${variable(`${path}.filledBackground`)};`),
             rule(`${root}:not(.p-disabled):not(.p-highlight):hover ${box}`, `border-color: ${variable(`${path}.hoverBorderColor`)};`),
@@ -318,7 +318,7 @@ export const auraSelectionCss = ({ prefix = 'mantle' } = {}) => {
             // :not() classes also contribute specificity after provider scoping.
             rule(
                 button,
-                `background: ${variable(`${path}.background`)}; border: 1px solid ${variable(`${path}.borderColor`)}; color: ${variable(`${path}.color`)}; border-radius: ${variable(`${path}.borderRadius`)}; padding: ${variable(`${path}.paddingY`)} ${variable(`${path}.paddingX`)};`
+                `background: ${variable(`${path}.background`)}; border: ${variable('border.width')} ${variable('border.style')} ${variable(`${path}.borderColor`)}; color: ${variable(`${path}.color`)}; border-radius: ${variable(`${path}.borderRadius`)}; padding: ${variable(`${path}.paddingY`)} ${variable(`${path}.paddingX`)};`
             ),
             rule(`${enabledButton}:hover`, `background: ${variable(`${path}.hoverBackground`)}; border-color: ${variable(`${path}.hoverBorderColor`)};`),
             rule(checkedButton, `background: ${variable(`${path}.selectedBackground`)}; border-color: ${variable(`${path}.selectedBorderColor`)}; color: ${variable(`${path}.selectedColor`)};`),
@@ -399,7 +399,7 @@ export const auraSelectionCss = ({ prefix = 'mantle' } = {}) => {
         rule('.p-slider:not(.p-disabled):hover .p-slider-range', `background: ${variable('slider.range.hoverBackground')};`),
         rule(
             '.p-slider .p-slider-handle',
-            `background: ${variable('slider.handle.background')}; border: 2px solid ${variable('slider.handle.borderColor')}; border-radius: ${variable('slider.handle.borderRadius')}; width: ${variable('slider.handle.width')}; height: ${variable('slider.handle.height')}; transition: background ${variable('slider.root.transitionDuration')}, border-color ${variable('slider.root.transitionDuration')};`
+            `background: ${variable('slider.handle.background')}; border: ${variable('border.strong-width')} ${variable('border.style')} ${variable('slider.handle.borderColor')}; border-radius: ${variable('slider.handle.borderRadius')}; width: ${variable('slider.handle.width')}; height: ${variable('slider.handle.height')}; transition: background ${variable('slider.root.transitionDuration')}, border-color ${variable('slider.root.transitionDuration')};`
         ),
         rule('.p-slider.p-slider-horizontal .p-slider-handle', `margin-left: calc(${variable('slider.handle.width')} / -2); margin-top: calc(${variable('slider.handle.height')} / -2);`),
         rule('.p-slider.p-slider-vertical .p-slider-handle', `margin-left: calc(${variable('slider.handle.width')} / -2); margin-bottom: calc(${variable('slider.handle.height')} / -2);`),
@@ -470,9 +470,9 @@ export const auraSelectionCss = ({ prefix = 'mantle' } = {}) => {
             '.p-checkbox.p-invalid.p-invalid:not(.p-disabled):has(> .p-checkbox-input:focus-visible) > .p-checkbox-box',
             `border-color: ${variable('checkbox.root.invalidFocusColor')}; outline-color: ${variable('checkbox.root.invalidFocusColor')}; box-shadow: none;`
         ),
-        rule('.p-radiobutton .p-radiobutton-icon', `background: ${variable('radiobutton.icon.color')}; border-radius: 50%;`),
+        rule('.p-radiobutton .p-radiobutton-icon', `background: ${variable('radiobutton.icon.color')}; border-radius: ${variable('radiobutton.icon.borderRadius')};`),
         rule('.p-inputswitch.p-disabled', `opacity: ${variable('inputswitch.root.disabledOpacity')};`),
-        rule('.p-inputswitch .p-inputswitch-slider', 'border: 1px solid transparent;'),
+        rule('.p-inputswitch .p-inputswitch-slider', `border: ${variable('border.width')} ${variable('border.style')} transparent;`),
         rule('.p-inputswitch:not(.p-disabled):has(> .p-inputswitch-input:focus-visible) > .p-inputswitch-slider', ring('inputswitch.root.focusRing')),
         rule(
             '.p-inputswitch.p-invalid.p-invalid.p-invalid .p-inputswitch-slider',

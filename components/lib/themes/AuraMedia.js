@@ -177,7 +177,10 @@ const focusCss = (name, variable) => `    outline: ${variable(`${name}.focusRing
 const contentCss = (selector, name, variable) => rule(selector, `    background: ${variable(`${name}.background`)};\n    color: ${variable(`${name}.color`)};\n    padding: ${variable(`${name}.padding`)};`);
 
 const surfaceCss = (selector, name, variable) =>
-    rule(selector, `    background: ${variable(`${name}.background`)};\n    color: ${variable(`${name}.color`)};\n    border: 1px solid ${variable(`${name}.borderColor`)};\n    border-radius: ${variable(`${name}.borderRadius`)};`);
+    rule(
+        selector,
+        `    background: ${variable(`${name}.background`)};\n    color: ${variable(`${name}.color`)};\n    border: ${variable('border.width')} ${variable('border.style')} ${variable(`${name}.borderColor`)};\n    border-radius: ${variable(`${name}.borderRadius`)};`
+    );
 
 const actionCss = ({ selectors, name, iconSelectors, variable }) => {
     const enabled = selectors.map((selector) => `${selector}:enabled:not(.p-disabled)`);

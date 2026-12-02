@@ -194,7 +194,7 @@ const scopeCss = (css = '', selector = ':root', owner = selector, local = false,
                         part
                             .trim()
                             .replaceAll(':root', selector === ':root' ? selector : region)
-                            .replace(/(::[\w-]+(?:\([^)]*\))?)?$/, `${scope}$1`)
+                            .replace(/((?:::[\w-]+(?:\([^)]*\))?|:(?:before|after|first-line|first-letter)))?$/, `${scope}$1`)
                     )
                     .join(',\n');
 

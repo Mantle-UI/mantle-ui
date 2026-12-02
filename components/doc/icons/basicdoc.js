@@ -4,10 +4,10 @@ import { DocSectionText } from '@/components/doc/common/docsectiontext';
 export function BasicDoc(props) {
     const code = {
         basic: `
-<i className="pi pi-check"></i>
-<i className="pi pi-times"></i>
-<span className="pi pi-search"></span>
-<span className="pi pi-user"></span>
+<i className="mi mi-check"></i>
+<i className="mi mi-times"></i>
+<span className="mi mi-search"></span>
+<span className="mi mi-user"></span>
         `
     };
 
@@ -15,14 +15,14 @@ export function BasicDoc(props) {
         <>
             <DocSectionText {...props}>
                 <p>
-                    MantleIcons use the <i>pi pi-&#123;icon&#125;</i> syntax such as <i>pi pi-check</i>. A standalone icon can be displayed using an element such as <i>i</i> or <i>span</i>
+                    Use <code>mi mi-&#123;icon&#125;</code>, such as <code>mi mi-check</code>, on an <code>i</code> or <code>span</code> element. The old <code>pi</code> classes still work as compatibility aliases.
                 </p>
             </DocSectionText>
             <div className="card flex justify-content-center gap-3">
-                <i className="pi pi-check" />
-                <i className="pi pi-times" />
-                <span className="pi pi-search" />
-                <span className="pi pi-user" />
+                <i className="mi mi-check" />
+                <i className="mi mi-times" />
+                <span className="mi mi-search" />
+                <span className="mi mi-user" />
             </div>
             <DocSectionCode code={code} hideToggleCode import hideStackBlitz />
         </>

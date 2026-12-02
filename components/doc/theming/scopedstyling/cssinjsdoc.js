@@ -27,7 +27,7 @@ export default function PanelDemo() {
 
     return (
         <>
-            <style jsx>{styles}</style>
+            {styles}
             <Panel header="CSS Module" className={className}>
                 <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
                 Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
@@ -48,7 +48,7 @@ export default function PanelDemo() {
                     styling global and only removes the namespacing from the inner element as it is enough to scope the main container element, in this case <i>.p-panel</i>.
                 </p>
             </DocSectionText>
-            <style>{styles}</style>
+            {styles}
             <div className="card">
                 <Panel header="Styled Component" className={className}>
                     <p className="p-0 m-0">

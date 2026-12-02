@@ -1,145 +1,164 @@
+import { AuraTokenReference } from '@/components/doc/theming/auratokenreference';
 import { DocSectionCode } from '@/components/doc/common/docsectioncode';
 import { DocSectionText } from '@/components/doc/common/docsectiontext';
+import { MantleProvider } from '@/components/lib/api/Api';
+import { Button } from '@/components/lib/button/Button';
+import { Checkbox } from '@/components/lib/checkbox/Checkbox';
+import { Dropdown } from '@/components/lib/dropdown/Dropdown';
+import { Aura, definePreset } from '@/components/lib/themes/themes';
+import { useState } from 'react';
 
-export function TokenPresetsDoc(props) {
-    const code = {
-        provider: `
-import { MantleProvider } from '@mantle-ui/react/api';
-import { Aura } from '@mantle-ui/react/themes';
-
-export function App({ children }) {
-    return (
-        <MantleProvider
-            value={{
-                theme: {
-                    preset: Aura,
-                    options: {
-                        darkModeSelector: '.app-dark'
-                    }
-                }
-            }}
-        >
-            {children}
-        </MantleProvider>
-    );
-}
-        `,
-        customize: `
-import { useContext } from 'react';
-import { MantleContext } from '@mantle-ui/react/api';
-import { Aura, definePreset } from '@mantle-ui/react/themes';
-
-const MyAura = definePreset(Aura, {
-    semantic: {
-        primary: {
-            500: '#8b5cf6',
-            600: '#7c3aed',
-            700: '#6d28d9'
-        }
-    }
-});
-
-export function ThemeControls() {
-    const { setTheme } = useContext(MantleContext);
-    const updatePalette = () => setTheme((theme) => ({
-        ...theme,
-        preset: definePreset(theme.preset, {
-            semantic: { primary: { 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1' } }
-        })
-    }));
-
-    return <button onClick={updatePalette}>Use blue primary palette</button>;
-}
-        `,
-        scoped: `
-import { Dialog } from '@mantle-ui/react/dialog';
-import { Dropdown } from '@mantle-ui/react/dropdown';
-
-const localDropdown = {
+const violet = { 400: '#a78bfa', 500: '#8b5cf6', 600: '#7c3aed', 700: '#6d28d9' };
+const VioletAura = definePreset(Aura, { semantic: { primary: violet } });
+const themeOptions = { darkModeSelector: '.aura-example-dark', prefix: 'aura-example' };
+const choices = ['First option', 'Second option'];
+const wideButton = { root: { paddingX: '2.5rem' } };
+const tintedPanel = {
     panel: { background: '#fff7ed' },
     colorScheme: { dark: { panel: { background: '#431407' } } }
 };
 
-export function LocalControls() {
+const code = {
+    setup: `
+import { MantleProvider } from '@mantle-ui/react/api';
+import { Aura, definePreset } from '@mantle-ui/react/themes';
+
+const VioletAura = definePreset(Aura, {
+    semantic: {
+        primary: { 400: '#a78bfa', 500: '#8b5cf6', 600: '#7c3aed', 700: '#6d28d9' }
+    }
+});
+
+export function App({ children }) {
+    return (
+        <MantleProvider value={{ theme: { preset: VioletAura } }}>
+            {children}
+        </MantleProvider>
+    );
+}
+`,
+    button: `
+import { Button } from '@mantle-ui/react/button';
+
+export function Buttons() {
     return (
         <>
-            <Dropdown options={['One', 'Two']} dt={localDropdown} />
-            <Dropdown options={['One', 'Two']} />
-            <Dialog visible onHide={() => {}}
-                dt={{ root: { background: '#fff7ed' }, mask: { background: 'rgba(67, 20, 7, 0.5)' } }}>
-                Local dialog tokens also reach its body-mounted mask.
-            </Dialog>
+            <Button label="Default padding" />
+            <Button label="Wider padding" dt={{ root: { paddingX: '2.5rem' } }} />
         </>
     );
 }
-        `,
-        extend: `
-const MyAura = definePreset(Aura, {
-    extend: { my: { transition: { fast: '0.2s' } } },
+`,
+    custom: `
+import { Aura, definePreset } from '@mantle-ui/react/themes';
+
+const BrandAura = definePreset(Aura, {
+    extend: { brand: { actionRadius: '1.25rem' } },
     components: {
-        button: {
-            extend: { accent: { color: '#f59e0b', inverseColor: '#ffffff' } },
-            css: ({ dt }) => \`
-                .p-button-accent {
-                    background: \${dt('button.accent.color')};
-                    color: \${dt('button.accent.inverse.color')};
-                    transition-duration: \${dt('my.transition.fast')};
-                }
-            \`
-        }
-    },
-    css: '.custom-content { border-radius: 8px; }'
+        button: { root: { borderRadius: '{brand.actionRadius}' } }
+    }
 });
 
-// Component and top-level CSS augment Aura; repeated composition is deduplicated.
-// CSS dt() returns var() references with the provider's configured prefix.
-<Button className="p-button-accent"
-    dt={{ extend: { accent: { color: '#a855f7' } } }} label="Local accent" />;
-        `
-    };
+// Pass BrandAura to MantleProvider as the preset.
+`,
+    dropdown: `
+import { Dropdown } from '@mantle-ui/react/dropdown';
 
+const tintedPanel = {
+    panel: { background: '#fff7ed' },
+    colorScheme: { dark: { panel: { background: '#431407' } } }
+};
+
+export function Options() {
+    return (
+        <Dropdown
+            options={['First option', 'Second option']}
+            placeholder="Open tinted popup"
+            dt={tintedPanel}
+        />
+    );
+}
+`
+};
+
+function PresetExamples() {
+    const [useViolet, setUseViolet] = useState(false);
+    const [dark, setDark] = useState(false);
+    const [checked, setChecked] = useState(true);
+
+    return (
+        <>
+            <div className="flex flex-wrap gap-2 mb-3">
+                <Button id="aura-toggle-palette" type="button" label={useViolet ? 'Use emerald palette' : 'Use violet palette'} outlined onClick={() => setUseViolet(!useViolet)} />
+                <Button id="aura-toggle-scheme" type="button" label={dark ? 'Switch demo to light' : 'Switch demo to dark'} outlined onClick={() => setDark(!dark)} />
+            </div>
+            <div className={dark ? 'aura-example-dark' : undefined}>
+                <MantleProvider themeMode="controlled" value={{ theme: { preset: useViolet ? VioletAura : Aura, options: themeOptions } }}>
+                    <div className="border-round p-4 flex flex-column gap-4" style={{ backgroundColor: dark ? '#18181b' : '#f8fafc', color: dark ? '#fafafa' : '#334155' }}>
+                        <div className="flex flex-wrap gap-3 align-items-center">
+                            <Button id="aura-default-button" label="Default padding" />
+                            <Button id="aura-wide-button" label="Wider padding" dt={wideButton} />
+                            <div className="flex align-items-center gap-2">
+                                <Checkbox inputId="aura-palette-checkbox" checked={checked} onChange={(event) => setChecked(event.checked)} />
+                                <label htmlFor="aura-palette-checkbox">Same primary color</label>
+                            </div>
+                        </div>
+                        <div className="flex flex-wrap gap-3">
+                            <Dropdown id="aura-default-dropdown" options={choices} placeholder="Open default popup" aria-label="Default popup example" />
+                            <Dropdown id="aura-tinted-dropdown" options={choices} placeholder="Open tinted popup" aria-label="Tinted popup example" dt={tintedPanel} />
+                        </div>
+                    </div>
+                </MantleProvider>
+            </div>
+        </>
+    );
+}
+
+export function TokenPresetsDoc(props) {
     return (
         <>
             <DocSectionText {...props}>
                 <p>
-                    Token presets are the modern styled-mode API. A preset defines primitive, semantic and component tokens, which Mantle resolves into CSS variables and injects for each provider. The generated style element is removed when its
-                    provider unmounts, so separate React roots and Shadow DOM containers can use different presets. Aura supplies tokens and CSS for the styled component suite, including forms, overlays, containers, data displays, navigation,
-                    feedback and media. Component tokens customize individual parts and states; primitive and semantic overrides update their shared aliases. Aura supplies token values, while Mantle’s base component styles consume them. The generated
-                    static Aura light and dark themes combine the same tokens and component styles without loading a legacy theme.
+                    Aura provides the token values; Mantle components provide the CSS that uses them. Use MantleProvider to theme your app without editing CSS or loading a legacy stylesheet.{' '}
+                    <a href="#aura-reference-heading">Browse available tokens</a>.
                 </p>
             </DocSectionText>
+            <PresetExamples />
+            <h3>1. Change the palette for the whole app</h3>
             <p>
-                Each provider scopes tokens to its component roots. Built-in overlays carry that scope and the originating subtree&apos;s dark state into body portals, and track live dark-class changes. Imperative overlays use their trigger&apos;s
-                ancestry. Update an individual provider with MantleContext.setTheme or replace its value.theme configuration. The imperative applyPreset and updatePrimaryPalette APIs manage a separate document theme. A provider&apos;s scope is
-                automatic; the selector option applies to the imperative CSS APIs.
+                Click <strong>Use violet palette</strong>. Both buttons and the checked checkbox switch together. In your app, set the preset on MantleProvider.
             </p>
+            <DocSectionCode code={{ basic: code.setup }} hideToggleCode hideStackBlitz />
+            <h3>2. Override just one component</h3>
             <p>
-                Providers use uncontrolled theme state by default: value.theme supplies the initial configuration, equivalent inline configurations preserve setTheme updates, and changed token or option values replace the state. Change themeRevision
-                to reapply an equivalent configuration explicitly. For controlled state, use themeMode=&quot;controlled&quot; and onThemeChange to update value.theme; setTheme requests a change and props remain authoritative. Presets and options
-                should be immutable; DOM containers and callback functions are compared by identity.
+                Only the second button gets wider padding. Use <code>dt</code> on the component instance; the first button keeps the preset value.
             </p>
+            <DocSectionCode code={{ basic: code.button }} hideToggleCode hideStackBlitz />
             <p>
-                The dt prop overrides this component&apos;s token group for one instance. Its internal parts and detached portals share that instance, while ordinary nested components keep their own defaults. Local styles follow preset, prefix and
-                dark-state changes and are removed on unmount or when dt is removed. Provider custom CSS applies within Mantle roots and their descendants; place custom content inside a Mantle container to keep it scoped.
+                <code>dt</code> (design tokens) changes appearance values. <code>pt</code> (Pass Through) sets DOM props on named parts, such as a class or an ARIA attribute.
             </p>
+            <h3>3. Theme a popup in light and dark mode</h3>
             <p>
-                For lower-level appearance changes, set <code>semantic.border.width</code> for common borders and table gridlines, or override <code>components.inputtext.root.borderWidth</code> for InputText only. Popup arrow size and ColorPicker
-                opacity-control styling also have their own tokens. When Aura does not define a token for the exact detail you want to change, add one with <code>extend</code> and use it in <code>css</code>.
+                Open both dropdowns, then switch the demo to dark. The second popup uses its own background in both modes, even though it renders under <code>document.body</code>.
             </p>
+            <DocSectionCode code={{ basic: code.dropdown }} hideToggleCode hideStackBlitz />
+            <h3>4. Add a custom token</h3>
             <p>
-                Top-level extend defines shared tokens, and component extend adds tokens below the component name without an extra extend segment. CSS callbacks receive a dt accessor for variable references. definePreset composes consuming CSS with
-                additions instead of replacing Aura, and deduplicates repeated strings or callback identities. Custom CSS still follows the normal CSS cascade. CSS layers register primereact before the theme layer so delayed component mounts keep the
-                same precedence.
+                This preset gives buttons the radius defined by your own <code>brand.actionRadius</code> token. No new CSS is needed because Button already uses <code>root.borderRadius</code>.
             </p>
-            <p>
-                Independent server-rendered React roots must use distinct identifierPrefix values in both renderToString and hydrateRoot. Provider and local identifiers preserve punctuation, so prefixes such as app.one- and appone- remain distinct.
-                React 17 assigns its scope after hydration because it does not provide useId.
-            </p>
-            <p>
-                Aura and the theme helpers are available from both @mantle-ui/react and @mantle-ui/react/themes. The root and subpath imports share the provider context and imperative theme state. A custom prefix changes token variable names;
-                component CSS and canvas charts follow it automatically. Chart uses scoped tokens for its default palette, axes, labels, grid and tooltip, preserves caller-supplied data and options, and refreshes when its theme changes.
-            </p>
-            <DocSectionCode code={code} hideStackBlitz />
+            <DocSectionCode code={{ basic: code.custom }} hideToggleCode hideStackBlitz />
+            <AuraTokenReference />
+            <details>
+                <summary>Advanced: custom tokens, runtime updates, and SSR</summary>
+                <p>
+                    Use <code>extend</code> and <code>css</code> when you need a styling option that is not already a token. The CSS callback receives <code>dt(path)</code> to reference the resulting variable. Use <code>MantleContext.setTheme</code>{' '}
+                    for a provider-local theme change, or <code>applyPreset</code> to manage a document theme.
+                </p>
+                <p>
+                    For independent server-rendered React roots, use a distinct <code>identifierPrefix</code> per root and pass the same prefix to both rendering and hydration. Both built-in static Aura stylesheets are also available without a
+                    provider, but per-instance <code>dt</code> requires a token preset at runtime.
+                </p>
+            </details>
         </>
     );
 }

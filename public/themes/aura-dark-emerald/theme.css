@@ -3670,6 +3670,12 @@
     --border-radius: var(--mantle-form-field-border-radius);
 }
 
+/* Detached imperative overlays also carry their originating scheme. */
+[data-mantle-theme-root],
+[data-mantle-color-scheme] {
+    color-scheme: var(--mantle-color-scheme-value);
+}
+
 .p-component {
     font-family: var(--mantle-typography-font-family);
 }

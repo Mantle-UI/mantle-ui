@@ -39,6 +39,12 @@ ${selector} {
     --border-radius: var(--${prefix}-form-field-border-radius);
 }
 
+/* Detached imperative overlays also carry their originating scheme. */
+[data-mantle-theme-root],
+[data-mantle-color-scheme] {
+    color-scheme: var(--${prefix}-color-scheme-value);
+}
+
 .p-component {
     font-family: var(--${prefix}-typography-font-family);
 }

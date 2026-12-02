@@ -155,7 +155,19 @@ const overlayChecks = async (global) => {
 
         document.getElementById('scoped-origin').classList.add('app-dark');
         await settle();
-        assert(`${group}/${testCase.name}: local dark class paints detached root`, color(part), 'rgb(34, 51, 68)');
+        let darkBackground = 'rgb(34, 51, 68)';
+
+        if (testCase.name === 'mobilenav' && CSS.supports('color', 'light-dark(white, black)') && CSS.supports('background', 'color-mix(in srgb, black, transparent)')) {
+            // MobileNav deliberately uses a 30% frosted surface in dark mode.
+            const reference = document.createElement('span');
+
+            reference.style.backgroundColor = 'color-mix(in srgb, #223344 30%, transparent)';
+            document.body.appendChild(reference);
+            darkBackground = color(reference);
+            reference.remove();
+        }
+
+        assert(`${group}/${testCase.name}: local dark class paints detached root`, color(part), darkBackground);
 
         if (testCase.extraRoot) {
             assert(`${group}/${testCase.name}: local dark class paints detached mask`, color(testCase.extraRoot()), 'rgb(85, 102, 119)');

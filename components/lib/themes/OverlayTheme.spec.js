@@ -1,8 +1,20 @@
 import * as React from 'react';
 import '@testing-library/jest-dom';
 import { act, cleanup, render, waitFor } from '@testing-library/react';
-import { OverlayFixture, overlayCases, overlayPreset, sourceEvent } from '../../../scripts/fixtures/overlay-cases';
+import { OverlayFixture, overlayCases, sourceEvent } from '../../../scripts/fixtures/overlay-cases';
 import { definePreset } from './themes';
+
+// Full component appearance is covered in the browser suite, not by these DOM assertions.
+jest.mock('../componentbase/appearance/ComponentStyles', () => ({ createComponentStyles: () => '' }));
+
+// The browser suite uses the complete Aura preset. These DOM tests exercise the
+// same color propagation and token update paths with representative tokens.
+const preset = {
+    semantic: { colorScheme: { light: { overlay: { background: '#112233' } }, dark: { overlay: { background: '#223344' } } } },
+    components: { datatable: { header: { background: '{overlay.background}' } } }
+};
+
+const DomOverlayFixture = (props) => <OverlayFixture {...props} preset={preset} />;
 
 afterEach(() => {
     cleanup();
@@ -33,7 +45,7 @@ describe('all overlay theme adoption (jsdom DOM and CSS generation)', () => {
         const capture = (value) => (context = value);
         const view = render(
             <React.StrictMode>
-                <OverlayFixture testCase={testCase} api={api} capture={capture} />
+                <DomOverlayFixture testCase={testCase} api={api} capture={capture} />
             </React.StrictMode>
         );
         const origin = document.getElementById('overlay-origin');
@@ -54,12 +66,14 @@ describe('all overlay theme adoption (jsdom DOM and CSS generation)', () => {
             expect(testCase.extraRoot()).toHaveAttribute('data-mantle-theme-scope', scope);
         }
 
-        act(() => context.setTheme({ preset: definePreset(overlayPreset, { semantic: { customToken: '#abcdef' } }), options: { prefix: 'updated', darkModeSelector: '.app-dark' } }));
+        act(() => context.setTheme({ preset: definePreset(preset, { semantic: { customToken: '#abcdef' } }), options: { prefix: 'updated', darkModeSelector: '.app-dark' } }));
         expect(document.querySelector(`style[data-mantle-theme="${scope}"]`)).toHaveTextContent('--updated-custom-token: #abcdef;');
         expect(root).toHaveAttribute('data-mantle-color-scheme', 'dark');
 
-        origin.classList.remove('app-dark');
-        await waitFor(() => expect(root).toHaveAttribute('data-mantle-color-scheme', 'light'));
+        await act(async () => {
+            origin.classList.remove('app-dark');
+        });
+        expect(root).toHaveAttribute('data-mantle-color-scheme', 'light');
 
         if (testCase.extraRoot) {
             expect(testCase.extraRoot()).toHaveAttribute('data-mantle-color-scheme', 'light');
@@ -76,7 +90,7 @@ describe('all overlay theme adoption (jsdom DOM and CSS generation)', () => {
     it('retargets an already visible Tooltip between dark and light origins', async () => {
         const testCase = overlayCases.find((entry) => entry.name === 'tooltip');
         const api = React.createRef();
-        const view = render(<OverlayFixture testCase={testCase} api={api} capture={() => {}} />);
+        const view = render(<DomOverlayFixture testCase={testCase} api={api} capture={() => {}} />);
         const darkTarget = document.getElementById('overlay-trigger');
         const lightTarget = document.createElement('button');
 
@@ -93,7 +107,7 @@ describe('all overlay theme adoption (jsdom DOM and CSS generation)', () => {
         const testCase = overlayCases.find((entry) => entry.name === 'dragselection');
         const api = React.createRef();
 
-        render(<OverlayFixture testCase={testCase} api={api} capture={() => {}} dark={false} />);
+        render(<DomOverlayFixture testCase={testCase} api={api} capture={() => {}} dark={false} />);
         api.current.getElement().querySelector('tbody tr').classList.add('app-dark');
         act(() => testCase.open({ api }));
         await waitFor(() => expect(testCase.root()).toHaveAttribute('data-mantle-color-scheme', 'dark'));

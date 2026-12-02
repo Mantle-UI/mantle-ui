@@ -1,9 +1,10 @@
-export const SharedAliasesCss = ({ prefix, selector }) => `
+export const SharedAliasesCss = ({ prefix, selector, legacyStatic }) => `
 ${selector} {
-    color-scheme: var(--${prefix}-color-scheme-value);
+${
+    legacyStatic
+        ? ''
+        : `    color-scheme: var(--${prefix}-color-scheme-value);
     --font-family: var(--${prefix}-typography-font-family);
-    --primary-color: var(--${prefix}-primary-color);
-    --primary-color-text: var(--${prefix}-primary-contrast-color);
     --surface-0: var(--${prefix}-surface-0);
     --surface-50: var(--${prefix}-surface-50);
     --surface-100: var(--${prefix}-surface-100);
@@ -30,6 +31,10 @@ ${selector} {
     --content-padding: var(--${prefix}-spacing-content);
     --inline-spacing: var(--${prefix}-spacing-inline);
     --focus-ring: 0 0 0 var(--${prefix}-focus-ring-width) var(--${prefix}-focus-ring-color);
+`
+}
+    --primary-color: var(--${prefix}-primary-color);
+    --primary-color-text: var(--${prefix}-primary-contrast-color);
     --surface-ground: var(--${prefix}-surface-ground);
     --surface-card: var(--${prefix}-surface-card);
     --surface-overlay: var(--${prefix}-surface-overlay);
@@ -38,8 +43,10 @@ ${selector} {
     --text-color-secondary: var(--${prefix}-text-muted-color);
     --border-radius: var(--${prefix}-form-field-border-radius);
 }
-
-/* Detached imperative overlays also carry their originating scheme. */
+${
+    legacyStatic
+        ? ''
+        : `/* Detached imperative overlays also carry their originating scheme. */
 [data-mantle-theme-root],
 [data-mantle-color-scheme] {
     color-scheme: var(--${prefix}-color-scheme-value);
@@ -49,4 +56,6 @@ ${selector} {
     font-family: var(--${prefix}-typography-font-family);
 }
 
+`
+}
 `;

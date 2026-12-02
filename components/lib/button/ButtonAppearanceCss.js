@@ -1,5 +1,8 @@
-export const ButtonAppearanceCss = ({ prefix }) => `
-.p-button {
+export const ButtonAppearanceCss = ({ prefix, legacyStatic }) => `
+${
+    legacyStatic
+        ? ''
+        : `.p-button {
     border: var(--${prefix}-border-width) var(--${prefix}-border-style) transparent;
     border-radius: var(--${prefix}-button-root-border-radius);
     font-size: var(--${prefix}-button-root-font-size);
@@ -22,11 +25,10 @@ export const ButtonAppearanceCss = ({ prefix }) => `
     padding: var(--${prefix}-button-large-padding-y) var(--${prefix}-button-large-padding-x);
 }
 
-.p-button.p-button-rounded { border-radius: var(--${prefix}-button-root-rounded-radius); }
-.p-button.p-button-raised { box-shadow: var(--${prefix}-button-root-raised-shadow); }
 .p-button:disabled { opacity: var(--${prefix}-button-root-disabled-opacity); }
 
-.p-button:where(:not(.p-button-text):not(.p-button-link):not(.p-button-outlined)) {
+`
+}.p-button:where(:not(.p-button-text):not(.p-button-link):not(.p-button-outlined)) {
     background: var(--${prefix}-button-root-background);
     border: var(--${prefix}-border-width) var(--${prefix}-border-style) var(--${prefix}-button-root-background);
     border-radius: var(--${prefix}-button-root-border-radius);
@@ -41,6 +43,9 @@ export const ButtonAppearanceCss = ({ prefix }) => `
 }
 
 /* Joined controls keep only their outer corners rounded. */
+.p-button.p-button-rounded { border-radius: var(--${prefix}-button-root-rounded-radius); }
+.p-button.p-button-raised { box-shadow: var(--${prefix}-button-root-raised-shadow); }
+
 .p-button-group > .p-button.p-button:not(:first-child):not(:last-child) {
     border-radius: 0;
 }

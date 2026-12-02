@@ -65,12 +65,13 @@ describe('Aura component skins', () => {
         expect(createPresetCss(independent)).toBe(createPresetCss(Aura));
     });
 
-    it.each(['light', 'dark'])('ships standalone %s CSS with only tokens and Mantle component styles', (colorScheme) => {
+    it.each(['light', 'dark'])('keeps the legacy %s CSS fallback before tokenized Mantle styles', (colorScheme) => {
         const file = path.resolve(__dirname, '../../../public/themes/aura-' + colorScheme + '-emerald/theme.css');
         const asset = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
-        const body = asset.replace(/^\/\*[^\n]*\*\/\n/, '');
+        const overrides = createThemeCss(Aura, { colorScheme }) + '\n\n' + createComponentStyles({ legacyStatic: true });
 
-        expect(body).toBe(createThemeCss(Aura, { colorScheme }) + '\n\n' + createComponentStyles());
+        expect(asset.endsWith(overrides)).toBe(true);
+        expect(asset.slice(0, -overrides.length)).toContain('--font-feature-settings:');
     });
 
     it('uses existing token paths in the real component browser fixture', () => {

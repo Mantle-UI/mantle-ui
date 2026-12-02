@@ -15,10 +15,51 @@ import { OverlaysCss } from './OverlaysCss';
 import { SelectionsCss } from './SelectionsCss';
 import { SpecialFormsCss } from './SpecialFormsCss';
 
+const NativeSelectionCss = `
+/* Native inputs retain pointer and keyboard behavior; the tokenized box is the visible control. */
+.p-checkbox,
+.p-radiobutton {
+    position: relative;
+    display: inline-flex;
+    user-select: none;
+    vertical-align: bottom;
+}
+
+.p-checkbox > .p-checkbox-input,
+.p-radiobutton > .p-radiobutton-input {
+    appearance: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+    z-index: 1;
+    cursor: inherit;
+}
+
+.p-checkbox-box,
+.p-radiobutton-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.p-checkbox:not(.p-disabled),
+.p-radiobutton:not(.p-disabled) {
+    cursor: pointer;
+}
+`;
+
 /** Mantle component styles consume tokens; they do not depend on a particular preset. */
-export const createComponentStyles = ({ prefix = 'mantle', selector = ':root' } = {}) =>
+export const createComponentStyles = ({ prefix = 'mantle', selector = ':root', legacyStatic = false } = {}) =>
     [
-        SharedAliasesCss({ prefix, selector }) + ButtonAppearanceCss({ prefix, selector }) + InputTextAppearanceCss({ prefix, selector }) + DropdownAppearanceCss({ prefix, selector }) + CompositeAppearanceCss({ prefix, selector }),
+        SharedAliasesCss({ prefix, selector, legacyStatic }) +
+            ButtonAppearanceCss({ prefix, legacyStatic }) +
+            InputTextAppearanceCss({ prefix, selector }) +
+            DropdownAppearanceCss({ prefix, legacyStatic }) +
+            CompositeAppearanceCss({ prefix, selector }),
         FormsCss({ prefix }),
         SelectionsCss({ prefix }),
         OverlaysCss({ prefix }),
@@ -29,7 +70,9 @@ export const createComponentStyles = ({ prefix = 'mantle', selector = ':root' } 
         MediaCss({ prefix }),
         AdvancedCss({ prefix }),
         ChartCss({ prefix }),
-        SpecialFormsCss({ prefix })
+        SpecialFormsCss({ prefix }),
+        legacyStatic ? '' : NativeSelectionCss
     ]
+        .filter(Boolean)
         .join('\n')
         .replace(/[ \t]+$/gm, '');

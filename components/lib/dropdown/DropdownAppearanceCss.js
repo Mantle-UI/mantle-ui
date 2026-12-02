@@ -1,4 +1,4 @@
-export const DropdownAppearanceCss = ({ prefix }) => `.p-dropdown {
+export const DropdownAppearanceCss = ({ prefix, legacyStatic }) => `.p-dropdown {
     background: var(--${prefix}-dropdown-root-background);
     border: var(--${prefix}-border-width) var(--${prefix}-border-style) var(--${prefix}-dropdown-root-border-color);
     border-radius: var(--${prefix}-dropdown-root-border-radius);
@@ -29,7 +29,6 @@ export const DropdownAppearanceCss = ({ prefix }) => `.p-dropdown {
 }
 
 .p-dropdown .p-dropdown-label {
-    padding: var(--${prefix}-dropdown-label-padding-y) var(--${prefix}-dropdown-label-padding-x);
     color: var(--${prefix}-dropdown-label-color);
 }
 
@@ -47,8 +46,6 @@ export const DropdownAppearanceCss = ({ prefix }) => `.p-dropdown {
     color: var(--${prefix}-dropdown-label-placeholder-color);
 }
 
-.p-dropdown .p-dropdown-trigger { width: var(--${prefix}-dropdown-trigger-width); }
-
 .p-dropdown .p-dropdown-trigger,
 .p-dropdown .p-dropdown-clear-icon,
 .p-dropdown-panel .p-dropdown-filter-icon {
@@ -57,28 +54,18 @@ export const DropdownAppearanceCss = ({ prefix }) => `.p-dropdown {
 
 .p-dropdown-panel {
     background: var(--${prefix}-dropdown-panel-background);
-    border: var(--${prefix}-dropdown-panel-border-width) var(--${prefix}-border-style) var(--${prefix}-dropdown-panel-border-color);
-    border-radius: var(--${prefix}-dropdown-panel-border-radius);
-    box-shadow: var(--${prefix}-dropdown-panel-shadow);
+    border-color: var(--${prefix}-dropdown-panel-border-color);
     color: var(--${prefix}-dropdown-panel-color);
 }
 
 .p-dropdown-panel .p-dropdown-header {
-    padding: var(--${prefix}-dropdown-header-padding);
-    border-bottom: var(--${prefix}-border-width) var(--${prefix}-border-style) var(--${prefix}-dropdown-panel-border-color);
-    border-radius: var(--${prefix}-dropdown-panel-border-radius) var(--${prefix}-dropdown-panel-border-radius) 0 0;
     background: var(--${prefix}-dropdown-panel-background);
     border-color: var(--${prefix}-dropdown-panel-border-color);
     color: var(--${prefix}-dropdown-panel-color);
 }
 
-.p-dropdown-panel .p-dropdown-filter { padding-inline-end: var(--${prefix}-dropdown-header-filter-padding); }
-.p-dropdown-panel .p-dropdown-filter-icon { inset-inline-end: var(--${prefix}-dropdown-header-filter-icon-offset); }
-.p-dropdown-panel .p-dropdown-items { padding: var(--${prefix}-dropdown-panel-list-padding); }
-
 .p-dropdown-panel .p-dropdown-items .p-dropdown-item,
 .p-dropdown-panel .p-dropdown-items .p-dropdown-empty-message {
-    padding: var(--${prefix}-dropdown-option-padding);
     color: var(--${prefix}-dropdown-option-color);
 }
 
@@ -96,4 +83,35 @@ export const DropdownAppearanceCss = ({ prefix }) => `.p-dropdown {
     background: var(--${prefix}-dropdown-option-selected-focus-background);
 }
 
-`;
+${
+    legacyStatic
+        ? ''
+        : `
+.p-dropdown .p-dropdown-label {
+    padding: var(--${prefix}-dropdown-label-padding-y) var(--${prefix}-dropdown-label-padding-x);
+}
+
+.p-dropdown .p-dropdown-trigger { width: var(--${prefix}-dropdown-trigger-width); }
+
+.p-dropdown-panel {
+    border: var(--${prefix}-dropdown-panel-border-width) var(--${prefix}-border-style) var(--${prefix}-dropdown-panel-border-color);
+    border-radius: var(--${prefix}-dropdown-panel-border-radius);
+    box-shadow: var(--${prefix}-dropdown-panel-shadow);
+}
+
+.p-dropdown-panel .p-dropdown-header {
+    padding: var(--${prefix}-dropdown-header-padding);
+    border-bottom: var(--${prefix}-border-width) var(--${prefix}-border-style) var(--${prefix}-dropdown-panel-border-color);
+    border-radius: var(--${prefix}-dropdown-panel-border-radius) var(--${prefix}-dropdown-panel-border-radius) 0 0;
+}
+
+.p-dropdown-panel .p-dropdown-filter { padding-inline-end: var(--${prefix}-dropdown-header-filter-padding); }
+.p-dropdown-panel .p-dropdown-filter-icon { inset-inline-end: var(--${prefix}-dropdown-header-filter-icon-offset); }
+.p-dropdown-panel .p-dropdown-items { padding: var(--${prefix}-dropdown-panel-list-padding); }
+
+.p-dropdown-panel .p-dropdown-items .p-dropdown-item,
+.p-dropdown-panel .p-dropdown-items .p-dropdown-empty-message {
+    padding: var(--${prefix}-dropdown-option-padding);
+}
+`
+}`;

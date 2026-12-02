@@ -2,6 +2,8 @@ import * as React from 'react';
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { MantleProvider } from '../../components/lib/api/Api';
+import { Checkbox } from '../../components/lib/checkbox/Checkbox';
+import { RadioButton } from '../../components/lib/radiobutton/RadioButton';
 import { Button } from '../../components/lib/button/Button';
 import { Dropdown } from '../../components/lib/dropdown/Dropdown';
 import { InputText } from '../../components/lib/inputtext/InputText';
@@ -42,6 +44,8 @@ const run = async () => {
                 <Button id="round" label="Rounded" rounded raised />
                 <Button id="disabled" label="Disabled" disabled />
                 <Button id="custom" label="Custom" dt={{ root: { paddingX: '36px', focusWidth: '4px' } }} />
+                <Checkbox inputId="theme-checkbox" checked />
+                <RadioButton inputId="theme-radio" checked />
                 <InputText id="field" placeholder="Field" />
                 <InputText id="invalid" invalid />
                 <Dropdown id="dropdown" options={['One', 'Two']} placeholder="Choose" ref={select} />
@@ -50,6 +54,16 @@ const run = async () => {
     );
 
     assert('no external styles in provider mode', document.querySelectorAll('link[rel="stylesheet"]').length, isStatic ? 1 : 0);
+    for (const id of ['theme-checkbox', 'theme-radio']) {
+        assert(id + ' has no visible native glyph', css('#' + id).opacity, '0');
+        assert(id + ' retains its input hit area', css('#' + id).position, 'absolute');
+    }
+
+    if (isStatic) {
+        assert('static theme retains its document font', css('html').fontFamily.includes('Inter var'), true);
+        assert('static theme retains a foreground surface for headings', css('html').getPropertyValue('--surface-900').trim(), dark ? '#ffffff' : '#111827');
+    }
+
     assert('light/dark choice flows to button', css('#button').colorScheme, dark ? 'dark' : 'light');
     assert('button layout remains structural', css('#button').display, 'inline-flex');
     assert('button has Aura spacing', css('#button').paddingLeft, isStatic ? '20px' : '28px');

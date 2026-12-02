@@ -41,6 +41,7 @@
         "test": "jest --watch --coverage --silent",
         "test:check": "jest --watchAll=false --coverage --silent",
         "test:portal:browser": "node scripts/test-portal-theming.mjs",
+        "test:detachable-dialog:browser": "node scripts/test-portal-theming.mjs detachable-dialog.jsx",
         "test:overlay:browser": "node scripts/test-portal-theming.mjs overlay-theming.jsx",
         "test:skins:browser": "node scripts/test-component-skins.mjs",
         "test:standalone-aura:browser": "node scripts/test-standalone-aura.mjs",

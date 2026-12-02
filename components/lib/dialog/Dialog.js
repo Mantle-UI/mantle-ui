@@ -11,6 +11,7 @@ import { Portal } from '../portal/Portal';
 import { Ripple } from '../ripple/Ripple';
 import { DomHandler, IconUtils, ObjectUtils, UniqueComponentId, ZIndexUtils, classNames } from '../utils/Utils';
 import { DialogBase } from './DialogBase';
+import { useDetachableDialog } from './useDetachableDialog';
 
 export const Dialog = React.forwardRef((inProps, ref) => {
     const mergeProps = useMergeProps();
@@ -39,7 +40,26 @@ export const Dialog = React.forwardRef((inProps, ref) => {
     const focusElementOnHide = React.useRef(null);
     const maximized = props.onMaximize ? props.maximized : maximizedState;
     const minimized = props.onMinimize ? props.minimized : minimizedState;
-    const shouldBlockScroll = visibleState && !minimized && (props.blockScroll || (props.maximizable && maximized));
+    const canDetach = props.detachable && !inProps.content;
+    const {
+        popupBody,
+        render: renderDetachable,
+        toggle: toggleDetached
+    } = useDetachableDialog({
+        dialogRef,
+        detached: props.detached,
+        enabled: canDetach,
+        features: props.detachWindowFeatures,
+        nonce: context?.nonce || MantleUI.nonce,
+        title: props.detachedTitle ?? (typeof props.header === 'string' ? props.header : 'Dialog'),
+        onAttach: props.onAttach,
+        onDetach: props.onDetach,
+        onDetachedChange: props.onDetachedChange,
+        onHide: props.onHide,
+        visible: props.visible
+    });
+    const detached = !!popupBody;
+    const shouldBlockScroll = !detached && visibleState && !minimized && (props.blockScroll || (props.maximizable && maximized));
     const isCloseOnEscape = props.closable && props.closeOnEscape && visibleState && !minimized;
     const displayOrder = useDisplayOrder('dialog', isCloseOnEscape);
 
@@ -61,6 +81,7 @@ export const Dialog = React.forwardRef((inProps, ref) => {
             onClose(event);
         },
         when: isCloseOnEscape && displayOrder,
+        ownerDocument: popupBody?.ownerDocument,
         priority: [ESC_KEY_HANDLING_PRIORITIES.DIALOG, displayOrder]
     });
 
@@ -75,7 +96,7 @@ export const Dialog = React.forwardRef((inProps, ref) => {
     };
 
     const focus = () => {
-        let activeElement = document.activeElement;
+        let activeElement = dialogRef.current?.ownerDocument.activeElement;
         let isActiveElementInDialog = activeElement && dialogRef.current && dialogRef.current.contains(activeElement);
 
         if (!isActiveElementInDialog && props.closable && props.showCloseIcon && props.showHeader && closeRef.current) {
@@ -152,7 +173,7 @@ export const Dialog = React.forwardRef((inProps, ref) => {
             return;
         }
 
-        if (props.draggable) {
+        if (props.draggable && !detached) {
             dragging.current = true;
             lastPageX.current = event.pageX;
             lastPageY.current = event.pageY;
@@ -526,7 +547,7 @@ export const Dialog = React.forwardRef((inProps, ref) => {
 
         const toggleIcon = IconUtils.getJSXIcon(icon, maximizableIconProps, { props });
 
-        if (props.maximizable && !minimized) {
+        if (props.maximizable && !minimized && !detached) {
             const maximizableButtonProps = mergeProps(
                 {
                     type: 'button',
@@ -548,7 +569,7 @@ export const Dialog = React.forwardRef((inProps, ref) => {
     };
 
     const createMinimizeIcon = () => {
-        if (!props.minimizable) {
+        if (!props.minimizable || detached) {
             return null;
         }
 
@@ -576,6 +597,30 @@ export const Dialog = React.forwardRef((inProps, ref) => {
         return (
             <button {...minimizableButtonProps}>
                 {toggleIcon}
+                <Ripple />
+            </button>
+        );
+    };
+
+    const createDetachIcon = () => {
+        if (!canDetach || minimized) {
+            return null;
+        }
+
+        const label = detached ? props.ariaAttachIconLabel || ariaLabel('attachDialog') || 'Attach dialog' : props.ariaDetachIconLabel || ariaLabel('detachDialog') || 'Detach dialog';
+        const iconProps = mergeProps({ 'aria-hidden': true }, ptm('detachButtonIcon'));
+        const defaultIcon = (
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" {...iconProps}>
+                <path d="M6.5 4.5V3a1.5 1.5 0 0 1 1.5-1.5h5A1.5 1.5 0 0 1 14.5 3v5A1.5 1.5 0 0 1 13 9.5h-1.5M3 6.5h4.5A1.5 1.5 0 0 1 9 8v5A1.5 1.5 0 0 1 7.5 14.5H3A1.5 1.5 0 0 1 1.5 13V8A1.5 1.5 0 0 1 3 6.5Z" />
+                <path d={detached ? 'm11.75 4.25-2.5 2.5m0-2.25v2.25h2.25' : 'm9.25 6.75 2.5-2.5m-2.25 0h2.25V6.5'} />
+            </svg>
+        );
+        const icon = (detached ? props.attachIcon : props.detachIcon) ?? defaultIcon;
+        const buttonProps = mergeProps({ type: 'button', className: cx('detachButton'), 'aria-label': label, title: label, onClick: toggleDetached }, ptm('detachButton'));
+
+        return (
+            <button {...buttonProps}>
+                {IconUtils.getJSXIcon(icon, iconProps, { props })}
                 <Ripple />
             </button>
         );
@@ -622,6 +667,7 @@ export const Dialog = React.forwardRef((inProps, ref) => {
                         {icons}
                         {minimizeIcon}
                         {maximizeIcon}
+                        {createDetachIcon()}
                         {closeIcon}
                     </div>
                 </div>
@@ -663,7 +709,7 @@ export const Dialog = React.forwardRef((inProps, ref) => {
     };
 
     const createResizer = () => {
-        if (props.resizable && !minimized) {
+        if (props.resizable && !minimized && !detached) {
             return <span className="p-resizable-handle" style={{ zIndex: 90 }} onMouseDown={onResizeStart} />;
         }
 
@@ -730,7 +776,8 @@ export const Dialog = React.forwardRef((inProps, ref) => {
                 ref: maskRef,
                 style: sx('mask', { minimized }),
                 className: cx('mask', { minimized, maskVisibleState }),
-                onPointerUp: onMaskPointerUp
+                onPointerUp: onMaskPointerUp,
+                'data-mantle-detached-mask': detached ? '' : undefined
             },
             ptm('mask')
         );
@@ -746,7 +793,8 @@ export const Dialog = React.forwardRef((inProps, ref) => {
                 role: 'dialog',
                 'aria-labelledby': headerId,
                 'aria-describedby': minimized ? undefined : contentId,
-                'aria-modal': props.modal && !minimized ? true : undefined,
+                'aria-modal': props.modal && !minimized && !detached ? true : undefined,
+                'data-mantle-detached-dialog': detached ? '' : undefined,
                 onPointerDown: onDialogPointerDown
             },
             DialogBase.getOtherProps(props)
@@ -787,7 +835,16 @@ export const Dialog = React.forwardRef((inProps, ref) => {
             </div>
         );
 
-        return <Portal themeInstance={() => ptm('root')['data-mantle-theme-instance']} element={rootElement} appendTo={props.appendTo} themeRootRef={isUnstyled() ? undefined : [dialogRef, maskRef]} themeOrigin={props.themeOrigin} visible />;
+        return (
+            <Portal
+                themeInstance={() => ptm('root')['data-mantle-theme-instance']}
+                element={canDetach ? renderDetachable(rootElement, context, MantleContext, MantleUI) : rootElement}
+                appendTo={props.appendTo}
+                themeRootRef={isUnstyled() ? undefined : [dialogRef, maskRef]}
+                themeOrigin={props.themeOrigin}
+                visible
+            />
+        );
     };
 
     return maskVisibleState && createDialog();

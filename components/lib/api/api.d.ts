@@ -1196,6 +1196,8 @@ export interface LocaleOptions {
          * Expand
          */
         expandLabel?: string;
+        attachDialog?: string;
+        detachDialog?: string;
         /**
          * Minimize
          */

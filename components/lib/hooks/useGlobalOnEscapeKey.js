@@ -1,4 +1,5 @@
-import { useEffect } from 'react';
+import { useContext, useEffect } from 'react';
+import { MantleContext } from '../api/Api';
 import { DomHandler } from '../utils/Utils';
 
 /**
@@ -18,96 +19,66 @@ export const ESC_KEY_HANDLING_PRIORITIES = {
     TOOLTIP: 1200
 };
 
-/**
- * Object, that manages global escape key handling logic
- */
-const globalEscKeyHandlingLogic = {
-    /**
-     * Mapping from ESC_KEY_HANDLING_PRIORITY to array of related listeners, grouped by priority
-     * @example
-     * Map<{
-     *     [ESC_KEY_HANDLING_PRIORITIES.SIDEBAR]: Map<{
-     *         1: () => {...},
-     *         2: () => {...}
-     *     }>,
-     *     [ESC_KEY_HANDLING_PRIORITIES.DIALOG]: Map<{
-     *         1: () => {...},
-     *         2: () => {...}
-     *     }>
-     * }>;
-     */
-    escKeyListeners: new Map(),
+const escapeHandlersByDocument = new WeakMap();
 
-    /**
-     * Keydown handler (attached to any keydown)
-     */
-    onGlobalKeyDown(event) {
-        // Do nothing if not an "esc" key is pressed:
-        if (event.code !== 'Escape') {
-            return;
-        }
+function addEscapeListener(ownerDocument, callback, [primaryPriority, secondaryPriority]) {
+    let priorities = escapeHandlersByDocument.get(ownerDocument);
 
-        const escKeyListeners = globalEscKeyHandlingLogic.escKeyListeners;
-        const maxPrimaryPriority = Math.max(...escKeyListeners.keys());
-        const theMostImportantEscHandlersSet = escKeyListeners.get(maxPrimaryPriority);
-        const maxSecondaryPriority = Math.max(...theMostImportantEscHandlersSet.keys());
-        const theMostImportantEscHandler = theMostImportantEscHandlersSet.get(maxSecondaryPriority);
-
-        theMostImportantEscHandler(event);
-    },
-
-    /**
-     * Attach global keydown listener if there are any "esc" key handlers assigned,
-     * otherwise detach.
-     */
-    refreshGlobalKeyDownListener() {
-        const document = DomHandler.getTargetElement('document');
-
-        if (this.escKeyListeners.size > 0) {
-            document.addEventListener('keydown', this.onGlobalKeyDown);
-        } else {
-            document.removeEventListener('keydown', this.onGlobalKeyDown);
-        }
-    },
-
-    /**
-     * Add "Esc" key handler
-     */
-    addListener(callback, [primaryPriority, secondaryPriority]) {
-        const escKeyListeners = this.escKeyListeners;
-
-        if (!escKeyListeners.has(primaryPriority)) {
-            escKeyListeners.set(primaryPriority, new Map());
-        }
-
-        const primaryPriorityListeners = escKeyListeners.get(primaryPriority);
-
-        // To prevent unexpected override of callback:
-        if (primaryPriorityListeners.has(secondaryPriority)) {
-            throw new Error(`Unexpected: global esc key listener with priority [${primaryPriority}, ${secondaryPriority}] already exists.`);
-        }
-
-        primaryPriorityListeners.set(secondaryPriority, callback);
-        this.refreshGlobalKeyDownListener();
-
-        return () => {
-            primaryPriorityListeners.delete(secondaryPriority);
-
-            if (primaryPriorityListeners.size === 0) {
-                escKeyListeners.delete(primaryPriority);
-            }
-
-            this.refreshGlobalKeyDownListener();
-        };
+    if (!priorities) {
+        priorities = new Map();
+        escapeHandlersByDocument.set(ownerDocument, priorities);
+        ownerDocument.addEventListener('keydown', onGlobalKeyDown);
     }
-};
 
-export const useGlobalOnEscapeKey = ({ callback, when, priority }) => {
+    if (!priorities.has(primaryPriority)) {
+        priorities.set(primaryPriority, new Map());
+    }
+
+    const handlers = priorities.get(primaryPriority);
+
+    if (handlers.has(secondaryPriority)) {
+        throw new Error('Unexpected duplicate global Escape key listener priority.');
+    }
+
+    handlers.set(secondaryPriority, callback);
+
+    return () => {
+        handlers.delete(secondaryPriority);
+
+        if (!handlers.size) {
+            priorities.delete(primaryPriority);
+        }
+
+        if (!priorities.size) {
+            ownerDocument.removeEventListener('keydown', onGlobalKeyDown);
+            escapeHandlersByDocument.delete(ownerDocument);
+        }
+    };
+}
+
+function onGlobalKeyDown(event) {
+    if (event.code !== 'Escape' || event.defaultPrevented) {
+        return;
+    }
+
+    const priorities = escapeHandlersByDocument.get(event.currentTarget);
+
+    if (priorities?.size) {
+        const handlers = priorities.get(Math.max(...priorities.keys()));
+
+        handlers.get(Math.max(...handlers.keys()))(event);
+    }
+}
+
+export const useGlobalOnEscapeKey = ({ callback, when, priority, ownerDocument }) => {
+    const context = useContext(MantleContext);
+    const target = ownerDocument || context?.appendTo?.ownerDocument;
+
     useEffect(() => {
         if (!when) {
             return;
         }
 
-        return globalEscKeyHandlingLogic.addListener(callback, priority);
-    }, [callback, when, priority]);
+        return addEscapeListener(target || DomHandler.getTargetElement('document'), callback, priority);
+    }, [callback, when, priority, target]);
 };

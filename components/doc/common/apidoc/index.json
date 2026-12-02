@@ -2127,7 +2127,7 @@
                             "name": "aria",
                             "optional": true,
                             "readonly": false,
-                            "type": "{ trueLabel?: string; falseLabel?: string; nullLabel?: string; star?: string; stars?: string; selectAll?: string; unselectAll?: string; close?: string; previous?: string; next?: string; navigation?: string; scrollTop?: string; moveTop?: string; moveUp?: string; moveDown?: string; moveBottom?: string; moveToTarget?: string; moveToSource?: string; moveAllToTarget?: string; moveAllToSource?: string; pageLabel?: string; otpLabel?: string; firstPageLabel?: string; lastPageLabel?: string; nextPageLabel?: string; prevPageLabel?: string; rowsPerPageLabel?: string; jumpToPageDropdownLabel?: string; jumpToPageInputLabel?: string; selectRow?: string; unselectRow?: string; expandRow?: string; collapseRow?: string; showFilterMenu?: string; hideFilterMenu?: string; filterOperator?: string; filterConstraint?: string; editRow?: string; saveEdit?: string; cancelEdit?: string; listView?: string; expandLabel?: string; minimizeLabel?: string; gridView?: string; slide?: string; slideNumber?: string; zoomImage?: string; zoomIn?: string; zoomOut?: string; rotateRight?: string; rotateLeft?: string; listLabel?: string }",
+                            "type": "{ trueLabel?: string; falseLabel?: string; nullLabel?: string; star?: string; stars?: string; selectAll?: string; unselectAll?: string; close?: string; previous?: string; next?: string; navigation?: string; scrollTop?: string; moveTop?: string; moveUp?: string; moveDown?: string; moveBottom?: string; moveToTarget?: string; moveToSource?: string; moveAllToTarget?: string; moveAllToSource?: string; pageLabel?: string; otpLabel?: string; firstPageLabel?: string; lastPageLabel?: string; nextPageLabel?: string; prevPageLabel?: string; rowsPerPageLabel?: string; jumpToPageDropdownLabel?: string; jumpToPageInputLabel?: string; selectRow?: string; unselectRow?: string; expandRow?: string; collapseRow?: string; showFilterMenu?: string; hideFilterMenu?: string; filterOperator?: string; filterConstraint?: string; editRow?: string; saveEdit?: string; cancelEdit?: string; listView?: string; expandLabel?: string; attachDialog?: string; detachDialog?: string; minimizeLabel?: string; gridView?: string; slide?: string; slideNumber?: string; zoomImage?: string; zoomIn?: string; zoomOut?: string; rotateRight?: string; rotateLeft?: string; listLabel?: string }",
                             "description": "ARIA labels"
                         }
                     ],
@@ -14615,12 +14615,28 @@
                             "description": "DOM element instance where the overlay panel should be mounted. Valid values are any DOM Element and \"self\". The \"self\" value is used to render a component where it is located."
                         },
                         {
+                            "name": "ariaAttachIconLabel",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "string",
+                            "default": "",
+                            "description": "Accessible label for returning the dialog to its original window."
+                        },
+                        {
                             "name": "ariaCloseIconLabel",
                             "optional": true,
                             "readonly": false,
                             "type": "string",
                             "default": "",
                             "description": "Defines a string that labels the close icon."
+                        },
+                        {
+                            "name": "ariaDetachIconLabel",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "string",
+                            "default": "",
+                            "description": "Accessible label for opening the popup."
                         },
                         {
                             "name": "ariaMinimizeIconLabel",
@@ -14637,6 +14653,14 @@
                             "type": "string",
                             "default": "",
                             "description": "Defines a string that labels the restore icon.\nDefaults to the current locale's <i>expandLabel</i> value."
+                        },
+                        {
+                            "name": "attachIcon",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "IconType<DialogProps>",
+                            "default": "",
+                            "description": "Icon used to reattach the dialog."
                         },
                         {
                             "name": "baseZIndex",
@@ -14733,6 +14757,46 @@
                             "type": "string",
                             "default": "accept",
                             "description": "Element to receive the focus when the dialog gets visible, valid values are \"accept\" and \"reject\"."
+                        },
+                        {
+                            "name": "detachable",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "boolean",
+                            "default": "false",
+                            "description": "Allows the standard dialog to move to a separate window without remounting its content."
+                        },
+                        {
+                            "name": "detached",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "boolean",
+                            "default": "",
+                            "description": "Controlled popup state. Use onDetachedChange to accept header button requests. Opening a popup is subject to the browser's popup policy."
+                        },
+                        {
+                            "name": "detachedTitle",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "string",
+                            "default": "",
+                            "description": "Popup window title; defaults to a string header, or 'Dialog'."
+                        },
+                        {
+                            "name": "detachIcon",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "IconType<DialogProps>",
+                            "default": "",
+                            "description": "Icon used to open the popup."
+                        },
+                        {
+                            "name": "detachWindowFeatures",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "string",
+                            "default": "'popup,width=800,height=650'",
+                            "description": "Browser window features for the popup."
                         },
                         {
                             "name": "dismissableMask",
@@ -14943,10 +15007,31 @@
                             "description": "Defines if background should be blocked when dialog is displayed."
                         },
                         {
+                            "name": "onAttach",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "() => void",
+                            "default": ""
+                        },
+                        {
                             "name": "onClick",
                             "optional": true,
                             "readonly": false,
                             "type": "(event: PointerEvent<HTMLElement>) => void",
+                            "default": ""
+                        },
+                        {
+                            "name": "onDetach",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "() => void",
+                            "default": ""
+                        },
+                        {
+                            "name": "onDetachedChange",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "(detached: boolean) => void",
                             "default": ""
                         },
                         {
@@ -22341,12 +22426,28 @@
                             "description": "DOM element instance where the overlay panel should be mounted. Valid values are any DOM Element and 'self'. The self value is used to render a component where it is located."
                         },
                         {
+                            "name": "ariaAttachIconLabel",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "string",
+                            "default": "",
+                            "description": "Accessible label for returning the dialog to its original window."
+                        },
+                        {
                             "name": "ariaCloseIconLabel",
                             "optional": true,
                             "readonly": false,
                             "type": "string",
                             "default": "",
                             "description": "Defines a string that labels the close icon."
+                        },
+                        {
+                            "name": "ariaDetachIconLabel",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "string",
+                            "default": "",
+                            "description": "Accessible label for opening the popup."
                         },
                         {
                             "name": "ariaMinimizeIconLabel",
@@ -22363,6 +22464,14 @@
                             "type": "string",
                             "default": "",
                             "description": "Defines a string that labels the restore icon.\nDefaults to the current locale's <i>expandLabel</i> value."
+                        },
+                        {
+                            "name": "attachIcon",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "IconType<DialogProps>",
+                            "default": "",
+                            "description": "Icon used to reattach the dialog."
                         },
                         {
                             "name": "baseZIndex",
@@ -22451,6 +22560,46 @@
                             "type": "CSSProperties",
                             "default": "",
                             "description": "Style of the content section."
+                        },
+                        {
+                            "name": "detachable",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "boolean",
+                            "default": "false",
+                            "description": "Allows the standard dialog to move to a separate window without remounting its content."
+                        },
+                        {
+                            "name": "detached",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "boolean",
+                            "default": "",
+                            "description": "Controlled popup state. Use onDetachedChange to accept header button requests. Opening a popup is subject to the browser's popup policy."
+                        },
+                        {
+                            "name": "detachedTitle",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "string",
+                            "default": "",
+                            "description": "Popup window title; defaults to a string header, or 'Dialog'."
+                        },
+                        {
+                            "name": "detachIcon",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "IconType<DialogProps>",
+                            "default": "",
+                            "description": "Icon used to open the popup."
+                        },
+                        {
+                            "name": "detachWindowFeatures",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "string",
+                            "default": "'popup,width=800,height=650'",
+                            "description": "Browser window features for the popup."
                         },
                         {
                             "name": "dismissableMask",
@@ -22738,6 +22887,12 @@
                     "description": "Defines callbacks that determine the behavior of the component based on a given condition or report the actions that the component takes.",
                     "values": [
                         {
+                            "name": "onAttach",
+                            "parameters": [],
+                            "returnType": "void",
+                            "description": "Called after the attach button moves the dialog back to its original window."
+                        },
+                        {
                             "name": "onClick",
                             "parameters": [
                                 {
@@ -22749,6 +22904,24 @@
                             ],
                             "returnType": "void",
                             "description": "Callback to invoke when dialog is clicked."
+                        },
+                        {
+                            "name": "onDetach",
+                            "parameters": [],
+                            "returnType": "void",
+                            "description": "Called after the dialog successfully moves to a new window."
+                        },
+                        {
+                            "name": "onDetachedChange",
+                            "parameters": [
+                                {
+                                    "name": "detached",
+                                    "optional": false,
+                                    "type": "boolean"
+                                }
+                            ],
+                            "returnType": "void",
+                            "description": "Reports a requested popup state change from the header button or a native window close."
                         },
                         {
                             "name": "onDrag",
@@ -22988,6 +23161,20 @@
                             "readonly": false,
                             "type": "DialogPassThroughType<HTMLAttributes<HTMLButtonElement>>",
                             "description": "Uses to pass attributes to the maximizable button's DOM element."
+                        },
+                        {
+                            "name": "detachButton",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "DialogPassThroughType<HTMLAttributes<HTMLButtonElement>>",
+                            "description": "Attributes for the detach/reattach header button."
+                        },
+                        {
+                            "name": "detachButtonIcon",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "DialogPassThroughType<HTMLAttributes<HTMLSpanElement> | SVGProps<SVGSVGElement>>",
+                            "description": "Attributes for the detach/reattach icon."
                         },
                         {
                             "name": "maximizableIcon",

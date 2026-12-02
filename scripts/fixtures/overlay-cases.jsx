@@ -99,7 +99,7 @@ const Controls = ({ capture }) => {
     return null;
 };
 
-export const OverlayFixture = ({ testCase, api, capture, prefix = 'case', dark = true }) => {
+export const OverlayFixture = ({ testCase, api, capture, prefix = 'case', dark = true, preset = overlayPreset }) => {
     const Component = testCase.Component;
     const transitionProps = ['blockui', 'mobilenav', 'tooltip', 'image', 'columnfilter', 'dragselection'].includes(testCase.name) ? {} : { transitionOptions: { timeout: 0 } };
     const subject = (
@@ -109,7 +109,7 @@ export const OverlayFixture = ({ testCase, api, capture, prefix = 'case', dark =
     );
 
     return (
-        <MantleProvider value={{ theme: { preset: overlayPreset, options: { prefix, darkModeSelector: '.app-dark' } } }}>
+        <MantleProvider value={{ theme: { preset, options: { prefix, darkModeSelector: '.app-dark' } } }}>
             <Controls capture={capture} />
             <section id="overlay-origin" className={dark ? 'app-dark' : ''}>
                 <button id="overlay-trigger">Trigger</button>

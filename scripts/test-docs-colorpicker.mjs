@@ -95,6 +95,40 @@ try {
         return result.result.value;
     };
 
+    // Send page-derived data as CDP arguments rather than interpolating it into executable code.
+    const normalizeSelectedColor = async (value, format) => {
+        const { result: global } = await page('Runtime.evaluate', { expression: 'globalThis' });
+        const result = await page('Runtime.callFunctionOn', {
+            objectId: global.objectId,
+            functionDeclaration: function (selectedValue, selectedFormat) {
+                if (selectedFormat === 'hsb') {
+                    const { h, s, b } = JSON.parse(selectedValue);
+
+                    return window.__pickerRGB(h, s, b);
+                }
+
+                const color = selectedFormat === 'hex' ? '#' + selectedValue : 'rgb(' + Object.values(JSON.parse(selectedValue)).join(',') + ')';
+                const probe = document.createElement('span');
+
+                probe.style.backgroundColor = color;
+                document.body.appendChild(probe);
+                const normalized = getComputedStyle(probe).backgroundColor;
+
+                probe.remove();
+
+                return normalized;
+            }.toString(),
+            arguments: [{ value }, { value: format }],
+            returnByValue: true
+        });
+
+        if (result.exceptionDetails) {
+            throw new Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text);
+        }
+
+        return result.result.value;
+    };
+
     const until = async (expression) => {
         for (let attempt = 0; attempt < 160; attempt++) {
             if (await evaluate(expression)) return;
@@ -171,7 +205,7 @@ try {
 
         assert(`${mode}/popup: hue selection updates preview swatch`, hueColor, await evaluate(`__pickerSelected(${popup})`));
         await click(`${popup}.querySelector('.p-colorpicker-color-selector')`, 0.5, mode === 'dark' ? 1 / 3 : 2 / 3);
-        assert(`${mode}/popup: saturation selection updates preview`, await evaluate(`getComputedStyle(${basic}).backgroundColor!==${JSON.stringify(hueColor)}`), true);
+        assert(`${mode}/popup: saturation selection updates preview`, (await evaluate(`getComputedStyle(${basic}).backgroundColor`)) !== hueColor, true);
         assert(`${mode}/popup: preview matches selected hue, saturation and brightness`, await evaluate(`getComputedStyle(${basic}).backgroundColor`), await evaluate(`__pickerSelected(${popup})`));
         await capture(`${mode}-popup-selected`);
         await click(basic);
@@ -219,13 +253,8 @@ try {
             measurements.push({ mode, format, selected });
             assert(`${mode}/${format}: picking updates the controlled docs value`, selected.value !== previous, true);
             assert(`${mode}/${format}: preview matches picker selection`, selected.color, await evaluate(`__pickerSelected(${popup})`));
-            assert(
-                `${mode}/${format}: rendered value matches preview`,
-                selected.color,
-                await evaluate(
-                    `(() => { const value=${JSON.stringify(selected.value)},format=${JSON.stringify(format)}; if(format==='hsb'){const v=JSON.parse(value);return __pickerRGB(v.h,v.s,v.b)} const color=format==='hex'?'#'+value:'rgb('+Object.values(JSON.parse(value)).join(',')+')',probe=document.createElement('span');probe.style.backgroundColor=color;document.body.appendChild(probe);const rgb=getComputedStyle(probe).backgroundColor;probe.remove();return rgb; })()`
-                )
-            );
+            assert(`${mode}/${format}: rendered value matches preview`, selected.color, await normalizeSelectedColor(selected.value, format));
+
             await click(input);
             await until(`!${popup}`);
             assert(`${mode}/${format}: preview retains selected color after close`, await evaluate(`getComputedStyle(${input}).backgroundColor`), selected.color);

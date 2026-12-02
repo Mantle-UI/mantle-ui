@@ -472,10 +472,6 @@
                     "to": "/colors"
                 },
                 {
-                    "name": "SASS API",
-                    "href": "https://www.primefaces.org/designer/api/primereact/9.0.0"
-                },
-                {
                     "name": "Unstyled Mode",
                     "children": [
                         {

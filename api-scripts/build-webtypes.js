@@ -1,4 +1,4 @@
-const TypeDoc = require('typedoc');
+const { createDocumentationApplication } = require('./documentation-application');
 const path = require('path');
 const fs = require('fs');
 
@@ -44,32 +44,28 @@ const webTypes = {
 };
 
 (async () => {
-    const app = await TypeDoc.Application.bootstrap(
-        {
-            // typedoc options here
-            name: LIBRARY_DISPLAY_NAME,
-            entryPoints: [`components/lib`],
-            entryPointStrategy: 'expand',
-            tsconfig: 'api-scripts/tsconfig.json',
-            hideGenerator: true,
-            excludeExternals: true,
-            includeVersion: true,
-            searchInComments: true,
-            disableSources: true,
-            logLevel: 'Error',
-            sort: ['source-order'],
-            exclude: ['node_modules', 'components/lib/**/*.js'],
-            externalSymbolLinkMappings: {
-                '@types/react': {
-                    'React.ReactNode': 'https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/types/react/index.d.ts',
-                    'React.CSSProperties': 'https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/types/react/index.d.ts'
-                }
+    const app = await createDocumentationApplication({
+        name: LIBRARY_DISPLAY_NAME,
+        hideGenerator: true,
+        excludeExternals: true,
+        includeVersion: true,
+        searchInComments: true,
+        disableSources: true,
+        logLevel: 'Error',
+        sort: ['source-order'],
+        externalSymbolLinkMappings: {
+            '@types/react': {
+                'React.ReactNode': 'https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/types/react/index.d.ts',
+                'React.CSSProperties': 'https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/types/react/index.d.ts'
             }
-        },
-        [new TypeDoc.TSConfigReader(), new TypeDoc.TypeDocReader()]
-    );
+        }
+    });
 
     const project = await app.convert();
+
+    if (!project) {
+        throw new Error('TypeDoc could not generate component documentation');
+    }
 
     if (project) {
         const doc = {};

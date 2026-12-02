@@ -202,6 +202,9 @@ export const auraSpecialFormCss = ({ prefix = 'mantle' } = {}) => {
     .p-colorpicker .p-colorpicker-preview:focus { border-color: ${variable('colorpicker-preview-focus-border-color')}; outline: 1px solid ${variable('colorpicker-preview-focus-border-color')}; }
     .p-colorpicker-panel { background: ${variable('colorpicker-panel-background')}; color: ${variable('colorpicker-panel-color')}; border: 1px solid ${variable('colorpicker-panel-border-color')}; border-radius: ${variable('colorpicker-panel-border-radius')}; padding: ${variable('colorpicker-panel-padding')}; box-shadow: ${variable('colorpicker-panel-shadow')}; width: max-content; height: auto; }
     .p-colorpicker-panel .p-colorpicker-content { display: flex; align-items: flex-start; gap: ${variable('colorpicker-content-gap')}; }
+    .p-colorpicker-panel.p-colorpicker-alpha-enabled { height: auto; --p-colorpicker-alpha-color: ${variable('colorpicker-panel-color')}; }
+    .p-colorpicker-panel.p-colorpicker-alpha-enabled .p-colorpicker-content { display: grid; grid-template-columns: max-content max-content; }
+    .p-colorpicker-panel.p-colorpicker-alpha-enabled .p-colorpicker-alpha { position: static; grid-column: 1 / -1; min-width: 0; }
     .p-colorpicker-panel .p-colorpicker-color-selector { position: relative; top: auto; left: auto; flex: none; width: ${variable('colorpicker-selector-width')}; height: ${variable('colorpicker-selector-height')}; }
     .p-colorpicker-panel .p-colorpicker-color { width: 100%; height: 100%; }
     .p-colorpicker-panel .p-colorpicker-hue { position: relative; top: auto; left: auto; flex: none; width: ${variable('colorpicker-hue-width')}; height: ${variable('colorpicker-hue-height')}; }

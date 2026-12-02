@@ -183,3 +183,11 @@ A targeted token-bridge reset makes the outer Dropdown own the frame and focus r
 | Existing `invalid-focus.jsx` provider fixture                     | 241 assertions across 20 controls still pass            |
 
 Dropdown evidence is in `dropdown-20261014`. The final ColorPicker, Theme, SkinTheme and PortalTheme Jest run passes four suites and 33 tests. Repository lint, formatting and strict root/subpath types pass through `npm run build:check`; explicit lint/format checks also cover the new browser drivers and fixtures. A separate text-only edit changes all four read-only Editor example/source occurrences to `Always bet on Mantle!`. This batch is uncommitted on the existing checkpoint. Chromium establishes painted CSS and layout; Jest covers logic/DOM behavior. Firefox, WebKit, a fresh production package and a dependency refresh remain outside this bounded verification.
+
+## Main integration and ColorPicker opacity
+
+The October ColorPicker and Dropdown checkpoints are preserved in the Aura branch. The current-main integration keeps the released ColorPicker opacity API, including its legacy defaults, while preserving relative pointer coordinates and percentage-based handle positioning for token-sized controls.
+
+In Aura, the optional opacity row participates in the panel layout below the selector and hue slider. Its text and focus outline use the panel color token. Both generated Aura stylesheets include the same rules as the provider CSS bridge. Legacy themes retain their existing panel layout.
+
+Run `npm run test:colorpicker:browser` with `MANTLE_TEST_THEME=aura-light-emerald` or `aura-dark-emerald` to reproduce the opacity, panel containment, keyboard, and contrast checks in Chromium.

@@ -75,8 +75,8 @@ export function ListDoc(props) {
                             return (
                                 icon.tags.indexOf('deprecate') === -1 && (
                                     <div className="col-12 md:col-2 mb-5" key={properties.name}>
-                                        <i className={'text-2xl mb-3 text-color-secondary pi pi-' + properties.name} />
-                                        <div>pi-{properties.name}</div>
+                                        <i className={'text-2xl mb-3 text-color-secondary mi mi-' + properties.name} />
+                                        <div>mi-{properties.name}</div>
                                     </div>
                                 )
                             );

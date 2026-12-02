@@ -71,8 +71,10 @@ const styles = `
         width: 100%;
         align-items: center;
         padding: .5rem 0;
+        padding-inline-end: .5rem;
         color: var(--surface-900);
         font-weight: 600;
+        text-align: start;
         text-decoration: none;
         border: 0;
         border-radius: var(--border-radius);
@@ -110,9 +112,10 @@ const styles = `
     }
 
     .p-mobilenav-toggle-icon {
+        flex: 0 0 .875rem;
         width: .875rem;
         height: .875rem;
-        margin-left: auto;
+        margin-inline-start: auto;
         color: var(--surface-700);
         transition: transform .2s, color .2s;
     }
@@ -135,7 +138,7 @@ const styles = `
     }
 
     .p-mobilenav-sublist .p-mobilenav-item-content {
-        padding: .5rem .5rem .5rem 1rem;
+        padding-inline-start: 1rem;
         color: var(--surface-700);
         font-weight: 450;
         border-left: 1px solid var(--surface-border);

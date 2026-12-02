@@ -7,11 +7,13 @@ import { TailwindDoc } from '@/components/doc/csslayer/tailwinddoc';
 import { BootstrapDoc } from '@/components/doc/csslayer/bootstrapdoc';
 import { NormalizeDoc } from '@/components/doc/csslayer/normalizedoc';
 
-const AccessibilityDoc = () => {
+const description = 'Control how Mantle UI styles, CSS resets, and your own overrides interact in styled mode.';
+
+const CssLayerDoc = () => {
     const docs = [
         {
             id: 'specificity',
-            label: 'Specificity',
+            label: 'Layer order and overrides',
             component: SpecificityDoc
         },
         {
@@ -22,7 +24,7 @@ const AccessibilityDoc = () => {
         {
             id: 'libraries',
             label: 'Libraries',
-            description: 'Compatibility between MantleUI and CSS libraries.',
+            description: 'Layer order for common CSS libraries and resets.',
             children: [
                 {
                     id: 'tailwind',
@@ -46,14 +48,14 @@ const AccessibilityDoc = () => {
     return (
         <div>
             <Head>
-                <title>CSS Layer - MantleUI</title>
-                <meta name="description" content="Best practices for the MantleUI cascade layer in styled mode." />
+                <title>CSS Layers - Mantle UI</title>
+                <meta name="description" content={description} />
             </Head>
             <div className="doc">
                 <div className="doc-main">
                     <div className="doc-intro">
-                        <h1>CSS Layer</h1>
-                        <p>Best practices for the MantleUI cascade layer in styled mode.</p>
+                        <h1>CSS Layers</h1>
+                        <p>{description}</p>
                     </div>
                     <DocSections docs={docs} />
                 </div>
@@ -63,4 +65,4 @@ const AccessibilityDoc = () => {
     );
 };
 
-export default AccessibilityDoc;
+export default CssLayerDoc;

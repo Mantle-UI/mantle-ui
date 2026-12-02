@@ -1,4 +1,4 @@
-@use "mixins";
+@use './mixins' as *;
 
 .layout-footer {
     padding: 2rem 4rem;
@@ -17,7 +17,7 @@
         transition: all .3s;
         border-radius: var(--border-radius);
 
-        @include mixins.focus-visible();
+        @include focus-visible();
 
         &:hover {
             text-decoration: underline;

@@ -1,4 +1,4 @@
-@use "mixins";
+@use './mixins' as *;
 
 .layout-topbar {
     position: fixed;
@@ -31,7 +31,7 @@
     .layout-topbar-logo,
     .layout-topbar-icon {
         border-radius: var(--border-radius);
-        @include mixins.focus-visible();
+        @include focus-visible();
     }
 
     .layout-topbar-logo {

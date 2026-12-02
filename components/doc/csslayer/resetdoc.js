@@ -5,7 +5,7 @@ export function ResetDoc(props) {
     const code = {
         basic: `
 /* Order */
-@layer reset, primereact;
+@layer reset, primereact, mantle;
 
 /* Reset CSS */
 @layer reset {
@@ -20,9 +20,8 @@ export function ResetDoc(props) {
     return (
         <DocSectionText {...props}>
             <p>
-                Ease of customization may present an issue if you have global styles on HTML elements like inputs and buttons that are also utilized by MantleUI because global styles with a broader scope e.g. <i>button {}</i> and no layer always
-                override the MantleUI components leading to unexpected results. A common use case for global styles applying to standard HTML elements is CSS reset utilities to remove the default styling of the browsers. In this case, best practice
-                is wrapping your CSS in a layer like <i>reset</i> and make sure <i>primereact</i> comes after your layer since layers defined after has higher precedence. This way, your Reset CSS does not get in the way of MantleUI components.
+                Put global reset rules in a layer before Mantle’s layers. An unlayered reset can override layered component styling even if the reset uses a simple selector like <code>button</code>. Declare the order in your global stylesheet before
+                any of these layers are introduced. If you named Aura’s layer yourself, use that name in place of <code>mantle</code>.
             </p>
             <DocSectionCode code={code} hideToggleCode importCode hideStackBlitz />
         </DocSectionText>

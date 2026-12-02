@@ -16,7 +16,7 @@ export function TemplateDoc(props) {
                 content: (
                     <React.Fragment>
                         <img alt="logo" src="/images/mantle-ui-logo.png" width="32" />
-                        <div className="ml-2">Always bet on Prime.</div>
+                        <div className="ml-2">Welcome to Mantle UI.</div>
                     </React.Fragment>
                 )
             });
@@ -31,7 +31,7 @@ export function TemplateDoc(props) {
         content: (
             <React.Fragment>
                 <img alt="logo" src="/images/logo.png" width="32" />
-                <div className="ml-2">Always bet on Prime.</div>
+                <div className="ml-2">Welcome to Mantle UI.</div>
             </React.Fragment>
         )
     });
@@ -53,7 +53,7 @@ export default function TemplateDemo() {
                 content: (
                     <React.Fragment>
                         <img alt="logo" src="/images/mantle-ui-logo.png" width="32" />
-                        <div className="ml-2">Always bet on Prime.</div>
+                        <div className="ml-2">Welcome to Mantle UI.</div>
                     </React.Fragment>
                 )
             });
@@ -81,7 +81,7 @@ export default function TemplateDemo() {
             severity: 'info', sticky: true, content: (
                 <React.Fragment>
                     <img alt="logo" src="/images/mantle-ui-logo.png" width="32" />
-                    <div className="ml-2">Always bet on Prime.</div>
+                    <div className="ml-2">Welcome to Mantle UI.</div>
                 </React.Fragment>
             )
         });

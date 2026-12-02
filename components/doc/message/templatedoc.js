@@ -6,7 +6,7 @@ export function TemplateDoc(props) {
     const content = (
         <div className="flex align-items-center">
             <img alt="logo" src="/images/mantle-ui-logo.png" width="32" />
-            <div className="ml-2">Always bet on Prime.</div>
+            <div className="ml-2">Welcome to Mantle UI.</div>
         </div>
     );
 
@@ -31,7 +31,7 @@ export default function TemplateDemo() {
     const content = (
         <div className="flex align-items-center">
             <img alt="logo" src="/images/mantle-ui-logo.png" width="32" />
-            <div className="ml-2">Always bet on Prime.</div>
+            <div className="ml-2">Welcome to Mantle UI.</div>
         </div>
     );
 
@@ -59,7 +59,7 @@ export default function TemplateDemo() {
     const content = (
         <div className="flex align-items-center">
             <img alt="logo" src="/images/mantle-ui-logo.png" width="32" />
-            <div className="ml-2">Always bet on Prime.</div>
+            <div className="ml-2">Welcome to Mantle UI.</div>
         </div>
     );
 

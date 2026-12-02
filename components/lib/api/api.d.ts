@@ -6,6 +6,7 @@
  *
  */
 import { Dispatch, SetStateAction } from 'react';
+import { MantleThemeOptions, MantleThemePreset } from '../themes/themes';
 import { AccordionPassThroughOptions, AccordionTabPassThroughOptions } from '../accordion/accordion';
 import { AutoCompletePassThroughOptions } from '../autocomplete/autocomplete';
 import { AvatarPassThroughOptions } from '../avatar/avatar';
@@ -190,6 +191,10 @@ export interface APIOptions {
      */
     inputStyle?: InputStyleType;
     /**
+     * Prime-style token theme configuration. The preset is injected as CSS custom properties when the provider mounts.
+     */
+    theme?: { preset: MantleThemePreset; options?: MantleThemeOptions };
+    /**
      * The locale configuration sets up the language and region specific preferences.
      * @defaultValue 'en'
      */
@@ -263,6 +268,10 @@ export interface APIOptions {
      * Sets the "inputStyle" state of the context.
      */
     setInputStyle?: Dispatch<SetStateAction<InputStyleType>>;
+    /**
+     * Sets the active token theme configuration.
+     */
+    setTheme?: Dispatch<SetStateAction<{ preset: MantleThemePreset; options?: MantleThemeOptions } | undefined>>;
     /**
      * Sets the "locale" state of the context.
      */
@@ -684,11 +693,19 @@ declare const MantleUI: APIOptions;
 
 export default MantleUI;
 
-type MantleProviderProps = {
+export type MantleThemeConfig = { preset: MantleThemePreset; options?: MantleThemeOptions };
+
+export type MantleProviderProps = {
     /**
      * Any default global API options
      */
     value?: Partial<APIOptions>;
+    /** Default uncontrolled mode preserves setTheme updates across equivalent inline configurations; changed configuration values replace them. */
+    themeMode?: 'controlled' | 'uncontrolled';
+    /** Change this key to reapply an equivalent value.theme configuration in uncontrolled mode. */
+    themeRevision?: string | number;
+    /** Called with a requested theme update. In controlled mode, update value.theme in this callback to accept the request. */
+    onThemeChange?: (theme: MantleThemeConfig | undefined) => void;
     /**
      * Used to get the child elements of the component.
      * @readonly

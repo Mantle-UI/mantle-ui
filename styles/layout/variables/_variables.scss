@@ -1,4 +1,4 @@
-@use 'landing/_light';
-@use 'landing/_dark';
-@use 'main/_light' as light2;
-@use 'main/_dark' as dark2;
+@forward './landing/light';
+@forward './landing/dark';
+@forward './main/light';
+@forward './main/dark';

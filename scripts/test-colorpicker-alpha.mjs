@@ -1,6 +1,6 @@
 // Native Chromium keyboard/layout regression. Uses existing Rollup dependencies.
 // Optional MANTLE_TEST_BROWSER, MANTLE_TEST_REPORT, MANTLE_TEST_SCREENSHOT paths,
-// and MANTLE_TEST_THEME=lara-light-indigo|lara-dark-indigo.
+// and MANTLE_TEST_THEME=lara-light-indigo|lara-dark-indigo|aura-light-emerald|aura-dark-emerald.
 import babel from '@rollup/plugin-babel';
 import commonjs from '@rollup/plugin-commonjs';
 import { nodeResolve } from '@rollup/plugin-node-resolve';
@@ -37,7 +37,11 @@ await bundle.close();
 
 const themeName = process.env.MANTLE_TEST_THEME || 'lara-light-indigo';
 
-if (!['lara-light-indigo', 'lara-dark-indigo'].includes(themeName)) throw new Error('MANTLE_TEST_THEME must be lara-light-indigo or lara-dark-indigo.');
+const supportedThemes = ['lara-light-indigo', 'lara-dark-indigo', 'aura-light-emerald', 'aura-dark-emerald'];
+
+if (!supportedThemes.includes(themeName)) {
+    throw new Error(`MANTLE_TEST_THEME must be one of: ${supportedThemes.join(', ')}`);
+}
 
 const theme = await readFile(path.resolve(scriptDirectory, `../public/themes/${themeName}/theme.css`));
 const server = createServer((request, response) => {

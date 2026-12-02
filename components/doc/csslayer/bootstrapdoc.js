@@ -4,17 +4,15 @@ import { DocSectionText } from '@/components/doc/common/docsectiontext';
 export function BootstrapDoc(props) {
     const code = {
         basic: `
-@layer bootstrap-reboot, primereact;
+@layer bootstrap-reboot, primereact, mantle;
 
-@import "bootstrap-reboot.css" layer(bootstrap-rebooot);
+@import "bootstrap-reboot.css" layer(bootstrap-reboot);
 `
     };
 
     return (
         <DocSectionText {...props}>
-            <p>
-                Bootstrap has a <i>reboot</i> utility to reset the CSS of the standard elements. If you are including this utility, you may give it a layer while importing it.
-            </p>
+            <p>If you import Bootstrap’s Reboot stylesheet, give it a lower-priority layer so Mantle’s layered component rules can take precedence.</p>
             <DocSectionCode code={code} hideToggleCode importCode hideStackBlitz />
         </DocSectionText>
     );

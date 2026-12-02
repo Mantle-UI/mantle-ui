@@ -1,4 +1,4 @@
-@use "mixins";
+@use './mixins' as *;
 
 .DocSearch-Button {
     border-radius: var(--border-radius);
@@ -8,7 +8,7 @@
     margin: 0;
     transition: all .3s;
     padding: 0 .5rem;
-    @include mixins.focus-visible();
+    @include focus-visible();
 
     &:hover {
         border-color: var(--primary-color);

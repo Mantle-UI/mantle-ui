@@ -1,4 +1,4 @@
-@use "mixins";
+@use './mixins' as *;
 
 .doc-tabmenu {
     list-style: none;
@@ -47,7 +47,7 @@
                 outline: 0 none;
             }
 
-            @include mixins.focus-visible();
+            @include focus-visible();
         }
 
         &.doc-tabmenu-active {
@@ -127,7 +127,7 @@
         display: none;
         transition: all .2s;
         border-radius: var(--border-radius);
-        @include mixins.focus-visible();
+        @include focus-visible();
     }
 
     &:hover {
@@ -161,7 +161,7 @@
             font-weight: 500;
             transition: all .2s;
             border-radius: var(--border-radius);
-            @include mixins.focus-visible();
+            @include focus-visible();
 
             &:hover {
                 text-decoration: underline;

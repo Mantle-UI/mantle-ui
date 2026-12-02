@@ -468,12 +468,20 @@
                     "to": "/theming"
                 },
                 {
-                    "name": "Colors",
-                    "to": "/colors"
+                    "name": "Tokenized Styling",
+                    "to": "/theming/tokenized-styling"
                 },
                 {
-                    "name": "SASS API",
-                    "href": "https://www.primefaces.org/designer/api/primereact/9.0.0"
+                    "name": "Token Reference",
+                    "to": "/theming/token-reference"
+                },
+                {
+                    "name": "Legacy CSS",
+                    "to": "/theming/legacy"
+                },
+                {
+                    "name": "Legacy Colors",
+                    "to": "/colors"
                 },
                 {
                     "name": "Unstyled Mode",
@@ -637,7 +645,7 @@
                     "to": "/guides/accessibility"
                 },
                 {
-                    "name": "CSS Layer",
+                    "name": "CSS Layers",
                     "to": "/guides/csslayer"
                 }
             ]

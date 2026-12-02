@@ -1,7 +1,7 @@
-@use "../mixins";
+@use '../mixins' as *;
 
 .landing-footer {
     a {
-        @include mixins.focus-visible();
+        @include focus-visible();
     }
 }

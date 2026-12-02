@@ -239,6 +239,10 @@ const styles = `
         justify-content: center;
     }
     
+    .p-galleria:not(.p-galleria-indicators-left):not(.p-galleria-indicators-right) .p-galleria-indicators {
+        flex-wrap: wrap;
+    }
+
     .p-galleria-indicator > button {
         display: inline-flex;
         align-items: center;

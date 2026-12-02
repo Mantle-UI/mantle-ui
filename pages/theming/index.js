@@ -1,108 +1,56 @@
-import { DocSectionNav } from '@/components/doc/common/docsectionnav';
-import { DocSections } from '@/components/doc/common/docsections';
-import { ArchitectureDoc } from '@/components/doc/theming/architecturedoc';
-import { BuiltInThemesDoc } from '@/components/doc/theming/builtinthemesdoc';
-import { CSSVariablesDoc } from '@/components/doc/theming/cssvariablesdoc';
-import { CustomThemeDoc } from '@/components/doc/theming/customthemedoc';
-import { MantleFlexDoc } from '@/components/doc/theming/primeflexdoc';
-import { ScaleDoc } from '@/components/doc/theming/scaledoc';
-import { CssInJsDoc } from '@/components/doc/theming/scopedstyling/cssinjsdoc';
-import { CSSModulesDoc } from '@/components/doc/theming/scopedstyling/cssmodulesdoc';
-import { NamedClassDoc } from '@/components/doc/theming/scopedstyling/namedclassdoc';
-import { SwitchThemesDoc } from '@/components/doc/theming/switchthemesdoc';
-import { UtilsDoc } from '@/components/doc/theming/utilsdoc';
+import { withBasePath } from '@/components/utils/utils';
 import Head from 'next/head';
+import Link from 'next/link';
+import { useEffect } from 'react';
 
-const ThemingDoc = () => {
-    const docs = [
-        {
-            id: 'architecture',
-            label: 'Architecture',
-            component: ArchitectureDoc
-        },
-        {
-            id: 'builtinthemes',
-            label: 'Built-in Themes',
-            component: BuiltInThemesDoc
-        },
-        {
-            id: 'switchthemes',
-            label: 'Switch Themes',
-            component: SwitchThemesDoc
-        },
-        {
-            id: 'customtheme',
-            label: 'Custom Theme',
-            component: CustomThemeDoc
-        },
-        {
-            id: 'scopedstyling',
-            label: 'Scoped Styling',
-            description: `Designer themes apply a global skin to the library, in case you need to change the style of a particular component, 
-                you may use a named class, CSS Modules or a CSS-in-JS solution like styled-jsx. A video tutorial that goes through the alternatives below is available.`,
-            content: (
-                <div className="video-container">
-                    <iframe width="560" height="315" src="https://www.youtube.com/embed/3pO79DdPpiU" frameBorder="0" allowFullScreen="true" title="Scoped CSS with MantleUI" />
-                </div>
-            ),
-            children: [
-                {
-                    id: 'namedclass',
-                    label: 'Named Class',
-                    component: NamedClassDoc
-                },
-                {
-                    id: 'cssmodules',
-                    label: 'CSS Modules',
-                    component: CSSModulesDoc
-                },
-                {
-                    id: 'cssinjs',
-                    label: 'CSS in JS',
-                    component: CssInJsDoc
-                }
-            ]
-        },
-        {
-            id: 'scale',
-            label: 'Scale',
-            component: ScaleDoc
-        },
-        {
-            id: 'mantleflex',
-            label: 'MantleFlex',
-            component: MantleFlexDoc
-        },
-        {
-            id: 'utils',
-            label: 'Utils',
-            component: UtilsDoc
-        },
-        {
-            id: 'cssvariables',
-            label: 'CSS Variables',
-            component: CSSVariablesDoc
-        }
-    ];
-
-    return (
-        <div>
-            <Head>
-                <title>Theming - MantleUI</title>
-                <meta name="description" content="Choose from a variety of themes or develop your own theme easily." />
-            </Head>
-            <div className="doc">
-                <div className="doc-main">
-                    <div className="doc-intro">
-                        <h1>Theming</h1>
-                        <p>Choose from a variety of themes or develop your own theme easily.</p>
-                    </div>
-                    <DocSections docs={docs} />
-                </div>
-                <DocSectionNav docs={docs} />
-            </div>
-        </div>
-    );
+const legacySections = new Set(['architecture', 'builtinthemes', 'switchthemes', 'customtheme', 'scopedstyling', 'namedclass', 'cssmodules', 'cssinjs', 'scale', 'mantleflex', 'utils', 'cssvariables']);
+const movedSections = {
+    tokenpresets: '/theming/tokenized-styling/#tokenpresets',
+    'aura-reference-heading': '/theming/token-reference/#aura-reference-heading'
 };
 
-export default ThemingDoc;
+export default function ThemingDoc() {
+    useEffect(() => {
+        const followMovedSection = () => {
+            const section = window.location.hash.slice(1);
+            const destination = Object.hasOwn(movedSections, section) ? movedSections[section] : legacySections.has(section) ? '/theming/legacy/#' + section : undefined;
+
+            if (destination) {
+                window.location.replace(withBasePath(destination));
+            }
+        };
+
+        followMovedSection();
+        window.addEventListener('hashchange', followMovedSection);
+
+        return () => window.removeEventListener('hashchange', followMovedSection);
+    }, []);
+
+    return (
+        <>
+            <Head>
+                <title>Theming - MantleUI</title>
+                <meta name="description" content="Choose between tokenized styling and existing CSS themes in Mantle UI." />
+            </Head>
+            <div className="doc">
+                <main className="doc-main">
+                    <div className="doc-intro">
+                        <h1>Theming</h1>
+                        <p>Use Aura design tokens for new custom themes, or keep the CSS theme workflow your app already uses.</p>
+                    </div>
+                    <ul>
+                        <li id="tokenpresets">
+                            <Link href="/theming/tokenized-styling/">Tokenized Styling</Link>: Set up Aura, change a palette, and style individual components.
+                        </li>
+                        <li id="aura-reference-heading">
+                            <Link href="/theming/token-reference/">Token Reference</Link>: Find supported tokens and compare their light and dark defaults.
+                        </li>
+                        <li>
+                            <Link href="/theming/legacy/">Legacy CSS</Link>: Use prebuilt theme stylesheets and customize them with CSS.
+                        </li>
+                    </ul>
+                </main>
+            </div>
+        </>
+    );
+}

@@ -1,5 +1,8 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import postcss from 'postcss';
 import { skinCases } from '../../../scripts/fixtures/skin-cases';
+import { createComponentStyles } from '../componentbase/appearance/ComponentStyles';
 import { auraAdvancedComponents } from './AuraAdvanced';
 import { auraChartComponents } from './AuraChart';
 import { auraContainerComponents } from './AuraContainers';
@@ -11,7 +14,7 @@ import { auraNavigationComponents } from './AuraNavigation';
 import { auraOverlayComponents } from './AuraOverlays';
 import { auraSelectionComponents } from './AuraSelections';
 import { auraSpecialFormComponents } from './AuraSpecialForms';
-import { Aura, createPresetCss, definePreset, resolvePreset } from './themes';
+import { Aura, createPresetCss, createThemeCss, definePreset, resolvePreset } from './themes';
 
 const kebab = (path) =>
     path
@@ -54,6 +57,22 @@ const flatValues = (object, path = [], output = {}) => {
 };
 
 describe('Aura component skins', () => {
+    it('does not store component selectors in Aura or require preset CSS to style components', () => {
+        expect(Aura.css).toBeUndefined();
+        expect(Object.values(Aura.components).every((component) => component.css === undefined)).toBe(true);
+        const independent = JSON.parse(JSON.stringify(Aura));
+
+        expect(createPresetCss(independent)).toBe(createPresetCss(Aura));
+    });
+
+    it.each(['light', 'dark'])('ships standalone %s CSS with only tokens and Mantle component styles', (colorScheme) => {
+        const file = path.resolve(__dirname, '../../../public/themes/aura-' + colorScheme + '-emerald/theme.css');
+        const asset = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+        const body = asset.replace(/^\/\*[^\n]*\*\/\n/, '');
+
+        expect(body).toBe(createThemeCss(Aura, { colorScheme }) + '\n\n' + createComponentStyles());
+    });
+
     it('uses existing token paths in the real component browser fixture', () => {
         const tokens = resolvePreset(Aura);
 
@@ -68,14 +87,14 @@ describe('Aura component skins', () => {
 
     it('provides variables for every consuming declaration with a custom prefix', () => {
         const tokens = new Set(Object.keys(resolvePreset(Aura)).map((path) => `--probe-${kebab(path)}`));
-        const css = Aura.css({ prefix: 'probe' });
+        const css = createComponentStyles({ prefix: 'probe' });
         const consumed = [...css.matchAll(/var\((--probe-[\w-]+)/g)].map((match) => match[1]);
 
         expect([...new Set(consumed)].filter((token) => !tokens.has(token))).toEqual([]);
     });
 
     it('consumes every new component token instead of adding unused declarations', () => {
-        const css = Aura.css({ prefix: 'probe' });
+        const css = createComponentStyles({ prefix: 'probe' });
         const values = flatValues(Aura.components);
 
         const consumed = (path, seen = []) => {

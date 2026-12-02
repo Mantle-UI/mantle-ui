@@ -104,7 +104,8 @@ const MyAura = definePreset(Aura, {
                 <p>
                     Token presets are the modern styled-mode API. A preset defines primitive, semantic and component tokens, which Mantle resolves into CSS variables and injects for each provider. The generated style element is removed when its
                     provider unmounts, so separate React roots and Shadow DOM containers can use different presets. Aura supplies tokens and CSS for the styled component suite, including forms, overlays, containers, data displays, navigation,
-                    feedback and media. Component tokens customize individual parts and states; primitive and semantic overrides update their shared aliases. The generated static Aura light and dark themes use the same preset and CSS bridge.
+                    feedback and media. Component tokens customize individual parts and states; primitive and semantic overrides update their shared aliases. Aura supplies token values, while Mantle’s base component styles consume them. The generated
+                    static Aura light and dark themes combine the same tokens and component styles without loading a legacy theme.
                 </p>
             </DocSectionText>
             <p>

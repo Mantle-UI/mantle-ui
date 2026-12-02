@@ -1,3 +1,5 @@
+import { createComponentStyles } from '../componentbase/appearance/ComponentStyles';
+
 const tokenReferencePattern = /\{([^}]+)\}/g;
 
 let activePreset;
@@ -326,7 +328,7 @@ export const createPresetCss = (preset, { prefix = 'mantle', darkModeSelector = 
     const darkCss = darkSelector ? (darkSelector === 'system' ? `@media (prefers-color-scheme: dark) {\n${createVariables(selector, 'dark')}\n}` : createVariables(scopedDarkSelector, 'dark')) : '';
     const componentCss = variablesOnly
         ? ''
-        : [resolveCss(preset.css, { prefix, selector }), ...Object.values(preset.components || {}).map((tokens) => resolveCss(tokens.css, { prefix, selector }))]
+        : [createComponentStyles({ prefix, selector }), resolveCss(preset.css, { prefix, selector }), ...Object.values(preset.components || {}).map((tokens) => resolveCss(tokens.css, { prefix, selector }))]
               .filter(Boolean)
               .map((css) => scopeCss(css, selector, selector, false, imperativeRoots))
               .join('\n');

@@ -1,0 +1,99 @@
+export const DropdownAppearanceCss = ({ prefix }) => `.p-dropdown {
+    background: var(--${prefix}-dropdown-root-background);
+    border: var(--${prefix}-border-width) var(--${prefix}-border-style) var(--${prefix}-dropdown-root-border-color);
+    border-radius: var(--${prefix}-dropdown-root-border-radius);
+    color: var(--${prefix}-dropdown-root-color);
+}
+
+.p-dropdown:not(.p-disabled):hover {
+    border-color: var(--${prefix}-dropdown-root-hover-border-color);
+}
+
+.p-dropdown:not(.p-disabled).p-focus {
+    border-color: var(--${prefix}-dropdown-root-focus-border-color);
+    box-shadow: 0 0 0 1px var(--${prefix}-dropdown-root-focus-border-color);
+    outline: 0;
+}
+
+.p-dropdown.p-variant-filled {
+    background: var(--${prefix}-dropdown-root-filled-background);
+}
+
+.p-dropdown.p-invalid.p-invalid.p-invalid {
+    border-color: var(--${prefix}-dropdown-root-invalid-border-color);
+    --${prefix}-dropdown-root-focus-border-color: var(--${prefix}-dropdown-root-invalid-border-color);
+}
+
+.p-dropdown.p-disabled {
+    opacity: var(--${prefix}-dropdown-root-disabled-opacity);
+}
+
+.p-dropdown .p-dropdown-label {
+    padding: var(--${prefix}-dropdown-label-padding-y) var(--${prefix}-dropdown-label-padding-x);
+    color: var(--${prefix}-dropdown-label-color);
+}
+
+/* The Dropdown root owns its field frame; the legacy InputText label does not. */
+.p-dropdown .p-dropdown-label.p-inputtext,
+.p-dropdown .p-dropdown-label.p-inputtext:enabled:focus {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    outline: 0;
+}
+
+.p-dropdown .p-dropdown-label.p-placeholder {
+    color: var(--${prefix}-dropdown-label-placeholder-color);
+}
+
+.p-dropdown .p-dropdown-trigger { width: var(--${prefix}-dropdown-trigger-width); }
+
+.p-dropdown .p-dropdown-trigger,
+.p-dropdown .p-dropdown-clear-icon,
+.p-dropdown-panel .p-dropdown-filter-icon {
+    color: var(--${prefix}-dropdown-trigger-color);
+}
+
+.p-dropdown-panel {
+    background: var(--${prefix}-dropdown-panel-background);
+    border: var(--${prefix}-dropdown-panel-border-width) var(--${prefix}-border-style) var(--${prefix}-dropdown-panel-border-color);
+    border-radius: var(--${prefix}-dropdown-panel-border-radius);
+    box-shadow: var(--${prefix}-dropdown-panel-shadow);
+    color: var(--${prefix}-dropdown-panel-color);
+}
+
+.p-dropdown-panel .p-dropdown-header {
+    padding: var(--${prefix}-dropdown-header-padding);
+    border-bottom: var(--${prefix}-border-width) var(--${prefix}-border-style) var(--${prefix}-dropdown-panel-border-color);
+    border-radius: var(--${prefix}-dropdown-panel-border-radius) var(--${prefix}-dropdown-panel-border-radius) 0 0;
+    background: var(--${prefix}-dropdown-panel-background);
+    border-color: var(--${prefix}-dropdown-panel-border-color);
+    color: var(--${prefix}-dropdown-panel-color);
+}
+
+.p-dropdown-panel .p-dropdown-filter { padding-inline-end: var(--${prefix}-dropdown-header-filter-padding); }
+.p-dropdown-panel .p-dropdown-filter-icon { inset-inline-end: var(--${prefix}-dropdown-header-filter-icon-offset); }
+.p-dropdown-panel .p-dropdown-items { padding: var(--${prefix}-dropdown-panel-list-padding); }
+
+.p-dropdown-panel .p-dropdown-items .p-dropdown-item,
+.p-dropdown-panel .p-dropdown-items .p-dropdown-empty-message {
+    padding: var(--${prefix}-dropdown-option-padding);
+    color: var(--${prefix}-dropdown-option-color);
+}
+
+.p-dropdown-panel .p-dropdown-items .p-dropdown-item:not(.p-highlight):not(.p-disabled).p-focus {
+    background: var(--${prefix}-dropdown-option-focus-background);
+    color: var(--${prefix}-dropdown-option-color);
+}
+
+.p-dropdown-panel .p-dropdown-items .p-dropdown-item.p-highlight {
+    background: var(--${prefix}-dropdown-option-selected-background);
+    color: var(--${prefix}-dropdown-option-color);
+}
+
+.p-dropdown-panel .p-dropdown-items .p-dropdown-item.p-highlight.p-focus {
+    background: var(--${prefix}-dropdown-option-selected-focus-background);
+}
+
+`;

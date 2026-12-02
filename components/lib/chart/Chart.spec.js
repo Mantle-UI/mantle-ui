@@ -5,7 +5,8 @@ import ChartJS from 'chart.js/auto';
 import postcss from 'postcss';
 import { MantleContext, MantleProvider } from '../api/Api';
 import { Aura } from '../themes/Aura';
-import { auraChartComponents, auraChartCss } from '../themes/AuraChart';
+import { ChartCss } from '../componentbase/appearance/ChartCss';
+import { auraChartComponents } from '../themes/AuraChart';
 import { definePreset, resolvePreset } from '../themes/Theme';
 import { Chart } from './Chart';
 
@@ -454,7 +455,7 @@ describe('Chart instance token defaults (jsdom configuration and cleanup)', () =
 it('exposes every Chart token through consuming CSS and stable aliases for custom prefixes', () => {
     const preset = createPreset();
     const tokens = resolvePreset(preset);
-    const css = auraChartCss({ prefix: 'brand' });
+    const css = ChartCss({ prefix: 'brand' });
     const tokenNames = Object.keys(tokens).filter((name) => name.startsWith('chart.'));
 
     expect(tokenNames).toHaveLength(20);

@@ -22,17 +22,3 @@ export const auraChartComponents = {
         }
     }
 };
-
-const kebab = (value) => value.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
-
-/** Stable internal aliases let a renderer follow any configured token prefix. */
-export const auraChartCss = ({ prefix = 'mantle' } = {}) => `.p-chart {
-    background: var(--${prefix}-chart-root-background);
-    color: var(--${prefix}-chart-root-color);
-    border-radius: var(--${prefix}-chart-root-border-radius);
-    padding: var(--${prefix}-chart-root-padding);
-${Object.keys(auraChartComponents.chart.renderer)
-    .map((key) => `    --mantle-chart-theme-${kebab(key)}: var(--${prefix}-chart-renderer-${kebab(key)});`)
-    .join('\n')}
-}
-`;

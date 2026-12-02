@@ -122,7 +122,7 @@ try {
             await evaluate("document.querySelector('.layout-topbar .pi-sun, .layout-topbar .pi-moon').closest('button').click()");
         }
 
-        await until(`document.querySelector('.layout-wrapper')?.dataset.pTheme==='aura-${mode}-emerald' && !!document.querySelector('#theme-link').sheet`);
+        await until(`document.querySelector('.layout-wrapper')?.dataset.pTheme==='aura-${mode}-emerald' && !!document.querySelector('#theme-link')?.sheet?.href?.includes('aura-${mode}-emerald')`);
     };
 
     const key = async (name, windowsVirtualKeyCode) => {
@@ -249,6 +249,7 @@ try {
     await changeMode('dark');
     await page('Page.navigate', { url: `${origin}/calendar/` });
     for (let attempt = 0; attempt < 120 && !(await evaluate("!!document.getElementById('icon') && !!document.querySelector('style[data-primereact-style-id=calendar]')")); attempt++) await wait(250);
+    await until("!!document.querySelector('#theme-link')?.sheet?.href?.includes('aura-dark-emerald')");
     const calendarSections = await evaluate(`['icon','button','time','minmax','range'].map(id=>({id,html:document.getElementById(id)?.parentElement.parentElement.outerHTML.slice(0,500)}))`);
     const states = [];
 

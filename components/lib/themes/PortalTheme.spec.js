@@ -72,8 +72,11 @@ describe('provider themes across Dialog and Dropdown portals (jsdom DOM and CSS 
             </>
         );
 
-        openDropdown('first');
-        openDropdown('second');
+        // Open both without an outside click dismissing the first overlay.
+        act(() => {
+            firstDropdown.current.show();
+            secondDropdown.current.show();
+        });
 
         const firstRoot = firstDialog.current.getElement();
         const secondRoot = secondDialog.current.getElement();
@@ -110,8 +113,11 @@ describe('provider themes across Dialog and Dropdown portals (jsdom DOM and CSS 
             </>
         );
 
-        openDropdown('first');
-        openDropdown('second');
+        // Open both without an outside click dismissing the first overlay.
+        act(() => {
+            firstDropdown.current.show();
+            secondDropdown.current.show();
+        });
         view.getByTestId('first').classList.add('app-dark');
 
         await waitFor(() => {

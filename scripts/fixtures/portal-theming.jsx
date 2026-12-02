@@ -84,10 +84,10 @@ const overlay = (name) => refs[name].dropdown.current.getOverlay();
 const scope = (name) => element(`${name}-dialog`).getAttribute('data-mantle-theme-scope');
 
 const openDropdowns = () => {
-    flushSync(() => element('first-dropdown').click());
+    flushSync(() => refs.first.dropdown.current.show());
 
     if (hasSecond) {
-        flushSync(() => element('second-dropdown').click());
+        flushSync(() => refs.second.dropdown.current.show());
     }
 };
 

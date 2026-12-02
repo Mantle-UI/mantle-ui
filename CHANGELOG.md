@@ -1,5 +1,94 @@
 # Changelog
 
+## [10.14.1](https://github.com/Mantle-UI/mantle-ui/compare/v10.14.0...v10.14.1) (2026-11-06)
+
+[Full Changelog](https://github.com/Mantle-UI/mantle-ui/compare/v10.14.0...v10.14.1)
+
+## bug
+
+- fix(tooltip): preserve vertical centering for tall targets [#461](https://github.com/Mantle-UI/mantle-ui/pull/461) (issues: #460)
+- fix(overlay): close popup window overlays on outside click [#463](https://github.com/Mantle-UI/mantle-ui/pull/463) (issues: #462)
+
+## [10.14.0](https://github.com/Mantle-UI/mantle-ui/compare/v10.13.1...v10.14.0) (2026-11-02)
+
+[Full Changelog](https://github.com/Mantle-UI/mantle-ui/compare/v10.13.1...v10.14.0)
+
+## enhancement
+
+- feat(colorpicker): add optional alpha channel support [#452](https://github.com/Mantle-UI/mantle-ui/pull/452) (issues: #446)
+## dependencies
+
+- build(deps-dev): bump markdown-it from 14.3.2 to 14.3.3 in the npm_and_yarn group across 1 directory [#445](https://github.com/Mantle-UI/mantle-ui/pull/445)
+- build(deps): bump fs-extra from 11.4.0 to 11.4.1 [#447](https://github.com/Mantle-UI/mantle-ui/pull/447)
+- build(deps-dev): bump @typescript-eslint/parser from 8.65.0 to 8.72.0 [#451](https://github.com/Mantle-UI/mantle-ui/pull/451)
+- build(deps): bump next from 16.3.8 to 16.4.2 [#449](https://github.com/Mantle-UI/mantle-ui/pull/449)
+- build(deps-dev): bump @typescript-eslint/eslint-plugin from 8.65.0 to 8.72.0 [#448](https://github.com/Mantle-UI/mantle-ui/pull/448)
+- build(deps): bump dompurify from 3.4.16 to 3.4.17 in the npm_and_yarn group across 1 directory [#453](https://github.com/Mantle-UI/mantle-ui/pull/453)
+- build(deps-dev): bump serialize-javascript from 7.0.7 to 7.1.4 in the npm_and_yarn group across 1 directory [#454](https://github.com/Mantle-UI/mantle-ui/pull/454)
+- build(deps-dev): bump @testing-library/dom from 10.4.1 to 10.4.2 [#456](https://github.com/Mantle-UI/mantle-ui/pull/456)
+- build(deps-dev): bump eslint-config-next from 16.2.12 to 16.4.3 [#457](https://github.com/Mantle-UI/mantle-ui/pull/457)
+- build(deps): bump chart.js from 4.5.1 to 4.6.1 [#458](https://github.com/Mantle-UI/mantle-ui/pull/458)
+- build(deps-dev): bump @rollup/plugin-alias from 6.0.0 to 6.0.1 [#459](https://github.com/Mantle-UI/mantle-ui/pull/459)
+## documentation
+
+- chore: update api docs [#455](https://github.com/Mantle-UI/mantle-ui/pull/455)
+## javascript
+
+- build(deps-dev): bump markdown-it from 14.3.2 to 14.3.3 in the npm_and_yarn group across 1 directory [#445](https://github.com/Mantle-UI/mantle-ui/pull/445)
+- build(deps): bump fs-extra from 11.4.0 to 11.4.1 [#447](https://github.com/Mantle-UI/mantle-ui/pull/447)
+- build(deps-dev): bump @typescript-eslint/parser from 8.65.0 to 8.72.0 [#451](https://github.com/Mantle-UI/mantle-ui/pull/451)
+- build(deps): bump next from 16.3.8 to 16.4.2 [#449](https://github.com/Mantle-UI/mantle-ui/pull/449)
+- build(deps-dev): bump @typescript-eslint/eslint-plugin from 8.65.0 to 8.72.0 [#448](https://github.com/Mantle-UI/mantle-ui/pull/448)
+- build(deps): bump dompurify from 3.4.16 to 3.4.17 in the npm_and_yarn group across 1 directory [#453](https://github.com/Mantle-UI/mantle-ui/pull/453)
+- build(deps-dev): bump serialize-javascript from 7.0.7 to 7.1.4 in the npm_and_yarn group across 1 directory [#454](https://github.com/Mantle-UI/mantle-ui/pull/454)
+- build(deps-dev): bump @testing-library/dom from 10.4.1 to 10.4.2 [#456](https://github.com/Mantle-UI/mantle-ui/pull/456)
+- build(deps-dev): bump eslint-config-next from 16.2.12 to 16.4.3 [#457](https://github.com/Mantle-UI/mantle-ui/pull/457)
+- build(deps): bump chart.js from 4.5.1 to 4.6.1 [#458](https://github.com/Mantle-UI/mantle-ui/pull/458)
+- build(deps-dev): bump @rollup/plugin-alias from 6.0.0 to 6.0.1 [#459](https://github.com/Mantle-UI/mantle-ui/pull/459)
+
+## [10.13.1](https://github.com/Mantle-UI/mantle-ui/compare/v10.13.0...v10.13.1) (2026-10-19)
+
+[Full Changelog](https://github.com/Mantle-UI/mantle-ui/compare/v10.13.0...v10.13.1)
+
+## bug
+
+- fix(datatable): restore persisted state before initial saves [#442](https://github.com/Mantle-UI/mantle-ui/pull/442) (issues: #441)
+
+## [10.13.0](https://github.com/Mantle-UI/mantle-ui/compare/v10.12.0...v10.13.0) (2026-10-19)
+
+[Full Changelog](https://github.com/Mantle-UI/mantle-ui/compare/v10.12.0...v10.13.0)
+
+## enhancement
+
+- feat(dialog): add minimizable dialogs [#436](https://github.com/Mantle-UI/mantle-ui/pull/436) (issues: #254)
+## bug
+
+- fix(docs): correct icon loading and use the Mantle stylesheet entry point [#440](https://github.com/Mantle-UI/mantle-ui/pull/440) (issues: #439)
+## dependencies
+
+- build(deps-dev): bump markdown-it from 14.3.0 to 14.3.2 in the npm_and_yarn group across 1 directory [#433](https://github.com/Mantle-UI/mantle-ui/pull/433)
+- build(deps-dev): bump @testing-library/user-event from 14.6.1 to 14.6.7 [#430](https://github.com/Mantle-UI/mantle-ui/pull/430)
+- build(deps-dev): bump prettier from 3.9.6 to 3.9.9 [#432](https://github.com/Mantle-UI/mantle-ui/pull/432)
+- build(deps-dev): bump @testing-library/react from 16.3.2 to 16.3.3 [#431](https://github.com/Mantle-UI/mantle-ui/pull/431)
+- build(deps-dev): bump sass from 1.102.0 to 1.105.1 [#428](https://github.com/Mantle-UI/mantle-ui/pull/428)
+- build(deps-dev): bump postcss from 8.5.25 to 8.5.28 [#429](https://github.com/Mantle-UI/mantle-ui/pull/429)
+- build(deps): bump the npm_and_yarn group across 1 directory with 3 updates [#434](https://github.com/Mantle-UI/mantle-ui/pull/434)
+- build(deps): bump next from 16.3.6 to 16.3.8 in the npm_and_yarn group across 1 directory [#437](https://github.com/Mantle-UI/mantle-ui/pull/437)
+## documentation
+
+- feat(funding): add GitHub Sponsors [#438](https://github.com/Mantle-UI/mantle-ui/pull/438)
+- fix(docs): correct icon loading and use the Mantle stylesheet entry point [#440](https://github.com/Mantle-UI/mantle-ui/pull/440) (issues: #439)
+## javascript
+
+- build(deps-dev): bump markdown-it from 14.3.0 to 14.3.2 in the npm_and_yarn group across 1 directory [#433](https://github.com/Mantle-UI/mantle-ui/pull/433)
+- build(deps-dev): bump @testing-library/user-event from 14.6.1 to 14.6.7 [#430](https://github.com/Mantle-UI/mantle-ui/pull/430)
+- build(deps-dev): bump prettier from 3.9.6 to 3.9.9 [#432](https://github.com/Mantle-UI/mantle-ui/pull/432)
+- build(deps-dev): bump @testing-library/react from 16.3.2 to 16.3.3 [#431](https://github.com/Mantle-UI/mantle-ui/pull/431)
+- build(deps-dev): bump sass from 1.102.0 to 1.105.1 [#428](https://github.com/Mantle-UI/mantle-ui/pull/428)
+- build(deps-dev): bump postcss from 8.5.25 to 8.5.28 [#429](https://github.com/Mantle-UI/mantle-ui/pull/429)
+- build(deps): bump the npm_and_yarn group across 1 directory with 3 updates [#434](https://github.com/Mantle-UI/mantle-ui/pull/434)
+- build(deps): bump next from 16.3.6 to 16.3.8 in the npm_and_yarn group across 1 directory [#437](https://github.com/Mantle-UI/mantle-ui/pull/437)
+
 ## [10.12.0](https://github.com/Mantle-UI/mantle-ui/compare/v10.11.0...v10.12.0) (2026-09-22)
 
 [Full Changelog](https://github.com/Mantle-UI/mantle-ui/compare/v10.11.0...v10.12.0)

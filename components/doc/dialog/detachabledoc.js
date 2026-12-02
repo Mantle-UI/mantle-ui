@@ -27,7 +27,8 @@ export function DetachableDoc(props) {
                     Enable <i>detachable</i> to add a header button that opens the dialog in a separate browser window. Type a draft, detach the dialog, then reattach it. The draft stays in the same input.
                 </p>
                 <p>
-                    Use the attach button to move the dialog back. Closing either the browser window or the dialog calls <i>onHide</i>. If the browser blocks the popup, the dialog remains on the page. Detaching requires the standard dialog header.
+                    Use the attach button to move the dialog back. Closing either the browser window or the dialog calls <i>onHide</i>. The dialog opens attached the next time. If the browser blocks the popup, the dialog remains on the page.
+                    Detaching requires the standard dialog header.
                 </p>
                 <p>
                     To manage the popup state yourself, pass <i>detached</i> and update it from <i>onDetachedChange</i>. Setting <i>detached</i> to false reattaches the dialog. Browsers can block programmatic popups, so prefer the header button to

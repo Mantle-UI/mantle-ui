@@ -504,7 +504,7 @@ export interface DialogProps extends ComponentThemeProps<'dialog'> {
     onAttach?(): void;
     /** Called after the dialog successfully moves to a new window. */
     onDetach?(): void;
-    /** Reports a requested popup state change from the header button or a native window close. */
+    /** Reports a requested popup state change from the header button, or false when the detached dialog closes. */
     onDetachedChange?(detached: boolean): void;
     /**
      * Callback to invoke when the mask is clicked.

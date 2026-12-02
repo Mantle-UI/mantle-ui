@@ -22921,7 +22921,7 @@
                                 }
                             ],
                             "returnType": "void",
-                            "description": "Reports a requested popup state change from the header button or a native window close."
+                            "description": "Reports a requested popup state change from the header button, or false when the detached dialog closes."
                         },
                         {
                             "name": "onDrag",

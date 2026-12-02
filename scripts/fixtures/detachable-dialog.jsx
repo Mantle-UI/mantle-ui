@@ -282,6 +282,27 @@ const run = async () => {
     flushSync(() => setVisible(true));
     await settle();
     assert('reopening controlled Dialog after native close stays attached', !!document.getElementById(draft.id) && popup.closed);
+    click(query('Detach dialog'));
+    await settle();
+    allowRequests = false;
+    const dialogCloseCount = requests.length;
+
+    click(query('Close', popup.document));
+    await settle();
+    assert('closing with the Dialog X reports the end of detachment exactly once', popup.closed && requests.length === dialogCloseCount + 1 && requests.at(-1) === false);
+    flushSync(() => setVisible(true));
+    await settle();
+    assert('Dialog X reopens attached even when controlled state still says detached', popup.closed && !!document.getElementById(draft.id));
+
+    allowRequests = true;
+    click(query('Detach dialog'));
+    await settle();
+    assert('the detach button still works after reopening', !popup.closed && !!popup.document.getElementById(draft.id));
+    flushSync(() => setVisible(false));
+    await settle();
+    flushSync(() => setVisible(true));
+    await settle();
+    assert('hiding a detached Dialog from the app also resets it for the next open', popup.closed && requests.at(-1) === false && !!document.getElementById(draft.id));
     flushSync(() => controlledRoot.unmount());
 };
 

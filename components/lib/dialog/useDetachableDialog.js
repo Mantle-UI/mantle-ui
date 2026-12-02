@@ -233,6 +233,7 @@ export function useDetachableDialog({ dialogRef, detached, enabled, features, no
             }
 
             const handlePageHide = () => {
+                attemptedRef.current = true;
                 close(true, false);
                 setPopupBody(null);
                 latestCallbacks.current.onDetachedChange?.(false);
@@ -269,10 +270,17 @@ export function useDetachableDialog({ dialogRef, detached, enabled, features, no
 
     React.useEffect(() => {
         if (!enabled || !visible) {
+            const wasDetached = !!sessionRef.current;
+
+            // Do not reopen from a stale controlled request on the next show.
+            attemptedRef.current = controlled && detached && (wasDetached || attemptedRef.current);
             discardPending();
             close();
             setPopupBody(null);
-            attemptedRef.current = false;
+
+            if (wasDetached) {
+                latestCallbacks.current.onDetachedChange?.(false);
+            }
 
             return;
         }

@@ -51,6 +51,10 @@ export interface DialogPassThroughOptions {
      * Uses to pass attributes to the maximizable button's DOM element.
      */
     maximizableButton?: DialogPassThroughType<React.HTMLAttributes<HTMLButtonElement>>;
+    /** Attributes for the detach/reattach header button. */
+    detachButton?: DialogPassThroughType<React.HTMLAttributes<HTMLButtonElement>>;
+    /** Attributes for the detach/reattach icon. */
+    detachButtonIcon?: DialogPassThroughType<React.SVGProps<SVGSVGElement> | React.HTMLAttributes<HTMLSpanElement>>;
     /**
      * Uses to pass attributes to the maximizable icon's DOM element.
      */
@@ -239,6 +243,28 @@ export interface DialogProps extends ComponentThemeProps<'dialog'> {
      * Defines a string that labels the close icon.
      */
     ariaCloseIconLabel?: string | undefined;
+    /**
+     * Allows the standard dialog to move to a separate window without remounting its content.
+     * @defaultValue false
+     */
+    detachable?: boolean;
+    /** Controlled popup state. Use onDetachedChange to accept header button requests. Opening a popup is subject to the browser's popup policy. */
+    detached?: boolean;
+    /**
+     * Browser window features for the popup.
+     * @defaultValue 'popup,width=800,height=650'
+     */
+    detachWindowFeatures?: string;
+    /** Popup window title; defaults to a string header, or 'Dialog'. */
+    detachedTitle?: string;
+    /** Accessible label for opening the popup. */
+    ariaDetachIconLabel?: string;
+    /** Accessible label for returning the dialog to its original window. */
+    ariaAttachIconLabel?: string;
+    /** Icon used to open the popup. */
+    detachIcon?: IconType<DialogProps>;
+    /** Icon used to reattach the dialog. */
+    attachIcon?: IconType<DialogProps>;
     /**
      * Defines a string that labels the minimize icon.
      * Defaults to the current locale's <i>minimizeLabel</i> value.
@@ -474,6 +500,12 @@ export interface DialogProps extends ComponentThemeProps<'dialog'> {
      * Callback to invoke when dialog is hidden (Required).
      */
     onHide(): void;
+    /** Called after the attach button moves the dialog back to its original window. */
+    onAttach?(): void;
+    /** Called after the dialog successfully moves to a new window. */
+    onDetach?(): void;
+    /** Reports a requested popup state change from the header button, or false when the detached dialog closes. */
+    onDetachedChange?(detached: boolean): void;
     /**
      * Callback to invoke when the mask is clicked.
      * @param {React.MouseEvent<HTMLElement>} event - Browser event.

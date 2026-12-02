@@ -80,6 +80,8 @@ let locales = {
             collapseRow: 'Row Collapsed',
             editRow: 'Edit Row',
             expandLabel: 'Expand',
+            attachDialog: 'Attach dialog',
+            detachDialog: 'Detach dialog',
             expandRow: 'Row Expanded',
             falseLabel: 'False',
             filterConstraint: 'Filter Constraint',

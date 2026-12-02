@@ -195,6 +195,7 @@ try {
             '--no-default-browser-check',
             '--disable-background-networking',
             '--disable-extensions',
+            ...(process.argv[2] === 'detachable-dialog.jsx' ? ['--disable-popup-blocking'] : []),
             '--disable-sync',
             '--remote-debugging-port=0',
             `--user-data-dir=${profile}`,

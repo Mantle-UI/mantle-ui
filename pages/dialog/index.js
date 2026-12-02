@@ -2,6 +2,7 @@ import DocApiTable from '@/components/doc/common/docapitable';
 import { DocComponent } from '@/components/doc/common/doccomponent';
 import { AccessibilityDoc } from '@/components/doc/dialog/accessibilitydoc';
 import { BasicDoc } from '@/components/doc/dialog/basicdoc';
+import { DetachableDoc } from '@/components/doc/dialog/detachabledoc';
 import { FooterDoc } from '@/components/doc/dialog/footerdoc';
 import { HeadlessDoc } from '@/components/doc/dialog/headlessdoc';
 import { ImportDoc } from '@/components/doc/dialog/importdoc';
@@ -47,6 +48,11 @@ const DialogDemo = () => {
             id: 'minimizable',
             label: 'Minimizable',
             component: MinimizableDoc
+        },
+        {
+            id: 'detachable',
+            label: 'Detachable',
+            component: DetachableDoc
         },
         {
             id: 'longcontent',

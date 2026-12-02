@@ -5,24 +5,29 @@ import { MantleContext, MantleProvider } from '../api/Api';
 import { Button } from '../button/Button';
 import { Dialog } from '../dialog/Dialog';
 import { Dropdown } from '../dropdown/Dropdown';
-import { Aura, Theme, applyPreset, definePreset, removePreset, updatePreset } from './themes';
+import { Theme, applyPreset, definePreset, removePreset, updatePreset } from './themes';
 
-const firstPreset = definePreset(Aura, {
+// Full Aura appearance is covered in the browser fixtures. Keep the provider,
+// scoped token CSS and real portal/observer logic here without generating every skin.
+jest.mock('../componentbase/appearance/ComponentStyles', () => ({ createComponentStyles: () => '' }));
+
+const firstPreset = {
     semantic: {
         colorScheme: {
             light: { overlay: { background: '#112233' }, primary: { color: '#123456' } },
             dark: { overlay: { background: '#223344' }, primary: { color: '#234567' } }
         }
     }
-});
-const secondPreset = definePreset(Aura, {
+};
+
+const secondPreset = {
     semantic: {
         colorScheme: {
             light: { overlay: { background: '#445566' }, primary: { color: '#456789' } },
             dark: { overlay: { background: '#556677' }, primary: { color: '#56789a' } }
         }
     }
-});
+};
 
 const ThemeControls = ({ capture }) => {
     const context = React.useContext(MantleContext);
@@ -159,9 +164,11 @@ describe('provider themes across Dialog and Dropdown portals (jsdom DOM and CSS 
         expect(getStyle(firstScope)).toHaveTextContent(/\-\-mantle\-custom\-token: orange;/);
 
         act(() => firstContext.setTheme({ preset: secondPreset, options: { darkModeSelector: '[data-dark="yes"]', prefix: 'new', nonce: 'theme-nonce' } }));
-        view.getByTestId('first').setAttribute('data-dark', 'yes');
+        await act(async () => {
+            view.getByTestId('first').setAttribute('data-dark', 'yes');
+        });
 
-        await waitFor(() => expect(firstDropdown.current.getOverlay()).toHaveAttribute('data-mantle-color-scheme', 'dark'));
+        expect(firstDropdown.current.getOverlay()).toHaveAttribute('data-mantle-color-scheme', 'dark');
         expect(firstDialog.current.getElement()).toHaveAttribute('data-mantle-color-scheme', 'dark');
         expect(getStyle(firstScope)).toHaveTextContent(/\-\-new\-overlay\-background: #445566;/);
         expect(getStyle(firstScope)).not.toHaveTextContent(/\-\-mantle\-custom\-token/);
@@ -183,7 +190,7 @@ describe('provider themes across Dialog and Dropdown portals (jsdom DOM and CSS 
     });
 
     it('does not redirect the imperative global preset API to the last mounted provider', () => {
-        applyPreset(Aura, { darkModeSelector: false });
+        applyPreset(firstPreset, { darkModeSelector: false });
 
         const view = render(<Scene name="first" />);
         const providerStyle = document.querySelector('style[data-mantle-theme]:not([data-mantle-theme="mantle-theme"])');

@@ -126,6 +126,12 @@ const connectDebugger = async () => {
     return { forcePseudo, page, close: () => send('Browser.close') };
 };
 
+const sendFixtureError = (response, error) => {
+    process.stderr.write('Portal fixture error: ' + (error.stack || error.message) + '\n');
+    response.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8', 'X-Content-Type-Options': 'nosniff' });
+    response.end('Browser fixture request failed; see runner stderr.');
+};
+
 const server = createServer((request, response) => {
     if ((request.url === '/pseudo' || request.url === '/media') && request.method === 'POST') {
         let body = '';
@@ -148,8 +154,7 @@ const server = createServer((request, response) => {
 
                 response.end('ok');
             } catch (error) {
-                response.statusCode = 500;
-                response.end(error.message);
+                sendFixtureError(response, error);
             }
         });
     } else if (request.url === '/theme.css') {
@@ -159,8 +164,7 @@ const server = createServer((request, response) => {
                 response.end(css);
             })
             .catch((error) => {
-                response.statusCode = 500;
-                response.end(error.message);
+                sendFixtureError(response, error);
             });
     } else if (request.url === '/fixture.js') {
         response.setHeader('Content-Type', 'text/javascript');

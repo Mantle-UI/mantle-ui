@@ -11,6 +11,15 @@ const FEATURE_LABELS = new Set(['enhancement', 'feature', 'type: new feature']);
 const IGNORED_RELEASE_LABELS = new Set(['status: needs triage']);
 const CLOSING_KEYWORDS_PATTERN = /\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+#(\d+)\b/gi;
 
+const RELEASE_SECTIONS = [
+    { title: 'Breaking Changes', matches: (labels) => labels.includes('breaking-change') },
+    { title: 'Features', matches: (labels) => labels.some((label) => FEATURE_LABELS.has(label)) },
+    { title: 'Bug Fixes', matches: (labels) => labels.includes('bug') },
+    { title: 'Dependencies', matches: (labels) => labels.includes('dependencies') },
+    { title: 'Docs', matches: (labels) => labels.includes('documentation') || labels.includes('docs') },
+    { title: 'Other', matches: () => true }
+];
+
 function run(command, args, options = {}) {
     const result = spawnSync(command, args, {
         encoding: 'utf8',
@@ -218,30 +227,21 @@ function formatReleaseItem(pr) {
 }
 
 function buildReleaseNotes(nextVersion, today, compareUrl, prs) {
-    const grouped = new Map();
+    const grouped = new Map(RELEASE_SECTIONS.map(({ title }) => [title, []]));
+    const included = new Set();
 
     for (const pr of prs) {
-        for (const label of pr.releaseLabels) {
-            const items = grouped.get(label) || [];
-
-            items.push(pr);
-            grouped.set(label, items);
+        if (included.has(pr.number)) {
+            continue;
         }
+
+        const section = RELEASE_SECTIONS.find(({ matches }) => matches(pr.releaseLabels));
+
+        grouped.get(section.title).push(pr);
+        included.add(pr.number);
     }
 
-    const sections = [...grouped.entries()]
-        .sort(([left], [right]) => {
-            const priority = ['breaking-change', 'enhancement', 'feature'];
-            const leftPriority = priority.indexOf(left);
-            const rightPriority = priority.indexOf(right);
-
-            if (leftPriority !== rightPriority) {
-                return (leftPriority === -1 ? priority.length : leftPriority) - (rightPriority === -1 ? priority.length : rightPriority);
-            }
-
-            return left.localeCompare(right);
-        })
-        .map(([label, items]) => `## ${label}\n\n${items.map(formatReleaseItem).join('\n')}`);
+    const sections = [...grouped.entries()].filter(([, items]) => items.length).map(([title, items]) => `## ${title}\n\n${items.map(formatReleaseItem).join('\n')}`);
 
     return [`## [${nextVersion}](${compareUrl}) (${today})`, '', `[Full Changelog](${compareUrl})`, '', ...sections].join('\n');
 }
@@ -322,9 +322,13 @@ function main() {
     console.log(`Detected bump: ${detectedBump}`);
 }
 
-try {
-    main();
-} catch (error) {
-    console.error(error.message);
-    process.exit(1);
+module.exports = { buildReleaseNotes, detectBump, incrementVersion, resolvePullRequestReleaseInfo };
+
+if (require.main === module) {
+    try {
+        main();
+    } catch (error) {
+        console.error(error.message);
+        process.exit(1);
+    }
 }

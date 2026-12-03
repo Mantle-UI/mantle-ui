@@ -22,6 +22,22 @@ export type AuraSemanticShape = {
     colorScheme: {
         light: {
             colorSchemeValue: true;
+            buttonPalette: {
+                primary: true;
+                primaryActive: true;
+                primaryQuiet: true;
+                secondaryQuiet: true;
+                successQuiet: true;
+                infoQuiet: true;
+                warningQuiet: true;
+                dangerQuiet: true;
+                helpQuiet: true;
+                contrastQuiet: true;
+                contrastBackground: true;
+                contrastHoverBackground: true;
+                contrastActiveBackground: true;
+                contrastForeground: true;
+            };
             selectionSurface: { subtle: true; hover: true; active: true; filled: true; selectedText: true; onAccent: true };
             overlay: { background: true; borderColor: true; color: true };
             surface: { '0': true; '50': true; '100': true; '200': true; '300': true; '400': true; '500': true; '600': true; '700': true; '800': true; '900': true; '950': true; border: true; card: true; ground: true; overlay: true };
@@ -31,6 +47,22 @@ export type AuraSemanticShape = {
         };
         dark: {
             colorSchemeValue: true;
+            buttonPalette: {
+                primary: true;
+                primaryActive: true;
+                primaryQuiet: true;
+                secondaryQuiet: true;
+                successQuiet: true;
+                infoQuiet: true;
+                warningQuiet: true;
+                dangerQuiet: true;
+                helpQuiet: true;
+                contrastQuiet: true;
+                contrastBackground: true;
+                contrastHoverBackground: true;
+                contrastActiveBackground: true;
+                contrastForeground: true;
+            };
             selectionSurface: { subtle: true; hover: true; active: true; filled: true; selectedText: true; onAccent: true };
             overlay: { background: true; borderColor: true; color: true };
             surface: { '0': true; '50': true; '100': true; '200': true; '300': true; '400': true; '500': true; '600': true; '700': true; '800': true; '900': true; '950': true; border: true; card: true; ground: true; overlay: true };
@@ -315,6 +347,7 @@ export type AuraComponentShapes = {
             hoverBackground: true;
             activeBackground: true;
             color: true;
+            activeColor: true;
             borderRadius: true;
             paddingX: true;
             paddingY: true;
@@ -338,12 +371,13 @@ export type AuraComponentShapes = {
         text: { background: true; borderColor: true };
         link: { background: true; borderColor: true };
         quiet: { color: true; hoverBorderColor: true; hoverBackground: true };
-        secondary: { background: true; hoverBackground: true; activeBackground: true; color: true; quietHoverBackground: true };
-        success: { background: true; hoverBackground: true; activeBackground: true; color: true; quietHoverBackground: true };
-        info: { background: true; hoverBackground: true; activeBackground: true; color: true; quietHoverBackground: true };
-        warning: { background: true; hoverBackground: true; activeBackground: true; color: true; quietHoverBackground: true };
-        danger: { background: true; hoverBackground: true; activeBackground: true; color: true; quietHoverBackground: true };
-        help: { background: true; hoverBackground: true; activeBackground: true; color: true; quietHoverBackground: true };
+        secondary: { background: true; hoverBackground: true; activeBackground: true; color: true; hoverColor: true; activeColor: true; quietColor: true; quietHoverBackground: true };
+        success: { background: true; hoverBackground: true; activeBackground: true; color: true; hoverColor: true; activeColor: true; quietColor: true; quietHoverBackground: true };
+        info: { background: true; hoverBackground: true; activeBackground: true; color: true; hoverColor: true; activeColor: true; quietColor: true; quietHoverBackground: true };
+        warning: { background: true; hoverBackground: true; activeBackground: true; color: true; hoverColor: true; activeColor: true; quietColor: true; quietHoverBackground: true };
+        danger: { background: true; hoverBackground: true; activeBackground: true; color: true; hoverColor: true; activeColor: true; quietColor: true; quietHoverBackground: true };
+        help: { background: true; hoverBackground: true; activeBackground: true; color: true; hoverColor: true; activeColor: true; quietColor: true; quietHoverBackground: true };
+        contrast: { background: true; hoverBackground: true; activeBackground: true; color: true; hoverColor: true; activeColor: true; quietColor: true; quietHoverBackground: true };
         icon: { size: true };
     };
     inputtext: {
@@ -2614,21 +2648,38 @@ export type AuraTokenPath =
     | 'breadcrumb.separator.margin'
     | 'breadcrumb.separatorIcon.color'
     | 'breadcrumb.separatorIcon.size'
+    | 'button.contrast.activeBackground'
+    | 'button.contrast.activeColor'
+    | 'button.contrast.background'
+    | 'button.contrast.color'
+    | 'button.contrast.hoverBackground'
+    | 'button.contrast.hoverColor'
+    | 'button.contrast.quietColor'
+    | 'button.contrast.quietHoverBackground'
     | 'button.danger.activeBackground'
+    | 'button.danger.activeColor'
     | 'button.danger.background'
     | 'button.danger.color'
     | 'button.danger.hoverBackground'
+    | 'button.danger.hoverColor'
+    | 'button.danger.quietColor'
     | 'button.danger.quietHoverBackground'
     | 'button.help.activeBackground'
+    | 'button.help.activeColor'
     | 'button.help.background'
     | 'button.help.color'
     | 'button.help.hoverBackground'
+    | 'button.help.hoverColor'
+    | 'button.help.quietColor'
     | 'button.help.quietHoverBackground'
     | 'button.icon.size'
     | 'button.info.activeBackground'
+    | 'button.info.activeColor'
     | 'button.info.background'
     | 'button.info.color'
     | 'button.info.hoverBackground'
+    | 'button.info.hoverColor'
+    | 'button.info.quietColor'
     | 'button.info.quietHoverBackground'
     | 'button.large.fontSize'
     | 'button.large.paddingX'
@@ -2641,6 +2692,7 @@ export type AuraTokenPath =
     | 'button.quiet.hoverBackground'
     | 'button.quiet.hoverBorderColor'
     | 'button.root.activeBackground'
+    | 'button.root.activeColor'
     | 'button.root.background'
     | 'button.root.borderRadius'
     | 'button.root.color'
@@ -2661,25 +2713,48 @@ export type AuraTokenPath =
     | 'button.root.raisedShadow'
     | 'button.root.roundedRadius'
     | 'button.secondary.activeBackground'
+    | 'button.secondary.activeColor'
     | 'button.secondary.background'
     | 'button.secondary.color'
     | 'button.secondary.hoverBackground'
+    | 'button.secondary.hoverColor'
+    | 'button.secondary.quietColor'
     | 'button.secondary.quietHoverBackground'
     | 'button.small.fontSize'
     | 'button.small.paddingX'
     | 'button.small.paddingY'
     | 'button.success.activeBackground'
+    | 'button.success.activeColor'
     | 'button.success.background'
     | 'button.success.color'
     | 'button.success.hoverBackground'
+    | 'button.success.hoverColor'
+    | 'button.success.quietColor'
     | 'button.success.quietHoverBackground'
     | 'button.text.background'
     | 'button.text.borderColor'
     | 'button.warning.activeBackground'
+    | 'button.warning.activeColor'
     | 'button.warning.background'
     | 'button.warning.color'
     | 'button.warning.hoverBackground'
+    | 'button.warning.hoverColor'
+    | 'button.warning.quietColor'
     | 'button.warning.quietHoverBackground'
+    | 'buttonPalette.contrastActiveBackground'
+    | 'buttonPalette.contrastBackground'
+    | 'buttonPalette.contrastForeground'
+    | 'buttonPalette.contrastHoverBackground'
+    | 'buttonPalette.contrastQuiet'
+    | 'buttonPalette.dangerQuiet'
+    | 'buttonPalette.helpQuiet'
+    | 'buttonPalette.infoQuiet'
+    | 'buttonPalette.primary'
+    | 'buttonPalette.primaryActive'
+    | 'buttonPalette.primaryQuiet'
+    | 'buttonPalette.secondaryQuiet'
+    | 'buttonPalette.successQuiet'
+    | 'buttonPalette.warningQuiet'
     | 'calendar.buttonbar.borderColor'
     | 'calendar.buttonbar.button.activeBackground'
     | 'calendar.buttonbar.button.activeColor'

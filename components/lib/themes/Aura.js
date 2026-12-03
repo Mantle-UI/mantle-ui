@@ -137,6 +137,22 @@ const basePreset = {
         colorScheme: {
             light: {
                 colorSchemeValue: 'light',
+                buttonPalette: {
+                    primary: '{surface.950}',
+                    primaryActive: '{surface.0}',
+                    primaryQuiet: '{primary.800}',
+                    secondaryQuiet: '{text.color}',
+                    successQuiet: '{green.800}',
+                    infoQuiet: '{sky.800}',
+                    warningQuiet: '{orange.800}',
+                    dangerQuiet: '{red.800}',
+                    helpQuiet: '{purple.800}',
+                    contrastQuiet: '{surface.950}',
+                    contrastBackground: '{surface.950}',
+                    contrastHoverBackground: '{surface.800}',
+                    contrastActiveBackground: '{surface.700}',
+                    contrastForeground: '{surface.0}'
+                },
                 selectionSurface: { subtle: '{zinc.50}', hover: '{zinc.100}', active: '{zinc.200}', filled: '{zinc.100}', selectedText: 'color-mix(in srgb, {primary.color} 30%, {text.color})', onAccent: '{zinc.950}' },
                 overlay: {
                     background: '{surface.0}',
@@ -183,6 +199,22 @@ const basePreset = {
             },
             dark: {
                 colorSchemeValue: 'dark',
+                buttonPalette: {
+                    primary: '{primary.contrastColor}',
+                    primaryActive: '{primary.contrastColor}',
+                    primaryQuiet: '{primary.300}',
+                    secondaryQuiet: '{text.color}',
+                    successQuiet: 'color-mix(in srgb, {green.500} 65%, white)',
+                    infoQuiet: 'color-mix(in srgb, {sky.500} 65%, white)',
+                    warningQuiet: 'color-mix(in srgb, {orange.500} 65%, white)',
+                    dangerQuiet: 'color-mix(in srgb, {red.500} 65%, white)',
+                    helpQuiet: 'color-mix(in srgb, {purple.500} 65%, white)',
+                    contrastQuiet: '{surface.0}',
+                    contrastBackground: '{surface.0}',
+                    contrastHoverBackground: '{surface.100}',
+                    contrastActiveBackground: '{surface.200}',
+                    contrastForeground: '{surface.950}'
+                },
                 selectionSurface: { subtle: '{surface.800}', hover: '{surface.700}', active: '{surface.600}', filled: '{surface.800}', selectedText: '{primary.color}', onAccent: '{primary.contrastColor}' },
                 overlay: {
                     background: '{surface.900}',
@@ -251,7 +283,8 @@ const basePreset = {
                 background: '{primary.color}',
                 hoverBackground: '{primary.hoverColor}',
                 activeBackground: '{primary.activeColor}',
-                color: '{primary.contrastColor}',
+                color: '{buttonPalette.primary}',
+                activeColor: '{buttonPalette.primaryActive}',
                 borderRadius: '{borderRadius.md}',
                 paddingX: '1.25rem',
                 paddingY: '0.75rem',
@@ -266,51 +299,79 @@ const basePreset = {
             },
             small: { fontSize: '0.875rem', paddingX: '1.09375rem', paddingY: '0.65625rem' },
             large: { fontSize: '1.25rem', paddingX: '1.5625rem', paddingY: '0.9375rem' },
-            outlined: { background: 'transparent', borderColor: '{primary.color}' },
+            outlined: { background: 'transparent', borderColor: '{buttonPalette.primaryQuiet}' },
             text: { background: 'transparent', borderColor: 'transparent' },
             link: { background: 'transparent', borderColor: 'transparent' },
-            quiet: { color: '{primary.color}', hoverBorderColor: '{primary.color}', hoverBackground: 'color-mix(in srgb, {primary.color}, transparent 90%)' },
+            quiet: { color: '{buttonPalette.primaryQuiet}', hoverBorderColor: '{buttonPalette.primaryQuiet}', hoverBackground: 'color-mix(in srgb, {primary.color}, transparent 90%)' },
             secondary: {
                 background: '{slate.700}',
                 hoverBackground: '{slate.800}',
                 activeBackground: '{slate.900}',
                 color: '#ffffff',
+                hoverColor: '{button.secondary.color}',
+                activeColor: '{button.secondary.color}',
+                quietColor: '{buttonPalette.secondaryQuiet}',
                 quietHoverBackground: 'color-mix(in srgb, {button.secondary.background}, transparent 90%)'
             },
             success: {
                 background: '{green.500}',
                 hoverBackground: '{green.700}',
                 activeBackground: '{green.800}',
-                color: '{green.950}',
+                color: '{zinc.950}',
+                hoverColor: '{surface.0}',
+                activeColor: '{surface.0}',
+                quietColor: '{buttonPalette.successQuiet}',
                 quietHoverBackground: 'color-mix(in srgb, {button.success.background}, transparent 90%)'
             },
             info: {
                 background: '{sky.500}',
                 hoverBackground: '{sky.700}',
                 activeBackground: '{sky.800}',
-                color: '{sky.950}',
+                color: '{zinc.950}',
+                hoverColor: '{surface.0}',
+                activeColor: '{surface.0}',
+                quietColor: '{buttonPalette.infoQuiet}',
                 quietHoverBackground: 'color-mix(in srgb, {button.info.background}, transparent 90%)'
             },
             warning: {
                 background: '{orange.500}',
                 hoverBackground: '{orange.700}',
                 activeBackground: '{orange.800}',
-                color: '{orange.950}',
+                color: '{zinc.950}',
+                hoverColor: '{surface.0}',
+                activeColor: '{surface.0}',
+                quietColor: '{buttonPalette.warningQuiet}',
                 quietHoverBackground: 'color-mix(in srgb, {button.warning.background}, transparent 90%)'
             },
             danger: {
                 background: '{red.500}',
                 hoverBackground: '{red.700}',
                 activeBackground: '{red.800}',
-                color: '{red.950}',
+                color: '{zinc.950}',
+                hoverColor: '{surface.0}',
+                activeColor: '{surface.0}',
+                quietColor: '{buttonPalette.dangerQuiet}',
                 quietHoverBackground: 'color-mix(in srgb, {button.danger.background}, transparent 90%)'
             },
             help: {
                 background: '{purple.500}',
                 hoverBackground: '{purple.700}',
                 activeBackground: '{purple.800}',
-                color: '{purple.950}',
+                color: '{zinc.950}',
+                hoverColor: '{surface.0}',
+                activeColor: '{surface.0}',
+                quietColor: '{buttonPalette.helpQuiet}',
                 quietHoverBackground: 'color-mix(in srgb, {button.help.background}, transparent 90%)'
+            },
+            contrast: {
+                background: '{buttonPalette.contrastBackground}',
+                hoverBackground: '{buttonPalette.contrastHoverBackground}',
+                activeBackground: '{buttonPalette.contrastActiveBackground}',
+                color: '{buttonPalette.contrastForeground}',
+                hoverColor: '{button.contrast.color}',
+                activeColor: '{button.contrast.color}',
+                quietColor: '{buttonPalette.contrastQuiet}',
+                quietHoverBackground: 'color-mix(in srgb, {button.contrast.quietColor}, transparent 94%)'
             }
         },
         inputtext: {

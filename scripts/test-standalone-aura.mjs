@@ -16,7 +16,7 @@ for (const mode of ['provider', 'global', 'static']) {
             delete env.MANTLE_TEST_STATIC_THEME;
         }
 
-        const run = spawnSync(process.execPath, [path.join(import.meta.dirname, 'test-portal-theming.mjs'), 'standalone-aura.jsx'], { env, encoding: 'utf8', windowsHide: true });
+        const run = spawnSync(process.execPath, [path.join(import.meta.dirname, 'test-portal-theming.mjs'), process.argv[2] || 'standalone-aura.jsx'], { env, encoding: 'utf8', windowsHide: true });
 
         if (run.error) {
             throw run.error;

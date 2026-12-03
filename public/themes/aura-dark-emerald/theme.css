@@ -7179,6 +7179,20 @@
     --mantle-form-field-placeholder-color: #a1a1aa;
     --mantle-disabled-opacity: 0.6;
     --mantle-color-scheme-value: dark;
+    --mantle-button-palette-primary: #18181b;
+    --mantle-button-palette-primary-active: #18181b;
+    --mantle-button-palette-primary-quiet: #6ee7b7;
+    --mantle-button-palette-secondary-quiet: #ffffff;
+    --mantle-button-palette-success-quiet: color-mix(in srgb, #22c55e 65%, white);
+    --mantle-button-palette-info-quiet: color-mix(in srgb, #0ea5e9 65%, white);
+    --mantle-button-palette-warning-quiet: color-mix(in srgb, #f97316 65%, white);
+    --mantle-button-palette-danger-quiet: color-mix(in srgb, #ef4444 65%, white);
+    --mantle-button-palette-help-quiet: color-mix(in srgb, #a855f7 65%, white);
+    --mantle-button-palette-contrast-quiet: #ffffff;
+    --mantle-button-palette-contrast-background: #ffffff;
+    --mantle-button-palette-contrast-hover-background: #f4f4f5;
+    --mantle-button-palette-contrast-active-background: #e4e4e7;
+    --mantle-button-palette-contrast-foreground: #09090b;
     --mantle-selection-surface-subtle: #27272a;
     --mantle-selection-surface-hover: #3f3f46;
     --mantle-selection-surface-active: #52525b;
@@ -7635,6 +7649,7 @@
     --mantle-button-root-hover-background: #10b981;
     --mantle-button-root-active-background: #059669;
     --mantle-button-root-color: #18181b;
+    --mantle-button-root-active-color: #18181b;
     --mantle-button-root-border-radius: 6px;
     --mantle-button-root-padding-x: 1.25rem;
     --mantle-button-root-padding-y: 0.75rem;
@@ -7658,44 +7673,70 @@
     --mantle-button-large-padding-x: 1.5rem;
     --mantle-button-large-padding-y: 0.875rem;
     --mantle-button-outlined-background: transparent;
-    --mantle-button-outlined-border-color: #34d399;
+    --mantle-button-outlined-border-color: #6ee7b7;
     --mantle-button-text-background: transparent;
     --mantle-button-text-border-color: transparent;
     --mantle-button-link-background: transparent;
     --mantle-button-link-border-color: transparent;
-    --mantle-button-quiet-color: #34d399;
-    --mantle-button-quiet-hover-border-color: #34d399;
+    --mantle-button-quiet-color: #6ee7b7;
+    --mantle-button-quiet-hover-border-color: #6ee7b7;
     --mantle-button-quiet-hover-background: color-mix(in srgb, #34d399, transparent 90%);
     --mantle-button-secondary-background: #334155;
     --mantle-button-secondary-hover-background: #1e293b;
     --mantle-button-secondary-active-background: #0f172a;
     --mantle-button-secondary-color: #ffffff;
+    --mantle-button-secondary-hover-color: #ffffff;
+    --mantle-button-secondary-active-color: #ffffff;
+    --mantle-button-secondary-quiet-color: #ffffff;
     --mantle-button-secondary-quiet-hover-background: color-mix(in srgb, #334155, transparent 90%);
     --mantle-button-success-background: #22c55e;
     --mantle-button-success-hover-background: #15803d;
     --mantle-button-success-active-background: #166534;
-    --mantle-button-success-color: #052e16;
+    --mantle-button-success-color: #09090b;
+    --mantle-button-success-hover-color: #ffffff;
+    --mantle-button-success-active-color: #ffffff;
+    --mantle-button-success-quiet-color: color-mix(in srgb, #22c55e 65%, white);
     --mantle-button-success-quiet-hover-background: color-mix(in srgb, #22c55e, transparent 90%);
     --mantle-button-info-background: #0ea5e9;
     --mantle-button-info-hover-background: #0369a1;
     --mantle-button-info-active-background: #075985;
-    --mantle-button-info-color: #082f49;
+    --mantle-button-info-color: #09090b;
+    --mantle-button-info-hover-color: #ffffff;
+    --mantle-button-info-active-color: #ffffff;
+    --mantle-button-info-quiet-color: color-mix(in srgb, #0ea5e9 65%, white);
     --mantle-button-info-quiet-hover-background: color-mix(in srgb, #0ea5e9, transparent 90%);
     --mantle-button-warning-background: #f97316;
     --mantle-button-warning-hover-background: #c2410c;
     --mantle-button-warning-active-background: #9a3412;
-    --mantle-button-warning-color: #431407;
+    --mantle-button-warning-color: #09090b;
+    --mantle-button-warning-hover-color: #ffffff;
+    --mantle-button-warning-active-color: #ffffff;
+    --mantle-button-warning-quiet-color: color-mix(in srgb, #f97316 65%, white);
     --mantle-button-warning-quiet-hover-background: color-mix(in srgb, #f97316, transparent 90%);
     --mantle-button-danger-background: #ef4444;
     --mantle-button-danger-hover-background: #b91c1c;
     --mantle-button-danger-active-background: #991b1b;
-    --mantle-button-danger-color: #450a0a;
+    --mantle-button-danger-color: #09090b;
+    --mantle-button-danger-hover-color: #ffffff;
+    --mantle-button-danger-active-color: #ffffff;
+    --mantle-button-danger-quiet-color: color-mix(in srgb, #ef4444 65%, white);
     --mantle-button-danger-quiet-hover-background: color-mix(in srgb, #ef4444, transparent 90%);
     --mantle-button-help-background: #a855f7;
     --mantle-button-help-hover-background: #7e22ce;
     --mantle-button-help-active-background: #6b21a8;
-    --mantle-button-help-color: #3b0764;
+    --mantle-button-help-color: #09090b;
+    --mantle-button-help-hover-color: #ffffff;
+    --mantle-button-help-active-color: #ffffff;
+    --mantle-button-help-quiet-color: color-mix(in srgb, #a855f7 65%, white);
     --mantle-button-help-quiet-hover-background: color-mix(in srgb, #a855f7, transparent 90%);
+    --mantle-button-contrast-background: #ffffff;
+    --mantle-button-contrast-hover-background: #f4f4f5;
+    --mantle-button-contrast-active-background: #e4e4e7;
+    --mantle-button-contrast-color: #09090b;
+    --mantle-button-contrast-hover-color: #09090b;
+    --mantle-button-contrast-active-color: #09090b;
+    --mantle-button-contrast-quiet-color: #ffffff;
+    --mantle-button-contrast-quiet-hover-background: color-mix(in srgb, #ffffff, transparent 94%);
     --mantle-button-icon-size: 1rem;
     --mantle-inputtext-root-background: #09090b;
     --mantle-inputtext-root-border-color: #52525b;
@@ -10809,6 +10850,7 @@
 .p-button:where(:not(.p-button-text):not(.p-button-link):not(.p-button-outlined)):not(:disabled):active {
     background: var(--mantle-button-root-active-background);
     border-color: var(--mantle-button-root-active-background);
+    color: var(--mantle-button-root-active-color, var(--mantle-button-root-color));
 }
 
 .p-button.p-button-outlined {
@@ -10836,79 +10878,54 @@
     border-color: var(--mantle-button-quiet-hover-border-color);
 }
 
-.p-button.p-button-secondary.p-button-text, .p-button.p-button-secondary.p-button-link, .p-button.p-button-secondary.p-button-outlined { color: var(--mantle-button-secondary-background); }
-.p-button.p-button-success.p-button-text, .p-button.p-button-success.p-button-link, .p-button.p-button-success.p-button-outlined { color: var(--mantle-button-success-background); }
-.p-button.p-button-info.p-button-text, .p-button.p-button-info.p-button-link, .p-button.p-button-info.p-button-outlined { color: var(--mantle-button-info-background); }
-.p-button.p-button-warning.p-button-text, .p-button.p-button-warning.p-button-link, .p-button.p-button-warning.p-button-outlined { color: var(--mantle-button-warning-background); }
-.p-button.p-button-danger.p-button-text, .p-button.p-button-danger.p-button-link, .p-button.p-button-danger.p-button-outlined { color: var(--mantle-button-danger-background); }
-.p-button.p-button-help.p-button-text, .p-button.p-button-help.p-button-link, .p-button.p-button-help.p-button-outlined { color: var(--mantle-button-help-background); }
+.p-button.p-button-secondary.p-button-text, .p-button.p-button-secondary.p-button-link, .p-button.p-button-secondary.p-button-outlined { color: var(--mantle-button-secondary-quiet-color, var(--mantle-button-secondary-background)); }
+.p-button.p-button-secondary.p-button-outlined { border-color: var(--mantle-button-secondary-quiet-color, var(--mantle-button-secondary-background)); }
+.p-button.p-button-secondary.p-button-text:not(:disabled):hover, .p-button.p-button-secondary.p-button-link:not(:disabled):hover, .p-button.p-button-secondary.p-button-outlined:not(:disabled):hover { background: var(--mantle-button-secondary-quiet-hover-background); border-color: var(--mantle-button-secondary-quiet-color, var(--mantle-button-secondary-background)); }
+.p-button.p-button-secondary:not(.p-button-text):not(.p-button-link):not(.p-button-outlined) { background: var(--mantle-button-secondary-background); color: var(--mantle-button-secondary-color); border-color: transparent; }
+.p-button.p-button-secondary:not(.p-button-text):not(.p-button-link):not(.p-button-outlined):not(:disabled):hover { background: var(--mantle-button-secondary-hover-background); border-color: var(--mantle-button-secondary-hover-background); color: var(--mantle-button-secondary-hover-color, var(--mantle-button-secondary-color)); }
+.p-button.p-button-secondary:not(.p-button-text):not(.p-button-link):not(.p-button-outlined):not(:disabled):active { background: var(--mantle-button-secondary-active-background); border-color: var(--mantle-button-secondary-active-background); color: var(--mantle-button-secondary-active-color, var(--mantle-button-secondary-color)); }
 
-.p-button.p-button-secondary.p-button-outlined { border-color: var(--mantle-button-secondary-background); }
-.p-button.p-button-success.p-button-outlined { border-color: var(--mantle-button-success-background); }
-.p-button.p-button-info.p-button-outlined { border-color: var(--mantle-button-info-background); }
-.p-button.p-button-warning.p-button-outlined { border-color: var(--mantle-button-warning-background); }
-.p-button.p-button-danger.p-button-outlined { border-color: var(--mantle-button-danger-background); }
-.p-button.p-button-help.p-button-outlined { border-color: var(--mantle-button-help-background); }
+.p-button.p-button-success.p-button-text, .p-button.p-button-success.p-button-link, .p-button.p-button-success.p-button-outlined { color: var(--mantle-button-success-quiet-color, var(--mantle-button-success-background)); }
+.p-button.p-button-success.p-button-outlined { border-color: var(--mantle-button-success-quiet-color, var(--mantle-button-success-background)); }
+.p-button.p-button-success.p-button-text:not(:disabled):hover, .p-button.p-button-success.p-button-link:not(:disabled):hover, .p-button.p-button-success.p-button-outlined:not(:disabled):hover { background: var(--mantle-button-success-quiet-hover-background); border-color: var(--mantle-button-success-quiet-color, var(--mantle-button-success-background)); }
+.p-button.p-button-success:not(.p-button-text):not(.p-button-link):not(.p-button-outlined) { background: var(--mantle-button-success-background); color: var(--mantle-button-success-color); border-color: transparent; }
+.p-button.p-button-success:not(.p-button-text):not(.p-button-link):not(.p-button-outlined):not(:disabled):hover { background: var(--mantle-button-success-hover-background); border-color: var(--mantle-button-success-hover-background); color: var(--mantle-button-success-hover-color, var(--mantle-button-success-color)); }
+.p-button.p-button-success:not(.p-button-text):not(.p-button-link):not(.p-button-outlined):not(:disabled):active { background: var(--mantle-button-success-active-background); border-color: var(--mantle-button-success-active-background); color: var(--mantle-button-success-active-color, var(--mantle-button-success-color)); }
 
-.p-button.p-button-secondary.p-button-text:not(:disabled):hover, .p-button.p-button-secondary.p-button-link:not(:disabled):hover, .p-button.p-button-secondary.p-button-outlined:not(:disabled):hover { background: var(--mantle-button-secondary-quiet-hover-background); border-color: var(--mantle-button-secondary-background); }
-.p-button.p-button-success.p-button-text:not(:disabled):hover, .p-button.p-button-success.p-button-link:not(:disabled):hover, .p-button.p-button-success.p-button-outlined:not(:disabled):hover { background: var(--mantle-button-success-quiet-hover-background); border-color: var(--mantle-button-success-background); }
-.p-button.p-button-info.p-button-text:not(:disabled):hover, .p-button.p-button-info.p-button-link:not(:disabled):hover, .p-button.p-button-info.p-button-outlined:not(:disabled):hover { background: var(--mantle-button-info-quiet-hover-background); border-color: var(--mantle-button-info-background); }
-.p-button.p-button-warning.p-button-text:not(:disabled):hover, .p-button.p-button-warning.p-button-link:not(:disabled):hover, .p-button.p-button-warning.p-button-outlined:not(:disabled):hover { background: var(--mantle-button-warning-quiet-hover-background); border-color: var(--mantle-button-warning-background); }
-.p-button.p-button-danger.p-button-text:not(:disabled):hover, .p-button.p-button-danger.p-button-link:not(:disabled):hover, .p-button.p-button-danger.p-button-outlined:not(:disabled):hover { background: var(--mantle-button-danger-quiet-hover-background); border-color: var(--mantle-button-danger-background); }
-.p-button.p-button-help.p-button-text:not(:disabled):hover, .p-button.p-button-help.p-button-link:not(:disabled):hover, .p-button.p-button-help.p-button-outlined:not(:disabled):hover { background: var(--mantle-button-help-quiet-hover-background); border-color: var(--mantle-button-help-background); }
+.p-button.p-button-info.p-button-text, .p-button.p-button-info.p-button-link, .p-button.p-button-info.p-button-outlined { color: var(--mantle-button-info-quiet-color, var(--mantle-button-info-background)); }
+.p-button.p-button-info.p-button-outlined { border-color: var(--mantle-button-info-quiet-color, var(--mantle-button-info-background)); }
+.p-button.p-button-info.p-button-text:not(:disabled):hover, .p-button.p-button-info.p-button-link:not(:disabled):hover, .p-button.p-button-info.p-button-outlined:not(:disabled):hover { background: var(--mantle-button-info-quiet-hover-background); border-color: var(--mantle-button-info-quiet-color, var(--mantle-button-info-background)); }
+.p-button.p-button-info:not(.p-button-text):not(.p-button-link):not(.p-button-outlined) { background: var(--mantle-button-info-background); color: var(--mantle-button-info-color); border-color: transparent; }
+.p-button.p-button-info:not(.p-button-text):not(.p-button-link):not(.p-button-outlined):not(:disabled):hover { background: var(--mantle-button-info-hover-background); border-color: var(--mantle-button-info-hover-background); color: var(--mantle-button-info-hover-color, var(--mantle-button-info-color)); }
+.p-button.p-button-info:not(.p-button-text):not(.p-button-link):not(.p-button-outlined):not(:disabled):active { background: var(--mantle-button-info-active-background); border-color: var(--mantle-button-info-active-background); color: var(--mantle-button-info-active-color, var(--mantle-button-info-color)); }
 
-.p-button.p-button-secondary:not(.p-button-text):not(.p-button-link):not(.p-button-outlined),
-.p-button.p-button-success:not(.p-button-text):not(.p-button-link):not(.p-button-outlined),
-.p-button.p-button-info:not(.p-button-text):not(.p-button-link):not(.p-button-outlined),
-.p-button.p-button-warning:not(.p-button-text):not(.p-button-link):not(.p-button-outlined),
-.p-button.p-button-danger:not(.p-button-text):not(.p-button-link):not(.p-button-outlined),
-.p-button.p-button-help:not(.p-button-text):not(.p-button-link):not(.p-button-outlined) {
-    border-color: transparent;
-}
+.p-button.p-button-warning.p-button-text, .p-button.p-button-warning.p-button-link, .p-button.p-button-warning.p-button-outlined { color: var(--mantle-button-warning-quiet-color, var(--mantle-button-warning-background)); }
+.p-button.p-button-warning.p-button-outlined { border-color: var(--mantle-button-warning-quiet-color, var(--mantle-button-warning-background)); }
+.p-button.p-button-warning.p-button-text:not(:disabled):hover, .p-button.p-button-warning.p-button-link:not(:disabled):hover, .p-button.p-button-warning.p-button-outlined:not(:disabled):hover { background: var(--mantle-button-warning-quiet-hover-background); border-color: var(--mantle-button-warning-quiet-color, var(--mantle-button-warning-background)); }
+.p-button.p-button-warning:not(.p-button-text):not(.p-button-link):not(.p-button-outlined) { background: var(--mantle-button-warning-background); color: var(--mantle-button-warning-color); border-color: transparent; }
+.p-button.p-button-warning:not(.p-button-text):not(.p-button-link):not(.p-button-outlined):not(:disabled):hover { background: var(--mantle-button-warning-hover-background); border-color: var(--mantle-button-warning-hover-background); color: var(--mantle-button-warning-hover-color, var(--mantle-button-warning-color)); }
+.p-button.p-button-warning:not(.p-button-text):not(.p-button-link):not(.p-button-outlined):not(:disabled):active { background: var(--mantle-button-warning-active-background); border-color: var(--mantle-button-warning-active-background); color: var(--mantle-button-warning-active-color, var(--mantle-button-warning-color)); }
 
-.p-button.p-button-secondary:not(.p-button-text):not(.p-button-link):not(.p-button-outlined) {
-    background: var(--mantle-button-secondary-background);
-    color: var(--mantle-button-secondary-color);
-}
+.p-button.p-button-danger.p-button-text, .p-button.p-button-danger.p-button-link, .p-button.p-button-danger.p-button-outlined { color: var(--mantle-button-danger-quiet-color, var(--mantle-button-danger-background)); }
+.p-button.p-button-danger.p-button-outlined { border-color: var(--mantle-button-danger-quiet-color, var(--mantle-button-danger-background)); }
+.p-button.p-button-danger.p-button-text:not(:disabled):hover, .p-button.p-button-danger.p-button-link:not(:disabled):hover, .p-button.p-button-danger.p-button-outlined:not(:disabled):hover { background: var(--mantle-button-danger-quiet-hover-background); border-color: var(--mantle-button-danger-quiet-color, var(--mantle-button-danger-background)); }
+.p-button.p-button-danger:not(.p-button-text):not(.p-button-link):not(.p-button-outlined) { background: var(--mantle-button-danger-background); color: var(--mantle-button-danger-color); border-color: transparent; }
+.p-button.p-button-danger:not(.p-button-text):not(.p-button-link):not(.p-button-outlined):not(:disabled):hover { background: var(--mantle-button-danger-hover-background); border-color: var(--mantle-button-danger-hover-background); color: var(--mantle-button-danger-hover-color, var(--mantle-button-danger-color)); }
+.p-button.p-button-danger:not(.p-button-text):not(.p-button-link):not(.p-button-outlined):not(:disabled):active { background: var(--mantle-button-danger-active-background); border-color: var(--mantle-button-danger-active-background); color: var(--mantle-button-danger-active-color, var(--mantle-button-danger-color)); }
 
-.p-button.p-button-success:not(.p-button-text):not(.p-button-link):not(.p-button-outlined) {
-    background: var(--mantle-button-success-background);
-    color: var(--mantle-button-success-color);
-}
+.p-button.p-button-help.p-button-text, .p-button.p-button-help.p-button-link, .p-button.p-button-help.p-button-outlined { color: var(--mantle-button-help-quiet-color, var(--mantle-button-help-background)); }
+.p-button.p-button-help.p-button-outlined { border-color: var(--mantle-button-help-quiet-color, var(--mantle-button-help-background)); }
+.p-button.p-button-help.p-button-text:not(:disabled):hover, .p-button.p-button-help.p-button-link:not(:disabled):hover, .p-button.p-button-help.p-button-outlined:not(:disabled):hover { background: var(--mantle-button-help-quiet-hover-background); border-color: var(--mantle-button-help-quiet-color, var(--mantle-button-help-background)); }
+.p-button.p-button-help:not(.p-button-text):not(.p-button-link):not(.p-button-outlined) { background: var(--mantle-button-help-background); color: var(--mantle-button-help-color); border-color: transparent; }
+.p-button.p-button-help:not(.p-button-text):not(.p-button-link):not(.p-button-outlined):not(:disabled):hover { background: var(--mantle-button-help-hover-background); border-color: var(--mantle-button-help-hover-background); color: var(--mantle-button-help-hover-color, var(--mantle-button-help-color)); }
+.p-button.p-button-help:not(.p-button-text):not(.p-button-link):not(.p-button-outlined):not(:disabled):active { background: var(--mantle-button-help-active-background); border-color: var(--mantle-button-help-active-background); color: var(--mantle-button-help-active-color, var(--mantle-button-help-color)); }
 
-.p-button.p-button-info:not(.p-button-text):not(.p-button-link):not(.p-button-outlined) {
-    background: var(--mantle-button-info-background);
-    color: var(--mantle-button-info-color);
-}
-
-.p-button.p-button-warning:not(.p-button-text):not(.p-button-link):not(.p-button-outlined) {
-    background: var(--mantle-button-warning-background);
-    color: var(--mantle-button-warning-color);
-}
-
-.p-button.p-button-danger:not(.p-button-text):not(.p-button-link):not(.p-button-outlined) {
-    background: var(--mantle-button-danger-background);
-    color: var(--mantle-button-danger-color);
-}
-
-.p-button.p-button-help:not(.p-button-text):not(.p-button-link):not(.p-button-outlined) {
-    background: var(--mantle-button-help-background);
-    color: var(--mantle-button-help-color);
-}
-
-.p-button.p-button-secondary:not(.p-button-text):not(.p-button-link):not(.p-button-outlined):not(:disabled):hover { background: var(--mantle-button-secondary-hover-background); border-color: var(--mantle-button-secondary-hover-background); }
-.p-button.p-button-success:not(.p-button-text):not(.p-button-link):not(.p-button-outlined):not(:disabled):hover { background: var(--mantle-button-success-hover-background); border-color: var(--mantle-button-success-hover-background); }
-.p-button.p-button-info:not(.p-button-text):not(.p-button-link):not(.p-button-outlined):not(:disabled):hover { background: var(--mantle-button-info-hover-background); border-color: var(--mantle-button-info-hover-background); }
-.p-button.p-button-warning:not(.p-button-text):not(.p-button-link):not(.p-button-outlined):not(:disabled):hover { background: var(--mantle-button-warning-hover-background); border-color: var(--mantle-button-warning-hover-background); }
-.p-button.p-button-danger:not(.p-button-text):not(.p-button-link):not(.p-button-outlined):not(:disabled):hover { background: var(--mantle-button-danger-hover-background); border-color: var(--mantle-button-danger-hover-background); }
-.p-button.p-button-help:not(.p-button-text):not(.p-button-link):not(.p-button-outlined):not(:disabled):hover { background: var(--mantle-button-help-hover-background); border-color: var(--mantle-button-help-hover-background); }
-
-.p-button.p-button-secondary:not(.p-button-text):not(.p-button-link):not(.p-button-outlined):not(:disabled):active { background: var(--mantle-button-secondary-active-background); border-color: var(--mantle-button-secondary-active-background); }
-.p-button.p-button-success:not(.p-button-text):not(.p-button-link):not(.p-button-outlined):not(:disabled):active { background: var(--mantle-button-success-active-background); border-color: var(--mantle-button-success-active-background); }
-.p-button.p-button-info:not(.p-button-text):not(.p-button-link):not(.p-button-outlined):not(:disabled):active { background: var(--mantle-button-info-active-background); border-color: var(--mantle-button-info-active-background); }
-.p-button.p-button-warning:not(.p-button-text):not(.p-button-link):not(.p-button-outlined):not(:disabled):active { background: var(--mantle-button-warning-active-background); border-color: var(--mantle-button-warning-active-background); }
-.p-button.p-button-danger:not(.p-button-text):not(.p-button-link):not(.p-button-outlined):not(:disabled):active { background: var(--mantle-button-danger-active-background); border-color: var(--mantle-button-danger-active-background); }
-.p-button.p-button-help:not(.p-button-text):not(.p-button-link):not(.p-button-outlined):not(:disabled):active { background: var(--mantle-button-help-active-background); border-color: var(--mantle-button-help-active-background); }
+.p-button.p-button-contrast.p-button-text, .p-button.p-button-contrast.p-button-link, .p-button.p-button-contrast.p-button-outlined { color: var(--mantle-button-contrast-quiet-color, var(--mantle-button-contrast-background, var(--mantle-button-quiet-color))); }
+.p-button.p-button-contrast.p-button-outlined { border-color: var(--mantle-button-contrast-quiet-color, var(--mantle-button-contrast-background, var(--mantle-button-quiet-color))); }
+.p-button.p-button-contrast.p-button-text:not(:disabled):hover, .p-button.p-button-contrast.p-button-link:not(:disabled):hover, .p-button.p-button-contrast.p-button-outlined:not(:disabled):hover { background: var(--mantle-button-contrast-quiet-hover-background, var(--mantle-button-quiet-hover-background)); border-color: var(--mantle-button-contrast-quiet-color, var(--mantle-button-contrast-background, var(--mantle-button-quiet-color))); }
+.p-button.p-button-contrast:not(.p-button-text):not(.p-button-link):not(.p-button-outlined) { background: var(--mantle-button-contrast-background, var(--mantle-button-root-background)); color: var(--mantle-button-contrast-color, var(--mantle-button-root-color)); border-color: transparent; }
+.p-button.p-button-contrast:not(.p-button-text):not(.p-button-link):not(.p-button-outlined):not(:disabled):hover { background: var(--mantle-button-contrast-hover-background, var(--mantle-button-root-hover-background)); border-color: var(--mantle-button-contrast-hover-background, var(--mantle-button-root-hover-background)); color: var(--mantle-button-contrast-hover-color, var(--mantle-button-contrast-color, var(--mantle-button-root-color))); }
+.p-button.p-button-contrast:not(.p-button-text):not(.p-button-link):not(.p-button-outlined):not(:disabled):active { background: var(--mantle-button-contrast-active-background, var(--mantle-button-root-active-background)); border-color: var(--mantle-button-contrast-active-background, var(--mantle-button-root-active-background)); color: var(--mantle-button-contrast-active-color, var(--mantle-button-contrast-color, var(--mantle-button-root-color))); }
 
 .p-selectbutton.p-button-group.p-component > .p-button:not(.p-highlight) {
     background: var(--mantle-select-button-button-background);

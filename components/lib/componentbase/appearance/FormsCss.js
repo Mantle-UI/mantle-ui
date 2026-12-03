@@ -186,6 +186,10 @@ export const FormsCss = ({ prefix = 'mantle' } = {}) => {
     const mentionOption = '.p-mention-panel .p-mention-items .p-mention-item';
 
     return `
+${nativeFields.map(({ selector }) => selector).join(',\n')} {
+    font-family: var(--${prefix}-typography-font-family);
+    font-size: var(--${prefix}-typography-font-size);
+}
 ${nativeFields.map((field) => nativeFieldCss({ prefix, ...field })).join('\n')}
 ${fieldCss({
     prefix,

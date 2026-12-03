@@ -1,10 +1,14 @@
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 
-for (const mode of ['provider', 'static']) {
+for (const mode of ['provider', 'global', 'static']) {
     for (const scheme of ['light', 'dark']) {
         const env = { ...process.env, MANTLE_TEST_GROUP: scheme };
         delete env.MANTLE_TEST_GLOBAL_THEME;
+
+        if (mode === 'global') {
+            env.MANTLE_TEST_GLOBAL_THEME = 'true';
+        }
 
         if (mode === 'static') {
             env.MANTLE_TEST_STATIC_THEME = scheme;

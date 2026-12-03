@@ -1,5 +1,5 @@
 import { createRuntimeAppearance } from './RuntimeAppearance';
-import { createPresetCssWithStyles, definePreset as mergePreset, notifyThemeSubscribers, setActiveTheme, Theme, withPresetStyles } from '../themeinternals/themeinternals';
+import { assertRuntimeAppearance, createPresetCssWithStyles, definePreset as mergePreset, notifyThemeSubscribers, setActiveTheme, Theme, withPresetStyles } from '../themeinternals/themeinternals';
 
 export { $dt, createComponentThemeCss, createThemeCss, resolvePreset, Theme } from '../themeinternals/themeinternals';
 
@@ -30,6 +30,10 @@ export const createPresetCss = (preset, options) => createPresetCssWithStyles(pr
  * configuring MantleProvider with a theme preset.
  */
 export const applyPreset = (preset, options = {}) => {
+    if (preset) {
+        assertRuntimeAppearance(options);
+    }
+
     setActiveTheme(preset, { ...options });
 
     if (typeof document !== 'undefined') {

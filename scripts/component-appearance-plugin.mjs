@@ -7,6 +7,9 @@ import { loadModule } from './load-theme-source.mjs';
 const prefix = 'mantle-runtime-template-prefix';
 const selector = '.mantle-runtime-template-selector';
 const register = 'registerPackagedAppearance';
+// This remains a free identifier until an application bundler explicitly replaces it.
+// Undefined means enabled for existing consumers, native Node and browser scripts.
+const enabled = '(typeof __MANTLE_UI_RUNTIME_APPEARANCE__ === "undefined" || __MANTLE_UI_RUNTIME_APPEARANCE__)';
 const compactCss = (css) => css.replaceAll(prefix, '§').replaceAll(selector, '¶');
 
 /**
@@ -77,7 +80,12 @@ export function createComponentAppearancePlugin(sourceRoot, outputRoot) {
 
             if (file === root + 'themeinternals/themeinternals.js') {
                 prepare();
-                return code.replace('const packagedSharedAppearance = [];', 'const packagedSharedAppearance = ' + JSON.stringify(shared) + ';');
+                return code
+                    .replace('const packagedSharedAppearance = [];', 'const packagedSharedAppearance = ' + enabled + ' ? ' + JSON.stringify(shared) + ' : [];')
+                    .replace(
+                        'export const assertRuntimeAppearance = () => {};',
+                        'export const assertRuntimeAppearance = (options) => { if (!' + enabled + " && !options?.variablesOnly) throw new Error('Mantle runtime appearance was disabled at build time. Enable it or use a static stylesheet.'); };"
+                    );
             }
 
             if (file === root + 'themes/Aura.js') {
@@ -88,13 +96,13 @@ export function createComponentAppearancePlugin(sourceRoot, outputRoot) {
 
             if (file === root + 'themes/Theme.js') {
                 return code
-                    .replace('import { createPresetCssWithStyles,', 'import { createPackagedAppearance, createPresetCssWithStyles,')
+                    .replace('import { assertRuntimeAppearance, createPresetCssWithStyles,', 'import { assertRuntimeAppearance, createPackagedAppearance, createPresetCssWithStyles,')
                     .replace('withPresetStyles(preset, createRuntimeAppearance)', 'withPresetStyles(preset, createPackagedAppearance)');
             }
 
             if (file === root + 'api/MantleContext.js') {
                 return code
-                    .replace('import { createPresetCssWithStyles,', 'import { createPackagedAppearance, createPresetCssWithStyles,')
+                    .replace('import { assertRuntimeAppearance, createPresetCssWithStyles,', 'import { assertRuntimeAppearance, createPackagedAppearance, createPresetCssWithStyles,')
                     .replace('const appearance = getPresetStyles(theme.preset);', 'const appearance = getPresetStyles(theme.preset) || createPackagedAppearance;')
                     .replace('if (!appearance && !options.variablesOnly) {', 'if (false) {');
             }
@@ -111,7 +119,7 @@ export function createComponentAppearancePlugin(sourceRoot, outputRoot) {
             const imports = fragments.map((file, index) => 'import mantleAppearance' + index + " from '" + file + "';");
             const registerCalls = fragments.map((_, index) => register + '(mantleAppearance' + index + ');');
 
-            return 'import { ' + register + " } from '../themeinternals/themeinternals';\n" + imports.join('\n') + '\n' + code + '\n' + registerCalls.join('\n') + '\n';
+            return 'import { ' + register + " } from '../themeinternals/themeinternals';\n" + imports.join('\n') + '\n' + code + '\nif (' + enabled + ') {\n' + registerCalls.join('\n') + '\n}\n';
         }
     };
 }

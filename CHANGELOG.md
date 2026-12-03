@@ -1,5 +1,35 @@
 # Changelog
 
+## [10.15.0](https://github.com/Mantle-UI/mantle-ui/compare/v10.14.1...v10.15.0) (2026-12-03)
+
+[Full Changelog](https://github.com/Mantle-UI/mantle-ui/compare/v10.14.1...v10.15.0)
+
+## Features
+
+- Add Aura token-based theming [#477](https://github.com/Mantle-UI/mantle-ui/pull/477) (issues: #420)
+- Add detachable windows to Dialog [#481](https://github.com/Mantle-UI/mantle-ui/pull/481) (issues: #475)
+## Bug Fixes
+
+- fix(overlay): handle scrolling without MantleProvider [#466](https://github.com/Mantle-UI/mantle-ui/pull/466) (issues: #465)
+- Stabilize Aura hydration and overlay CI tests [#480](https://github.com/Mantle-UI/mantle-ui/pull/480)
+- Fix API documentation generation with minimatch 11 [#484](https://github.com/Mantle-UI/mantle-ui/pull/484)
+- Fix release dependency install by pinning npm [#485](https://github.com/Mantle-UI/mantle-ui/pull/485)
+## Dependencies
+
+- build(deps): bump peter-evans/create-pull-request from 8.1.1 to 8.1.3 [#467](https://github.com/Mantle-UI/mantle-ui/pull/467)
+- build(deps): bump next from 16.4.2 to 16.4.5 in the npm_and_yarn group across 1 directory [#468](https://github.com/Mantle-UI/mantle-ui/pull/468)
+- build(deps): bump chart.js from 4.6.1 to 4.6.2 [#472](https://github.com/Mantle-UI/mantle-ui/pull/472)
+- build(deps-dev): bump eslint-plugin-jest-dom from 5.6.0 to 5.12.0 [#471](https://github.com/Mantle-UI/mantle-ui/pull/471)
+- build(deps-dev): bump @testing-library/jest-dom from 7.0.1 to 8.0.0 [#469](https://github.com/Mantle-UI/mantle-ui/pull/469)
+- build(deps-dev): bump the npm_and_yarn group across 1 directory with 2 updates [#479](https://github.com/Mantle-UI/mantle-ui/pull/479)
+- Patch development dependencies and harden browser test runners [#483](https://github.com/Mantle-UI/mantle-ui/pull/483)
+## Docs
+
+- docs: correct custom theming and legacy Sass guidance [#476](https://github.com/Mantle-UI/mantle-ui/pull/476) (issues: #474)
+## Other
+
+- List each pull request once in release notes [#482](https://github.com/Mantle-UI/mantle-ui/pull/482)
+
 ## [10.14.1](https://github.com/Mantle-UI/mantle-ui/compare/v10.14.0...v10.14.1) (2026-11-06)
 
 [Full Changelog](https://github.com/Mantle-UI/mantle-ui/compare/v10.14.0...v10.14.1)

@@ -1,5 +1,13 @@
 # Changelog
 
+## [10.15.1](https://github.com/Mantle-UI/mantle-ui/compare/v10.15.0...v10.15.1) (2026-12-03)
+
+[Full Changelog](https://github.com/Mantle-UI/mantle-ui/compare/v10.15.0...v10.15.1)
+
+## Bug Fixes
+
+- Fix missing component base styles in standalone Aura [#486](https://github.com/Mantle-UI/mantle-ui/pull/486) (issues: #487)
+
 ## [10.15.0](https://github.com/Mantle-UI/mantle-ui/compare/v10.14.1...v10.15.0) (2026-12-03)
 
 [Full Changelog](https://github.com/Mantle-UI/mantle-ui/compare/v10.14.1...v10.15.0)

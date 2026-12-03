@@ -37,7 +37,7 @@ ${
     legacyStatic
         ? ''
         : `.p-button {
-    border: var(--${prefix}-border-width) var(--${prefix}-border-style) transparent;
+    border: var(--${prefix}-button-root-border-width) var(--${prefix}-button-root-border-style) transparent;
     border-radius: var(--${prefix}-button-root-border-radius);
     font-size: var(--${prefix}-button-root-font-size);
     padding: var(--${prefix}-button-root-padding-y) var(--${prefix}-button-root-padding-x);
@@ -64,7 +64,7 @@ ${
 `
 }.p-button:where(:not(.p-button-text):not(.p-button-link):not(.p-button-outlined)) {
     background: var(--${prefix}-button-root-background);
-    border: var(--${prefix}-border-width) var(--${prefix}-border-style) var(--${prefix}-button-root-background);
+    border: var(--${prefix}-button-root-border-width) var(--${prefix}-button-root-border-style) var(--${prefix}-button-root-border-color);
     border-radius: var(--${prefix}-button-root-border-radius);
     color: var(--${prefix}-button-root-color);
     padding: var(--${prefix}-button-root-padding-y) var(--${prefix}-button-root-padding-x);
@@ -141,12 +141,19 @@ ${
 .p-button:where(:not(.p-button-text):not(.p-button-link):not(.p-button-outlined)):not(:disabled):hover {
     background: var(--${prefix}-button-root-hover-background);
     border-color: var(--${prefix}-button-root-hover-background);
+    color: var(--${prefix}-button-root-hover-color);
 }
 
 .p-button:where(:not(.p-button-text):not(.p-button-link):not(.p-button-outlined)):not(:disabled):active {
     background: var(--${prefix}-button-root-active-background);
     border-color: var(--${prefix}-button-root-active-background);
     color: var(--${prefix}-button-root-active-color, var(--${prefix}-button-root-color));
+}
+
+.p-button:where(:not(.p-button-text):not(.p-button-link):not(.p-button-outlined)):focus-visible {
+    background: var(--${prefix}-button-root-focus-background, var(--${prefix}-button-root-background));
+    border-color: var(--${prefix}-button-root-focus-border-color, var(--${prefix}-button-root-border-color));
+    color: var(--${prefix}-button-root-focus-text-color, var(--${prefix}-button-root-color));
 }
 
 .p-button.p-button-outlined {

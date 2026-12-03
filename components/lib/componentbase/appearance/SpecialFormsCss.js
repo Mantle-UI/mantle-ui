@@ -2,7 +2,14 @@ export const SpecialFormsCss = ({ prefix = 'mantle' } = {}) => {
     const variable = (path) => `var(--${prefix}-${path})`;
     const buttons = `.p-button { font-size: ${variable('button-root-font-size')}; font-weight: ${variable('button-root-font-weight')}; gap: ${variable('button-root-gap')}; }
     .p-button:disabled, .p-button.p-disabled { opacity: ${variable('button-root-disabled-opacity')}; }
-    .p-button:focus-visible, .p-button.p-focus { outline: ${variable('button-root-focus-width')} ${variable('button-root-focus-style')} ${variable('button-root-focus-color')}; outline-offset: ${variable('button-root-focus-offset')}; }
+    .p-button:focus-visible, .p-button.p-focus {
+        outline: var(--${prefix}-button-root-focus-outline, ${variable('button-root-focus-width')} ${variable('button-root-focus-style')} ${variable('button-root-focus-color')});
+        outline-offset: ${variable('button-root-focus-offset')};
+        box-shadow: var(--${prefix}-button-root-focus-shadow, none);
+    }
+    .p-button.p-button-raised:focus-visible, .p-button.p-button-raised.p-focus {
+        box-shadow: var(--${prefix}-button-root-focus-shadow, ${variable('button-root-raised-shadow')});
+    }
     .p-button .p-button-icon { width: ${variable('button-icon-size')}; height: ${variable('button-icon-size')}; font-size: ${variable('button-icon-size')}; }
     .p-button.p-button-sm { font-size: ${variable('button-small-font-size')}; padding: ${variable('button-small-padding-y')} ${variable('button-small-padding-x')}; }
     .p-button.p-button-lg { font-size: ${variable('button-large-font-size')}; padding: ${variable('button-large-padding-y')} ${variable('button-large-padding-x')}; }

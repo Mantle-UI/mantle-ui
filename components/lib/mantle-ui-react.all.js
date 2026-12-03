@@ -141,7 +141,6 @@ export * from './tabview/TabView';
 export * from './tag/Tag';
 export * from './terminal/Terminal';
 export * from './terminalservice/TerminalService';
-export * from './themes/themes';
 export * from './tieredmenu/TieredMenu';
 export * from './timeline/Timeline';
 export * from './toast/Toast';

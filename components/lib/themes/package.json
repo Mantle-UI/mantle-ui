@@ -3,5 +3,5 @@
     "module": "./themes.esm.js",
     "unpkg": "./themes.min.js",
     "types": "./themes.d.ts",
-    "sideEffects": false
+    "sideEffects": true
 }

@@ -134,10 +134,14 @@ export function TokenPresetsDoc(props) {
         <>
             <DocSectionText {...props}>
                 <p>
-                    Aura provides the token values; Mantle components provide the CSS that uses them. Use MantleProvider to theme your app without editing CSS or loading a legacy stylesheet.{' '}
+                    Import a preset from the themes entry point when you want runtime customization. The normal component import does not load the engine. Aura and the other presets supply values to the same CSS rules.{' '}
                     <Link href="/theming/token-reference/">Browse available tokens</Link>.
                 </p>
             </DocSectionText>
+            <p>
+                Prefer shipping CSS without the engine? <Link href="/theming/legacy/">Use a static theme</Link> generated from the same tokens. Runtime presets can be customized with <code>definePreset</code> and scoped overrides with <code>dt</code>
+                .
+            </p>
             <PresetExamples />
             <h3>1. Change the palette for the whole app</h3>
             <p>

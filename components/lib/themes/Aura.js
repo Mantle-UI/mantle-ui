@@ -103,13 +103,14 @@ const basePreset = {
     semantic: {
         transitionDuration: '0.2s',
         spacing: { inline: '0.5rem', content: '1.25rem' },
-        typography: { fontFamily: 'system-ui, sans-serif', fontSize: '1rem' },
+        typography: { fontFamily: 'system-ui, sans-serif', fontSize: '1rem', componentFontSize: 'initial', featureSettings: 'initial', variationSettings: 'initial' },
         border: { width: '1px', strongWidth: '2px', style: 'solid' },
         focusRing: {
             width: '1px',
             style: 'solid',
             color: '{primary.color}',
-            offset: '2px'
+            offset: '2px',
+            shadow: 'initial'
         },
         primary: {
             50: '{emerald.50}',

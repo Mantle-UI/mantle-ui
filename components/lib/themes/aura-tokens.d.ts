@@ -13,9 +13,9 @@ export type AuraPrimitiveShape = {
 export type AuraSemanticShape = {
     transitionDuration: true;
     spacing: { inline: true; content: true };
-    typography: { fontFamily: true; fontSize: true };
+    typography: { fontFamily: true; fontSize: true; componentFontSize: true; featureSettings: true; variationSettings: true };
     border: { width: true; strongWidth: true; style: true };
-    focusRing: { width: true; style: true; color: true; offset: true };
+    focusRing: { width: true; style: true; color: true; offset: true; shadow: true };
     primary: { '50': true; '100': true; '200': true; '300': true; '400': true; '500': true; '600': true; '700': true; '800': true; '900': true; '950': true };
     formField: { placeholderOpacity: true; borderWidth: true; borderStyle: true; paddingX: true; paddingY: true; borderRadius: true; transitionDuration: true };
     disabledOpacity: true;
@@ -360,10 +360,19 @@ export type AuraComponentShapes = {
             raisedShadow: true;
             disabledOpacity: true;
             gap: true;
+            borderWidth: true;
+            borderStyle: true;
+            borderColor: true;
+            hoverColor: true;
             focusColor: true;
             focusWidth: true;
             focusStyle: true;
             focusOffset: true;
+            focusOutline: true;
+            focusShadow: true;
+            focusBackground: true;
+            focusTextColor: true;
+            focusBorderColor: true;
         };
         small: { fontSize: true; paddingX: true; paddingY: true };
         large: { fontSize: true; paddingX: true; paddingY: true };
@@ -1197,7 +1206,7 @@ export type AuraComponentShapes = {
         icon: { size: true };
     };
     dialog: {
-        root: { background: true; borderColor: true; color: true; borderRadius: true; shadow: true };
+        root: { background: true; borderColor: true; color: true; borderRadius: true; shadow: true; borderWidth: true; borderStyle: true };
         header: { background: true; color: true; padding: true; gap: true };
         title: { color: true; fontSize: true; fontWeight: true };
         content: { background: true; color: true; padding: true };
@@ -1267,7 +1276,7 @@ export type AuraComponentShapes = {
         arrow: { color: true; borderColor: true; size: true; outerSize: true; inset: true; gap: true };
     };
     confirmdialog: {
-        root: { background: true; borderColor: true; color: true; borderRadius: true; shadow: true };
+        root: { background: true; borderColor: true; color: true; borderRadius: true; shadow: true; borderWidth: true; borderStyle: true };
         header: { background: true; color: true; padding: true; gap: true };
         title: { color: true; fontSize: true; fontWeight: true };
         content: { background: true; color: true; padding: true };
@@ -2694,17 +2703,26 @@ export type AuraTokenPath =
     | 'button.root.activeBackground'
     | 'button.root.activeColor'
     | 'button.root.background'
+    | 'button.root.borderColor'
     | 'button.root.borderRadius'
+    | 'button.root.borderStyle'
+    | 'button.root.borderWidth'
     | 'button.root.color'
     | 'button.root.disabledOpacity'
+    | 'button.root.focusBackground'
+    | 'button.root.focusBorderColor'
     | 'button.root.focusColor'
     | 'button.root.focusOffset'
+    | 'button.root.focusOutline'
+    | 'button.root.focusShadow'
     | 'button.root.focusStyle'
+    | 'button.root.focusTextColor'
     | 'button.root.focusWidth'
     | 'button.root.fontSize'
     | 'button.root.fontWeight'
     | 'button.root.gap'
     | 'button.root.hoverBackground'
+    | 'button.root.hoverColor'
     | 'button.root.iconGap'
     | 'button.root.iconOnlyPadding'
     | 'button.root.iconOnlyWidth'
@@ -3117,6 +3135,8 @@ export type AuraTokenPath =
     | 'confirmdialog.root.background'
     | 'confirmdialog.root.borderColor'
     | 'confirmdialog.root.borderRadius'
+    | 'confirmdialog.root.borderStyle'
+    | 'confirmdialog.root.borderWidth'
     | 'confirmdialog.root.color'
     | 'confirmdialog.root.shadow'
     | 'confirmdialog.title.color'
@@ -3495,6 +3515,8 @@ export type AuraTokenPath =
     | 'dialog.root.background'
     | 'dialog.root.borderColor'
     | 'dialog.root.borderRadius'
+    | 'dialog.root.borderStyle'
+    | 'dialog.root.borderWidth'
     | 'dialog.root.color'
     | 'dialog.root.shadow'
     | 'dialog.title.color'
@@ -3664,6 +3686,7 @@ export type AuraTokenPath =
     | 'floatlabel.label.transitionDuration'
     | 'focusRing.color'
     | 'focusRing.offset'
+    | 'focusRing.shadow'
     | 'focusRing.style'
     | 'focusRing.width'
     | 'formField.background'
@@ -6070,8 +6093,11 @@ export type AuraTokenPath =
     | 'tristatecheckbox.unchecked.color'
     | 'tristatecheckbox.unchecked.hoverBackground'
     | 'tristatecheckbox.unchecked.hoverBorderColor'
+    | 'typography.componentFontSize'
+    | 'typography.featureSettings'
     | 'typography.fontFamily'
     | 'typography.fontSize'
+    | 'typography.variationSettings'
     | 'virtualscroller.content.background'
     | 'virtualscroller.content.color'
     | 'virtualscroller.loading.background'

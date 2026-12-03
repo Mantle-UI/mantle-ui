@@ -1,0 +1,6 @@
+{
+    "main": "./themebridge.cjs.js",
+    "module": "./themebridge.esm.js",
+    "unpkg": "./themebridge.min.js",
+    "sideEffects": false
+}

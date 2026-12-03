@@ -6,6 +6,7 @@ import { renderToString } from 'react-dom/server';
 import { MantleProvider } from '../api/Api';
 import { Button } from '../button/Button';
 import { Dialog } from '../dialog/Dialog';
+import { definePreset } from './themes';
 
 // Exercise the supported React 17 path without replacing the renderer or hooks.
 jest.mock('react', () => ({ ...jest.requireActual('react'), useId: undefined }));
@@ -15,9 +16,12 @@ jest.mock('../componentbase/appearance/ComponentStyles', () => ({ createComponen
 afterEach(cleanup);
 
 // Scope IDs and hydration don't depend on the full Aura token catalog.
-const preset = {
-    semantic: { colorScheme: { light: { overlay: { background: '#112233' } }, dark: { overlay: { background: '#223344' } } } }
-};
+const preset = definePreset(
+    {},
+    {
+        semantic: { colorScheme: { light: { overlay: { background: '#112233' } }, dark: { overlay: { background: '#223344' } } } }
+    }
+);
 
 const Scene = () => (
     <React.StrictMode>

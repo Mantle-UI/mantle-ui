@@ -1,0 +1,416 @@
+// Generated with scripts/generate-legacy-presets.mjs. Do not edit directly.
+const legacyPresetOverrides = {
+    colorScheme: 'dark',
+    tokens: {
+        components: {
+            button: {
+                root: {
+                    borderRadius: '6px',
+                    fontSize: '1rem',
+                    iconGap: '0.5rem',
+                    roundedRadius: '2rem',
+                    raisedShadow: '0px 3px 1px -2px rgba(0, 0, 0, 0.2), 0px 2px 2px 0px rgba(0, 0, 0, 0.14), 0px 1px 5px 0px rgba(0, 0, 0, 0.12)',
+                    paddingX: '1.25rem',
+                    paddingY: '0.75rem',
+                    background: '{primary.color}',
+                    borderWidth: '1px',
+                    borderStyle: 'solid',
+                    borderColor: '#b19df7',
+                    color: '{primary.contrastColor}',
+                    hoverBackground: '{primary.hoverColor}',
+                    hoverColor: 'hsl(234, 15%, 13%)',
+                    activeBackground: '{primary.activeColor}',
+                    activeColor: 'hsl(234, 15%, 13%)',
+                    fontWeight: 'normal',
+                    iconOnlyWidth: '3rem',
+                    iconOnlyPadding: '0.75rem 0',
+                    focusShadow: '0 0 0 1px #e0d8fc',
+                    focusOutline: '0 none'
+                },
+                small: { fontSize: '0.875rem', paddingX: '1.09375rem', paddingY: '0.65625rem' },
+                large: { fontSize: '1.25rem', paddingX: '1.5625rem', paddingY: '0.9375rem' },
+                outlined: { background: 'transparent' },
+                quiet: { color: '#b19df7', hoverBorderColor: 'transparent', hoverBackground: 'rgba(177, 157, 247, 0.04)' },
+                text: { background: 'transparent', borderColor: 'transparent' },
+                link: { background: 'transparent' },
+                secondary: { quietHoverBackground: 'rgba(212, 234, 147, 0.04)', background: '#d4ea93', color: '#1d1e27', hoverBackground: '#c7e473', hoverColor: '#1d1e27', activeBackground: '#bbde53', activeColor: '#1d1e27', quietColor: '#d4ea93' },
+                success: { quietHoverBackground: 'rgba(147, 222, 172, 0.04)', background: '#93deac', color: '#1d1e27', hoverBackground: '#77d596', hoverColor: '#1d1e27', activeBackground: '#5acd81', activeColor: '#1d1e27', quietColor: '#93deac' },
+                info: { quietHoverBackground: 'rgba(155, 202, 255, 0.04)', background: '#9bcaff', color: '#1d1e27', hoverBackground: '#72b4ff', hoverColor: '#1d1e27', activeBackground: '#499fff', activeColor: '#1d1e27', quietColor: '#9bcaff' },
+                warning: { quietHoverBackground: 'rgba(255, 207, 145, 0.04)', background: '#ffcf91', color: '#1d1e27', hoverBackground: '#ffbe69', hoverColor: '#1d1e27', activeBackground: '#ffac41', activeColor: '#1d1e27', quietColor: '#ffcf91' },
+                danger: { quietHoverBackground: 'rgba(235, 154, 156, 0.04)', background: '#eb9a9c', color: '#1d1e27', hoverBackground: '#e57a7c', hoverColor: '#1d1e27', activeBackground: '#de595c', activeColor: '#1d1e27', quietColor: '#eb9a9c' },
+                help: { quietHoverBackground: 'rgba(134, 224, 231, 0.04)', background: '#86e0e7', color: '#1d1e27', hoverBackground: '#68d8e1', hoverColor: '#1d1e27', activeBackground: '#49d0db', activeColor: '#1d1e27', quietColor: '#86e0e7' },
+                contrast: { background: '#ffffff', color: '#1d1e27', hoverBackground: '#d2d2d4', hoverColor: '#1d1e27', activeBackground: '#bbbcbe', activeColor: '#1d1e27', quietColor: '#ffffff', quietHoverBackground: 'rgba(255, 255, 255, 0.04)' }
+            },
+            selectButton: { button: { invalidBorderColor: '#ff9a9a' } },
+            toggleButton: { root: { invalidBorderColor: '#ff9a9a' } },
+            inputtext: { root: { background: '#1d1e27', borderRadius: '6px', color: 'rgba(255, 255, 255, 0.87)', hoverBorderColor: '#b19df7', focusBorderColor: '#b19df7', focusShadow: '0 0 0 1px #e0d8fc', filledBackground: '#3e4053' } },
+            dropdown: {
+                root: { background: '#1d1e27', borderRadius: '6px', hoverBorderColor: '#b19df7', focusBorderColor: '#b19df7', filledBackground: '#3e4053' },
+                label: { placeholderColor: 'rgba(255, 255, 255, 0.6)' },
+                trigger: { color: 'rgba(255, 255, 255, 0.6)', width: '3rem' },
+                panel: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', borderRadius: '6px', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)', listPadding: '0.75rem 0' },
+                header: { padding: '0.75rem 1.25rem' },
+                option: { padding: '0.75rem 1.25rem', focusBackground: 'rgba(255, 255, 255, 0.03)', selectedBackground: 'rgba(177, 157, 247, 0.16)', selectedFocusBackground: 'rgba(177, 157, 247, 0.24)' }
+            },
+            autocomplete: {
+                panel: { background: '#282936', borderRadius: '6px', color: 'rgba(255, 255, 255, 0.87)', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)' },
+                option: {
+                    color: 'rgba(255, 255, 255, 0.87)',
+                    background: 'transparent',
+                    borderRadius: '0',
+                    groupColor: 'rgba(255, 255, 255, 0.87)',
+                    groupBackground: '#333544',
+                    selectedBackground: 'rgba(177, 157, 247, 0.16)',
+                    selectedColor: '#b19df7'
+                },
+                multipleContainer: { gap: '0.5rem', hoverBorderColor: '#b19df7', focusBorderColor: '#b19df7', focusShadow: '0 0 0 1px #e0d8fc' },
+                multipleInput: { color: 'rgba(255, 255, 255, 0.87)' },
+                token: { background: 'rgba(177, 157, 247, 0.16)', borderRadius: '6px', color: '#b19df7' }
+            },
+            checkbox: {
+                root: {
+                    background: '#1d1e27',
+                    color: 'rgba(255, 255, 255, 0.87)',
+                    height: '22px',
+                    width: '22px',
+                    borderRadius: '6px',
+                    checkedBackground: '#b19df7',
+                    checkedBorderColor: '#b19df7',
+                    checkedHoverBackground: '#9378f4',
+                    checkedHoverBorderColor: '#9378f4',
+                    focusBorderColor: '#b19df7'
+                }
+            },
+            radiobutton: {
+                root: {
+                    background: '#1d1e27',
+                    color: 'rgba(255, 255, 255, 0.87)',
+                    borderRadius: '50%',
+                    height: '22px',
+                    width: '22px',
+                    checkedBackground: '#b19df7',
+                    checkedBorderColor: '#b19df7',
+                    checkedHoverBackground: '#9378f4',
+                    checkedHoverBorderColor: '#9378f4',
+                    focusBorderColor: '#b19df7'
+                }
+            },
+            inputswitch: {
+                root: {
+                    height: '1.75rem',
+                    width: '3rem',
+                    background: '#3e4053',
+                    borderRadius: '30px',
+                    handleBackground: 'rgba(255, 255, 255, 0.6)',
+                    checkedBackground: '#b19df7',
+                    checkedHandleBackground: 'rgba(255, 255, 255, 0.87)',
+                    checkedHoverBackground: '#a28af5'
+                },
+                handle: { size: '1.25rem', offset: '0.25rem', borderRadius: '50%' }
+            },
+            dialog: {
+                root: {
+                    borderRadius: '6px',
+                    shadow: '0px 11px 15px -7px rgba(0, 0, 0, 0.2), 0px 24px 38px 3px rgba(0, 0, 0, 0.14), 0px 9px 46px 8px rgba(0, 0, 0, 0.12)',
+                    borderWidth: '1px',
+                    borderStyle: 'solid',
+                    borderColor: '#3e4053',
+                    background: '#282936',
+                    color: 'rgba(255, 255, 255, 0.87)'
+                },
+                header: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', padding: '1.5rem' },
+                content: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', padding: '0 1.5rem 2rem 1.5rem' },
+                footer: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', padding: '0 1.5rem 1.5rem 1.5rem' },
+                title: { fontSize: '1.25rem', fontWeight: '700' },
+                closeButton: { background: 'transparent', color: 'rgba(255, 255, 255, 0.6)', borderRadius: '50%', size: '2rem', hoverBackground: 'rgba(255, 255, 255, 0.03)', hoverColor: 'rgba(255, 255, 255, 0.87)' },
+                mask: { background: 'rgba(0, 0, 0, 0.4)' }
+            },
+            sidebar: {
+                root: { background: '#282936', shadow: '0px 11px 15px -7px rgba(0, 0, 0, 0.2), 0px 24px 38px 3px rgba(0, 0, 0, 0.14), 0px 9px 46px 8px rgba(0, 0, 0, 0.12)', color: 'rgba(255, 255, 255, 0.87)' },
+                header: { padding: '1.25rem' },
+                content: { padding: '1.25rem' }
+            },
+            overlaypanel: {
+                root: { background: '#282936', borderRadius: '6px', shadow: '0px 11px 15px -7px rgba(0, 0, 0, 0.2), 0px 24px 38px 3px rgba(0, 0, 0, 0.14), 0px 9px 46px 8px rgba(0, 0, 0, 0.12)', color: 'rgba(255, 255, 255, 0.87)' },
+                content: { padding: '1.25rem' },
+                closeButton: { background: '#b19df7', borderRadius: '50%', color: 'hsl(234, 15%, 13%)', size: '2rem', hoverBackground: '#a28af5', hoverColor: 'hsl(234, 15%, 13%)' },
+                arrow: { color: '#282936' }
+            },
+            menu: {
+                root: { background: '#333544', borderRadius: '6px', color: 'rgba(255, 255, 255, 0.87)', padding: '0.25rem 0' },
+                item: { color: 'rgba(255, 255, 255, 0.87)', borderRadius: '0' },
+                separator: { margin: '0.25rem 0' },
+                submenuHeader: { background: '#333544', color: 'rgba(255, 255, 255, 0.87)', padding: '0.75rem 1.25rem', fontWeight: '700' }
+            },
+            tieredmenu: {
+                root: { background: '#333544', borderRadius: '6px', color: 'rgba(255, 255, 255, 0.87)', padding: '0.25rem 0' },
+                item: { color: 'rgba(255, 255, 255, 0.87)', borderRadius: '0' },
+                submenu: { background: '#333544', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)', padding: '0.25rem 0' },
+                submenuIcon: { size: '0.875rem' },
+                separator: { margin: '0.25rem 0' }
+            },
+            contextmenu: {
+                root: { background: '#333544', borderRadius: '6px', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)', color: 'rgba(255, 255, 255, 0.87)', padding: '0.25rem 0' },
+                item: { color: 'rgba(255, 255, 255, 0.87)', borderRadius: '0' },
+                submenu: { background: '#333544', borderRadius: '6px', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)', padding: '0.25rem 0' },
+                submenuIcon: { size: '0.875rem' },
+                separator: { margin: '0.25rem 0' }
+            },
+            megamenu: {
+                root: { background: '#333544', borderRadius: '6px', color: 'rgba(255, 255, 255, 0.87)', padding: '0.5rem' },
+                item: { color: 'rgba(255, 255, 255, 0.87)', borderRadius: '0' },
+                button: { color: 'rgba(255, 255, 255, 0.6)', borderRadius: '50%', size: '2rem' },
+                panel: { background: '#333544', color: 'rgba(255, 255, 255, 0.87)', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)' }
+            },
+            listbox: {
+                root: { background: '#282936', borderRadius: '6px', color: 'rgba(255, 255, 255, 0.87)' },
+                option: { hoverBackground: 'rgba(255, 255, 255, 0.03)', hoverColor: 'rgba(255, 255, 255, 0.87)' },
+                list: { padding: '0.75rem 0' },
+                header: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', padding: '0.75rem 1.25rem' }
+            },
+            multiselect: {
+                panel: { background: '#282936', borderRadius: '6px', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)', color: 'rgba(255, 255, 255, 0.87)' },
+                root: { background: '#1d1e27', borderRadius: '6px', filledBackground: '#3e4053' },
+                label: { placeholderColor: 'rgba(255, 255, 255, 0.6)' },
+                trigger: { color: 'rgba(255, 255, 255, 0.6)', width: '3rem' },
+                list: { padding: '0.75rem 0' },
+                header: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', padding: '0.75rem 1.25rem' }
+            },
+            calendar: {
+                panel: { background: '#282936', borderRadius: '6px', color: 'rgba(255, 255, 255, 0.87)', padding: '0.5rem' },
+                header: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', padding: '0.5rem', fontWeight: '700' },
+                navigationButton: { color: 'rgba(255, 255, 255, 0.6)', size: '2rem', borderRadius: '50%', hoverColor: 'rgba(255, 255, 255, 0.87)', hoverBackground: 'rgba(255, 255, 255, 0.03)' },
+                day: { size: '2.5rem', borderRadius: '50%', selectedBackground: 'rgba(177, 157, 247, 0.16)', selectedColor: '#b19df7' },
+                timePicker: { padding: '0.5rem' },
+                buttonbar: { padding: '1rem 0' }
+            },
+            card: { root: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', borderRadius: '6px', shadow: '0 2px 1px -1px rgba(0, 0, 0, 0.2), 0 1px 1px 0 rgba(0, 0, 0, 0.14), 0 1px 3px 0 rgba(0, 0, 0, 0.12)' } },
+            panel: { root: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)' } },
+            paginator: { root: { background: '#282936', color: 'rgba(255, 255, 255, 0.6)', borderRadius: '6px' }, current: { color: 'rgba(255, 255, 255, 0.6)' } },
+            datatable: {
+                columnHeader: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', fontWeight: '700' },
+                cell: { borderWidth: '0 0 1px 0', selectedBackground: 'rgba(177, 157, 247, 0.16)', selectedColor: '#b19df7' },
+                header: { background: '#282936', color: 'rgba(255, 255, 255, 0.6)', fontWeight: '700' },
+                footer: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', fontWeight: '700' },
+                row: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', selectedBackground: 'rgba(177, 157, 247, 0.16)', selectedColor: '#b19df7' },
+                sortIcon: { selectedColor: '#b19df7' },
+                loading: { iconSize: '2rem' },
+                columnResize: { color: '#b19df7' },
+                filterPanel: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', borderRadius: '6px', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)' },
+                dragSelection: { background: 'rgba(177, 157, 247, 0.16)' }
+            },
+            chips: { multipleContainer: { focusBorderColor: '#b19df7', focusShadow: '0 0 0 1px #e0d8fc' }, input: { color: 'rgba(255, 255, 255, 0.87)' }, token: { background: '#3e4053', borderRadius: '16px', color: 'rgba(255, 255, 255, 0.87)' } },
+            inputotp: { root: { gap: '0.5rem' } },
+            password: {
+                panel: { background: '#282936', borderRadius: '6px', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)', color: 'rgba(255, 255, 255, 0.87)', padding: '1.25rem' },
+                meter: { background: '#3e4053', marginBottom: '0.5rem' }
+            },
+            mention: {
+                panel: { background: '#282936', borderRadius: '6px', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)', color: 'rgba(255, 255, 255, 0.87)' },
+                option: { background: 'transparent', borderRadius: '0', color: 'rgba(255, 255, 255, 0.87)', selectedBackground: 'rgba(177, 157, 247, 0.16)', selectedColor: '#b19df7' }
+            },
+            treeselect: {
+                root: { background: '#1d1e27', borderRadius: '6px', filledBackground: '#3e4053' },
+                label: { placeholderColor: 'rgba(255, 255, 255, 0.6)' },
+                trigger: { color: 'rgba(255, 255, 255, 0.6)', width: '3rem' },
+                panel: { background: '#282936', borderRadius: '6px', color: 'rgba(255, 255, 255, 0.87)', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)' },
+                header: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', padding: '0.75rem 1.25rem' }
+            },
+            cascadeselect: { root: { background: '#1d1e27', borderRadius: '6px', filledBackground: '#3e4053' }, label: { placeholderColor: 'rgba(255, 255, 255, 0.6)' }, trigger: { color: 'rgba(255, 255, 255, 0.6)', width: '3rem' } },
+            slider: {
+                root: { background: '#3e4053', borderRadius: '6px', size: '0.286rem' },
+                range: { background: '#b19df7' },
+                handle: { background: '#3e4053', borderRadius: '50%', width: '1.143rem', height: '1.143rem', hoverBackground: '#b19df7', hoverBorderColor: '#b19df7' }
+            },
+            rating: { root: { gap: '0.5rem' }, item: { borderRadius: '50%' }, icon: { activeColor: '#b19df7', hoverColor: '#b19df7' } },
+            tooltip: {
+                root: { background: '#3e4053', borderRadius: '6px', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)', color: 'rgba(255, 255, 255, 0.87)' },
+                text: { padding: '0.75rem 0.75rem' },
+                arrow: { color: '#3e4053' }
+            },
+            confirmpopup: {
+                root: { background: '#282936', borderRadius: '6px', shadow: '0px 11px 15px -7px rgba(0, 0, 0, 0.2), 0px 24px 38px 3px rgba(0, 0, 0, 0.14), 0px 9px 46px 8px rgba(0, 0, 0, 0.12)', color: 'rgba(255, 255, 255, 0.87)' },
+                content: { padding: '1.25rem' },
+                footer: { padding: '0 1.25rem 1.25rem 1.25rem' },
+                icon: { size: '1.5rem' },
+                arrow: { color: '#282936' }
+            },
+            slidemenu: { root: { background: '#333544', borderRadius: '6px', color: 'rgba(255, 255, 255, 0.87)', padding: '0.25rem 0' }, backward: { color: 'rgba(255, 255, 255, 0.87)', padding: '0.75rem 1.25rem' } },
+            divider: { root: { horizontalMargin: '1.25rem 0', verticalMargin: '0 1.25rem' } },
+            fieldset: { root: { background: '#282936', borderRadius: '6px', color: 'rgba(255, 255, 255, 0.87)' } },
+            splitter: { root: { background: '#282936', borderRadius: '6px', color: 'rgba(255, 255, 255, 0.87)' } },
+            tabview: { nav: { background: 'transparent' } },
+            toolbar: { root: { background: '#282936', borderRadius: '6px', gap: '0.5rem', padding: '1.25rem' } },
+            treetable: {
+                header: { background: '#282936', color: 'rgba(255, 255, 255, 0.6)', fontWeight: '700' },
+                footer: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', fontWeight: '700' },
+                columnHeader: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', fontWeight: '700' },
+                row: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', selectedBackground: 'rgba(177, 157, 247, 0.16)', selectedColor: '#b19df7' },
+                cell: { borderWidth: '0 0 1px 0' },
+                sortIcon: { selectedColor: '#b19df7' },
+                loading: { iconSize: '2rem' },
+                columnResize: { color: '#b19df7' }
+            },
+            dataview: {
+                header: { background: '#282936', color: 'rgba(255, 255, 255, 0.6)', fontWeight: '700' },
+                footer: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', fontWeight: '700' },
+                content: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)' },
+                loading: { iconSize: '2rem' }
+            },
+            datascroller: {
+                header: { background: '#282936', color: 'rgba(255, 255, 255, 0.6)', fontWeight: '700' },
+                footer: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', fontWeight: '700' },
+                content: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)' }
+            },
+            tree: { root: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', borderRadius: '6px', padding: '1.25rem' }, loading: { iconSize: '2rem' } },
+            orderlist: {
+                header: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', fontWeight: '700', borderRadius: '6px' },
+                list: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', padding: '0.75rem 0' },
+                filterContainer: { background: '#282936', padding: '1.25rem' }
+            },
+            picklist: {
+                header: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', fontWeight: '700', borderRadius: '6px' },
+                list: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', padding: '0.75rem 0' },
+                filterContainer: { background: '#282936', padding: '1.25rem' }
+            },
+            breadcrumb: { root: { background: '#333544', borderRadius: '6px', padding: '1rem' } },
+            dock: { container: { background: 'rgba(255, 255, 255, 0.1)', borderRadius: '0.5rem', padding: '0.5rem 0.5rem' } },
+            menubar: {
+                root: { background: '#333544', color: 'rgba(255, 255, 255, 0.87)', borderRadius: '6px', padding: '0.5rem' },
+                item: { color: 'rgba(255, 255, 255, 0.87)', borderRadius: '0' },
+                submenu: { background: '#333544', padding: '0.25rem 0', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)' }
+            },
+            panelmenu: { content: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', padding: '0.25rem 0' } },
+            steps: { connector: { offset: '50%' } },
+            badge: {
+                root: { background: '#b19df7', color: 'hsl(234, 15%, 13%)', fontSize: '0.75rem', fontWeight: '700', size: '1.5rem' },
+                large: { fontSize: '1.125rem', size: '2.25rem' },
+                xlarge: { fontSize: '1.5rem', size: '3rem' },
+                success: { background: '#93deac', color: '#1d1e27' },
+                info: { background: '#9bcaff', color: '#1d1e27' },
+                warning: { background: '#ffcf91', color: '#1d1e27' },
+                danger: { background: '#eb9a9c', color: '#1d1e27' },
+                secondary: { background: '#d4ea93', color: '#1d1e27' }
+            },
+            chip: { root: { background: '#3e4053', color: 'rgba(255, 255, 255, 0.87)', borderRadius: '16px' }, label: { lineHeight: '1.5' }, image: { size: '2.25rem' }, removeIcon: { borderRadius: '6px', focusRing: { offset: '0' } } },
+            message: {
+                root: { borderRadius: '6px', padding: '0.75rem 0.75rem' },
+                icon: { size: '1rem' },
+                text: { fontSize: '1rem' },
+                success: { background: '#e4f8f0', color: '#1ea97c' },
+                info: { background: '#e9e9ff', color: '#696cff' },
+                warn: { background: '#fff2e2', color: '#cc8925' },
+                error: { background: '#ffe7e6', color: '#ff5757' }
+            },
+            messages: {
+                root: { borderRadius: '6px', margin: '1rem 0' },
+                wrapper: { padding: '1.25rem 1.75rem' },
+                icon: { size: '1.5rem' },
+                summary: { fontWeight: '700' },
+                closeButton: { background: 'transparent', borderRadius: '50%', size: '2rem' },
+                success: { background: '#e4f8f0', color: '#1ea97c' },
+                info: { background: '#e9e9ff', color: '#696cff' },
+                warn: { background: '#fff2e2', color: '#cc8925' },
+                error: { background: '#ffe7e6', color: '#ff5757' }
+            },
+            toast: {
+                message: { borderRadius: '6px', margin: '0 0 1rem 0', shadow: 'none' },
+                success: { background: '#e4f8f0', color: '#1ea97c' },
+                info: { background: '#e9e9ff', color: '#696cff' },
+                warn: { background: '#fff2e2', color: '#cc8925' },
+                error: { background: '#ffe7e6', color: '#ff5757' }
+            },
+            progressbar: { root: { background: '#3e4053', borderRadius: '6px', height: '1.5rem' }, value: { background: '#b19df7' }, label: { color: 'hsl(234, 15%, 13%)' } },
+            skeleton: { root: { background: 'rgba(255, 255, 255, 0.06)', borderRadius: '6px' }, wave: { background: 'linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0))' } },
+            tag: {
+                root: { background: '#b19df7', color: 'hsl(234, 15%, 13%)', borderRadius: '6px', fontSize: '0.75rem', fontWeight: '700', padding: '0.25rem 0.4rem' },
+                icon: { size: '0.75rem' },
+                success: { background: '#93deac', color: '#1d1e27' },
+                info: { background: '#9bcaff', color: '#1d1e27' },
+                warning: { background: '#ffcf91', color: '#1d1e27' },
+                danger: { background: '#eb9a9c', color: '#1d1e27' }
+            },
+            avatar: { root: { background: '#3e4053', borderRadius: '6px' }, large: { width: '3rem', height: '3rem', fontSize: '1.5rem', iconSize: '1.5rem' }, xlarge: { width: '4rem', height: '4rem', fontSize: '2rem', iconSize: '2rem' } },
+            carousel: { indicators: { padding: '1rem' } },
+            galleria: {
+                closeButton: { background: 'transparent', color: '#f8f9fa', borderRadius: '50%', size: '4rem' },
+                caption: { background: 'rgba(0, 0, 0, 0.5)', color: '#f8f9fa', padding: '1rem' },
+                thumbnailContainer: { background: 'rgba(0, 0, 0, 0.9)', padding: '1rem 0.25rem' },
+                indicators: { padding: '1rem', onItemBackground: 'rgba(0, 0, 0, 0.5)' },
+                mask: { background: 'rgba(0, 0, 0, 0.9)' }
+            },
+            timeline: { marker: { background: 'hsl(234, 15%, 13%)', borderRadius: '50%', size: '1rem' }, connector: { color: '#3e4053', size: '2px' }, content: { horizontalPadding: '1rem 0' }, opposite: { horizontalPadding: '1rem 0' } },
+            inplace: { display: { borderRadius: '6px', padding: '0.75rem 0.75rem', hoverBackground: 'rgba(255, 255, 255, 0.03)', hoverColor: 'rgba(255, 255, 255, 0.87)' } },
+            terminal: { root: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', padding: '1.25rem' } },
+            metergroup: { meterContainer: { background: '#3e4053', borderRadius: '6px', size: '0.5rem' }, meter: { background: '#b19df7' }, root: { gap: '1rem' } },
+            organizationchart: {
+                node: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', padding: '1.25rem', selectedBackground: 'rgba(177, 157, 247, 0.16)', selectedColor: '#b19df7' },
+                connector: { color: '#3e4053' },
+                toggler: { background: 'inherit', color: 'inherit', borderRadius: '50%' }
+            },
+            scrolltop: { root: { background: 'rgba(177, 157, 247, 0.16)', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)' }, icon: { color: '#b19df7', size: '1.5rem' } },
+            speeddial: { mask: { background: 'rgba(0, 0, 0, 0.4)', borderRadius: '6px' } },
+            stepper: {
+                nav: { padding: '0' },
+                header: { padding: '0.5rem' },
+                action: { background: 'transparent', borderRadius: '6px' },
+                number: { activeBackground: 'rgba(177, 157, 247, 0.16)', activeColor: '#b19df7' },
+                title: { activeColor: 'rgba(255, 255, 255, 0.87)' },
+                separator: { color: '#3e4053', size: '2px', horizontalMargin: '1rem', completedColor: '#b19df7', verticalMargin: 'calc(1.75rem + 2px)' },
+                panels: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', padding: '1.25rem' },
+                content: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)' }
+            },
+            floatlabel: { label: { color: 'rgba(255, 255, 255, 0.6)', offsetX: '0.75rem', transitionDuration: '0.2s' } },
+            iconfield: { root: { iconOffset: '0.75rem', inputPadding: '2.5rem' } },
+            colorpicker: { panel: { background: '#282936' }, handle: { borderColor: 'rgba(255, 255, 255, 0.87)' } },
+            fileupload: { buttonbar: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', padding: '1.25rem', gap: '0.5rem' }, content: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', padding: '2rem 1rem' } }
+        },
+        semantic: {
+            colorSchemeValue: 'dark',
+            typography: { fontFamily: 'Lato, Helvetica, sans-serif', fontSize: '1rem', componentFontSize: '1rem' },
+            spacing: { inline: '0.5rem', content: '1.25rem' },
+            disabledOpacity: '0.4',
+            primary: { 500: '#b19df7', color: '#b19df7', contrastColor: 'hsl(234, 15%, 13%)', hoverColor: '#a28af5', activeColor: '#9378f4' },
+            buttonPalette: { primary: 'hsl(234, 15%, 13%)', primaryActive: 'hsl(234, 15%, 13%)', primaryQuiet: '#b19df7' },
+            text: { color: 'rgba(255, 255, 255, 0.87)', mutedColor: 'rgba(255, 255, 255, 0.6)' },
+            surface: {
+                0: '#1d1e27',
+                50: '#34343d',
+                100: '#4a4b52',
+                200: '#616268',
+                300: '#77787d',
+                400: '#8e8f93',
+                500: '#a5a5a9',
+                600: '#bbbcbe',
+                700: '#d2d2d4',
+                800: '#e8e9e9',
+                900: '#ffffff',
+                950: '#ffffff',
+                ground: '#1d1e27',
+                section: '#1d1e27',
+                card: '#282936',
+                overlay: '#282936',
+                border: '#3e4053'
+            },
+            overlay: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', borderColor: '#3e4053' },
+            selectionSurface: { subtle: '#1d1e27', filled: 'rgba(255, 255, 255, 0.03)', hover: 'rgba(255, 255, 255, 0.03)', active: '#3e4053', selectedText: '#b19df7', selectedBackground: 'rgba(177, 157, 247, 0.16)' },
+            focusRing: { width: '1px', color: '#e0d8fc', shadow: '0 0 0 1px #e0d8fc' },
+            formField: {
+                paddingX: '0.75rem',
+                paddingY: '0.75rem',
+                borderWidth: '1px',
+                borderStyle: 'solid',
+                borderColor: '#3e4053',
+                color: 'rgba(255, 255, 255, 0.87)',
+                background: '#1d1e27',
+                borderRadius: '6px',
+                hoverBorderColor: '#b19df7',
+                focusBorderColor: '#b19df7',
+                filledBackground: '#3e4053'
+            }
+        },
+        primitive: { borderRadius: { sm: '6px', md: '6px', lg: '6px', xl: '6px' } }
+    }
+};
+
+export default legacyPresetOverrides;

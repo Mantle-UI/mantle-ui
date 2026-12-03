@@ -1,7 +1,7 @@
 import * as React from 'react';
 import MantleUI from '../api/Api';
 import { useMountEffect, useStyle, useUnmountEffect, useUpdateEffect } from '../hooks/Hooks';
-import { createComponentThemeCss, Theme } from '../themeinternals/themeinternals';
+import { getThemeCompiler, Theme } from '../themebridge/themebridge';
 import { encodeThemeId, useThemeId } from '../themes/ThemeScope';
 import { ObjectUtils, classNames, mergeProps } from '../utils/Utils';
 
@@ -688,7 +688,8 @@ const useComponentTheme = (render, name, unstyled) => {
     const tokens = render?.props.dt;
     const preset = context?.theme?.preset || Theme.preset;
     const options = context?.theme?.preset ? context.theme.options || {} : Theme.options;
-    const enabled = !unstyled && !!tokens && !!preset && !!localId;
+    const compiler = getThemeCompiler();
+    const enabled = !unstyled && !!tokens && !!preset && !!localId && !!compiler;
 
     if (render) {
         // PT may label internal parts as `root` too. Only styled component
@@ -726,7 +727,7 @@ const useComponentTheme = (render, name, unstyled) => {
 
             return sheet;
         });
-        const css = createComponentThemeCss(preset, name, tokens, { ...options, selector, ownerSelector });
+        const css = compiler.createComponentCss(preset, name, tokens, { ...options, selector, ownerSelector });
 
         sheets.forEach((sheet) => (sheet.textContent = css));
 

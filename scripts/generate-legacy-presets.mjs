@@ -1,0 +1,546 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import postcss from 'postcss';
+import valueParser from 'postcss-value-parser';
+import { format, resolveConfig } from 'prettier';
+import { loadModule } from './load-theme-source.mjs';
+
+const root = path.resolve(import.meta.dirname, '..');
+const source = path.join(root, 'public/themes');
+const modules = path.join(root, 'components/lib');
+const generated = path.join(modules, 'themes/LegacyPresetsData');
+
+const reference = /^var\(--mantle-([a-z0-9-]+)\)$/;
+const size = /^(?:0|(?:-?(?:\d+(?:\.\d+)?|\.\d+))(?:px|rem|em|%|vh|dvh|vw|ch|ex|lh))$/;
+const kebab = (value) =>
+    value
+        .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
+        .replaceAll('.', '-')
+        .toLowerCase();
+const selectors = (selector) =>
+    selector
+        .replace(/\s+([>+~])\s+/g, '$1')
+        .replaceAll(':not(:disabled)', ':enabled')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+const set = (tokens, token, value) => {
+    if (value === undefined || value === '') {
+        return;
+    }
+
+    const names = token.split('.');
+    const end = names.pop();
+    const parent = names.reduce((object, key) => (object[key] ??= {}), tokens);
+
+    parent[end] = value;
+};
+
+const words = (value) =>
+    valueParser(value ?? '')
+        .nodes.filter(({ type }) => type !== 'space')
+        .map((node) => valueParser.stringify(node));
+
+function parseStyles(css) {
+    const styles = new Map();
+
+    postcss.parse(css).walkRules((rule) => {
+        for (let parent = rule.parent; parent?.type === 'atrule'; parent = parent.parent) {
+            if (parent.name !== 'layer') {
+                return;
+            }
+        }
+
+        for (const selector of rule.selectors) {
+            const key = selectors(selector);
+            const properties = styles.get(key) || new Map();
+
+            for (const decl of rule.nodes) {
+                if (decl.type === 'decl') {
+                    const previous = properties.get(decl.prop);
+
+                    if (decl.important || !previous?.important) {
+                        properties.set(decl.prop, decl);
+                    }
+                }
+            }
+
+            styles.set(key, properties);
+        }
+    });
+
+    return styles;
+}
+
+function resolveLegacyValue(value, variables, resolving = new Set()) {
+    if (value === undefined) {
+        return;
+    }
+
+    let unresolved = false;
+    const parsed = valueParser(value);
+
+    parsed.walk((node) => {
+        if (node.type !== 'function' || node.value !== 'var') {
+            return;
+        }
+
+        const [name, ...tail] = node.nodes.filter((part) => part.type !== 'space');
+        const variable = name?.value;
+        const fallbackIndex = tail.findIndex((part) => part.type === 'div' && part.value === ',');
+        const fallback = fallbackIndex === -1 ? undefined : valueParser.stringify(tail.slice(fallbackIndex + 1));
+        const candidate = resolving.has(variable) ? undefined : variables.get(variable)?.value;
+        const resolved = resolveLegacyValue(candidate ?? fallback, variables, new Set([...resolving, variable]));
+
+        if (resolved === undefined) {
+            unresolved = true;
+        } else {
+            node.type = 'word';
+            node.value = resolved;
+        }
+
+        return false;
+    });
+
+    return unresolved
+        ? undefined
+        : parsed
+              .toString()
+              .replace(/\s*\n\s*/g, ' ')
+              .trim();
+}
+
+function summarizeTheme(name, css) {
+    const styles = parseStyles(css);
+    const variables = styles.get(':root') ?? new Map();
+    const variable = (key) => resolveLegacyValue(variables.get(key)?.value, variables);
+    const get = (selector, ...properties) => properties.map((property) => resolveLegacyValue(styles.get(selectors(selector))?.get(property)?.value, variables)).find((value) => value !== undefined);
+
+    const colorScheme = variable('color-scheme') ?? (/^(arya|luna|vela)-|dark/.test(name) ? 'dark' : 'light');
+
+    return { styles, variables, variable, get, colorScheme };
+}
+
+function collectLegacyPalette(name, theme, color) {
+    const scales = new Map();
+
+    for (const key of theme.variables.keys()) {
+        const match = key.match(/^--([a-z]+)-([1-9]\d?)0$/);
+
+        if (match && !['surface', 'gray', 'primary'].includes(match[1])) {
+            const scale = scales.get(match[1]) || {};
+
+            scale[Number(match[2]) * 10] = theme.variable(key);
+            scales.set(match[1], scale);
+        }
+    }
+
+    const accent = name.split('-').at(-1);
+    const matching = [...scales.values()].find((scale) => Object.values(scale).includes(color));
+    const named = scales.get(accent);
+    const best = named && Object.values(named).includes(color) ? named : (matching ?? named);
+    const scale = best ?? { 500: color };
+
+    if (scale[900] && !scale[950]) {
+        scale[950] = scale[900];
+    }
+
+    // Some themes' root accent is outside their decorative palette.
+    // Preserve the actual button/primary token even in that case.
+    return scale;
+}
+
+function getState(theme, selector, state, ...properties) {
+    const forms = state === 'hover' || state === 'active' ? [selector + ':enabled:' + state, selector + ':' + state] : [selector + ':' + state, selector + ':enabled:' + state];
+
+    return forms.map((value) => theme.get(value, ...properties)).find((value) => value !== undefined);
+}
+
+function getPadding(theme, selector) {
+    const values = words(theme.get(selector, 'padding'));
+
+    if (values.length > 2 || values.some((value) => !size.test(value))) {
+        return {};
+    }
+
+    return {
+        paddingX: theme.get(selector, 'padding-inline') ?? values[1] ?? values[0],
+        paddingY: theme.get(selector, 'padding-block') ?? values[0]
+    };
+}
+
+function getBorder(theme, selector) {
+    const parts = words(theme.get(selector, 'border'));
+    const borderStyle = parts.find((value) => /^(?:none|solid|dashed|dotted|double|groove|ridge|inset|outset|hidden)$/.test(value));
+
+    return {
+        borderWidth: theme.get(selector, 'border-width') ?? parts.find((value) => size.test(value)),
+        borderStyle: theme.get(selector, 'border-style') ?? borderStyle,
+        borderColor: theme.get(selector, 'border-color') ?? parts.find((value) => !size.test(value) && value !== borderStyle) ?? (borderStyle === 'none' ? 'currentColor' : undefined)
+    };
+}
+
+function migrateControls(tokens, theme) {
+    const buttonSelector = '.p-button';
+    const inputSelector = '.p-inputtext';
+    const root = {
+        ...getPadding(theme, buttonSelector),
+        background: '{primary.color}',
+        ...getBorder(theme, buttonSelector),
+        color: '{primary.contrastColor}',
+        hoverBackground: '{primary.hoverColor}',
+        hoverColor: getState(theme, buttonSelector, 'hover', 'color'),
+        activeBackground: '{primary.activeColor}',
+        activeColor: getState(theme, buttonSelector, 'active', 'color'),
+        borderRadius: theme.get(buttonSelector, 'border-radius'),
+        fontSize: theme.get(buttonSelector, 'font-size'),
+        fontWeight: theme.get('.p-button .p-button-label', 'font-weight') ?? theme.get(buttonSelector, 'font-weight') ?? theme.get('.p-component', 'font-weight'),
+        iconGap: theme.get('.p-button .p-button-icon-left', 'margin-inline-end', 'margin-right'),
+        iconOnlyWidth: theme.get('.p-button.p-button-icon-only', 'width'),
+        iconOnlyPadding: theme.get('.p-button.p-button-icon-only', 'padding'),
+        roundedRadius: theme.get('.p-button.p-button-rounded', 'border-radius'),
+        raisedShadow: theme.get('.p-button.p-button-raised', 'box-shadow'),
+        focusShadow: getState(theme, buttonSelector, 'focus', 'box-shadow') ?? theme.variable('--focus-ring'),
+        focusOutline: getState(theme, buttonSelector, 'focus', 'outline'),
+        focusBackground: getState(theme, buttonSelector, 'focus', 'background-color', 'background'),
+        focusTextColor: getState(theme, buttonSelector, 'focus', 'color'),
+        focusBorderColor: getState(theme, buttonSelector, 'focus', 'border-color')
+    };
+
+    for (const [part, selector] of Object.entries({ small: '.p-button.p-button-sm', large: '.p-button.p-button-lg' })) {
+        for (const [token, value] of Object.entries({ ...getPadding(theme, selector), fontSize: theme.get(selector, 'font-size') })) {
+            set(tokens, 'components.button.' + part + '.' + token, value);
+        }
+    }
+
+    for (const [token, value] of Object.entries(root)) {
+        set(tokens, 'components.button.root.' + token, value);
+    }
+
+    for (const [name, legacy] of Object.entries({ secondary: 'secondary', success: 'success', info: 'info', warning: 'warning', danger: 'danger', help: 'help', contrast: 'contrast' })) {
+        const selectors = ['.p-button.p-button-' + legacy, '.p-button-' + legacy + '.p-button'];
+        const field = (state, ...properties) => selectors.map((selector) => (state ? getState(theme, selector, state, ...properties) : theme.get(selector, ...properties))).find((value) => value !== undefined);
+        const quiet = selectors.map((selector) => theme.get(selector + '.p-button-text', 'color')).find((value) => value !== undefined);
+        const values = {
+            background: field(undefined, 'background-color', 'background'),
+            color: field(undefined, 'color'),
+            hoverBackground: field('hover', 'background-color', 'background'),
+            hoverColor: field('hover', 'color'),
+            activeBackground: field('active', 'background-color', 'background'),
+            activeColor: field('active', 'color'),
+            quietColor: quiet,
+            quietHoverBackground: selectors.map((selector) => getState(theme, selector + '.p-button-text', 'hover', 'background-color', 'background')).find((value) => value !== undefined)
+        };
+
+        for (const [token, value] of Object.entries(values)) {
+            set(tokens, 'components.button.' + name + '.' + token, value);
+        }
+    }
+
+    const quiet = {
+        color: theme.get('.p-button.p-button-text', 'color'),
+        hoverBackground: getState(theme, '.p-button.p-button-text', 'hover', 'background-color', 'background'),
+        hoverBorderColor: getState(theme, '.p-button.p-button-outlined', 'hover', 'border-color')
+    };
+
+    for (const [token, value] of Object.entries(quiet)) {
+        set(tokens, 'components.button.quiet.' + token, value);
+    }
+
+    const field = {
+        ...getPadding(theme, inputSelector),
+        ...getBorder(theme, inputSelector),
+        color: theme.get(inputSelector, 'color'),
+        background: theme.get(inputSelector, 'background-color', 'background'),
+        borderRadius: theme.get(inputSelector, 'border-radius'),
+        hoverBorderColor: getState(theme, inputSelector, 'hover', 'border-color'),
+        focusBorderColor: getState(theme, inputSelector, 'focus', 'border-color'),
+        filledBackground: theme.get('.p-input-filled .p-inputtext', 'background-color', 'background'),
+        placeholderColor: theme.get('.p-inputtext::placeholder', 'color') ?? theme.get('::placeholder', 'color')
+    };
+
+    for (const [token, value] of Object.entries(field)) {
+        set(tokens, 'semantic.formField.' + token, value);
+    }
+
+    set(tokens, 'components.inputtext.root.focusShadow', getState(theme, inputSelector, 'focus', 'box-shadow'));
+}
+
+function migrateDialog(tokens, theme) {
+    const dialog = '.p-dialog';
+    const header = dialog + ' .p-dialog-header';
+    const title = header + ' .p-dialog-title';
+    const content = dialog + ' .p-dialog-content';
+    const footer = dialog + ' .p-dialog-footer';
+    const close = header + ' .p-dialog-header-icon';
+    const container = {
+        root: {
+            ...getBorder(theme, dialog),
+            background: theme.get(dialog, 'background-color', 'background') ?? theme.get(content, 'background-color', 'background'),
+            color: theme.get(dialog, 'color') ?? theme.get(content, 'color'),
+            borderRadius: theme.get(dialog, 'border-radius'),
+            shadow: theme.get(dialog, 'box-shadow')
+        },
+        header: {
+            background: theme.get(header, 'background-color', 'background'),
+            color: theme.get(header, 'color'),
+            padding: theme.get(header, 'padding')
+        },
+        content: {
+            background: theme.get(content, 'background-color', 'background'),
+            color: theme.get(content, 'color'),
+            padding: theme.get(content, 'padding')
+        },
+        footer: {
+            background: theme.get(footer, 'background-color', 'background'),
+            color: theme.get(footer, 'color'),
+            padding: theme.get(footer, 'padding'),
+            buttonGap: theme.get(footer + ' button', 'margin-right')
+        },
+        title: {
+            fontSize: theme.get(title, 'font-size'),
+            fontWeight: theme.get(title, 'font-weight'),
+            color: theme.get(title, 'color')
+        },
+        closeButton: {
+            background: theme.get(close, 'background-color', 'background'),
+            color: theme.get(close, 'color'),
+            borderRadius: theme.get(close, 'border-radius'),
+            size: theme.get(close, 'width'),
+            hoverBackground: getState(theme, close, 'hover', 'background-color', 'background'),
+            hoverColor: getState(theme, close, 'hover', 'color'),
+            activeBackground: getState(theme, close, 'active', 'background-color', 'background'),
+            activeColor: getState(theme, close, 'active', 'color')
+        },
+        mask: { background: theme.get('.p-component-overlay', 'background-color', 'background') ?? theme.variable('--maskbg') }
+    };
+
+    for (const [part, values] of Object.entries(container)) {
+        for (const [key, value] of Object.entries(values)) {
+            set(tokens, 'components.dialog.' + part + '.' + key, value);
+        }
+    }
+}
+
+function migrateSemantics(tokens, name, theme) {
+    const { variable, get, colorScheme } = theme;
+    const primary = variable('--primary-color') ?? get('.p-button', 'background-color', 'background');
+    const contrast = variable('--primary-color-text') ?? get('.p-button', 'color');
+    const color = variable('--text-color') ?? get('.p-component', 'color');
+    const muted = variable('--text-color-secondary') ?? color;
+    const radius = variable('--border-radius') ?? get('.p-button', 'border-radius');
+    const focus = variable('--focus-ring');
+    const focusParts = words(focus).filter((value) => value !== 'inset');
+    const sizeComponents = focusParts.filter((value) => size.test(value));
+    const focusHue = focusParts.filter((value) => !size.test(value)).at(-1);
+    const semantic = {
+        colorSchemeValue: colorScheme,
+        typography: {
+            fontFamily: variable('--font-family') ?? variable('font-family') ?? get('.p-component', 'font-family'),
+            fontSize: get('.p-component', 'font-size'),
+            componentFontSize: get('.p-component', 'font-size'),
+            featureSettings: variable('--font-feature-settings') ?? variable('font-feature-settings'),
+            variationSettings: variable('--font-variation-settings') ?? variable('font-variation-settings')
+        },
+        spacing: { inline: variable('--inline-spacing'), content: variable('--content-padding') },
+        disabledOpacity: get('.p-component:disabled', 'opacity') ?? get('.p-disabled', 'opacity'),
+        primary: {
+            ...collectLegacyPalette(name, theme, primary),
+            color: primary,
+            contrastColor: contrast,
+            hoverColor: getState(theme, '.p-button', 'hover', 'background-color', 'background') ?? primary,
+            activeColor: getState(theme, '.p-button', 'active', 'background-color', 'background') ?? primary
+        },
+        buttonPalette: {
+            primary: contrast,
+            primaryActive: getState(theme, '.p-button', 'active', 'color') ?? contrast,
+            primaryQuiet: get('.p-button.p-button-text', 'color') ?? primary
+        },
+        text: { color, mutedColor: muted },
+        surface: {
+            ground: variable('--surface-ground') ?? variable('--surface-b'),
+            section: variable('--surface-section') ?? variable('--surface-a'),
+            card: variable('--surface-card') ?? variable('--surface-e'),
+            overlay: variable('--surface-overlay') ?? variable('--surface-f'),
+            border: variable('--surface-border') ?? variable('--surface-d')
+        },
+        overlay: {
+            background: variable('--surface-overlay') ?? variable('--surface-f'),
+            color,
+            borderColor: variable('--surface-border') ?? variable('--surface-d')
+        },
+        selectionSurface: {
+            subtle: variable('--surface-b'),
+            filled: variable('--surface-c'),
+            hover: variable('--surface-hover') ?? variable('--surface-c'),
+            active: variable('--surface-d'),
+            selectedText: variable('--highlight-text-color'),
+            selectedBackground: variable('--highlight-bg')
+        },
+        focusRing: {
+            width: sizeComponents[3] ?? sizeComponents[2],
+            color: focusHue,
+            offset: focus?.startsWith('inset') ? '0' : undefined,
+            shadow: focus
+        }
+    };
+
+    for (const value of [0, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]) {
+        semantic.surface[value] = variable('--surface-' + value);
+    }
+
+    if (!semantic.surface[950] && semantic.surface[900]) {
+        semantic.surface[950] = semantic.surface[900];
+    }
+
+    const copy = (object, base) => {
+        for (const [key, value] of Object.entries(object)) {
+            if (value && typeof value === 'object') {
+                copy(value, base + '.' + key);
+            } else {
+                set(tokens, base + '.' + key, value);
+            }
+        }
+    };
+
+    copy(semantic, 'semantic');
+
+    // Preserve zero radius: the name of the token is not a request for rounding.
+    for (const key of ['sm', 'md', 'lg', 'xl']) {
+        set(tokens, 'primitive.borderRadius.' + key, radius);
+    }
+}
+
+function collectAppearanceMappings() {
+    const load = (reference) => loadModule(path.join(modules, reference));
+    const { createComponentStyles } = load('componentbase/appearance/ComponentStyles.js');
+    const { Aura } = load('themes/Aura.js');
+    const { resolvePreset } = load('themeinternals/themeinternals.js');
+    const tokenKeys = new Set([...Object.keys(resolvePreset(Aura, 'light')), ...Object.keys(resolvePreset(Aura, 'dark'))]);
+    const owned = Object.keys(Aura.components);
+    const paths = new Map([...tokenKeys].filter((token) => owned.some((name) => token.startsWith(name + '.'))).map((token) => [kebab(token), token]));
+    const shared = parseStyles(createComponentStyles());
+    const mapping = [];
+
+    for (const [selector, props] of shared) {
+        for (const [property, declaration] of props) {
+            const match = declaration.value.match(reference);
+            const token = match && paths.get(match[1]);
+
+            if (token) {
+                mapping.push([selector, property, 'components.' + token]);
+            }
+        }
+    }
+
+    return mapping;
+}
+
+function mapExistingDeclarations(tokens, theme, mapping) {
+    const candidates = new Map();
+
+    for (const [selector, property, token] of mapping) {
+        const alternatives = property === 'background' ? ['background-color', 'background'] : property === 'background-color' ? ['background-color', 'background'] : [property];
+        const value = theme.get(selector, ...alternatives);
+
+        if (value !== undefined) {
+            const values = candidates.get(token) ?? new Set();
+
+            values.add(value);
+            candidates.set(token, values);
+        }
+    }
+
+    for (const [token, values] of candidates) {
+        // Never port an arbitrary winner when the old theme styles the same
+        // reusable part differently in multiple selector contexts.
+        if (values.size === 1) {
+            set(tokens, token, [...values][0]);
+        }
+    }
+}
+
+export function readLegacyFontFaceRules(name) {
+    assert.match(name, /^[a-z0-9-]+$/);
+    const styles = postcss.parse(fs.readFileSync(path.join(source, name, 'theme.css'), 'utf8'));
+    const faces = [];
+
+    styles.walkAtRules('font-face', (rule) => {
+        const family = rule.nodes.find((part) => part.type === 'decl' && part.prop === 'font-family')?.value;
+
+        if (family) {
+            faces.push({ sourceTheme: name, family, css: rule.toString() });
+        }
+    });
+
+    return faces;
+}
+
+const names = () =>
+    fs
+        .readdirSync(source, { withFileTypes: true })
+        .filter((entry) => entry.isDirectory() && !entry.name.startsWith('aura-') && fs.existsSync(path.join(source, entry.name, 'theme.css')))
+        .map((entry) => entry.name)
+        .sort();
+
+export async function generateLegacyPresets({ check = false } = {}) {
+    const mapping = collectAppearanceMappings();
+    const variants = names();
+    const formatting = await resolveConfig(path.join(modules, 'themes/LegacyPresets.js'));
+    const banner = '// Generated with scripts/generate-legacy-presets.mjs. Do not edit directly.\n';
+
+    if (!check) {
+        fs.mkdirSync(generated, { recursive: true });
+    }
+
+    const output = async (target, value) => {
+        const source = await format(banner + value, { ...formatting, parser: 'babel' });
+
+        if (check) {
+            assert.equal(fs.readFileSync(target, 'utf8').replace(/\r\n/g, '\n'), source, path.relative(root, target));
+        } else {
+            fs.writeFileSync(target, source);
+        }
+    };
+
+    for (const name of variants) {
+        const theme = summarizeTheme(name, fs.readFileSync(path.join(source, name, 'theme.css'), 'utf8'));
+        const tokens = {};
+
+        mapExistingDeclarations(tokens, theme, mapping);
+        migrateSemantics(tokens, name, theme);
+        migrateControls(tokens, theme);
+        migrateDialog(tokens, theme);
+        assert.ok(tokens.semantic.primary.color, 'The preset needs a primary color: ' + name);
+        await output(path.join(generated, name + '.js'), 'const legacyPresetOverrides = ' + JSON.stringify({ colorScheme: theme.colorScheme, tokens }) + ';\n\nexport default legacyPresetOverrides;\n');
+    }
+
+    await output(path.join(modules, 'themes/LegacyPresetsNames.js'), 'export const legacyThemeNames = Object.freeze(' + JSON.stringify(variants) + ');\n');
+
+    const imports = variants.map((name, index) => 'import theme' + index + " from './LegacyPresetsData/" + name + "';");
+    const records = variants.map((name, index) => "'" + name + "': theme" + index);
+
+    await output(
+        path.join(modules, 'themes/LegacyPresets.js'),
+        imports.join('\n') +
+            "\nimport { createLegacyPresetFromOverrides } from './LegacyPresetsCore';\nexport { legacyThemeNames } from './LegacyPresetsNames';\n\n" +
+            'const variants = {' +
+            records.join(',') +
+            '};\n\n' +
+            'export const getLegacyPresetOverrides = (name) => {\n' +
+            "    if (!Object.hasOwn(variants, name)) { throw new RangeError('Unknown Mantle legacy preset: ' + name); }\n" +
+            '\n    return variants[name];\n' +
+            '};\n\n' +
+            'export const createLegacyPreset = (name) => createLegacyPresetFromOverrides(getLegacyPresetOverrides(name));\n'
+    );
+
+    return variants.length;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+    const migrated = await generateLegacyPresets({ check: process.argv.includes('--check') });
+
+    process.stdout.write('Verified ' + migrated + ' legacy theme presets.\n');
+}

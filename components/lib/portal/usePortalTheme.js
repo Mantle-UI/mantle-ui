@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Theme } from '../themeinternals/themeinternals';
+import { Theme } from '../themebridge/themebridge';
 import { getThemeColorScheme, getThemeParent } from '../themes/ThemeScope';
 
 const getParentElement = getThemeParent;

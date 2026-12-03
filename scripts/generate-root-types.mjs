@@ -57,7 +57,10 @@ const declarations = runtime
         return [values.length ? `export { ${values.join(', ')} } from '${target}';` : '', types.length ? `export type { ${types.join(', ')} } from '${target}';` : ''].filter(Boolean).join('\n');
     })
     .replace(/export \{ default \} from '(\.\/[^']+)';/, (_, reference) => `export { default } from '${references.get(reference)}';`);
+// The optional theme runtime has no JavaScript re-export from the package root.
+// Type-only exports preserve autocomplete and existing consumer type imports.
+const themeTypes = "export type { AuraTokenPath, MantleThemeCssContext, MantleThemeCss, MantleComponentTokens, MantleTokenPath, ComponentThemeProps, MantleThemePreset, MantleThemeOptions, DesignToken } from './themes/themes';";
 const output = path.join(library, 'mantle-ui-react.all.d.ts');
 const options = await resolveConfig(output);
 
-fs.writeFileSync(output, await format(`// Generated from mantle-ui-react.all.js by scripts/generate-root-types.mjs.\n${declarations}`, { ...options, parser: 'typescript' }));
+fs.writeFileSync(output, await format(`// Generated from mantle-ui-react.all.js by scripts/generate-root-types.mjs.\n${declarations}\n${themeTypes}`, { ...options, parser: 'typescript' }));

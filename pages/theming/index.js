@@ -30,23 +30,23 @@ export default function ThemingDoc() {
         <>
             <Head>
                 <title>Theming - MantleUI</title>
-                <meta name="description" content="Choose between tokenized styling and existing CSS themes in Mantle UI." />
+                <meta name="description" content="Use generated static CSS or opt into runtime themes." />
             </Head>
             <div className="doc">
                 <main className="doc-main">
                     <div className="doc-intro">
                         <h1>Theming</h1>
-                        <p>Use Aura design tokens for new custom themes, or keep the CSS theme workflow your app already uses.</p>
+                        <p>One set of styles and design tokens, available as static CSS or runtime presets.</p>
                     </div>
                     <ul>
                         <li id="tokenpresets">
-                            <Link href="/theming/tokenized-styling/">Tokenized Styling</Link>: Set up Aura, change a palette, and style individual components.
+                            <Link href="/theming/tokenized-styling/">Runtime Themes</Link>: Opt in to presets, change a palette, and style individual components.
                         </li>
                         <li id="aura-reference-heading">
                             <Link href="/theming/token-reference/">Token Reference</Link>: Find supported tokens and compare their light and dark defaults.
                         </li>
                         <li>
-                            <Link href="/theming/legacy/">Legacy CSS</Link>: Use prebuilt theme stylesheets and customize them with CSS.
+                            <Link href="/theming/legacy/">Static CSS</Link>: Import one of the generated themes without loading the engine.
                         </li>
                     </ul>
                 </main>

@@ -18,7 +18,7 @@ export default function Document() {
             // Use the server-rendered default when browser storage is unavailable.
         }
 
-        document.write('<link id="theme-link" href="${withBasePath('/themes/')}' + theme + '/theme.css" rel="stylesheet">');
+        document.write('<link id="theme-link" href="${withBasePath('/v11-themes/themes/')}' + theme + '.css" rel="stylesheet">');
     })();`;
 
     return (

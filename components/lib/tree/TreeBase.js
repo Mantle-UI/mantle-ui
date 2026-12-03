@@ -165,6 +165,7 @@ export const TreeBase = ComponentBase.extend({
         children: undefined
     },
     css: {
-        classes
+        classes,
+        styles
     }
 });

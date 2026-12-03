@@ -11303,6 +11303,17 @@
     color: var(--mantle-datatable-row-color);
 }
 
+.p-inputtext,
+.p-inputmask.p-inputtext,
+.p-inputtextarea.p-inputtext,
+.p-inputnumber .p-inputnumber-input,
+.p-inputotp .p-inputotp-input,
+.p-password .p-password-input,
+.p-autocomplete .p-autocomplete-input,
+.p-mention .p-mention-input {
+    font-family: var(--mantle-typography-font-family);
+    font-size: var(--mantle-typography-font-size);
+}
 
 .p-inputtext {
     background: var(--mantle-inputtext-root-background);

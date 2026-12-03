@@ -12,6 +12,44 @@ const classes = {
     slider: 'p-inputswitch-slider'
 };
 
+const styles = `
+@layer primereact {
+    .p-inputswitch {
+        display: inline-block;
+        position: relative;
+    }
+
+    .p-inputswitch-input {
+        appearance: none;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        opacity: 0;
+        z-index: 1;
+        cursor: pointer;
+    }
+
+    .p-inputswitch-input:disabled {
+        cursor: default;
+    }
+
+    .p-inputswitch-slider {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+    }
+
+    .p-inputswitch-slider::before {
+        position: absolute;
+        top: 50%;
+        content: "";
+    }
+}
+`;
+
 export const InputSwitchBase = ComponentBase.extend({
     defaultProps: {
         __TYPE: 'InputSwitch',
@@ -36,6 +74,7 @@ export const InputSwitchBase = ComponentBase.extend({
         children: undefined
     },
     css: {
-        classes
+        classes,
+        styles
     }
 });

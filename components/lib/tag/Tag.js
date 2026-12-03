@@ -5,6 +5,8 @@ import { useMergeProps } from '../hooks/Hooks';
 import { IconUtils, classNames } from '../utils/Utils';
 import { TagBase } from './TagBase';
 
+const hasRenderableChildren = (children) => React.Children.toArray(children).some((child) => (React.isValidElement(child) && child.type === React.Fragment ? hasRenderableChildren(child.props.children) : child !== ''));
+
 export const Tag = React.forwardRef((inProps, ref) => {
     const mergeProps = useMergeProps();
     const context = React.useContext(MantleContext);
@@ -52,7 +54,7 @@ export const Tag = React.forwardRef((inProps, ref) => {
         <span {...rootProps}>
             {icon}
             <span {...valueProps}>{props.value}</span>
-            <span>{props.children}</span>
+            {hasRenderableChildren(props.children) && <span>{props.children}</span>}
         </span>
     );
 });

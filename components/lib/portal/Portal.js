@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom';
 import MantleUI, { MantleContext } from '../api/Api';
 import { useMountEffect, useUnmountEffect, useUpdateEffect } from '../hooks/Hooks';
 import { DomHandler, ObjectUtils } from '../utils/Utils';
-import { Theme } from '../themes/themes';
+import { Theme } from '../themeinternals/themeinternals';
 import { PortalBase } from './PortalBase';
 import { usePortalTheme } from './usePortalTheme';
 

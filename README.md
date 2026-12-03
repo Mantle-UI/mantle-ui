@@ -231,3 +231,44 @@ The project is derived from the MIT-licensed PrimeReact v10 codebase. Relevant c
     alt="Mantle UI contributors"
   />
 </a>
+
+### Excluding runtime appearance at build time (experimental)
+
+If an application **only** uses plain components, its own styles, or a static
+Mantle theme stylesheet, it can tell its bundler not to include the runtime
+appearance rules. Component imports and a provider without a `theme` prop
+stay the same.
+
+For a **Vite production build**:
+
+```js
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+    define: {
+        __MANTLE_UI_RUNTIME_APPEARANCE__: 'false'
+    }
+});
+```
+
+This applies to the whole build, including lazy routes. It removes the built-in
+appearance fragments from JavaScript; it does not add a stylesheet or stop
+components from loading the base styles needed for their behavior. If you want
+prebuilt Aura light, for example, import the stylesheet normally:
+
+```js
+import '@mantle-ui/react/resources/themes/aura-light-emerald/theme.css';
+```
+
+**Leave the flag unset** if the app uses `theme: { preset: Aura }`, another runtime
+preset with appearance rules, or `applyPreset` to apply such a preset. Those
+APIs and their synchronous behavior remain unchanged by default. An opt-out
+build rejects a runtime preset rather than applying a partial theme. A preset
+with `options: { variablesOnly: true }` can still supply token values to an
+independently loaded stylesheet.
+
+Use the same flag in every bundle that needs that mode. A server that
+externalizes Mantle or loads it directly in Node does not apply the Vite
+replacement to those modules; this option is intended for app bundles that
+actually process and tree-shake Mantle. It does not change how an app prepares
+its initial SSR styles.

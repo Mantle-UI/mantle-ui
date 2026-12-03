@@ -2,6 +2,10 @@
 const packagedSharedAppearance = [];
 const packagedAppearance = new Map(packagedSharedAppearance);
 
+// Source/CDN builds do not opt out. The package build gives consumer bundles a
+// replaceable guard without adding a global flag to the public runtime API.
+export const assertRuntimeAppearance = () => {};
+
 export const registerPackagedAppearance = (fragments) => {
     fragments.forEach(([index, css]) => packagedAppearance.set(index, css));
 };

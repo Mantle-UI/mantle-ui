@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { FilterMatchMode } from './FilterMatchMode';
 import MantleUI from './MantleUI';
-import { createPresetCssWithStyles, getPresetStyles } from '../themeinternals/themeinternals';
+import { assertRuntimeAppearance, createPresetCssWithStyles, getPresetStyles } from '../themeinternals/themeinternals';
 import { encodeThemeId, equalThemeValues, snapshotTheme, useThemeId } from '../themes/ThemeScope';
 
 export const MantleContext = React.createContext();
@@ -60,6 +60,11 @@ export const MantleProvider = (props) => {
     const themeId = useThemeId();
     const themeStyleId = themeId ? `mantle-theme-provider-${encodeThemeId(themeId)}` : undefined;
     const themeScope = !unstyled && theme?.preset ? themeStyleId : undefined;
+
+    if (themeScope) {
+        assertRuntimeAppearance(theme.options);
+    }
+
     const themeRegistry = React.useRef({ names: new Set(), sheets: [], count: 0 });
 
     themeRegistry.current.config = { theme, themeScope };

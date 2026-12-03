@@ -57,8 +57,12 @@ jobs:
           node-version: '22'
           cache: 'npm'
 
+      # Match the npm version and install flags used to publish the package.
+      - name: Use npm 12.2.3
+        run: npm install -g npm@12.2.3
+
       - name: Install dependencies
-        run: npm ci --legacy-peer-deps
+        run: npm ci --legacy-peer-deps --allow-remote=all
 
       - name: Get GitHub App bot user ID
         id: git-identity

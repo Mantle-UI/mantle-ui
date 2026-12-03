@@ -1,7 +1,7 @@
 import * as React from 'react';
 import MantleUI from '../api/Api';
 import { useMountEffect, useStyle, useUnmountEffect, useUpdateEffect } from '../hooks/Hooks';
-import { createComponentThemeCss, Theme } from '../themes/themes';
+import { createComponentThemeCss, Theme } from '../themeinternals/themeinternals';
 import { encodeThemeId, useThemeId } from '../themes/ThemeScope';
 import { ObjectUtils, classNames, mergeProps } from '../utils/Utils';
 

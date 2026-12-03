@@ -2,5 +2,6 @@
     "main": "./themes.cjs.js",
     "module": "./themes.esm.js",
     "unpkg": "./themes.min.js",
-    "types": "./themes.d.ts"
+    "types": "./themes.d.ts",
+    "sideEffects": false
 }

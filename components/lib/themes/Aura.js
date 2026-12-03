@@ -9,7 +9,8 @@ import { auraNavigationComponents } from './AuraNavigation';
 import { auraOverlayComponents } from './AuraOverlays';
 import { auraSelectionComponents } from './AuraSelections';
 import { auraSpecialFormComponents } from './AuraSpecialForms';
-import { definePreset } from './Theme';
+import { createRuntimeAppearance } from './RuntimeAppearance';
+import { definePreset, withPresetStyles } from '../themeinternals/themeinternals';
 
 /**
  * Mantle's Aura preset supplies values for the styled component token contract.
@@ -491,7 +492,7 @@ const basePreset = {
     }
 };
 
-export const Aura = definePreset(basePreset, {
+const preset = /*#__PURE__*/ definePreset(basePreset, {
     components: {
         ...auraSpecialFormComponents,
         ...auraFormComponents,
@@ -506,3 +507,5 @@ export const Aura = definePreset(basePreset, {
         ...auraChartComponents
     }
 });
+
+export const Aura = /*#__PURE__*/ withPresetStyles(preset, createRuntimeAppearance);

@@ -1,0 +1,6 @@
+{
+    "main": "./themeinternals.cjs.js",
+    "module": "./themeinternals.esm.js",
+    "unpkg": "./themeinternals.min.js",
+    "sideEffects": false
+}

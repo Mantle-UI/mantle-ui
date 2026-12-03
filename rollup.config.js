@@ -11,6 +11,7 @@ import { fileURLToPath } from 'url';
 
 import pkg from './package.json' with { type: 'json' };
 import { createMinifyPlugin } from './scripts/minify-plugin.mjs';
+import { createComponentAppearancePlugin } from './scripts/component-appearance-plugin.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -19,6 +20,7 @@ let entries = [];
 let core = {};
 
 const NPM_LINK = process.env.NPM_LINK === 'true';
+const componentAppearance = process.env.MANTLE_COMPONENT_APPEARANCE === 'true' ? createComponentAppearancePlugin(process.env.INPUT_DIR || 'components/lib', process.env.OUTPUT_DIR || 'dist') : undefined;
 
 // alias entries
 const ALIAS_ICON_COMPONENT_ENTRIES = [
@@ -77,6 +79,7 @@ const CORE_PASSTHROUGH_DEPENDENCIES = [
 
 const ALIAS_COMPONENT_ENTRIES = [
     { find: '../utils/Utils', replacement: '@mantle-ui/react/utils' },
+    { find: '../themeinternals/themeinternals', replacement: '@mantle-ui/react/themeinternals' },
     { find: '../themes/themes', replacement: '@mantle-ui/react/themes' },
     { find: '../api/Api', replacement: '@mantle-ui/react/api' },
     { find: '../componentbase/ComponentBase', replacement: '@mantle-ui/react/componentbase' },
@@ -187,7 +190,6 @@ function addEntry(name, input, output, isComponent = true) {
     const useCorePlugin = !NPM_LINK && ALIAS_COMPONENT_ENTRIES.some((entry) => entry.replacement === name.replaceAll('.', '/'));
     const plugins = isComponent ? PLUGINS_COMPONENT : PLUGINS;
     const external = isComponent ? EXTERNAL_COMPONENT : EXTERNAL;
-    const inlineDynamicImports = true;
 
     const onwarn = (warning) => {
         if (warning.code === 'MODULE_LEVEL_DIRECTIVE') {
@@ -195,21 +197,20 @@ function addEntry(name, input, output, isComponent = true) {
         }
     };
 
-    const getEntry = (isMinify, rootModule = false) => {
+    const getEntry = (isMinify, rootModule = false, packageModules = false) => {
         const sharedModules = rootModule && !NPM_LINK;
 
         return {
             onwarn,
             input,
-            plugins: [sharedModules && alias({ entries: ROOT_MODULE_ALIASES }), ...plugins, isMinify && createMinifyPlugin(TERSER_PLUGIN_OPTIONS), useCorePlugin && corePlugin()],
-            external: sharedModules ? [...external, ...ROOT_MODULE_ALIASES.map((entry) => entry.replacement)] : external,
-            inlineDynamicImports
+            plugins: [sharedModules && alias({ entries: ROOT_MODULE_ALIASES }), packageModules && componentAppearance, ...plugins, isMinify && createMinifyPlugin(TERSER_PLUGIN_OPTIONS), useCorePlugin && corePlugin()],
+            external: [...external, ...(sharedModules ? ROOT_MODULE_ALIASES.map((entry) => entry.replacement) : []), ...(packageModules && componentAppearance ? [/^@mantle-ui\/react\/themeappearance\//] : [])]
         };
     };
 
     const get_CJS_ESM = (isMinify) => {
         return {
-            ...getEntry(isMinify, name === 'MantleUI'),
+            ...getEntry(isMinify, name === 'MantleUI', true),
             output: [
                 ...(NPM_LINK
                     ? []
@@ -237,6 +238,7 @@ function addEntry(name, input, output, isComponent = true) {
             output: [
                 {
                     format: 'iife',
+                    inlineDynamicImports: true,
                     name,
                     file: `${output}${isMinify ? '.min' : ''}.js`,
                     globals: isComponent ? GLOBAL_COMPONENT_DEPENDENCIES : GLOBAL_DEPENDENCIES,

@@ -10,6 +10,9 @@ import { InputSwitch } from '../../components/lib/inputswitch/InputSwitch';
 import { InputText } from '../../components/lib/inputtext/InputText';
 import { Column } from '../../components/lib/column/Column';
 import { DataTable } from '../../components/lib/datatable/DataTable';
+import { TabPanel, TabView } from '../../components/lib/tabview/TabView';
+import { ToggleButton } from '../../components/lib/togglebutton/ToggleButton';
+import { Tree } from '../../components/lib/tree/Tree';
 import { TreeTable } from '../../components/lib/treetable/TreeTable';
 import { Galleria } from '../../components/lib/galleria/Galleria';
 import { SpeedDial } from '../../components/lib/speeddial/SpeedDial';
@@ -61,6 +64,12 @@ const run = async () => {
             <RadioButton inputId="theme-radio" checked />
             <InputSwitch id="switch-off" inputId="switch-off-input" />
             <InputSwitch id="switch-on" inputId="switch-on-input" checked />
+            <ToggleButton id="theme-toggle-button" checked aria-label="Toggle" />
+            <Tree id="theme-tree" value={[{ key: 'parent', label: 'Parent', children: [{ key: 'child', label: 'Child' }] }]} />
+            <TabView id="theme-tabs" scrollable>
+                <TabPanel header="First">First panel</TabPanel>
+                <TabPanel header="Second">Second panel</TabPanel>
+            </TabView>
             <InputText id="field" placeholder="Field" />
             <Panel>
                 <div className="p-inputgroup">
@@ -118,6 +127,17 @@ const run = async () => {
         assert(id + ' retains a clickable input over the track', width > 0 && height > 0 && document.elementFromPoint(x + width / 2, y + height / 2) === input, true);
         assert(id + ' knob translation follows checked state', handle.transform !== 'none', id === 'switch-on');
     }
+
+    const toggleInput = document.querySelector('#theme-toggle-button input');
+    const toggleRect = toggleInput.getBoundingClientRect();
+
+    assert('ToggleButton hides the native checkbox', getComputedStyle(toggleInput).opacity, '0');
+    assert('ToggleButton input covers its visible button', document.elementFromPoint(toggleRect.x + toggleRect.width / 2, toggleRect.y + toggleRect.height / 2) === toggleInput, true);
+    assert('Tree aligns its label and toggler on one row', css('#theme-tree .p-treenode-content').display, 'flex');
+    assert('Tree centers its row contents', css('#theme-tree .p-treenode-content').alignItems, 'center');
+    assert('TabView contains the header ripple', css('#theme-tabs .p-tabview-nav-link').position, 'relative');
+    assert('TabView clips the header ripple', css('#theme-tabs .p-tabview-nav-link').overflow, 'hidden');
+    assert('Scrollable TabView has a horizontal scroll container', css('#theme-tabs .p-tabview-nav-content').overflowX, 'auto');
 
     if (isStatic) {
         assert('static theme retains its document font', css('html').fontFamily.includes('Inter var'), true);

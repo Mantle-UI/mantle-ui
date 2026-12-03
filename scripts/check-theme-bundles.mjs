@@ -78,6 +78,7 @@ const build = async (source) => {
         return {
             min: compiled.reduce((total, chunk) => total + Buffer.byteLength(chunk), 0),
             gzip: compiled.reduce((total, chunk) => total + gzipSync(chunk).length, 0),
+            includesFullAppearance: compiled.some((code) => code.includes('mantle-runtime-template-selector')),
             includesAppearance: [...initial].some((chunk) => Object.entries(chunk.modules).some(([id, info]) => /[\\/]themes[\\/]themes\.esm/.test(id) && info.renderedLength > 0))
         };
     } finally {
@@ -91,4 +92,6 @@ console.log(JSON.stringify(result, null, 2));
 assert.equal(result.button.includesAppearance, false, 'A plain component should not include the appearance runtime in its initial bundle.');
 assert.equal(result.provider.includesAppearance, false, 'A provider without a theme should not include the appearance runtime in its initial bundle.');
 assert.equal(result.aura.includesAppearance, true, 'An explicit Aura import should include the appearance runtime.');
-assert.ok(result.aura.min - result.provider.min < 100_000, 'Aura should add less than 100 kB minified to this fixture.');
+assert.equal(result.aura.includesFullAppearance, false, 'A styled component import should not ship the whole stylesheet.');
+assert.ok(result.aura.min < 300_000, 'Keep the minified Aura Button fixture within 300 kB.');
+assert.ok(result.aura.gzip < 56_000, 'Keep the gzip Aura Button fixture within 56 kB.');

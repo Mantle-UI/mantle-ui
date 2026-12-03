@@ -20,7 +20,7 @@ let entries = [];
 let core = {};
 
 const NPM_LINK = process.env.NPM_LINK === 'true';
-const componentAppearance = process.env.MANTLE_COMPONENT_APPEARANCE === 'true' ? createComponentAppearancePlugin(process.env.INPUT_DIR || 'components/lib', process.env.OUTPUT_DIR || 'dist') : undefined;
+const componentAppearance = process.env.MANTLE_COMPONENT_APPEARANCE !== 'false' ? createComponentAppearancePlugin(process.env.INPUT_DIR || 'components/lib', process.env.OUTPUT_DIR || 'dist') : undefined;
 
 // alias entries
 const ALIAS_ICON_COMPONENT_ENTRIES = [

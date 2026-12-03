@@ -29,6 +29,23 @@ export function Root({ children }) {
 - The standalone CDN bundle can use static CSS, or load its optional `themes/themes.min.js` after the main MantleUI script for runtime Aura. Individually importable fixed variants are available through package entry points.
 - `unstyled` continues to suppress Mantle's styled appearance; do not load a static theme if you want no default styling.
 
+## Cascade layers with static CSS
+
+If your Tailwind setup imports the theme with `layer(primereact)`, keep one theme import and put app overrides in a later layer:
+
+```css
+@layer tailwind-base, primereact, tailwind-utilities, app-overrides;
+@import '@mantle-ui/react/themes/lara-light-blue.css' layer(primereact);
+
+@layer app-overrides {
+    :root {
+        --mantle-button-root-border-radius: 0.5rem;
+    }
+}
+```
+
+The old v10 stylesheet nested its component rules inside the import layer. The generated v11 stylesheet does not, so an equal-specificity override in the same layer can now lose if it loads before the theme. A later app layer avoids relying on that order. The legacy theme path continues to resolve, but it does not restore v10 cascade behavior.
+
 ## Validation
 
 - `npm run test:legacy-themes` verifies the 56 legacy variants, deterministic generation, fixed schemes, source font paths and custom preset overrides. `node scripts/test-legacy-presets.mjs --browser` adds the Chromium comparison against v10 with Playwright available through `MANTLE_TEST_PLAYWRIGHT_FROM`.

@@ -16,7 +16,7 @@ import { RowRadioButton } from './RowRadioButton';
 export const Cell = (props) => {
     const mergeProps = useMergeProps();
     const [editingState, setEditingState] = React.useState(props.editing);
-    const [editingRowDataState, setEditingRowDataState] = React.useState(props.rowData);
+    const [editingRowDataState, setEditingRowDataState] = React.useState(() => (props.editing ? props.getEditingRowData() : props.rowData));
     const [styleObjectState, setStyleObjectState] = React.useState({});
     const elementRef = React.useRef(null);
     const keyHelperRef = React.useRef(null);
@@ -345,6 +345,11 @@ export const Cell = (props) => {
 
     React.useEffect(() => {
         if (props.editMode === 'cell' || props.editMode === 'row') {
+            // A virtual loader row has no record and must not clear a draft at its placeholder index.
+            if (props.rowData == null && props.getVirtualScrollerOption('loading')) {
+                return;
+            }
+
             const callbackParams = getCellCallbackParams();
             const params = { ...callbackParams, editing: editingState, editingKey: props.editingKey };
 

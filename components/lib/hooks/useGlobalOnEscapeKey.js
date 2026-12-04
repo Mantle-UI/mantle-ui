@@ -1,4 +1,4 @@
-import { useContext, useEffect } from 'react';
+import { useContext, useEffect, useLayoutEffect, useRef } from 'react';
 import { MantleContext } from '../api/Api';
 import { DomHandler } from '../utils/Utils';
 
@@ -20,6 +20,8 @@ export const ESC_KEY_HANDLING_PRIORITIES = {
 };
 
 const escapeHandlersByDocument = new WeakMap();
+const useClientLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+let dialogActivationOrder = 0;
 
 function addEscapeListener(ownerDocument, callback, [primaryPriority, secondaryPriority]) {
     let priorities = escapeHandlersByDocument.get(ownerDocument);
@@ -69,6 +71,26 @@ function onGlobalKeyDown(event) {
         handlers.get(Math.max(...handlers.keys()))(event);
     }
 }
+
+// Dialog and ConfirmPopup share one priority bucket. Register a committed visible
+// overlay in one layout effect, before it can receive keyboard input. Using a
+// separate passive effect to assign its order leaves a window where Escape can
+// incorrectly reach an older dialog, even after focus has moved into this one.
+export const useDialogEscapeKey = ({ callback, when, ownerDocument }) => {
+    const context = useContext(MantleContext);
+    const target = ownerDocument || context?.appendTo?.ownerDocument;
+    const currentCallback = useRef(callback);
+
+    useClientLayoutEffect(() => {
+        currentCallback.current = callback;
+    }, [callback]);
+
+    useClientLayoutEffect(() => {
+        if (when) {
+            return addEscapeListener(target || DomHandler.getTargetElement('document'), (event) => currentCallback.current(event), [ESC_KEY_HANDLING_PRIORITIES.DIALOG, ++dialogActivationOrder]);
+        }
+    }, [target, when]);
+};
 
 export const useGlobalOnEscapeKey = ({ callback, when, priority, ownerDocument }) => {
     const context = useContext(MantleContext);

@@ -104,7 +104,7 @@ export const InputOtp = React.memo(
             let paste = event.clipboardData.getData('text');
 
             if (paste.length) {
-                let pastedCode = paste.substring(0, props.length + 1);
+                let pastedCode = paste.substring(0, props.length);
 
                 if (!props.integerOnly || !isNaN(pastedCode)) {
                     const newTokens = pastedCode.split('');

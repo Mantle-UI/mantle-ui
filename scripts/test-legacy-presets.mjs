@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
+import postcss from 'postcss';
 import { generateLegacyPresets, readLegacyFontFaceRules } from './generate-legacy-presets.mjs';
 import { loadModule } from './load-theme-source.mjs';
 
@@ -13,6 +14,28 @@ const load = (reference) => loadModule(path.join(modules, reference));
 const { createLegacyPreset, getLegacyPresetOverrides, legacyThemeNames } = load('themes/LegacyPresets.js');
 const { definePreset, createPresetCssWithStyles, resolvePreset } = load('themeinternals/themeinternals.js');
 const { createComponentStyles } = load('componentbase/appearance/ComponentStyles.js');
+const { legacyFlexAliases } = load('componentbase/appearance/LegacyFlexAliasesCss.js');
+const { Aura } = load('themes/Aura.js');
+const assertFlexPalette = async (name, tokens) => {
+    const expected = new Map();
+
+    postcss.parse(await fs.readFile(path.join(source, name, 'theme.css'), 'utf8')).walkRules(':root', (rule) => {
+        rule.walkDecls(/^--/, ({ prop, value }) => expected.set(prop, value.trim()));
+    });
+
+    if (name === 'viva-dark') {
+        assert.equal(expected.get('--surface-hover'), 'rgba($primaryColor, 0.08)');
+        assert.equal(expected.get('--primary-color'), '#9eade6');
+        expected.set('--surface-hover', 'rgba(158, 173, 230, 0.08)');
+    }
+
+    for (const [alias, keys] of legacyFlexAliases) {
+        const name = '--' + alias;
+
+        assert.ok(expected.has(name), name + ' missing from original fixture');
+        assert.equal(tokens['legacyFlex.' + keys.join('.')], expected.get(name), name);
+    }
+};
 
 assert.equal(await generateLegacyPresets({ check: true }), legacyThemeNames.length);
 assert.throws(() => getLegacyPresetOverrides('toString'), RangeError);
@@ -26,10 +49,28 @@ for (const name of legacyThemeNames) {
     const report = (token) => name + ': ' + token;
 
     assert.deepEqual(light, dark, report('legacy variant must not switch when the system scheme changes'));
-    assert.equal(light.colorSchemeValue, colorScheme, report('legacy color-scheme'));
+    assert.ok(colorScheme === 'light' || colorScheme === 'dark', report('fixed visual scheme'));
+    const declared = postcss.parse(await fs.readFile(path.join(source, name, 'theme.css'), 'utf8'));
+    const shades = [];
+    declared.walkDecls('color-scheme', (declaration) => {
+        if (declaration.parent.selector === ':root') {
+            shades.push(declaration.value);
+        }
+    });
+    assert.equal(light.colorSchemeValue, shades.at(-1) ?? colorScheme, report('original browser color-scheme hint'));
+    const unresolved = Object.entries(light).filter(([, value]) => typeof value === 'string' && /\{[\w.-]+\}/.test(value));
+
+    assert.deepEqual(unresolved, [], report('all token aliases resolve'));
+    assert.deepEqual(
+        Object.entries(light).filter(([, value]) => typeof value === 'string' && /\$[a-z]/i.test(value)),
+        [],
+        report('no literal Sass variables')
+    );
     for (const token of ['typography.fontFamily', 'primary.color', 'primary.contrastColor', 'text.color', 'surface.ground', 'button.root.paddingX', 'dialog.root.borderRadius', 'formField.background']) {
         assert.match(light[token], /^[^{}]+$/, report(token));
     }
+
+    await assertFlexPalette(name, light);
 
     const fontRules = readLegacyFontFaceRules(name);
     for (const { css, family, sourceTheme } of fontRules) {
@@ -40,6 +81,9 @@ for (const name of legacyThemeNames) {
         }
     }
 }
+
+await assertFlexPalette('aura-light-emerald', resolvePreset(Aura, 'light'));
+await assertFlexPalette('aura-dark-emerald', resolvePreset(Aura, 'dark'));
 
 const lara = resolvePreset(createLegacyPreset('lara-light-blue'));
 const bootstrap = resolvePreset(createLegacyPreset('bootstrap4-light-blue'));
@@ -52,6 +96,10 @@ assert.equal(lara['button.root.paddingX'], '1.25rem');
 assert.equal(bootstrap['button.root.paddingX'], '0.75rem');
 assert.match(lara['button.root.focusShadow'], /0 0 0 2px.*0 0 0 4px/);
 assert.match(fluent['button.root.focusShadow'], /^inset/);
+assert.equal(fluent['inputtext.root.disabledBackground'], '#f3f2f1');
+assert.equal(fluent['inputtext.root.disabledBorderColor'], '#f3f2f1');
+assert.equal(fluent['inputtext.root.disabledColor'], '#a19f9d');
+assert.equal(fluent['inputtext.root.disabledOpacity'], '1');
 assert.notEqual(lara['dialog.content.background'], laraDark['dialog.content.background']);
 assert.equal(lara['dialog.root.borderStyle'], 'none');
 assert.equal(laraDark['dialog.root.borderStyle'], 'solid');

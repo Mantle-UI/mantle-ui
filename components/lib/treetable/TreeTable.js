@@ -1255,13 +1255,27 @@ export const TreeTable = React.forwardRef((inProps, ref) => {
         );
     };
 
-    const createScrollableView = (value, columns, frozen, headerColumnGroup, footerColumnGroup) => {
+    const frozenBodyTableRef = React.useRef(null);
+
+    const createScrollableView = (value, columns, frozen, headerColumnGroup, footerColumnGroup, frozenTableRef) => {
         const header = createTableHeader(columns, headerColumnGroup);
         const footer = createTableFooter(columns, footerColumnGroup);
         const body = createTableBody(value, columns);
 
         return (
-            <TreeTableScrollableView hostName="TreeTable" columns={columns} header={header} body={body} footer={footer} scrollHeight={props.scrollHeight} frozen={frozen} frozenWidth={props.frozenWidth} ptCallbacks={ptCallbacks} metaData={metaData} />
+            <TreeTableScrollableView
+                hostName="TreeTable"
+                columns={columns}
+                header={header}
+                body={body}
+                footer={footer}
+                scrollHeight={props.scrollHeight}
+                frozen={frozen}
+                frozenWidth={props.frozenWidth}
+                frozenTableRef={frozenTableRef}
+                ptCallbacks={ptCallbacks}
+                metaData={metaData}
+            />
         );
     };
 
@@ -1273,10 +1287,10 @@ export const TreeTable = React.forwardRef((inProps, ref) => {
         let scrollableView;
 
         if (frozenColumns) {
-            frozenView = createScrollableView(value, frozenColumns, true, props.frozenHeaderColumnGroup, props.frozenFooterColumnGroup);
+            frozenView = createScrollableView(value, frozenColumns, true, props.frozenHeaderColumnGroup, props.frozenFooterColumnGroup, frozenBodyTableRef);
         }
 
-        scrollableView = createScrollableView(value, scrollableColumns, false, props.headerColumnGroup, props.footerColumnGroup);
+        scrollableView = createScrollableView(value, scrollableColumns, false, props.headerColumnGroup, props.footerColumnGroup, frozenColumns ? frozenBodyTableRef : undefined);
         const scrollableWrapperProps = mergeProps(
             {
                 className: ptCallbacks.cx('scrollableWrapper')

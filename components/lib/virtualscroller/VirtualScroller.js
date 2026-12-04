@@ -6,7 +6,7 @@ import { SpinnerIcon } from '../icons/spinner';
 import { DomHandler, IconUtils, ObjectUtils, classNames } from '../utils/Utils';
 import { VirtualScrollerBase } from './VirtualScrollerBase';
 
-export const VirtualScroller = React.memo(
+const VirtualScrollerView = React.memo(
     React.forwardRef((inProps, ref) => {
         const mergeProps = useMergeProps();
         const context = React.useContext(MantleContext);
@@ -22,7 +22,10 @@ export const VirtualScroller = React.memo(
         const [pageState, setPageState] = React.useState(0);
         const [numItemsInViewportState, setNumItemsInViewportState] = React.useState(both ? { rows: 0, cols: 0 } : 0);
         const [numToleratedItemsState, setNumToleratedItemsState] = React.useState(props.numToleratedItems);
-        const [loadingState, setLoadingState] = React.useState(props.loading || false);
+        const [loadingPropState, setLoadingState] = React.useState(props.loading || false);
+        const [scrollLoading, setScrollLoading] = React.useState(false);
+        const useScrollLoader = props.showLoader && (!props.lazy || props.loading === undefined);
+        const loadingState = loadingPropState || (useScrollLoader && scrollLoading);
         const [loaderArrState, setLoaderArrState] = React.useState([]);
         const { ptm, isUnstyled } = VirtualScrollerBase.setMetaData({
             props,
@@ -76,8 +79,14 @@ export const VirtualScroller = React.memo(
         };
 
         const scrollTo = (options) => {
-            lastScrollPos.current = both ? { top: 0, left: 0 } : 0;
             elementRef.current && elementRef.current.scrollTo(options);
+        };
+
+        // RTL scrollLeft is negative when scrolling away from inline-start.
+        const getLogicalLeft = (left, rtl) => Math.max(0, rtl ? -left : left);
+
+        const scrollToLogical = ({ left, top, behavior }) => {
+            scrollTo({ left: getContentPosition().rtl ? -left : left, top, behavior });
         };
 
         const scrollToIndex = (index, behavior = 'auto') => {
@@ -85,17 +94,17 @@ export const VirtualScroller = React.memo(
             const contentPos = getContentPosition();
             const calculateFirst = (_index = 0, _numT) => (_index <= _numT ? 0 : _index);
             const calculateCoord = (_first, _size, _cpos) => _first * _size + _cpos;
-            const scrollToItem = (left = 0, top = 0) => scrollTo({ left, top, behavior });
+            const scrollToItem = (left = 0, top = 0) => scrollToLogical({ left, top, behavior });
             let newFirst = both ? { rows: 0, cols: 0 } : 0;
             let isRangeChanged = false;
 
             if (both) {
                 newFirst = { rows: calculateFirst(index[0], numToleratedItems[0]), cols: calculateFirst(index[1], numToleratedItems[1]) };
-                scrollToItem(calculateCoord(newFirst.cols, props.itemSize[1], contentPos.left), calculateCoord(newFirst.rows, props.itemSize[0], contentPos.top));
+                scrollToItem(calculateCoord(newFirst.cols, props.itemSize[1], contentPos.start), calculateCoord(newFirst.rows, props.itemSize[0], contentPos.top));
                 isRangeChanged = firstState.rows !== newFirst.rows || firstState.cols !== newFirst.cols;
             } else {
                 newFirst = calculateFirst(index, numToleratedItems);
-                horizontal ? scrollToItem(calculateCoord(newFirst, props.itemSize, contentPos.left), 0) : scrollToItem(0, calculateCoord(newFirst, props.itemSize, contentPos.top));
+                horizontal ? scrollToItem(calculateCoord(newFirst, props.itemSize, contentPos.start), 0) : scrollToItem(0, calculateCoord(newFirst, props.itemSize, contentPos.top));
                 isRangeChanged = firstState !== newFirst;
             }
 
@@ -106,7 +115,7 @@ export const VirtualScroller = React.memo(
         const scrollInView = (index, to, behavior = 'auto') => {
             if (to) {
                 const { first, viewport } = getRenderedRange();
-                const scrollToItem = (left = 0, top = 0) => scrollTo({ left, top, behavior });
+                const scrollToItem = (left = 0, top = 0) => scrollToLogical({ left, top, behavior });
                 const isToStart = to === 'to-start';
                 const isToEnd = to === 'to-end';
 
@@ -141,12 +150,12 @@ export const VirtualScroller = React.memo(
         };
 
         const getRows = () => {
-            return loadingState ? (props.loaderDisabled ? loaderArrState : []) : loadedItems();
+            return loadingState && props.loaderDisabled ? loaderArrState : loadedItems();
         };
 
         const getColumns = () => {
             if ((props.columns && both) || horizontal) {
-                return loadingState && props.loaderDisabled ? (both ? loaderArrState[0] : loaderArrState) : props.columns.slice(both ? firstState.cols : firstState, both ? lastState.cols : lastState);
+                return loadingState && props.loaderDisabled ? (both ? loaderArrState[0] : loaderArrState) : props.columns.slice(props.appendOnly ? 0 : both ? firstState.cols : firstState, both ? lastState.cols : lastState);
             }
 
             return props.columns;
@@ -155,17 +164,19 @@ export const VirtualScroller = React.memo(
         const getRenderedRange = () => {
             const calculateFirstInViewport = (_pos, _size) => Math.floor(_pos / (_size || _pos));
 
-            let firstInViewport = firstState;
+            const first = props.appendOnly ? (both ? { rows: 0, cols: 0 } : 0) : firstState;
+            let firstInViewport = first;
             let lastInViewport = 0;
 
             if (elementRef.current) {
                 const { scrollTop, scrollLeft } = elementRef.current;
+                const inlineOffset = getLogicalLeft(scrollLeft, getContentPosition().rtl);
 
                 if (both) {
-                    firstInViewport = { rows: calculateFirstInViewport(scrollTop, props.itemSize[0]), cols: calculateFirstInViewport(scrollLeft, props.itemSize[1]) };
+                    firstInViewport = { rows: calculateFirstInViewport(scrollTop, props.itemSize[0]), cols: calculateFirstInViewport(inlineOffset, props.itemSize[1]) };
                     lastInViewport = { rows: firstInViewport.rows + numItemsInViewportState.rows, cols: firstInViewport.cols + numItemsInViewportState.cols };
                 } else {
-                    const scrollPos = horizontal ? scrollLeft : scrollTop;
+                    const scrollPos = horizontal ? inlineOffset : scrollTop;
 
                     firstInViewport = calculateFirstInViewport(scrollPos, props.itemSize);
                     lastInViewport = firstInViewport + numItemsInViewportState;
@@ -173,7 +184,7 @@ export const VirtualScroller = React.memo(
             }
 
             return {
-                first: firstState,
+                first,
                 last: lastState,
                 viewport: {
                     first: firstInViewport,
@@ -184,7 +195,7 @@ export const VirtualScroller = React.memo(
 
         const calculateNumItems = () => {
             const contentPos = getContentPosition();
-            const contentWidth = elementRef.current ? elementRef.current.offsetWidth - contentPos.left : 0;
+            const contentWidth = elementRef.current ? elementRef.current.offsetWidth - contentPos.start : 0;
             const contentHeight = elementRef.current ? elementRef.current.offsetHeight - contentPos.top : 0;
             const calculateNumItemsInViewport = (_contentSize, _itemSize) => Math.ceil(_contentSize / (_itemSize || _contentSize));
             const calculateNumToleratedItems = (_numItems) => Math.ceil(_numItems / 2);
@@ -257,15 +268,16 @@ export const VirtualScroller = React.memo(
         const getContentPosition = () => {
             if (contentRef.current) {
                 const style = getComputedStyle(contentRef.current);
+                const rtl = style.direction === 'rtl';
                 const left = parseFloat(style.paddingLeft) + Math.max(parseFloat(style.left) || 0, 0);
                 const right = parseFloat(style.paddingRight) + Math.max(parseFloat(style.right) || 0, 0);
                 const top = parseFloat(style.paddingTop) + Math.max(parseFloat(style.top) || 0, 0);
                 const bottom = parseFloat(style.paddingBottom) + Math.max(parseFloat(style.bottom) || 0, 0);
 
-                return { left, right, top, bottom, x: left + right, y: top + bottom };
+                return { start: rtl ? right : left, top, x: left + right, y: top + bottom, rtl };
             }
 
-            return { left: 0, right: 0, top: 0, bottom: 0, x: 0, y: 0 };
+            return { start: 0, top: 0, x: 0, y: 0, rtl: elementRef.current && getComputedStyle(elementRef.current).direction === 'rtl' };
         };
 
         const setSize = () => {
@@ -293,7 +305,7 @@ export const VirtualScroller = React.memo(
 
                 if (both) {
                     setProp('height', items, props.itemSize[0], contentPos.y);
-                    setProp('width', props.columns || items[1], props.itemSize[1], contentPos.x);
+                    setProp('width', props.columns || items[0], props.itemSize[1], contentPos.x);
                 } else {
                     horizontal ? setProp('width', props.columns || items, props.itemSize, contentPos.x) : setProp('height', items, props.itemSize, contentPos.y);
                 }
@@ -307,7 +319,9 @@ export const VirtualScroller = React.memo(
 
                 const setTransform = (_x = 0, _y = 0) => {
                     stickyRef.current && (stickyRef.current.style.top = `-${_y}px`);
-                    contentStyle.current = { ...contentStyle.current, ...{ transform: `translate3d(${_x}px, ${_y}px, 0)` } };
+                    const x = _x && getContentPosition().rtl ? -_x : _x;
+
+                    contentStyle.current = { ...contentStyle.current, ...{ transform: `translate3d(${x}px, ${_y}px, 0)` } };
                 };
 
                 if (both) {
@@ -349,7 +363,7 @@ export const VirtualScroller = React.memo(
             };
 
             const scrollTop = calculateScrollPos(target.scrollTop, contentPos.top);
-            const scrollLeft = calculateScrollPos(target.scrollLeft, contentPos.left);
+            const scrollLeft = calculateScrollPos(getLogicalLeft(target.scrollLeft, contentPos.rtl), contentPos.start);
 
             let newFirst = both ? { rows: 0, cols: 0 } : 0;
             let newLast = lastState;
@@ -402,8 +416,8 @@ export const VirtualScroller = React.memo(
             };
         };
 
-        const onScrollChange = (event) => {
-            const { first, last, isRangeChanged, scrollPos } = onScrollPositionChange(event);
+        const onScrollChange = ({ first, last, isRangeChanged, scrollPos }) => {
+            lastScrollPos.current = scrollPos;
 
             if (isRangeChanged) {
                 const newState = { first, last };
@@ -412,7 +426,6 @@ export const VirtualScroller = React.memo(
 
                 setFirstState(first);
                 setLastState(last);
-                lastScrollPos.current = scrollPos;
 
                 props.onScrollIndexChange && props.onScrollIndexChange(newState);
 
@@ -427,36 +440,32 @@ export const VirtualScroller = React.memo(
                     isLazyStateChanged && props.onLazyLoad && props.onLazyLoad(newLazyLoadState);
                     lazyLoadState.current = newLazyLoadState;
                 }
+
+                if (props.step && !both) {
+                    setPageState(getPageByFirst(first));
+                }
             }
         };
 
         const onScroll = (event) => {
             props.onScroll && props.onScroll(event);
 
+            const range = onScrollPositionChange(event);
+
             if (props.delay) {
-                if (scrollTimeout.current) {
-                    clearTimeout(scrollTimeout.current);
+                clearTimeout(scrollTimeout.current);
+
+                if (useScrollLoader) {
+                    setScrollLoading(range.isRangeChanged);
                 }
 
-                if (isPageChanged(firstState)) {
-                    if (!loadingState && props.showLoader) {
-                        const { isRangeChanged } = onScrollPositionChange(event);
-                        const changed = isRangeChanged || (props.step ? isPageChanged(firstState) : false);
-
-                        changed && setLoadingState(true);
-                    }
-
-                    scrollTimeout.current = setTimeout(() => {
-                        onScrollChange(event);
-
-                        if (loadingState && props.showLoader && (!props.lazy || props.loading === undefined)) {
-                            setLoadingState(false);
-                            setPageState(getPageByFirst(firstState));
-                        }
-                    }, props.delay);
-                }
+                scrollTimeout.current = setTimeout(() => {
+                    scrollTimeout.current = null;
+                    onScrollChange(range);
+                    setScrollLoading(false);
+                }, props.delay);
             } else {
-                onScrollChange(event);
+                onScrollChange(range);
             }
         };
 
@@ -484,7 +493,7 @@ export const VirtualScroller = React.memo(
 
         const getOptions = (renderedIndex) => {
             const count = (props.items || []).length;
-            const index = both ? firstState.rows + renderedIndex : firstState + renderedIndex;
+            const index = props.appendOnly ? renderedIndex : (both ? firstState.rows : firstState) + renderedIndex;
 
             return {
                 index,
@@ -515,7 +524,7 @@ export const VirtualScroller = React.memo(
         const loadedItems = () => {
             const items = props.items;
 
-            if (items && !loadingState) {
+            if (items && (!loadingState || (props.appendOnly && !props.loaderDisabled))) {
                 if (both) {
                     return items.slice(props.appendOnly ? 0 : firstState.rows, lastState.rows).map((item) => (props.columns ? item : item.slice(props.appendOnly ? 0 : firstState.cols, lastState.cols)));
                 } else if (horizontal && props.columns) {
@@ -620,9 +629,13 @@ export const VirtualScroller = React.memo(
             calculateAutoSize(loading);
         });
 
-        useUpdateEffect(() => {
-            lastScrollPos.current = both ? { top: 0, left: 0 } : 0;
-        }, [props.orientation]);
+        React.useEffect(
+            () => () => {
+                clearTimeout(scrollTimeout.current);
+                clearTimeout(resizeTimeout.current);
+            },
+            []
+        );
 
         React.useImperativeHandle(ref, () => ({
             props,
@@ -782,10 +795,12 @@ export const VirtualScroller = React.memo(
         const loader = createLoader();
         const content = createContent();
         const spacer = createSpacer();
+        const rootPassThrough = ptm('root');
         const rootProps = mergeProps(
-            ptm('root'),
+            rootPassThrough,
             {
                 ref: elementRef,
+                id: rootPassThrough?.id ?? props.id,
                 className,
                 tabIndex: props.tabIndex,
                 style: props.style,
@@ -802,6 +817,15 @@ export const VirtualScroller = React.memo(
             </div>
         );
     })
+);
+
+VirtualScrollerView.displayName = 'VirtualScrollerView';
+
+export const VirtualScroller = React.memo(
+    React.forwardRef((props, ref) => (
+        // Each orientation has a different native coordinate system and range shape.
+        <VirtualScrollerView key={props.orientation ?? 'vertical'} {...props} ref={ref} />
+    ))
 );
 
 VirtualScroller.displayName = 'VirtualScroller';

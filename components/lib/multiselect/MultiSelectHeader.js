@@ -7,7 +7,7 @@ import { SearchIcon } from '../icons/search';
 import { TimesIcon } from '../icons/times';
 import { InputText } from '../inputtext/InputText';
 import { Ripple } from '../ripple/Ripple';
-import { IconUtils, ObjectUtils, UniqueComponentId } from '../utils/Utils';
+import { IconUtils, ObjectUtils } from '../utils/Utils';
 
 export const MultiSelectHeader = React.memo((props) => {
     const mergeProps = useMergeProps();
@@ -71,6 +71,8 @@ export const MultiSelectHeader = React.memo((props) => {
                         ref={props.filterRef}
                         type="text"
                         role="searchbox"
+                        aria-controls={props.listId}
+                        aria-activedescendant={props.activeOptionId}
                         value={props.filterValue}
                         onChange={onFilter}
                         onKeyDown={props.onFilterKeyDown}
@@ -105,11 +107,12 @@ export const MultiSelectHeader = React.memo((props) => {
     };
 
     const filterElement = createFilterElement();
-    const selectAllId = props.id ? props.id + '_selectall' : UniqueComponentId();
+    const selectAllId = props.id ? `${props.id}_selectall` : props.listId ? `${props.listId}_selectall` : undefined;
+    const selectAllInputId = selectAllId ? `${selectAllId}_input` : undefined;
 
     const headerSelectAllLabelProps = mergeProps(
         {
-            htmlFor: selectAllId,
+            htmlFor: selectAllInputId,
             className: cx('headerSelectAllLabel')
         },
         getPTOptions('headerSelectAllLabel')
@@ -134,7 +137,16 @@ export const MultiSelectHeader = React.memo((props) => {
 
     const checkboxElement = props.showSelectAll && (
         <div {...headerCheckboxContainerProps}>
-            <Checkbox id={selectAllId} checked={props.selectAll} onChange={onToggleAll} role="checkbox" aria-checked={props.selectAll} icon={itemCheckboxIcon} pt={ptm('headerCheckbox')} unstyled={isUnstyled()} />
+            <Checkbox
+                id={selectAllId}
+                inputId={selectAllInputId}
+                checked={props.selectAll}
+                onChange={onToggleAll}
+                aria-label={props.filter || !props.selectAllLabel ? props.selectAllLabel || ariaLabel(props.selectAll ? 'unselectAll' : 'selectAll') : undefined}
+                icon={itemCheckboxIcon}
+                pt={ptm('headerCheckbox')}
+                unstyled={isUnstyled()}
+            />
             {!props.filter && <label {...headerSelectAllLabelProps}>{props.selectAllLabel}</label>}
         </div>
     );

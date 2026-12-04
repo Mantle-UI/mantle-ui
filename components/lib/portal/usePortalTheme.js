@@ -21,6 +21,9 @@ const getRootElements = (value) => {
  * Bridge tokens to a portal's actual root without cloning composite children or
  * replacing their refs. The template is inert and stays at the React origin.
  */
+// React 17 warns about layout effects on the server; portal mirroring only uses the DOM on the client.
+const useClientLayoutEffect = typeof window === 'undefined' ? React.useEffect : React.useLayoutEffect;
+
 export const usePortalTheme = ({ themeScope, themeEnabled, darkModeSelector, themeRootRef, themeOrigin, themeInstance, isPortal, isSelf, mounted }) => {
     const originRef = React.useRef(null);
     const [, update] = React.useReducer((value) => value + 1, 0);
@@ -33,7 +36,7 @@ export const usePortalTheme = ({ themeScope, themeEnabled, darkModeSelector, the
         }
     }, [themeScope, themeRootRef, themeEnabled]);
 
-    React.useLayoutEffect(() => {
+    useClientLayoutEffect(() => {
         const resolveInstance = () =>
             typeof themeInstance === 'function'
                 ? themeInstance()

@@ -124,7 +124,13 @@ export const auraFeedbackComponents = {
     skeleton: {
         root: { background: '{surface.200}', borderRadius: '{borderRadius.md}' },
         circle: { borderRadius: '50%' },
-        wave: { background: 'linear-gradient(90deg, transparent, color-mix(in srgb, {surface.0} 40%, transparent), transparent)' }
+        wave: { background: 'linear-gradient(90deg, transparent, color-mix(in srgb, {surface.0} 40%, transparent), transparent)' },
+        colorScheme: {
+            dark: {
+                root: { background: '{surface.800}' },
+                wave: { background: 'linear-gradient(90deg, transparent, color-mix(in srgb, {surface.0} 4%, transparent), transparent)' }
+            }
+        }
     },
     tag: {
         root: { background: '{primary.color}', color: '{primary.contrastColor}', borderRadius: '{borderRadius.sm}', roundedBorderRadius: '10rem', fontSize: '0.75rem', fontWeight: '700', padding: '0.25rem 0.4rem', gap: '0.25rem' },

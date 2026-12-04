@@ -425,7 +425,8 @@ export const TabView = React.forwardRef((inProps, ref) => {
                 ref: (el) => (tabsRef.current[`tab_${index}`] = el),
                 className: cx('tab.header', { selected, disabled, headerClassName, _className }),
                 style: sx('tab.header', { headerStyle, _style }),
-                role: 'presentation'
+                role: 'presentation',
+                'data-p-disabled': disabled
             },
             getTabPT(tab, 'root', index),
             getTabPT(tab, 'header', index)

@@ -1,3 +1,5 @@
+import { LegacyFlexAliasesCss } from './LegacyFlexAliasesCss';
+
 export const SharedAliasesCss = ({ prefix, selector, legacyStatic }) => `
 ${selector} {
 ${
@@ -43,6 +45,7 @@ ${
     --text-color-secondary: var(--${prefix}-text-muted-color);
     --border-radius: var(--${prefix}-form-field-border-radius);
 }
+${legacyStatic ? '' : LegacyFlexAliasesCss({ prefix, selector })}
 ${
     legacyStatic
         ? ''

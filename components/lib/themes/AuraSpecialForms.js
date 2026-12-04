@@ -64,6 +64,7 @@ export const auraSpecialFormComponents = {
         input: { ...field(), focusShadow: '0 0 0 {focusRing.width} {formField.focusBorderColor}', transitionDuration: '{formField.transitionDuration}' },
         panel: panel(),
         header: { background: '{overlay.background}', color: '{text.color}', borderColor: '{surface.border}', padding: '0.5rem', fontWeight: '600' },
+        grid: { headerPadding: '0.5rem', cellPadding: '0.5rem', compactHeaderPadding: '0', compactCellPadding: '0' },
         navigationButton: action(),
         dropdown: { background: '{primary.color}', color: '{primary.contrastColor}', hoverBackground: '{primary.hoverColor}', width: '3rem' },
         day: {

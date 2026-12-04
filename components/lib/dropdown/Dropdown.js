@@ -512,6 +512,11 @@ export const Dropdown = React.memo(
                 }
 
                 const focusedOption = visibleOptions[focusedOptionIndex];
+
+                if (focusedOption && !isValidOption(focusedOption)) {
+                    return;
+                }
+
                 const optionValue = getOptionValue(focusedOption);
 
                 if (optionValue == null || optionValue == undefined) {
@@ -527,8 +532,10 @@ export const Dropdown = React.memo(
         };
 
         const onEscapeKey = (event) => {
-            overlayVisibleState && hide();
-            event.preventDefault();
+            if (overlayVisibleState) {
+                hide();
+                event.preventDefault();
+            }
         };
 
         const onTabKey = (event, pressedInInputText = false) => {
@@ -623,13 +630,14 @@ export const Dropdown = React.memo(
         const findInArray = (visibleOptions, searchText) => {
             if (!searchText || !visibleOptions?.length) return -1;
 
-            const normalizedSearch = searchText.toLocaleLowerCase();
+            const normalizedSearch = searchText.toLocaleLowerCase(props.filterLocale);
+            const getNormalizedLabel = (option) => getOptionLabel(option)?.toLocaleLowerCase(props.filterLocale);
+            const exactMatch = visibleOptions.findIndex((item) => isValidOption(item) && getNormalizedLabel(item) === normalizedSearch);
 
-            const exactMatch = visibleOptions.findIndex((item) => getOptionLabel(item).toLocaleLowerCase() === normalizedSearch);
+            // An exact match that is not selectable remains user-entered text, not a prefix commit.
+            if (exactMatch !== -1 || visibleOptions.some((item) => getNormalizedLabel(item) === normalizedSearch)) return exactMatch;
 
-            if (exactMatch !== -1) return exactMatch;
-
-            return visibleOptions.findIndex((item) => getOptionLabel(item).toLocaleLowerCase().startsWith(normalizedSearch));
+            return visibleOptions.findIndex((item) => isValidOption(item) && getNormalizedLabel(item)?.startsWith(normalizedSearch));
         };
 
         const onEditableInputChange = (event) => {

@@ -2,7 +2,7 @@ import * as React from 'react';
 import MantleUI, { MantleContext, localeOption } from '../api/Api';
 import { useHandleStyle } from '../componentbase/ComponentBase';
 import { CSSTransition } from '../csstransition/CSSTransition';
-import { useInterval, useMergeProps, useUnmountEffect, ESC_KEY_HANDLING_PRIORITIES, useGlobalOnEscapeKey } from '../hooks/Hooks';
+import { useDisplayOrder, useInterval, useMergeProps, useUnmountEffect, ESC_KEY_HANDLING_PRIORITIES, useGlobalOnEscapeKey } from '../hooks/Hooks';
 import { TimesIcon } from '../icons/times';
 import { Portal } from '../portal/Portal';
 import { Ripple } from '../ripple/Ripple';
@@ -24,9 +24,11 @@ export const Galleria = React.memo(
         const elementRef = React.useRef(null);
         const previewContentRef = React.useRef(null);
         const maskRef = React.useRef(null);
+        const releaseScrollLock = React.useRef(null);
         const activeItemIndex = props.onItemChange ? props.activeIndex : activeIndexState;
         const isVertical = props.thumbnailsPosition === 'left' || props.thumbnailsPosition === 'right';
-        const id = props.id || UniqueComponentId();
+        const [generatedId] = React.useState(() => UniqueComponentId());
+        const id = props.id || generatedId;
 
         const { ptm, cx, sx, isUnstyled } = GalleriaBase.setMetaData({
             props,
@@ -40,12 +42,16 @@ export const Galleria = React.memo(
 
         useHandleStyle(GalleriaBase.css.styles, isUnstyled, { name: 'galleria' });
 
+        const canCloseOnEscape = props.closeOnEscape && props.fullScreen && visibleState;
+        const escapeOrder = useDisplayOrder('media-preview', canCloseOnEscape);
+
         useGlobalOnEscapeKey({
             callback: () => {
                 hide();
             },
-            when: props.closeOnEscape && props.fullScreen,
-            priority: [ESC_KEY_HANDLING_PRIORITIES.IMAGE, 0]
+            when: canCloseOnEscape && escapeOrder,
+            priority: [ESC_KEY_HANDLING_PRIORITIES.IMAGE, escapeOrder],
+            ownerDocument: maskRef.current?.ownerDocument
         });
 
         useInterval(
@@ -79,8 +85,14 @@ export const Galleria = React.memo(
             setVisibleState(false);
         };
 
+        const unblockScroll = () => {
+            releaseScrollLock.current?.();
+            releaseScrollLock.current = null;
+        };
+
         const onEnter = () => {
-            DomHandler.blockBodyScroll();
+            unblockScroll();
+            releaseScrollLock.current = DomHandler.acquireBodyScrollLock(maskRef.current?.ownerDocument);
         };
 
         const onEntering = () => {
@@ -93,7 +105,7 @@ export const Galleria = React.memo(
         };
 
         const onExit = () => {
-            DomHandler.unblockBodyScroll();
+            unblockScroll();
             !isUnstyled() && DomHandler.addClass(maskRef.current, 'p-component-overlay-leave');
         };
 
@@ -133,6 +145,8 @@ export const Galleria = React.memo(
         }, [props.numVisible]);
 
         useUnmountEffect(() => {
+            unblockScroll();
+
             if (slideShowActiveState) {
                 stopSlideShow();
             }
@@ -304,8 +318,8 @@ export const Galleria = React.memo(
                 const maskProps = mergeProps(
                     {
                         className: cx('mask', { visibleState }),
-                        role: 'dialog',
-                        'aria-modal': 'true'
+                        role: visibleState ? 'dialog' : undefined,
+                        'aria-modal': visibleState ? 'true' : undefined
                     },
                     ptm('mask')
                 );

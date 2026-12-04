@@ -7,13 +7,12 @@ const styles = `
     contain: strict;
     transform: translateZ(0);
     will-change: scroll-position;
-    outline: 0 none;
 }
 
 .p-virtualscroller-content {
     position: absolute;
     top: 0;
-    left: 0;
+    inset-inline-start: 0;
     /*contain: content;*/
     min-height: 100%;
     min-width: 100%;
@@ -23,7 +22,7 @@ const styles = `
 .p-virtualscroller-spacer {
     position: absolute;
     top: 0;
-    left: 0;
+    inset-inline-start: 0;
     height: 1px;
     width: 1px;
     transform-origin: 0 0;
@@ -33,7 +32,7 @@ const styles = `
 .p-virtualscroller-loader {
     position: sticky;
     top: 0;
-    left: 0;
+    inset-inline-start: 0;
     width: 100%;
     height: 100%;
 }

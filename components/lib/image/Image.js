@@ -2,7 +2,7 @@ import * as React from 'react';
 import MantleUI, { MantleContext, localeOption } from '../api/Api';
 import { useHandleStyle } from '../componentbase/ComponentBase';
 import { CSSTransition } from '../csstransition/CSSTransition';
-import { ESC_KEY_HANDLING_PRIORITIES, useGlobalOnEscapeKey, useMergeProps, useUnmountEffect } from '../hooks/Hooks';
+import { ESC_KEY_HANDLING_PRIORITIES, useDisplayOrder, useGlobalOnEscapeKey, useMergeProps, useUnmountEffect } from '../hooks/Hooks';
 import { DownloadIcon } from '../icons/download';
 import { EyeIcon } from '../icons/eye';
 import { RefreshIcon } from '../icons/refresh';
@@ -41,25 +41,28 @@ export const Image = React.memo(
             }
         });
 
+        const canCloseOnEscape = props.closeOnEscape && maskVisibleState;
+        const escapeOrder = useDisplayOrder('media-preview', canCloseOnEscape);
+
         useGlobalOnEscapeKey({
             callback: () => {
                 hide();
             },
-            when: props.closeOnEscape && maskVisibleState,
-            priority: [
-                ESC_KEY_HANDLING_PRIORITIES.IMAGE,
-                // Assume that there could be only one image mask activated, so it's safe
-                // to provide one and the same priority all the time:
-                0
-            ]
+            when: canCloseOnEscape && escapeOrder,
+            priority: [ESC_KEY_HANDLING_PRIORITIES.IMAGE, escapeOrder]
         });
+
+        React.useEffect(() => {
+            if (maskVisibleState) {
+                return DomHandler.acquireBodyScrollLock();
+            }
+        }, [maskVisibleState]);
 
         useHandleStyle(ImageBase.css.styles, isUnstyled, { name: 'image' });
 
         const show = () => {
             if (props.preview) {
                 setMaskVisibleState(true);
-                DomHandler.blockBodyScroll();
                 setTimeout(() => {
                     setPreviewVisibleState(true);
                 }, 25);
@@ -68,7 +71,6 @@ export const Image = React.memo(
 
         const hide = () => {
             setPreviewVisibleState(false);
-            DomHandler.unblockBodyScroll();
             setRotateState(0);
             setScaleState(1);
         };

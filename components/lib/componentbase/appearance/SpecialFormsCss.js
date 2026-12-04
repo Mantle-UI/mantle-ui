@@ -16,8 +16,18 @@ export const SpecialFormsCss = ({ prefix = 'mantle' } = {}) => {
     .p-splitbutton.p-disabled { opacity: ${variable('splitbutton-root-disabled-opacity')}; }
     .p-splitbutton.p-disabled > .p-button { opacity: 1; }
     .p-splitbutton > .p-splitbutton-defaultbutton.p-button.p-button { border-inline-end-width: 0; }
-    .p-splitbutton > .p-button.p-button:first-child { border-radius: ${variable('splitbutton-root-border-radius')} 0 0 ${variable('splitbutton-root-border-radius')}; }
-    .p-splitbutton > .p-button.p-button:last-child { border-radius: 0 ${variable('splitbutton-root-border-radius')} ${variable('splitbutton-root-border-radius')} 0; }
+    .p-splitbutton > .p-splitbutton-defaultbutton.p-button.p-button {
+        border-start-start-radius: ${variable('splitbutton-root-border-radius')};
+        border-end-start-radius: ${variable('splitbutton-root-border-radius')};
+        border-start-end-radius: 0;
+        border-end-end-radius: 0;
+    }
+    .p-splitbutton > .p-splitbutton-menubutton.p-button.p-button {
+        border-start-end-radius: ${variable('splitbutton-root-border-radius')};
+        border-end-end-radius: ${variable('splitbutton-root-border-radius')};
+        border-start-start-radius: 0;
+        border-end-start-radius: 0;
+    }
     .p-splitbutton .p-splitbutton-menubutton { width: ${variable('splitbutton-menu-button-width')}; }
     .p-splitbutton-menu.p-tieredmenu { background: ${variable('splitbutton-panel-background')}; color: ${variable('splitbutton-panel-color')}; border-color: ${variable('splitbutton-panel-border-color')}; border-radius: ${variable('splitbutton-panel-border-radius')}; padding: ${variable('splitbutton-panel-padding')}; box-shadow: ${variable('splitbutton-panel-shadow')}; }`;
     const split = '.p-splitbutton:not(.p-button-secondary):not(.p-button-success):not(.p-button-info):not(.p-button-warning):not(.p-button-danger):not(.p-button-help):not(.p-button-text):not(.p-button-outlined) > .p-button';
@@ -70,6 +80,12 @@ export const SpecialFormsCss = ({ prefix = 'mantle' } = {}) => {
     .p-datepicker .p-datepicker-prev:not(:disabled):active, .p-datepicker .p-datepicker-next:not(:disabled):active, .p-datepicker .p-timepicker button:not(:disabled):active { color: ${variable('calendar-navigation-button-active-color')}; background: ${variable('calendar-navigation-button-active-background')}; }
     .p-datepicker .p-datepicker-prev:disabled, .p-datepicker .p-datepicker-next:disabled, .p-datepicker .p-timepicker button:disabled { opacity: ${variable('calendar-navigation-button-disabled-opacity')}; }
     .p-datepicker button:focus-visible { outline: ${variable('focus-ring-width')} ${variable('focus-ring-style')} ${variable('calendar-navigation-button-focus-color')}; outline-offset: ${variable('focus-ring-offset')}; }
+    .p-datepicker table th { padding: ${variable('calendar-grid-header-padding')}; }
+    .p-datepicker table td { padding: ${variable('calendar-grid-cell-padding')}; }
+    @media screen and (max-width: 769px) {
+        .p-datepicker table th { padding: ${variable('calendar-grid-compact-header-padding')}; }
+        .p-datepicker table td { padding: ${variable('calendar-grid-compact-cell-padding')}; }
+    }
     .p-datepicker table td > span { color: ${variable('calendar-day-color')}; width: ${variable('calendar-day-size')}; height: ${variable('calendar-day-size')}; border-radius: ${variable('calendar-day-border-radius')}; }
     .p-datepicker table td > span:not(.p-disabled):not(.p-highlight):hover { background: ${variable('calendar-day-hover-background')}; color: ${variable('calendar-day-hover-color')}; }
     .p-datepicker table td.p-datepicker-today > span:not(.p-highlight) { background: ${variable('calendar-day-today-background')}; color: ${variable('calendar-day-today-color')}; }

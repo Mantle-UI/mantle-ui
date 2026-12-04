@@ -7,8 +7,9 @@ import { SpinnerIcon } from '../icons/spinner';
 import { TimesIcon } from '../icons/times';
 import { TimesCircleIcon } from '../icons/timescircle';
 import { OverlayService } from '../overlayservice/OverlayService';
+import { encodeThemeId, useThemeId } from '../themes/ThemeScope';
 import { Tooltip } from '../tooltip/Tooltip';
-import { DomHandler, IconUtils, ObjectUtils, UniqueComponentId, ZIndexUtils, classNames } from '../utils/Utils';
+import { DomHandler, IconUtils, ObjectUtils, ZIndexUtils, classNames } from '../utils/Utils';
 import { MultiSelectBase } from './MultiSelectBase';
 import { MultiSelectPanel } from './MultiSelectPanel';
 
@@ -17,12 +18,16 @@ export const MultiSelect = React.memo(
         const mergeProps = useMergeProps();
         const context = React.useContext(MantleContext);
         const props = MultiSelectBase.getProps(inProps, context);
+        const generatedInputId = encodeThemeId(useThemeId());
+        const inputId = props.inputId ?? (generatedInputId ? `mantle-multiselect-${generatedInputId}` : undefined);
+        const listId = inputId ? `${inputId}-multi-selectbox` : undefined;
         const [focusedOptionIndex, setFocusedOptionIndex] = React.useState(-1);
         const [clicked, setClicked] = React.useState(false);
         const [filterValue, filterState, setFilterState] = useDebounce('', props.filterDelay || 0);
         const [startRangeIndex, setStartRangeIndex] = React.useState(-1);
         const [focusedState, setFocusedState] = React.useState(false);
         const [overlayVisibleState, setOverlayVisibleState] = React.useState(props.inline);
+        const listVisible = props.inline || overlayVisibleState;
         const elementRef = React.useRef(null);
         const searchValue = React.useRef(null);
         const searchTimeout = React.useRef(null);
@@ -1015,8 +1020,10 @@ export const MultiSelect = React.memo(
 
                     return (
                         <div {...tokenProps} key={labelKey}>
-                            <span {...tokenLabelProps}>{label}</span>
-                            {icon}
+                            <span key="text" {...tokenLabelProps}>
+                                {label}
+                            </span>
+                            <React.Fragment key="remove">{icon}</React.Fragment>
                         </div>
                     );
                 });
@@ -1188,6 +1195,7 @@ export const MultiSelect = React.memo(
         };
 
         const visibleOptions = getVisibleOptions();
+        const activeOptionId = listVisible && listId && !props.virtualScrollerOptions && isValidOption(visibleOptions?.[focusedOptionIndex]) ? `${listId}-option-${focusedOptionIndex}` : undefined;
 
         const hasTooltip = ObjectUtils.isNotEmpty(props.tooltip);
         const otherProps = MultiSelectBase.getOtherProps(props);
@@ -1234,21 +1242,19 @@ export const MultiSelect = React.memo(
             },
             ptm('hiddenInputWrapper')
         );
-        const inputId = React.useMemo(() => {
-            return props.inputId ?? UniqueComponentId();
-        }, [props.inputId]);
         const inputProps = mergeProps(
             {
                 ref: inputRef,
-                id: props.inputId,
+                id: inputId,
                 name: props.name,
                 type: 'text',
                 onFocus: onFocus,
                 onBlur: onBlur,
                 onKeyDown: onKeyDown,
                 role: 'combobox',
-                'aria-expanded': overlayVisibleState,
-                'aria-controls': `${inputId}-multi-selectbox`,
+                'aria-expanded': listVisible,
+                'aria-controls': listVisible ? listId : undefined,
+                'aria-activedescendant': activeOptionId,
                 disabled: props.disabled,
                 tabIndex: !props.disabled ? props.tabIndex : -1,
                 value: getLabel(),
@@ -1259,24 +1265,26 @@ export const MultiSelect = React.memo(
 
         return (
             <>
-                <div {...rootProps}>
-                    <div {...hiddenInputWrapperProps}>
+                <div key="root" {...rootProps}>
+                    <div key="input" {...hiddenInputWrapperProps}>
                         <input {...inputProps} readOnly />
                     </div>
                     {!props.inline && (
-                        <>
-                            {label}
-                            {clearIcon}
-                            {triggerIcon}
-                        </>
+                        <React.Fragment key="controls">
+                            <React.Fragment key="label">{label}</React.Fragment>
+                            <React.Fragment key="clear">{clearIcon}</React.Fragment>
+                            <React.Fragment key="trigger">{triggerIcon}</React.Fragment>
+                        </React.Fragment>
                     )}
 
                     <MultiSelectPanel
+                        key="panel"
                         hostName="MultiSelect"
                         ref={overlayRef}
                         visibleOptions={visibleOptions}
                         {...props}
-                        listId={`${inputId}-multi-selectbox`}
+                        listId={listId}
+                        activeOptionId={activeOptionId}
                         onClick={onPanelClick}
                         onOverlayHide={hide}
                         filterValue={filterValue}
@@ -1320,7 +1328,7 @@ export const MultiSelect = React.memo(
                         changeFocusedOptionIndex={changeFocusedOptionIndex}
                     />
                 </div>
-                {hasTooltip && <Tooltip target={elementRef} content={props.tooltip} pt={ptm('tooltip')} {...props.tooltipOptions} />}
+                {hasTooltip && <Tooltip key="tooltip" target={elementRef} content={props.tooltip} pt={ptm('tooltip')} {...props.tooltipOptions} />}
             </>
         );
     })

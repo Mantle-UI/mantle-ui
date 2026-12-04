@@ -966,7 +966,7 @@ export const UITreeNode = React.memo((props) => {
                 role: 'treeitem',
                 'aria-label': label,
                 'aria-level': props.level,
-                'aria-expanded': expanded,
+                'aria-expanded': isLeaf ? undefined : !!expanded,
                 'aria-checked': checked,
                 'aria-setsize': props.node.children ? props.node.children.length : 0,
                 'aria-posinset': props.index + 1,

@@ -180,6 +180,7 @@ const legacyPresetOverrides = {
                 panel: { background: '#161d21', borderRadius: '6px', color: 'rgba(255, 255, 255, 0.87)', padding: '0.5rem' },
                 header: { background: '#161d21', color: 'rgba(255, 255, 255, 0.87)', padding: '0.5rem', fontWeight: '600' },
                 navigationButton: { color: 'rgba(255, 255, 255, 0.6)', size: '2rem', borderRadius: '50%', hoverColor: 'rgba(255, 255, 255, 0.87)', hoverBackground: 'rgba(158, 173, 230, 0.08)' },
+                grid: { headerPadding: '0.5rem', cellPadding: '0.5rem', compactHeaderPadding: '0', compactCellPadding: '0' },
                 day: { size: '2.5rem', borderRadius: '50%', selectedBackground: 'rgba(158, 173, 230, 0.16)', selectedColor: '#9eade6' },
                 timePicker: { padding: '0.5rem' },
                 buttonbar: { padding: '1rem 0' }
@@ -393,7 +394,7 @@ const legacyPresetOverrides = {
                 border: '#263238'
             },
             overlay: { background: '#161d21', color: 'rgba(255, 255, 255, 0.87)', borderColor: '#263238' },
-            selectionSurface: { subtle: '#0e1315', filled: 'rgba(158, 173, 230, 0.08)', hover: 'rgba($primaryColor, 0.08)', active: '#263238', selectedText: '#9eade6', selectedBackground: 'rgba(158, 173, 230, 0.16)' },
+            selectionSurface: { subtle: '#0e1315', filled: 'rgba(158, 173, 230, 0.08)', hover: 'rgba(158, 173, 230, 0.08)', active: '#263238', selectedText: '#9eade6', selectedBackground: 'rgba(158, 173, 230, 0.16)' },
             focusRing: { width: '1px', color: '#9eade6', shadow: '0 0 0 1px #9eade6' },
             formField: {
                 paddingX: '0.75rem',
@@ -409,7 +410,25 @@ const legacyPresetOverrides = {
                 filledBackground: '#263238'
             }
         },
-        primitive: { borderRadius: { sm: '6px', md: '6px', lg: '6px', xl: '6px' } }
+        primitive: { borderRadius: { sm: '6px', md: '6px', lg: '6px', xl: '6px' } },
+        extend: {
+            legacyFlex: {
+                gray: { 50: '#e7e7e8', 100: '#cfd0d0', 200: '#b7b8b9', 300: '#9fa1a1', 400: '#87898a', 500: '#6e7173', 600: '#565a5b', 700: '#3e4244', 800: '#262b2c', 900: '#0e1315' },
+                blue: { 50: '#f6fbfd', 100: '#d6eaf5', 200: '#b5d9ed', 300: '#95c8e4', 400: '#74b7dc', 500: '#54a6d4', 600: '#478db4', 700: '#3b7494', 800: '#2e5b75', 900: '#224255' },
+                green: { 50: '#f9fbf4', 100: '#e3eccc', 200: '#cddca4', 300: '#b7cd7c', 400: '#a1bd54', 500: '#8bae2c', 600: '#769425', 700: '#617a1f', 800: '#4c6018', 900: '#384612' },
+                yellow: { 50: '#fffdf4', 100: '#fff4cc', 200: '#ffeba3', 300: '#ffe27b', 400: '#ffd952', 500: '#ffd02a', 600: '#d9b124', 700: '#b3921d', 800: '#8c7217', 900: '#665311' },
+                cyan: { 50: '#f5fafc', 100: '#cfe9f3', 200: '#a8d8e9', 300: '#82c7df', 400: '#5bb5d6', 500: '#35a4cc', 600: '#2d8bad', 700: '#25738f', 800: '#1d5a70', 900: '#154252' },
+                pink: { 50: '#fdf6f8', 100: '#f5d6dd', 200: '#edb5c2', 300: '#e495a8', 400: '#dc748d', 500: '#d45472', 600: '#b44761', 700: '#943b50', 800: '#752e3f', 900: '#55222e' },
+                indigo: { 50: '#f6f8fd', 100: '#d6ddf5', 200: '#b5c2ed', 300: '#95a8e4', 400: '#748ddc', 500: '#5472d4', 600: '#4761b4', 700: '#3b5094', 800: '#2e3f75', 900: '#222e55' },
+                teal: { 50: '#f5fcfa', 100: '#d1f0e8', 200: '#ace3d6', 300: '#88d7c4', 400: '#63cbb2', 500: '#3fbfa0', 600: '#36a288', 700: '#2c8670', 800: '#236958', 900: '#194c40' },
+                orange: { 50: '#fffaf4', 100: '#ffe5cc', 200: '#ffd0a3', 300: '#ffbb7b', 400: '#ffa752', 500: '#ff922a', 600: '#d97c24', 700: '#b3661d', 800: '#8c5017', 900: '#663a11' },
+                bluegray: { 50: '#f9fafb', 100: '#e1e5ea', 200: '#c9d0d9', 300: '#b1bbc8', 400: '#99a6b7', 500: '#8191a6', 600: '#6e7b8d', 700: '#5a6674', 800: '#47505b', 900: '#343a42' },
+                purple: { 50: '#f8f6fd', 100: '#ded6f5', 200: '#c4b5ed', 300: '#aa95e4', 400: '#9074dc', 500: '#7654d4', 600: '#6447b4', 700: '#533b94', 800: '#412e75', 900: '#2f2255' },
+                red: { 50: '#fff7f6', 100: '#ffd8d2', 200: '#ffb9af', 300: '#ff9b8b', 400: '#ff7c68', 500: '#ff5d44', 600: '#d94f3a', 700: '#b34130', 800: '#8c3325', 900: '#66251b' },
+                surfaceSection: '#0e1315',
+                surfaceHover: 'rgba(158, 173, 230, 0.08)'
+            }
+        }
     }
 };
 

@@ -54,6 +54,7 @@ export const Calendar = React.memo(
         const timePickerTimer = React.useRef(null);
         const viewStateChanged = React.useRef(false);
         const touchUIMask = React.useRef(null);
+        const releaseTouchScrollLock = React.useRef(null);
         const overlayEventListener = React.useRef(null);
         const touchUIMaskClickListener = React.useRef(null);
         const isOverlayClicked = React.useRef(false);
@@ -141,8 +142,11 @@ export const Calendar = React.memo(
                 }
 
                 case 'Escape': {
-                    hide();
-                    props.touchUI && disableModality();
+                    if (!props.inline && visible && props.closeOnEscape) {
+                        event.preventDefault();
+                        hide(null, reFocusInputField);
+                    }
+
                     break;
                 }
 
@@ -1967,7 +1971,7 @@ export const Calendar = React.memo(
                 overlayEventListener.current = null;
             };
 
-            props.touchUI && disableModality();
+            disableModality();
 
             if (props.onVisibleChange) {
                 props.onVisibleChange({
@@ -2067,7 +2071,9 @@ export const Calendar = React.memo(
 
         const enableModality = () => {
             if (!touchUIMask.current) {
-                touchUIMask.current = document.createElement('div');
+                const ownerDocument = overlayRef.current?.ownerDocument || document;
+
+                touchUIMask.current = ownerDocument.createElement('div');
                 touchUIMask.current.style.zIndex = String(ZIndexUtils.get(overlayRef.current) - 1);
                 !isUnstyled() && DomHandler.addMultipleClasses(touchUIMask.current, 'p-component-overlay p-datepicker-mask p-datepicker-mask-scrollblocker p-component-overlay-enter');
 
@@ -2078,8 +2084,8 @@ export const Calendar = React.memo(
 
                 touchUIMask.current.addEventListener('click', touchUIMaskClickListener.current);
 
-                document.body.appendChild(touchUIMask.current);
-                DomHandler.blockBodyScroll();
+                ownerDocument.body.appendChild(touchUIMask.current);
+                releaseTouchScrollLock.current = DomHandler.acquireBodyScrollLock(ownerDocument);
             }
         };
 
@@ -2104,26 +2110,13 @@ export const Calendar = React.memo(
         const destroyMask = () => {
             if (touchUIMask.current) {
                 touchUIMask.current.removeEventListener('click', touchUIMaskClickListener.current);
+                touchUIMask.current.remove();
                 touchUIMaskClickListener.current = null;
-                document.body.removeChild(touchUIMask.current);
                 touchUIMask.current = null;
             }
 
-            let bodyChildren = document.body.children;
-            let hasBlockerMasks;
-
-            for (let i = 0; i < bodyChildren.length; i++) {
-                let bodyChild = bodyChildren[i];
-
-                if (DomHandler.hasClass(bodyChild, 'p-datepicker-mask-scrollblocker')) {
-                    hasBlockerMasks = true;
-                    break;
-                }
-            }
-
-            if (!hasBlockerMasks) {
-                DomHandler.unblockBodyScroll();
-            }
+            releaseTouchScrollLock.current?.();
+            releaseTouchScrollLock.current = null;
         };
 
         const isOutsideClicked = (event) => {
@@ -3131,10 +3124,8 @@ export const Calendar = React.memo(
 
                 if (!props.disabled) {
                     initFocusableCell();
-
-                    if (props.numberOfMonths === 1) {
-                        overlayRef.current.style.width = DomHandler.getOuterWidth(overlayRef.current) + 'px';
-                    }
+                    // Inline content must size from the current grid. Mounting can precede
+                    // runtime theme styles and the caller may supply a panel width.
                 }
             } else {
                 // @todo
@@ -3268,11 +3259,7 @@ export const Calendar = React.memo(
         });
 
         useUnmountEffect(() => {
-            if (touchUIMask.current) {
-                disableModality();
-                touchUIMask.current = null;
-            }
-
+            destroyMask();
             ZIndexUtils.clear(overlayRef.current);
         });
 
@@ -3776,7 +3763,7 @@ export const Calendar = React.memo(
 
             return (
                 currentView === 'date' && (
-                    <div {...containerProps} key={UniqueComponentId('calendar_container_')}>
+                    <div {...containerProps}>
                         <table {...tableProps}>
                             <thead {...tableHeaderProps}>
                                 <tr {...tableHeaderRowProps}>{dayNames}</tr>

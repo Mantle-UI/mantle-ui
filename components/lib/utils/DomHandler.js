@@ -1,3 +1,5 @@
+const bodyScrollLocks = new WeakMap();
+
 export default class DomHandler {
     /**
      * All data- properties like data-test-id
@@ -914,10 +916,62 @@ export default class DomHandler {
         };
     }
 
+    static acquireBodyScrollLock(ownerDocument = document) {
+        const { body, defaultView, documentElement } = ownerDocument;
+        const className = 'p-overflow-hidden';
+        let lock = bodyScrollLocks.get(ownerDocument);
+
+        if (!lock) {
+            lock = {
+                count: 0,
+                legacy: this.hasClass(body, className),
+                ownsScrollbarWidth: !body.style.getPropertyValue('--scrollbar-width')
+            };
+            bodyScrollLocks.set(ownerDocument, lock);
+
+            if (lock.ownsScrollbarWidth) {
+                const width = (defaultView?.innerWidth ?? documentElement.offsetWidth) - documentElement.offsetWidth;
+
+                body.style.setProperty('--scrollbar-width', width + 'px');
+            }
+
+            this.addClass(body, className);
+        }
+
+        lock.count++;
+        let released = false;
+
+        return () => {
+            if (released) {
+                return;
+            }
+
+            released = true;
+
+            if (--lock.count === 0) {
+                bodyScrollLocks.delete(ownerDocument);
+
+                if (!lock.legacy) {
+                    if (lock.ownsScrollbarWidth) {
+                        body.style.removeProperty('--scrollbar-width');
+                    }
+
+                    this.removeClass(body, className);
+                }
+            }
+        };
+    }
+
     static blockBodyScroll(className = 'p-overflow-hidden') {
         /* PR Ref: https://github.com/primefaces/primereact/pull/4976
          * @todo This method is called several times after this PR. Refactors will be made to prevent this in future releases.
          */
+        const lock = bodyScrollLocks.get(document);
+
+        if (className === 'p-overflow-hidden' && lock) {
+            lock.legacy = true;
+        }
+
         const hasScrollbarWidth = !!document.body.style.getPropertyValue('--scrollbar-width');
 
         !hasScrollbarWidth && document.body.style.setProperty('--scrollbar-width', this.calculateBodyScrollbarWidth() + 'px');
@@ -925,6 +979,14 @@ export default class DomHandler {
     }
 
     static unblockBodyScroll(className = 'p-overflow-hidden') {
+        const lock = bodyScrollLocks.get(document);
+
+        if (className === 'p-overflow-hidden' && lock) {
+            lock.legacy = false;
+
+            return;
+        }
+
         document.body.style.removeProperty('--scrollbar-width');
         this.removeClass(document.body, className);
     }

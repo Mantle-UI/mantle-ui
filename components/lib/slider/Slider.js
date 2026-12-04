@@ -131,12 +131,12 @@ export const Slider = React.memo(
                     break;
 
                 case 'Home':
-                    spin(event, -value);
+                    updateValue(event, props.range && index === 1 ? value[0] : props.min);
                     event.preventDefault();
                     break;
 
                 case 'End':
-                    spin(event, props.max);
+                    updateValue(event, props.range && index === 0 ? value[1] : props.max);
                     event.preventDefault();
                     break;
 

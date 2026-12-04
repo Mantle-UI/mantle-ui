@@ -1,15 +1,22 @@
-const fieldCss = ({ prefix, token, invalidToken = token, selector, hoverSelector, focusSelector, invalidSelector, disabledSelector, filledSelector, placeholderSelector }) => `
+const fieldCss = ({ prefix, token, invalidToken = token, selector, hoverSelector, focusSelector, invalidSelector, disabledSelector, filledSelector, placeholderSelector }) => {
+    const fieldValue = (property, defaultProperty = property, styleToken = token) => {
+        const value = `var(--${prefix}-${styleToken}-${defaultProperty})`;
+
+        return token === 'inputtext-root' ? `var(--${prefix}-inputtext-state-${property}, ${value})` : value;
+    };
+
+    return `
 ${selector} {
-    background: var(--${prefix}-${token}-background);
-    border: var(--${prefix}-${token}-border-width) var(--${prefix}-${token}-border-style) var(--${prefix}-${token}-border-color);
+    background: ${fieldValue('background')};
+    border: var(--${prefix}-${token}-border-width) var(--${prefix}-${token}-border-style) ${fieldValue('border-color')};
     border-radius: var(--${prefix}-${token}-border-radius);
-    color: var(--${prefix}-${token}-color);
+    color: ${fieldValue('color')};
     padding: var(--${prefix}-${token}-padding-y) var(--${prefix}-${token}-padding-x);
     transition: background var(--${prefix}-${token}-transition-duration), border-color var(--${prefix}-${token}-transition-duration), box-shadow var(--${prefix}-${token}-transition-duration);
 }
 
 ${filledSelector} {
-    background: var(--${prefix}-${token}-filled-background);
+    background: ${fieldValue('background', 'filled-background')};
 }
 
 ${hoverSelector} {
@@ -28,7 +35,7 @@ ${placeholderSelector} {
 }
 
 ${invalidSelector.replaceAll('.p-invalid', '.p-invalid.p-invalid.p-invalid').replaceAll('[aria-invalid="true"]', '[aria-invalid="true"][aria-invalid="true"][aria-invalid="true"]')} {
-    border-color: var(--${prefix}-${invalidToken}-invalid-border-color);
+    border-color: ${fieldValue('border-color', 'invalid-border-color', invalidToken)};
     --${prefix}-${token}-focus-border-color: var(--${prefix}-${invalidToken}-invalid-border-color);
     --${prefix}-${token}-focus-shadow: 0 0 0 var(--${prefix}-focus-ring-width) var(--${prefix}-${invalidToken}-invalid-border-color);
 }
@@ -37,6 +44,7 @@ ${disabledSelector} {
     opacity: var(--${prefix}-${token}-disabled-opacity);
 }
 `;
+};
 
 const nativeFieldCss = ({ prefix, token, invalidToken, selector, root }) => {
     const wrapperFocus = root ? `,\n${root}:focus-within ${selector.split(' ').pop()}:enabled` : '';
@@ -483,10 +491,33 @@ ${buttonCss({ prefix, token: 'autocomplete-dropdown', selector: '.p-autocomplete
     opacity: 1;
 }
 
+/* A resting floating label occupies the native placeholder position. */
+.p-float-label :is(input, textarea):not(:focus)::placeholder {
+    opacity: 0;
+}
+
 .p-inputgroup > .p-inputgroup-addon {
     background: var(--${prefix}-inputgroup-addon-background);
     color: var(--${prefix}-inputgroup-addon-color);
-    border-color: var(--${prefix}-inputgroup-addon-border-color);
+    border: var(--${prefix}-border-width) var(--${prefix}-border-style) var(--${prefix}-inputgroup-addon-border-color);
+}
+
+.p-inputgroup > .p-inputgroup-addon:not(:first-child) {
+    border-inline-start: 0;
+}
+
+.p-inputgroup > .p-inputgroup-addon:not(:last-child) {
+    border-inline-end: 0;
+}
+
+.p-inputgroup > .p-inputgroup-addon:first-child {
+    border-start-start-radius: var(--${prefix}-form-field-border-radius);
+    border-end-start-radius: var(--${prefix}-form-field-border-radius);
+}
+
+.p-inputgroup > .p-inputgroup-addon:last-child {
+    border-start-end-radius: var(--${prefix}-form-field-border-radius);
+    border-end-end-radius: var(--${prefix}-form-field-border-radius);
 }
 
 .p-inputgroup > .p-inputtext.p-inputtext,
@@ -498,15 +529,15 @@ ${buttonCss({ prefix, token: 'autocomplete-dropdown', selector: '.p-autocomplete
 .p-inputgroup > .p-inputtext.p-inputtext:first-child,
 .p-inputgroup > .p-inputwrapper:first-child > .p-inputtext.p-inputtext,
 .p-inputgroup > .p-float-label:first-child > .p-inputtext.p-inputtext {
-    border-top-left-radius: var(--${prefix}-form-field-border-radius);
-    border-bottom-left-radius: var(--${prefix}-form-field-border-radius);
+    border-start-start-radius: var(--${prefix}-form-field-border-radius);
+    border-end-start-radius: var(--${prefix}-form-field-border-radius);
 }
 
 .p-inputgroup > .p-inputtext.p-inputtext:last-child,
 .p-inputgroup > .p-inputwrapper:last-child > .p-inputtext.p-inputtext,
 .p-inputgroup > .p-float-label:last-child > .p-inputtext.p-inputtext {
-    border-top-right-radius: var(--${prefix}-form-field-border-radius);
-    border-bottom-right-radius: var(--${prefix}-form-field-border-radius);
+    border-start-end-radius: var(--${prefix}-form-field-border-radius);
+    border-end-end-radius: var(--${prefix}-form-field-border-radius);
 }
 
 ${tokenCss({ prefix, component: 'autocomplete', selector: '.p-autocomplete .p-autocomplete-multiple-container .p-autocomplete-token', enabledRoot: '.p-autocomplete .p-autocomplete-multiple-container:not(.p-disabled)' })}

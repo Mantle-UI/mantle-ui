@@ -9,6 +9,7 @@ import { auraNavigationComponents } from './AuraNavigation';
 import { auraOverlayComponents } from './AuraOverlays';
 import { auraSelectionComponents } from './AuraSelections';
 import { auraSpecialFormComponents } from './AuraSpecialForms';
+import { auraLegacyFlexTokens } from './AuraLegacyFlexTokens';
 import { createRuntimeAppearance } from './RuntimeAppearance';
 import { definePreset, withPresetStyles } from '../themeinternals/themeinternals';
 
@@ -16,6 +17,7 @@ import { definePreset, withPresetStyles } from '../themeinternals/themeinternals
  * Mantle's Aura preset supplies values for the styled component token contract.
  */
 const basePreset = {
+    extend: { legacyFlex: auraLegacyFlexTokens },
     primitive: {
         borderRadius: {
             sm: '4px',

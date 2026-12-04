@@ -15,6 +15,14 @@ export const DropdownAppearanceCss = ({ prefix, legacyStatic }) => `.p-dropdown 
     outline: 0;
 }
 
+/* The keyboard input may be visually hidden; the visible frame owns the focus ring. */
+@media (forced-colors: active) {
+    .p-dropdown:not(.p-disabled):has(> input:focus-visible, > .p-hidden-accessible > input:focus-visible) {
+        outline: 2px solid Highlight;
+        outline-offset: 2px;
+    }
+}
+
 .p-dropdown.p-variant-filled {
     background: var(--${prefix}-dropdown-root-filled-background);
 }

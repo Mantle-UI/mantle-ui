@@ -13,6 +13,7 @@ const modules = path.join(root, 'components/lib');
 const generated = path.join(modules, 'themes/LegacyPresetsData');
 
 const reference = /^var\(--mantle-([a-z0-9-]+)\)$/;
+const inputTextStateReference = /^var\(--mantle-inputtext-state-[a-z-]+,\s*var\(--mantle-([a-z0-9-]+)\)\)$/;
 const size = /^(?:0|(?:-?(?:\d+(?:\.\d+)?|\.\d+))(?:px|rem|em|%|vh|dvh|vw|ch|ex|lh))$/;
 const kebab = (value) =>
     value
@@ -43,14 +44,21 @@ const words = (value) =>
         .nodes.filter(({ type }) => type !== 'space')
         .map((node) => valueParser.stringify(node));
 
-function parseStyles(css) {
+function parseStyles(css, media) {
     const styles = new Map();
 
     postcss.parse(css).walkRules((rule) => {
+        let matchingMedia = false;
         for (let parent = rule.parent; parent?.type === 'atrule'; parent = parent.parent) {
-            if (parent.name !== 'layer') {
+            if (media && parent.name === 'media' && parent.params === media) {
+                matchingMedia = true;
+            } else if (parent.name !== 'layer') {
                 return;
             }
+        }
+
+        if (media && !matchingMedia) {
+            return;
         }
 
         for (const selector of rule.selectors) {
@@ -77,6 +85,20 @@ function parseStyles(css) {
 function resolveLegacyValue(value, variables, resolving = new Set()) {
     if (value === undefined) {
         return;
+    }
+
+    // Viva Dark's old surface-hover declaration leaked an unexpanded Sass color into the published CSS.
+    const legacySassAlpha = /^rgba\(\$primaryColor,\s*(0(?:\.\d+)?|1(?:\.0+)?)\)$/i.exec(value.trim());
+
+    if (legacySassAlpha) {
+        const primaryColor = variables.get('--primary-color')?.value;
+        assert.match(primaryColor ?? '', /^#[\da-f]{6}$/i, 'The legacy Sass primary color needs a six-digit CSS hex color.');
+        const channels = primaryColor
+            .slice(1)
+            .match(/../g)
+            .map((channel) => Number.parseInt(channel, 16));
+
+        return 'rgba(' + channels.join(', ') + ', ' + legacySassAlpha[1] + ')';
     }
 
     let unresolved = false;
@@ -118,9 +140,13 @@ function summarizeTheme(name, css) {
     const variable = (key) => resolveLegacyValue(variables.get(key)?.value, variables);
     const get = (selector, ...properties) => properties.map((property) => resolveLegacyValue(styles.get(selectors(selector))?.get(property)?.value, variables)).find((value) => value !== undefined);
 
-    const colorScheme = variable('color-scheme') ?? (/^(arya|luna|vela)-|dark/.test(name) ? 'dark' : 'light');
+    const originalColorScheme = variable('color-scheme');
+    // Vela declares "light dark" for native controls while its component palette is fixed dark.
+    // Resolve an actual Aura scheme, but keep that original CSS hint as a separate value.
+    const fixedColorScheme = /^(arya|luna|vela)-|dark/.test(name) ? 'dark' : 'light';
+    const colorScheme = originalColorScheme === 'light' || originalColorScheme === 'dark' ? originalColorScheme : fixedColorScheme;
 
-    return { styles, variables, variable, get, colorScheme };
+    return { styles, variables, variable, get, colorScheme, colorSchemeValue: originalColorScheme ?? colorScheme };
 }
 
 function collectLegacyPalette(name, theme, color) {
@@ -266,6 +292,13 @@ function migrateControls(tokens, theme) {
     }
 
     set(tokens, 'components.inputtext.root.focusShadow', getState(theme, inputSelector, 'focus', 'box-shadow'));
+
+    const disabledInput = inputSelector + ':disabled';
+
+    set(tokens, 'components.inputtext.root.disabledBackground', theme.get(disabledInput, 'background-color', 'background'));
+    set(tokens, 'components.inputtext.root.disabledBorderColor', getBorder(theme, disabledInput).borderColor);
+    set(tokens, 'components.inputtext.root.disabledColor', theme.get(disabledInput, 'color'));
+    set(tokens, 'components.inputtext.root.disabledOpacity', theme.get(disabledInput, 'opacity'));
 }
 
 function migrateDialog(tokens, theme) {
@@ -325,7 +358,7 @@ function migrateDialog(tokens, theme) {
 }
 
 function migrateSemantics(tokens, name, theme) {
-    const { variable, get, colorScheme } = theme;
+    const { variable, get, colorSchemeValue } = theme;
     const primary = variable('--primary-color') ?? get('.p-button', 'background-color', 'background');
     const contrast = variable('--primary-color-text') ?? get('.p-button', 'color');
     const color = variable('--text-color') ?? get('.p-component', 'color');
@@ -336,7 +369,7 @@ function migrateSemantics(tokens, name, theme) {
     const sizeComponents = focusParts.filter((value) => size.test(value));
     const focusHue = focusParts.filter((value) => !size.test(value)).at(-1);
     const semantic = {
-        colorSchemeValue: colorScheme,
+        colorSchemeValue,
         typography: {
             fontFamily: variable('--font-family') ?? variable('font-family') ?? get('.p-component', 'font-family'),
             fontSize: get('.p-component', 'font-size'),
@@ -413,6 +446,10 @@ function migrateSemantics(tokens, name, theme) {
     }
 }
 
+function readFlexPalette(theme, aliases) {
+    return Object.fromEntries(aliases.map(([name]) => [name, theme.variable('--' + name)]));
+}
+
 function collectAppearanceMappings() {
     const load = (reference) => loadModule(path.join(modules, reference));
     const { createComponentStyles } = load('componentbase/appearance/ComponentStyles.js');
@@ -426,7 +463,7 @@ function collectAppearanceMappings() {
 
     for (const [selector, props] of shared) {
         for (const [property, declaration] of props) {
-            const match = declaration.value.match(reference);
+            const match = declaration.value.match(reference) ?? declaration.value.match(inputTextStateReference);
             const token = match && paths.get(match[1]);
 
             if (token) {
@@ -486,7 +523,9 @@ const names = () =>
         .sort();
 
 export async function generateLegacyPresets({ check = false } = {}) {
-    const mapping = collectAppearanceMappings();
+    const { legacyFlexAliases } = loadModule(path.join(modules, 'componentbase/appearance/LegacyFlexAliasesCss.js'));
+    const readPalette = (name) => readFlexPalette(summarizeTheme(name, fs.readFileSync(path.join(source, name, 'theme.css'), 'utf8')), legacyFlexAliases);
+    const auraPalettes = { light: readPalette('aura-light-emerald'), dark: readPalette('aura-dark-emerald') };
     const variants = names();
     const formatting = await resolveConfig(path.join(modules, 'themes/LegacyPresets.js'));
     const banner = '// Generated with scripts/generate-legacy-presets.mjs. Do not edit directly.\n';
@@ -505,14 +544,60 @@ export async function generateLegacyPresets({ check = false } = {}) {
         }
     };
 
+    const auraLegacyFlex = {};
+
+    for (const [alias, keys] of legacyFlexAliases) {
+        const token = keys.join('.');
+        const light = auraPalettes.light[alias];
+        const dark = auraPalettes.dark[alias];
+
+        assert.ok(light && dark, 'Missing Aura compatibility token: ' + alias);
+        if (light === dark) {
+            set(auraLegacyFlex, token, light);
+        } else {
+            set(auraLegacyFlex, 'colorScheme.light.' + token, light);
+            set(auraLegacyFlex, 'colorScheme.dark.' + token, dark);
+        }
+    }
+
+    await output(path.join(modules, 'themes/AuraLegacyFlexTokens.js'), 'export const auraLegacyFlexTokens = ' + JSON.stringify(auraLegacyFlex) + ';');
+
+    const mapping = collectAppearanceMappings();
+
     for (const name of variants) {
-        const theme = summarizeTheme(name, fs.readFileSync(path.join(source, name, 'theme.css'), 'utf8'));
+        const css = fs.readFileSync(path.join(source, name, 'theme.css'), 'utf8');
+        const theme = summarizeTheme(name, css);
         const tokens = {};
 
         mapExistingDeclarations(tokens, theme, mapping);
         migrateSemantics(tokens, name, theme);
         migrateControls(tokens, theme);
         migrateDialog(tokens, theme);
+
+        const calendarCompact = parseStyles(css, 'screen and (max-width: 769px)');
+        for (const [part, element] of [
+            ['Header', 'th'],
+            ['Cell', 'td']
+        ]) {
+            const selector = '.p-datepicker table ' + element;
+            const key = part[0].toLowerCase() + part.slice(1);
+            const desktop = theme.get(selector, 'padding');
+            const compact = resolveLegacyValue(calendarCompact.get(selector)?.get('padding')?.value, theme.variables);
+            assert.ok(desktop && compact, 'Missing Calendar grid spacing for ' + name + ': ' + element);
+            set(tokens, 'components.calendar.grid.' + key + 'Padding', desktop);
+            set(tokens, 'components.calendar.grid.compact' + part + 'Padding', compact);
+        }
+
+        for (const [alias, keys] of legacyFlexAliases) {
+            const value = theme.variable('--' + alias);
+
+            const base = auraPalettes[theme.colorScheme]?.[alias] ?? (auraPalettes.light[alias] === auraPalettes.dark[alias] ? auraPalettes.light[alias] : undefined);
+
+            if (value !== base) {
+                set(tokens, 'extend.legacyFlex.' + keys.join('.'), value);
+            }
+        }
+
         assert.ok(tokens.semantic.primary.color, 'The preset needs a primary color: ' + name);
         await output(path.join(generated, name + '.js'), 'const legacyPresetOverrides = ' + JSON.stringify({ colorScheme: theme.colorScheme, tokens }) + ';\n\nexport default legacyPresetOverrides;\n');
     }

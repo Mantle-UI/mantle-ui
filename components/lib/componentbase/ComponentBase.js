@@ -79,7 +79,7 @@ const buttonStyles = `
 }
 
 .p-button-group .p-button:not(:last-child) {
-    border-right: 0 none;
+    border-inline-end: 0 none;
 }
 
 .p-button-group .p-button:not(:first-of-type):not(:last-of-type) {
@@ -87,13 +87,13 @@ const buttonStyles = `
 }
 
 .p-button-group .p-button:first-of-type {
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
 }
 
 .p-button-group .p-button:last-of-type {
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
 }
 
 .p-button-group .p-button:focus {
@@ -102,13 +102,13 @@ const buttonStyles = `
 }
 
 .p-button-group-single .p-button:first-of-type {
-    border-top-right-radius: var(--border-radius) !important;
-    border-bottom-right-radius: var(--border-radius) !important;
+    border-start-end-radius: var(--border-radius) !important;
+    border-end-end-radius: var(--border-radius) !important;
 }
 
 .p-button-group-single .p-button:last-of-type {
-    border-top-left-radius: var(--border-radius) !important;
-    border-bottom-left-radius: var(--border-radius) !important;
+    border-start-start-radius: var(--border-radius) !important;
+    border-end-start-radius: var(--border-radius) !important;
 }
 `;
 const inputTextStyles = `

@@ -4,7 +4,7 @@ import { useDebounce } from './useDebounce';
 import { useDisplayOrder } from './useDisplayOrder';
 import { useEventListener } from './useEventListener';
 import { useFavicon } from './useFavicon';
-import { ESC_KEY_HANDLING_PRIORITIES, useGlobalOnEscapeKey } from './useGlobalOnEscapeKey';
+import { ESC_KEY_HANDLING_PRIORITIES, useDialogEscapeKey, useGlobalOnEscapeKey } from './useGlobalOnEscapeKey';
 import { useIntersectionObserver } from './useIntersectionObserver';
 import { useInterval } from './useInterval';
 import { useMatchMedia } from './useMatchMedia';
@@ -27,6 +27,7 @@ export {
     useClickOutside,
     useCounter,
     useDebounce,
+    useDialogEscapeKey,
     useDisplayOrder,
     useEventListener,
     useFavicon,

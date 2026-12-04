@@ -3,7 +3,7 @@ import MantleUI, { MantleContext, MantleIcons, ariaLabel } from '../api/Api';
 import { useHandleStyle } from '../componentbase/ComponentBase';
 import { CSSTransition } from '../csstransition/CSSTransition';
 import FocusTrap from '../focustrap/FocusTrap';
-import { ESC_KEY_HANDLING_PRIORITIES, useDisplayOrder, useEventListener, useGlobalOnEscapeKey, useMergeProps, useMountEffect, useUnmountEffect, useUpdateEffect } from '../hooks/Hooks';
+import { useDialogEscapeKey, useEventListener, useMergeProps, useMountEffect, useUnmountEffect, useUpdateEffect } from '../hooks/Hooks';
 import { TimesIcon } from '../icons/times';
 import { WindowMaximizeIcon } from '../icons/windowmaximize';
 import { WindowMinimizeIcon } from '../icons/windowminimize';
@@ -61,7 +61,6 @@ export const Dialog = React.forwardRef((inProps, ref) => {
     const detached = !!popupBody;
     const shouldBlockScroll = !detached && visibleState && !minimized && (props.blockScroll || (props.maximizable && maximized));
     const isCloseOnEscape = props.closable && props.closeOnEscape && visibleState && !minimized;
-    const displayOrder = useDisplayOrder('dialog', isCloseOnEscape);
 
     const { ptm, cx, sx, isUnstyled } = DialogBase.setMetaData({
         props,
@@ -76,13 +75,12 @@ export const Dialog = React.forwardRef((inProps, ref) => {
 
     useHandleStyle(DialogBase.css.styles, isUnstyled, { name: 'dialog' });
 
-    useGlobalOnEscapeKey({
+    useDialogEscapeKey({
         callback: (event) => {
             onClose(event);
         },
-        when: isCloseOnEscape && displayOrder,
-        ownerDocument: popupBody?.ownerDocument,
-        priority: [ESC_KEY_HANDLING_PRIORITIES.DIALOG, displayOrder]
+        when: isCloseOnEscape,
+        ownerDocument: popupBody?.ownerDocument
     });
 
     const [bindDocumentResizeListener, unbindDocumentResizeListener] = useEventListener({ type: 'mousemove', target: () => window.document, listener: (event) => onResize(event) });
@@ -303,6 +301,8 @@ export const Dialog = React.forwardRef((inProps, ref) => {
         dialogRef.current.style.margin = '';
     };
 
+    const getDialogOwnerDocument = () => dialogRef.current?.ownerDocument || DomHandler.getTargetElement(props.appendTo || context?.appendTo || MantleUI.appendTo)?.ownerDocument || document;
+
     const onEnter = () => {
         dialogRef.current.setAttribute(attributeSelector.current, '');
     };
@@ -340,45 +340,6 @@ export const Dialog = React.forwardRef((inProps, ref) => {
 
     const disableDocumentSettings = () => {
         unbindGlobalListeners();
-    };
-
-    const updateScrollBlocker = () => {
-        // Scroll should be unblocked if there is at least one dialog that blocks scrolling:
-        const isThereAnyDialogThatBlocksScrolling = document.primeDialogParams && document.primeDialogParams.some((i) => i.hasBlockScroll);
-
-        if (isThereAnyDialogThatBlocksScrolling) {
-            DomHandler.blockBodyScroll();
-        } else {
-            DomHandler.unblockBodyScroll();
-        }
-    };
-
-    const updateGlobalDialogsRegistry = (isMounted) => {
-        // Update current dialog info in global registry if it is mounted and visible:
-        if (isMounted && visibleState) {
-            const newParam = { id: idState, hasBlockScroll: shouldBlockScroll };
-
-            // Create registry if not yet created:
-            if (!document.primeDialogParams) {
-                document.primeDialogParams = [];
-            }
-
-            const currentDialogIndexInRegistry = document.primeDialogParams.findIndex((dialogInRegistry) => dialogInRegistry.id === idState);
-
-            if (currentDialogIndexInRegistry === -1) {
-                document.primeDialogParams = [...document.primeDialogParams, newParam];
-            } else {
-                document.primeDialogParams = document.primeDialogParams.toSpliced(currentDialogIndexInRegistry, 1, newParam);
-            }
-        }
-        // Or remove it from global registry if unmounted or invisible:
-        else {
-            document.primeDialogParams = document.primeDialogParams && document.primeDialogParams.filter((param) => param.id !== idState);
-        }
-
-        // Always update scroll blocker after dialog registry - this way we ensure that
-        // p-overflow-hidden class is properly added/removed:
-        updateScrollBlocker();
     };
 
     const bindGlobalListeners = () => {
@@ -425,9 +386,8 @@ export const Dialog = React.forwardRef((inProps, ref) => {
     };
 
     useMountEffect(() => {
-        updateGlobalDialogsRegistry(true);
-
         if (props.visible) {
+            focusElementOnHide.current = getDialogOwnerDocument().activeElement;
             setMaskVisibleState(true);
         }
     });
@@ -445,17 +405,13 @@ export const Dialog = React.forwardRef((inProps, ref) => {
 
     useUpdateEffect(() => {
         if (props.visible && !maskVisibleState) {
+            // Capture the opener only once, before the focus trap moves focus into the dialog.
+            focusElementOnHide.current = getDialogOwnerDocument().activeElement;
             setMaskVisibleState(true);
         }
 
         if (props.visible !== visibleState && maskVisibleState) {
             setVisibleState(props.visible);
-        }
-
-        if (props.visible) {
-            // Remember the focused element before we opened the dialog
-            // so we can return focus to it once we close the dialog.
-            focusElementOnHide.current = document.activeElement;
         }
     }, [props.visible, maskVisibleState]);
 
@@ -466,13 +422,14 @@ export const Dialog = React.forwardRef((inProps, ref) => {
         }
     }, [maskVisibleState]);
 
-    useUpdateEffect(() => {
-        updateGlobalDialogsRegistry(true);
-    }, [shouldBlockScroll, visibleState]);
+    React.useEffect(() => {
+        if (shouldBlockScroll) {
+            return DomHandler.acquireBodyScrollLock(getDialogOwnerDocument());
+        }
+    }, [shouldBlockScroll]); // eslint-disable-line react-hooks/exhaustive-deps
 
     useUnmountEffect(() => {
         disableDocumentSettings();
-        updateGlobalDialogsRegistry(false);
         DomHandler.removeInlineStyle(styleElement.current);
         ZIndexUtils.clear(maskRef.current);
     });

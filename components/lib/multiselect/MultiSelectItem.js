@@ -83,6 +83,7 @@ export const MultiSelectItem = React.memo((props) => {
             onBlur: onBlur,
             onMouseMove: (e) => props?.onMouseMove(e, props.index),
             role: 'option',
+            id: props.id,
             'aria-selected': props.selected,
             'data-p-highlight': props.selected,
             'data-p-disabled': props.disabled,

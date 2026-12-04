@@ -1197,7 +1197,7 @@ export const InputNumber = React.memo(
 
             const newValue = validateValue(props.value);
 
-            if (props.value !== null && currentValue !== newValue) {
+            if (props.value !== null && props.value !== newValue) {
                 updateModel(null, newValue);
                 handleOnChange(null, currentValue, newValue);
             }

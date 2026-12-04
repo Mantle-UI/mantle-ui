@@ -235,7 +235,9 @@ export const FileUpload = React.memo(
                         setProgressState(0);
                         setUploadingState(false);
 
-                        if (xhr.status >= 200 && xhr.status < 300) {
+                        const succeeded = xhr.status >= 200 && xhr.status < 300;
+
+                        if (succeeded) {
                             if (props.fileLimit) {
                                 uploadedFileCount.current = uploadedFileCount.current + files.length;
                             }
@@ -254,7 +256,10 @@ export const FileUpload = React.memo(
                         }
 
                         clear();
-                        setUploadedFilesState((prevUploadedFiles) => [...prevUploadedFiles, ...files]);
+
+                        if (succeeded) {
+                            setUploadedFilesState((prevUploadedFiles) => [...prevUploadedFiles, ...files]);
+                        }
                     }
                 };
 
@@ -580,7 +585,6 @@ export const FileUpload = React.memo(
                     <Button
                         type="button"
                         label={uploadLabel}
-                        aria-hidden="true"
                         icon={uploadIcon}
                         onClick={upload}
                         disabled={uploadDisabled}
@@ -595,7 +599,6 @@ export const FileUpload = React.memo(
                     <Button
                         type="button"
                         label={cancelLabel}
-                        aria-hidden="true"
                         icon={cancelIcon}
                         onClick={clear}
                         disabled={cancelDisabled}

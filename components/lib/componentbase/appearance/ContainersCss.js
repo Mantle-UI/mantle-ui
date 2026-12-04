@@ -525,6 +525,15 @@ ${surfaceCss({ prefix, component: 'splitter', selector: '.p-splitter' })}
     outline: 0;
 }
 
+@media (forced-colors: active) {
+    .p-tabview .p-tabview-nav > li:not(.p-disabled) > .p-tabview-nav-link:focus-visible,
+    .p-tabview .p-tabview-nav > li:not(.p-disabled) .p-tabview-close:focus-visible,
+    .p-tabview > .p-tabview-nav-container > .p-tabview-nav-btn:enabled:focus-visible {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+    }
+}
+
 ${surfaceCss({ prefix, component: 'toolbar', selector: '.p-toolbar' })}
 
 .p-toolbar {

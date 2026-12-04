@@ -15,13 +15,13 @@ export function FrozenColumnsDoc(props) {
     const code = {
         basic: `
 <TreeTable value={nodes} scrollable frozenWidth="200px" scrollHeight="250px">
-    <Column field="name" header="Name" expander frozen style={{ width: '250px', height: '57px' }}></Column>
-    <Column field="size" header="Size" style={{ width: '250px', height: '57px' }} columnKey="size_0"></Column>
-    <Column field="type" header="Type" style={{ width: '250px', height: '57px' }} columnKey="type_0"></Column>
-    <Column field="size" header="Size" style={{ width: '250px', height: '57px' }} columnKey="size_1"></Column>
-    <Column field="type" header="Type" style={{ width: '250px', height: '57px' }} columnKey="type_1"></Column>
-    <Column field="size" header="Size" style={{ width: '250px', height: '57px' }} columnKey="size_2"></Column>
-    <Column field="type" header="Type" style={{ width: '250px', height: '57px' }} columnKey="type_2"></Column>
+    <Column field="name" header="Name" expander frozen style={{ width: '250px' }}></Column>
+    <Column field="size" header="Size" style={{ width: '250px' }} columnKey="size_0"></Column>
+    <Column field="type" header="Type" style={{ width: '250px' }} columnKey="type_0"></Column>
+    <Column field="size" header="Size" style={{ width: '250px' }} columnKey="size_1"></Column>
+    <Column field="type" header="Type" style={{ width: '250px' }} columnKey="type_1"></Column>
+    <Column field="size" header="Size" style={{ width: '250px' }} columnKey="size_2"></Column>
+    <Column field="type" header="Type" style={{ width: '250px' }} columnKey="type_2"></Column>
 </TreeTable>
         `,
         javascript: `
@@ -40,13 +40,13 @@ export default function FrozenColumnsDemo() {
     return (
         <div className="card">
             <TreeTable value={nodes} scrollable frozenWidth="200px" scrollHeight="250px">
-                <Column field="name" header="Name" expander frozen style={{ width: '250px', height: '57px' }}></Column>
-                <Column field="size" header="Size" style={{ width: '250px', height: '57px' }} columnKey="size_0"></Column>
-                <Column field="type" header="Type" style={{ width: '250px', height: '57px' }} columnKey="type_0"></Column>
-                <Column field="size" header="Size" style={{ width: '250px', height: '57px' }} columnKey="size_1"></Column>
-                <Column field="type" header="Type" style={{ width: '250px', height: '57px' }} columnKey="type_1"></Column>
-                <Column field="size" header="Size" style={{ width: '250px', height: '57px' }} columnKey="size_2"></Column>
-                <Column field="type" header="Type" style={{ width: '250px', height: '57px' }} columnKey="type_2"></Column>
+                <Column field="name" header="Name" expander frozen style={{ width: '250px' }}></Column>
+                <Column field="size" header="Size" style={{ width: '250px' }} columnKey="size_0"></Column>
+                <Column field="type" header="Type" style={{ width: '250px' }} columnKey="type_0"></Column>
+                <Column field="size" header="Size" style={{ width: '250px' }} columnKey="size_1"></Column>
+                <Column field="type" header="Type" style={{ width: '250px' }} columnKey="type_1"></Column>
+                <Column field="size" header="Size" style={{ width: '250px' }} columnKey="size_2"></Column>
+                <Column field="type" header="Type" style={{ width: '250px' }} columnKey="type_2"></Column>
             </TreeTable>
         </div>
     );
@@ -69,13 +69,13 @@ export default function FrozenColumnsDemo() {
     return (
         <div className="card">
             <TreeTable value={nodes} scrollable frozenWidth="200px" scrollHeight="250px">
-                <Column field="name" header="Name" expander frozen style={{ width: '250px', height: '57px' }}></Column>
-                <Column field="size" header="Size" style={{ width: '250px', height: '57px' }} columnKey="size_0"></Column>
-                <Column field="type" header="Type" style={{ width: '250px', height: '57px' }} columnKey="type_0"></Column>
-                <Column field="size" header="Size" style={{ width: '250px', height: '57px' }} columnKey="size_1"></Column>
-                <Column field="type" header="Type" style={{ width: '250px', height: '57px' }} columnKey="type_1"></Column>
-                <Column field="size" header="Size" style={{ width: '250px', height: '57px' }} columnKey="size_2"></Column>
-                <Column field="type" header="Type" style={{ width: '250px', height: '57px' }} columnKey="type_2"></Column>
+                <Column field="name" header="Name" expander frozen style={{ width: '250px' }}></Column>
+                <Column field="size" header="Size" style={{ width: '250px' }} columnKey="size_0"></Column>
+                <Column field="type" header="Type" style={{ width: '250px' }} columnKey="type_0"></Column>
+                <Column field="size" header="Size" style={{ width: '250px' }} columnKey="size_1"></Column>
+                <Column field="type" header="Type" style={{ width: '250px' }} columnKey="type_1"></Column>
+                <Column field="size" header="Size" style={{ width: '250px' }} columnKey="size_2"></Column>
+                <Column field="type" header="Type" style={{ width: '250px' }} columnKey="type_2"></Column>
             </TreeTable>
         </div>
     );
@@ -150,18 +150,19 @@ export default function FrozenColumnsDemo() {
         <>
             <DocSectionText {...props}>
                 <p>
-                    A column can be fixed during horizontal scrolling by enabling the <i>frozen</i> property on a Column. The location is defined with the <i>alignFrozen</i> that can be <i>left</i> or <i>right</i>.
+                    Set <i>frozen</i> on a Column to keep it visible during horizontal scrolling. Set <i>frozenWidth</i> on the TreeTable to size the frozen pane. Matching body rows stay aligned when their content wraps; a shared fixed row height is
+                    not required.
                 </p>
             </DocSectionText>
             <div className="card">
                 <TreeTable value={nodes} scrollable frozenWidth="200px" scrollHeight="250px">
-                    <Column field="name" header="Name" expander frozen style={{ width: '250px', height: '57px' }} />
-                    <Column field="size" header="Size" style={{ width: '250px', height: '57px' }} columnKey="size_0" />
-                    <Column field="type" header="Type" style={{ width: '250px', height: '57px' }} columnKey="type_0" />
-                    <Column field="size" header="Size" style={{ width: '250px', height: '57px' }} columnKey="size_1" />
-                    <Column field="type" header="Type" style={{ width: '250px', height: '57px' }} columnKey="type_1" />
-                    <Column field="size" header="Size" style={{ width: '250px', height: '57px' }} columnKey="size_2" />
-                    <Column field="type" header="Type" style={{ width: '250px', height: '57px' }} columnKey="type_2" />
+                    <Column field="name" header="Name" expander frozen style={{ width: '250px' }} />
+                    <Column field="size" header="Size" style={{ width: '250px' }} columnKey="size_0" />
+                    <Column field="type" header="Type" style={{ width: '250px' }} columnKey="type_0" />
+                    <Column field="size" header="Size" style={{ width: '250px' }} columnKey="size_1" />
+                    <Column field="type" header="Type" style={{ width: '250px' }} columnKey="type_1" />
+                    <Column field="size" header="Size" style={{ width: '250px' }} columnKey="size_2" />
+                    <Column field="type" header="Type" style={{ width: '250px' }} columnKey="type_2" />
                 </TreeTable>
             </div>
             <DocSectionCode code={code} service={['NodeService']} />

@@ -48,7 +48,8 @@ export const RowTogglerButton = React.memo((props) => {
             onClick: (e) => onClick(e),
             className: cx('rowGroupToggler'),
             tabIndex: props.tabIndex,
-            'aria-label': label
+            'aria-label': label,
+            'aria-expanded': !!props.expanded
         },
         ptm('rowGroupToggler'),
         getColumnPTOptions('rowGroupToggler')

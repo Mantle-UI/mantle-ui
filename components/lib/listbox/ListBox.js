@@ -3,7 +3,7 @@ import { ariaLabel, FilterService, MantleContext, localeOption } from '../api/Ap
 import { useHandleStyle } from '../componentbase/ComponentBase';
 import { useMergeProps, useMountEffect } from '../hooks/Hooks';
 import { Tooltip } from '../tooltip/Tooltip';
-import { DomHandler, ObjectUtils, UniqueComponentId } from '../utils/Utils';
+import { classNames, DomHandler, ObjectUtils, UniqueComponentId } from '../utils/Utils';
 import { VirtualScroller } from '../virtualscroller/VirtualScroller';
 import { ListBoxBase } from './ListBoxBase';
 import { ListBoxHeader } from './ListBoxHeader';
@@ -310,7 +310,10 @@ export const ListBox = React.memo(
         const changeFocusedOptionIndex = (event, index) => {
             if (focusedOptionIndex !== index) {
                 setFocusedOptionIndex(index);
-                scrollInView();
+
+                if (index >= 0) {
+                    scrollInView(index);
+                }
 
                 if (event && props.selectOnFocus && !props.multiple) {
                     onOptionSelect(event, visibleOptions[index]);
@@ -807,19 +810,27 @@ export const ListBox = React.memo(
         };
 
         const createList = () => {
-            if (props.virtualScrollerOptions) {
+            const { itemSize, scrollHeight, style } = props.virtualScrollerOptions || {};
+            const hasItemSize = Array.isArray(itemSize) ? itemSize.length > 0 && itemSize.every((size) => size > 0) : itemSize > 0;
+
+            if (hasItemSize) {
                 const virtualScrollerProps = {
                     ...props.virtualScrollerOptions,
                     ...{
+                        // A max-height-only wrapper has no intrinsic height when the virtual content is positioned.
+                        style: { ...style, height: style?.height ?? (scrollHeight ? undefined : (props.listStyle?.height ?? props.listStyle?.maxHeight)) },
                         items: visibleOptions,
                         onLazyLoad: (event) => props.virtualScrollerOptions.onLazyLoad({ ...event, ...{ filter: visibleOptions } }),
                         itemTemplate: (item, options) => item && createItem(item, options.index, options),
                         contentTemplate: (options) => {
                             const listProps = mergeProps(
                                 {
-                                    ref: listRef,
+                                    ref: (element) => {
+                                        listRef.current = element;
+                                        options.contentRef(element);
+                                    },
                                     style: ptCallbacks.sx('list', { options }),
-                                    className: ptCallbacks.cx('list', { options }),
+                                    className: classNames(options.className, ptCallbacks.cx('list', { options })),
                                     role: 'listbox',
                                     tabIndex: '-1',
                                     'aria-label': ariaLabel('listLabel'),

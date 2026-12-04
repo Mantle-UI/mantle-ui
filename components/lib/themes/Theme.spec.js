@@ -89,7 +89,7 @@ describe('Aura token foundation', () => {
         expect(css).toContain('var(--p-autocomplete-multiple-container-focus-border-color)');
         expect(css).toContain('var(--p-button-root-icon-only-padding)');
         expect(css).toContain('.p-autocomplete.p-autocomplete-dd .p-autocomplete-dropdown.p-button');
-        expect(css).toContain('.p-splitbutton > .p-button.p-button:first-child');
+        expect(css).toContain('.p-splitbutton > .p-splitbutton-defaultbutton.p-button.p-button');
         expect(css).toContain('--surface-card: var(--p-surface-card);');
     });
 

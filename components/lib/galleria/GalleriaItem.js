@@ -99,25 +99,23 @@ export const GalleriaItem = React.memo(
                     break;
 
                 case 'ArrowRight':
-                    onRightKey();
+                    focusIndicator(index, index + 1);
+                    event.preventDefault();
                     break;
 
                 case 'ArrowLeft':
-                    onLeftKey();
+                    focusIndicator(index, index - 1);
+                    event.preventDefault();
                     break;
 
                 case 'Home':
-                    onHomeKey();
+                    focusIndicator(index, 0);
                     event.preventDefault();
                     break;
 
                 case 'End':
-                    onEndKey();
+                    focusIndicator(index, props.value.length - 1);
                     event.preventDefault();
-                    break;
-
-                case 'Tab':
-                    onTabKey();
                     break;
 
                 case 'ArrowDown':
@@ -132,56 +130,16 @@ export const GalleriaItem = React.memo(
             }
         };
 
-        const onRightKey = () => {
-            const indicators = [...DomHandler.find(indicatorContent.current, '[data-pc-section="indicator"]')];
-            const activeIndex = findFocusedIndicatorIndex();
+        const [focusedIndicator, setFocusedIndicator] = React.useState(null);
 
-            changedFocusedIndicator(activeIndex, activeIndex + 1 === indicators.length ? indicators.length - 1 : activeIndex + 1);
-        };
+        const focusIndicator = (index, requestedIndex) => {
+            const nextIndex = Math.min(Math.max(requestedIndex, 0), props.value.length - 1);
+            const tabs = DomHandler.find(indicatorContent.current, '[role="tab"]');
 
-        const onLeftKey = () => {
-            const activeIndex = findFocusedIndicatorIndex();
-
-            changedFocusedIndicator(activeIndex, activeIndex - 1 <= 0 ? 0 : activeIndex - 1);
-        };
-
-        const onHomeKey = () => {
-            const activeIndex = findFocusedIndicatorIndex();
-
-            changedFocusedIndicator(activeIndex, 0);
-        };
-
-        const onEndKey = () => {
-            const indicators = [...DomHandler.find(indicatorContent.current, '[data-pc-section="indicator"]')];
-            const activeIndex = findFocusedIndicatorIndex();
-
-            changedFocusedIndicator(activeIndex, indicators.length - 1);
-        };
-
-        const onTabKey = () => {
-            const indicators = [...DomHandler.find(indicatorContent.current, '[data-pc-section="indicator"]')];
-            const highlightedIndex = indicators.findIndex((ind) => DomHandler.getAttribute(ind, 'data-p-highlight') === true);
-
-            const activeIndicator = DomHandler.findSingle(indicatorContent.current, '[data-pc-section="indicator"] > button[tabindex="0"]');
-            const activeIndex = indicators.findIndex((ind) => ind === activeIndicator.parentElement);
-
-            indicators[activeIndex].children[0].tabIndex = '-1';
-            indicators[highlightedIndex].children[0].tabIndex = '0';
-        };
-
-        const findFocusedIndicatorIndex = () => {
-            const indicators = [...DomHandler.find(indicatorContent.current, '[data-pc-section="indicator"]')];
-            const activeIndicator = DomHandler.findSingle(indicatorContent.current, '[data-pc-section="indicator"] > button[tabindex="0"]');
-
-            return indicators.findIndex((ind) => ind === activeIndicator.parentElement);
-        };
-
-        const changedFocusedIndicator = (prevInd, nextInd) => {
-            const indicators = [...DomHandler.find(indicatorContent.current, '[data-pc-section="indicator"]')];
-
-            indicators[prevInd].children[0].tabIndex = '-1';
-            indicators[nextInd].children[0].tabIndex = '0';
-            indicators[nextInd].children[0].focus();
+            if (nextIndex !== index && tabs[nextIndex]) {
+                setFocusedIndicator(nextIndex);
+                tabs[nextIndex].focus();
+            }
         };
 
         useMountEffect(() => {
@@ -282,15 +240,19 @@ export const GalleriaItem = React.memo(
         const createIndicator = (index) => {
             const key = 'p-galleria-indicator-' + index;
             const isActive = props.activeItemIndex === index;
-            let indicator = props.indicator && props.indicator(index);
+            const indicator = props.indicator && props.indicator(index);
+            const tabProps = {
+                role: 'tab',
+                tabIndex: (focusedIndicator ?? props.activeItemIndex) === index ? 0 : -1,
+                'aria-label': ariaPageLabel(index + 1),
+                'aria-selected': isActive,
+                'aria-controls': isActive ? props.id + '_item_' + props.activeItemIndex : undefined
+            };
 
             const indicatorProps = mergeProps(
                 {
                     className: cx('indicator', { isActive }),
-                    tabIndex: 0,
-                    'aria-label': ariaPageLabel(index + 1),
-                    'aria-selected': props.activeIndex === index,
-                    'aria-controls': props.id + '_item_' + index,
+                    ...(indicator ? tabProps : { role: 'presentation' }),
                     'data-p-highlight': isActive,
                     onClick: () => onIndicatorClick(index),
                     onMouseEnter: () => onIndicatorMouseEnter(index),
@@ -299,17 +261,13 @@ export const GalleriaItem = React.memo(
                 getPTOptions('indicator')
             );
 
-            if (!indicator) {
-                indicator = (
-                    <button tabIndex={props.activeIndex === index ? '0' : '-1'} type="button" className="p-link">
-                        <Ripple />
-                    </button>
-                );
-            }
-
             return (
                 <li {...indicatorProps} key={key}>
-                    {indicator}
+                    {indicator || (
+                        <button {...tabProps} type="button" className="p-link">
+                            <Ripple />
+                        </button>
+                    )}
                 </li>
             );
         };
@@ -319,7 +277,13 @@ export const GalleriaItem = React.memo(
                 let indicators = [];
                 const indicatorsProps = mergeProps(
                     {
-                        className: classNames(props.indicatorsContentClassName, cx('indicators'))
+                        className: classNames(props.indicatorsContentClassName, cx('indicators')),
+                        role: 'tablist',
+                        onBlur: (event) => {
+                            if (!event.currentTarget.contains(event.relatedTarget)) {
+                                setFocusedIndicator(null);
+                            }
+                        }
                     },
                     getPTOptions('indicators')
                 );

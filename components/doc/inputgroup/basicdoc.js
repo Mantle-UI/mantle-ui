@@ -2,6 +2,7 @@ import { DocSectionCode } from '@/components/doc/common/docsectioncode';
 import { DocSectionText } from '@/components/doc/common/docsectiontext';
 import { InputNumber } from '@/components/lib/inputnumber/InputNumber';
 import { InputText } from '@/components/lib/inputtext/InputText';
+import Link from 'next/link';
 
 export function BasicDoc(props) {
     const code = {
@@ -89,6 +90,9 @@ export default function BasicDemo() {
             <DocSectionText {...props}>
                 <p>
                     An InputGroup is created by wrapping the input and add-ons inside an element with a <i>p-inputgroup</i> class where add-ons also should be inside an element with <i>.p-inputgroup-addon</i> class.
+                </p>
+                <p>
+                    The examples below work as shown with static theme CSS. If you use a runtime preset on <code>MantleProvider</code>, see <Link href="#theming">Theming</Link> for a working example with a styled Card.
                 </p>
             </DocSectionText>
             <div className="card flex flex-column md:flex-row gap-3">

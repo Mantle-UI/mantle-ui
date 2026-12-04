@@ -3,7 +3,7 @@ import MantleUI, { MantleContext, localeOption } from '../api/Api';
 import { Button } from '../button/Button';
 import { useHandleStyle } from '../componentbase/ComponentBase';
 import { CSSTransition } from '../csstransition/CSSTransition';
-import { ESC_KEY_HANDLING_PRIORITIES, useDisplayOrder, useGlobalOnEscapeKey, useMergeProps, useOverlayListener, useUnmountEffect, useUpdateEffect } from '../hooks/Hooks';
+import { useDialogEscapeKey, useMergeProps, useOverlayListener, useUnmountEffect, useUpdateEffect } from '../hooks/Hooks';
 import { OverlayService } from '../overlayservice/OverlayService';
 import { Portal } from '../portal/Portal';
 import { DomHandler, IconUtils, ObjectUtils, ZIndexUtils, classNames } from '../utils/Utils';
@@ -51,21 +51,22 @@ export const ConfirmPopup = React.memo(
         const confirmProps = React.useRef(null);
         const focusElementOnHide = React.useRef(null);
         const isCallbackExecuting = React.useRef(false);
+        const closingRef = React.useRef(false);
         const getCurrentProps = () => confirmProps.current || props;
         const getPropValue = (key) => (confirmProps.current || props)[key];
         const callbackFromProp = (key, ...param) => ObjectUtils.getPropValue(getPropValue(key), param);
 
         const acceptLabel = getPropValue('acceptLabel') || localeOption('accept');
         const rejectLabel = getPropValue('rejectLabel') || localeOption('reject');
-        const isCloseOnEscape = props.dismissable && props.closeOnEscape && visibleState;
-        const displayOrder = useDisplayOrder('dialog', isCloseOnEscape);
+        const dismissable = confirmProps.current?.dismissable ?? props.dismissable;
+        const closeOnEscape = confirmProps.current?.closeOnEscape ?? props.closeOnEscape;
+        const isCloseOnEscape = closeOnEscape && visibleState;
 
-        useGlobalOnEscapeKey({
+        useDialogEscapeKey({
             callback: () => {
                 hide('hide');
             },
-            when: isCloseOnEscape && displayOrder,
-            priority: [ESC_KEY_HANDLING_PRIORITIES.DIALOG, displayOrder]
+            when: isCloseOnEscape
         });
 
         const [bindOverlayListener, unbindOverlayListener] = useOverlayListener({
@@ -74,7 +75,7 @@ export const ConfirmPopup = React.memo(
             listener: (event, { type, valid }) => {
                 if (valid) {
                     if (type === 'outside') {
-                        if (props.dismissable && !isPanelClicked.current) {
+                        if (dismissable && !isPanelClicked.current) {
                             hide('hide');
                         }
 
@@ -122,6 +123,7 @@ export const ConfirmPopup = React.memo(
             if (currentProps.group === props.group) {
                 setVisibleState(true);
                 isCallbackExecuting.current = false;
+                closingRef.current = false;
 
                 overlayEventListener.current = (e) => {
                     !isOutsideClicked(e.target) && (isPanelClicked.current = true);
@@ -140,7 +142,8 @@ export const ConfirmPopup = React.memo(
             OverlayService.off('overlay-click', overlayEventListener.current);
             overlayEventListener.current = null;
 
-            if (result) {
+            if (result && !closingRef.current) {
+                closingRef.current = true;
                 callbackFromProp('onHide', result);
             }
 

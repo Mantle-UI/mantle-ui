@@ -150,6 +150,7 @@ const legacyPresetOverrides = {
                 panel: { background: '#ffffff', borderRadius: '0.375rem', color: '#3f3f46', padding: '0.5rem' },
                 header: { background: '#ffffff', color: '#3f3f46', padding: '0.5rem', fontWeight: '600' },
                 navigationButton: { color: '#71717a', size: '2rem', borderRadius: '50%', hoverColor: '#18181b', hoverBackground: '#f4f4f5' },
+                grid: { headerPadding: '0.5rem', cellPadding: '0.5rem', compactHeaderPadding: '0', compactCellPadding: '0' },
                 day: { size: '2.5rem', borderRadius: '50%', selectedBackground: '#eef2ff', selectedColor: '#312e81' },
                 timePicker: { padding: '0.5rem' },
                 buttonbar: { padding: '1rem 0' }
@@ -379,7 +380,15 @@ const legacyPresetOverrides = {
                 filledBackground: '#fafafa'
             }
         },
-        primitive: { borderRadius: { sm: '0.375rem', md: '0.375rem', lg: '0.375rem', xl: '0.375rem' } }
+        primitive: { borderRadius: { sm: '0.375rem', md: '0.375rem', lg: '0.375rem', xl: '0.375rem' } },
+        extend: {
+            legacyFlex: {
+                gray: { 50: '#fafafa', 100: '#f4f4f5', 200: '#e4e4e7', 300: '#d4d4d8', 400: '#a1a1aa', 500: '#71717a', 600: '#52525b', 700: '#3f3f46', 800: '#27272a', 900: '#18181b' },
+                blue: { 500: '#3b82f6' },
+                red: { 50: '#fef6f6', 100: '#fbd2d2', 200: '#f8afaf', 300: '#f58b8b', 400: '#f26868', 500: '#ef4444', 600: '#cb3a3a', 700: '#a73030', 800: '#832525', 900: '#601b1b' },
+                surfaceHover: '#f4f4f5'
+            }
+        }
     }
 };
 

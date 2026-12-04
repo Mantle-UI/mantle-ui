@@ -182,6 +182,7 @@ const legacyPresetOverrides = {
                 panel: { background: '#1f2937', borderRadius: '6px', color: 'rgba(255, 255, 255, 0.87)', padding: '0.5rem' },
                 header: { background: '#1f2937', color: 'rgba(255, 255, 255, 0.87)', padding: '0.5rem', fontWeight: '700' },
                 navigationButton: { color: 'rgba(255, 255, 255, 0.6)', size: '2rem', borderRadius: '50%', hoverColor: 'rgba(255, 255, 255, 0.87)', hoverBackground: 'rgba(255, 255, 255, 0.03)' },
+                grid: { headerPadding: '0.5rem', cellPadding: '0.5rem', compactHeaderPadding: '0', compactCellPadding: '0' },
                 day: { size: '2.5rem', borderRadius: '50%', selectedBackground: 'rgba(167, 139, 250, 0.16)', selectedColor: 'rgba(255, 255, 255, 0.87)' },
                 timePicker: { padding: '0.5rem' },
                 buttonbar: { padding: '1rem 0' }
@@ -434,7 +435,8 @@ const legacyPresetOverrides = {
                 filledBackground: '#424b57'
             }
         },
-        primitive: { borderRadius: { sm: '6px', md: '6px', lg: '6px', xl: '6px' } }
+        primitive: { borderRadius: { sm: '6px', md: '6px', lg: '6px', xl: '6px' } },
+        extend: { legacyFlex: { cyan: { 500: '#06b6d4' } } }
     }
 };
 

@@ -132,12 +132,39 @@ describe('Aura component skins', () => {
         expect(unresolved).toEqual([]);
     });
 
-    it('provides variables for every consuming declaration with a custom prefix', () => {
-        const tokens = new Set(Object.keys(resolvePreset(Aura)).map((path) => `--probe-${kebab(path)}`));
+    it('provides preset or component-local declarations for every variable used with a custom prefix', () => {
+        const declared = new Set(Object.keys(resolvePreset(Aura)).map((path) => `--probe-${kebab(path)}`));
         const css = createComponentStyles({ prefix: 'probe' });
+        const parsed = postcss.parse(css);
+
+        parsed.walkDecls(/^--probe-/, (declaration) => {
+            declared.add(declaration.prop);
+        });
+
         const consumed = [...css.matchAll(/var\((--probe-[\w-]+)/g)].map((match) => match[1]);
 
-        expect([...new Set(consumed)].filter((token) => !tokens.has(token))).toEqual([]);
+        expect([...new Set(consumed)].filter((token) => !declared.has(token))).toEqual([]);
+    });
+
+    it('keeps input text state variables local while resolving the disabled paint from preset tokens', () => {
+        const css = postcss.parse(createComponentStyles({ components: ['inputtext'], prefix: 'probe' }));
+        const defaults = new Map();
+        const disabled = new Map();
+
+        css.walkRules((rule) => {
+            const variables = rule.selector === '.p-inputtext' ? defaults : rule.selectors.includes('.p-inputtext:disabled') ? disabled : null;
+
+            if (variables) {
+                rule.walkDecls(/^--probe-inputtext-state-/, (declaration) => {
+                    variables.set(declaration.prop, declaration.value);
+                });
+            }
+        });
+
+        for (const property of ['background', 'border-color', 'color']) {
+            expect(defaults.get(`--probe-inputtext-state-${property}`)).toBe('initial');
+            expect(disabled.get(`--probe-inputtext-state-${property}`)).toBe(`var(--probe-inputtext-root-disabled-${property})`);
+        }
     });
 
     it('consumes every new component token instead of adding unused declarations', () => {

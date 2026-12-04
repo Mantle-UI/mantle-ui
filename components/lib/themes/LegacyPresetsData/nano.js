@@ -162,6 +162,7 @@ const legacyPresetOverrides = {
                 panel: { background: '#ffffff', borderRadius: '1px', color: '#343a3f', padding: '0.25rem' },
                 header: { background: '#ffffff', color: '#343a3f', padding: '0.5rem', fontWeight: '600' },
                 navigationButton: { color: '#878d96', size: '1rem', borderRadius: '50%', hoverColor: '#343a3f', hoverBackground: 'transparent' },
+                grid: { headerPadding: '0.5rem', cellPadding: '0.5rem', compactHeaderPadding: '0', compactCellPadding: '0' },
                 day: { size: '1.75rem', borderRadius: '50%', selectedBackground: '#44a1d9', selectedColor: '#ffffff' },
                 timePicker: { padding: '0.5rem' },
                 buttonbar: { padding: '0.5rem 0' }
@@ -387,7 +388,24 @@ const legacyPresetOverrides = {
                 filledBackground: '#f2f4f8'
             }
         },
-        primitive: { borderRadius: { sm: '1px', md: '1px', lg: '1px', xl: '1px' } }
+        primitive: { borderRadius: { sm: '1px', md: '1px', lg: '1px', xl: '1px' } },
+        extend: {
+            legacyFlex: {
+                gray: { 50: '#eff0f0', 100: '#dfe0e1', 200: '#bfc1c4', 300: '#9fa3a6', 400: '#7f8489', 500: '#5f656b', 600: '#4c5156', 700: '#393d40', 800: '#26282b', 900: '#131415' },
+                blue: { 50: '#f4f9fd', 100: '#c9e2f4', 200: '#9ecbec', 300: '#74b3e4', 400: '#499cdb', 500: '#1e85d3', 600: '#1a71b3', 700: '#155d94', 800: '#114974', 900: '#0c3554' },
+                green: { 50: '#f5fbf7', 100: '#cfead7', 200: '#a9dab7', 300: '#84ca97', 400: '#5eb978', 500: '#38a958', 600: '#30904b', 700: '#27763e', 800: '#1f5d30', 900: '#164423' },
+                yellow: { 50: '#fefcf5', 100: '#fbf0cf', 200: '#f9e4a8', 300: '#f6d982', 400: '#f3cd5b', 500: '#f0c135', 600: '#cca42d', 700: '#a88725', 800: '#846a1d', 900: '#604d15' },
+                cyan: { 50: '#f4fcfe', 100: '#caf0fc', 200: '#a0e4fa', 300: '#75d9f8', 400: '#4bcdf5', 500: '#21c1f3', 600: '#1ca4cf', 700: '#1787aa', 800: '#126a86', 900: '#0d4d61' },
+                pink: { 50: '#fdf6f6', 100: '#f5d3d6', 200: '#eeb0b5', 300: '#e68e94', 400: '#df6b74', 500: '#d74853', 600: '#b73d47', 700: '#97323a', 800: '#76282e', 900: '#561d21' },
+                indigo: { 50: '#f3f6fc', 100: '#c6d4f0', 200: '#99b2e4', 300: '#6b90d8', 400: '#3e6ecc', 500: '#114cc0', 600: '#0e41a3', 700: '#0c3586', 800: '#092a6a', 900: '#071e4d' },
+                teal: { 50: '#f3f9f8', 100: '#c6e0df', 200: '#98c7c5', 300: '#6baeac', 400: '#3d9692', 500: '#107d79', 600: '#0e6a67', 700: '#0b5855', 800: '#094543', 900: '#063230' },
+                orange: { 50: '#fef9f5', 100: '#fbe4cf', 200: '#f9cfa8', 300: '#f6ba82', 400: '#f3a45b', 500: '#f08f35', 600: '#cc7a2d', 700: '#a86425', 800: '#844f1d', 900: '#603915' },
+                bluegray: { 50: '#f8f8f8', 100: '#dbddde', 200: '#bfc2c5', 300: '#a2a6ab', 400: '#868b91', 500: '#697077', 600: '#595f65', 700: '#4a4e53', 800: '#3a3e41', 900: '#2a2d30' },
+                purple: { 50: '#f9f6ff', 100: '#e3d3fd', 200: '#ccb1fc', 300: '#b68efb', 400: '#9f6cf9', 500: '#8949f8', 600: '#743ed3', 700: '#6033ae', 800: '#4b2888', 900: '#371d63' },
+                red: { 50: '#fff4f5', 100: '#ffccce', 200: '#ffa4a7', 300: '#ff7c80', 400: '#ff5359', 500: '#ff2b32', 600: '#d9252b', 700: '#b31e23', 800: '#8c181c', 900: '#661114' },
+                surfaceHover: '#dde1e6'
+            }
+        }
     }
 };
 

@@ -32,3 +32,41 @@ minimal consumers. With broader mixed usage the conservative gain is modest,
 and unconditional lazy CSS has a confirmed compatibility regression. Require
 author cascade, scoped fallbacks, first paint and full library parity before
 changing defaults.
+
+## Regenerate the audit inputs
+
+The versioned tools in `scripts/fixtures/css-pilot-audits/` do not require
+pre-existing temporary reports. Using the source checkout's normal dependency
+installation and the exact unpacked full package, run:
+
+```text
+node scripts/fixtures/css-pilot-audits/check-appearance-ownership.mjs "$SOURCE" --full "--package-css=$FULL/themes/components.css" > canonical-audit.json
+node scripts/fixtures/css-pilot-audits/audit-form-ownership.mjs "$SOURCE" canonical-audit.json > form-audit.json
+node scripts/build-expanded-css-prototype.mjs "$EXPANDED" canonical-audit.json form-audit.json
+node scripts/generate-compatible-css-package-draft.mjs "$EXPANDED" --expanded-static-assets
+```
+
+JSON byte hashes can differ with checkout dependency versions or shell newline
+serialization; generate the base and form audit together so their exact link
+is preserved. The canonical CSS build ID, per-record source hashes and
+expanded record mapping must stay identical. The archived full input tarball
+is still required because the package comparison starts with real built
+artifacts, not source aliases.
+
+## Button-only and framework economics
+
+- Conservative expanded static pack on the same real stock Vite Button-only +
+  unused lazy Dialog fixture: full **156,674 B** → **151,640 B** initial gzip
+  (−3.21%). The more aggressive sealed Button/Dialog-only experiment achieved
+  **123,796 B** (−21%), but did not cover all consumers and is not the expanded
+  package. On the mixed consumer the expanded saving was only **−1.13%**.
+- Stock Next App Router 16.3.3 production, with the separate narrower closed
+  package: safe full root initial CSS **64.8 kB gzip**, closed named-root
+  **32.2 kB**, closed direct Button **31.8 kB**. All three painted with JS off.
+  The closed named-root CSS nevertheless carried unused Dialog-only rules;
+  direct Button's initial CSS did not. This confirms root compatibility, not
+  whole-library CSS tree-shaking in Next.
+- Retaining canonical eager CSS guarantees the currently supported relative
+  order in the demonstrated authored-override scenario. Do not select lazy CSS
+  as a default on these results.
+

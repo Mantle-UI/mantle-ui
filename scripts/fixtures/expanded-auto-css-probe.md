@@ -69,4 +69,3 @@ artifacts, not source aliases.
 - Retaining canonical eager CSS guarantees the currently supported relative
   order in the demonstrated authored-override scenario. Do not select lazy CSS
   as a default on these results.
-

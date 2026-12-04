@@ -231,5 +231,3 @@ async function main() {
   console.log(JSON.stringify(process.argv.includes('--full')?{summary,manualDependencies,records:manifest.records}:summary,null,2));
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) await main();
-
-

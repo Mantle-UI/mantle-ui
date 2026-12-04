@@ -155,5 +155,3 @@ try{
  assert.equal(good.length,8);
  assert.ok(good.every(x=>!x.error && x.appOverride && x.unstyledIsolation && !x.drift.length),'baseline behavior/paint must be invariant across late Button import');
 } finally {await browser.close();}
-
-

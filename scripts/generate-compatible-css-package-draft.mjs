@@ -13,6 +13,8 @@ import ts from 'typescript';
 
 const pkg=path.resolve(process.argv[2]||'');
 const enablingClosedPilot=process.argv.includes('--closed-pilot-assets');
+const enablingExpandedStatic=process.argv.includes('--expanded-static-assets');
+assert.ok(!(enablingClosedPilot&&enablingExpandedStatic),'Choose one closed experiment.');
 const packageFile=path.join(pkg,'package.json');
 assert.ok(pkg!==process.cwd()&&fs.existsSync(packageFile),'Expected an isolated published package directory.');
 const read=(file)=>fs.readFileSync(path.join(pkg,file),'utf8');
@@ -92,6 +94,7 @@ const target=(name,relative)=>{
     assert.ok(fs.existsSync(path.join(pkg,value)),'Missing export target '+value);
     return value;
 };
+const expandedLedger=enablingExpandedStatic?JSON.parse(read('themes/browser-expanded-packaging-ledger.json')):null;
 const entries={
     '.':{
         types:'./'+metadata.types, 'react-server':'./mantle-ui-react.named.browser.mjs', browser:'./mantle-ui-react.named.browser.mjs',
@@ -109,17 +112,19 @@ function catalog(directory='') {
                 const js=target(name,leaf.module),cjs=target(name,leaf.main);
                 const browserValue=leaf.browser?.[leaf.module];
                 const styleBearing= ['button','dialog'].includes(name);
+                const expandedStyleBearing=Boolean(expandedLedger?.ownerAssets[name]);
                 const engine=name==='themes';
                 // Keep the full JS engine for the default draft. Closed pilot
                 // only: browser components receive selected CSS assets, with
                 // the default canonical preset renderer removed in themes.
-                const client=enablingClosedPilot&&(styleBearing||engine)&&browserValue?target(name,browserValue):js;
+                const useExplicitClient=browserValue&&(enablingClosedPilot&&(styleBearing||engine)||enablingExpandedStatic&&expandedStyleBearing);
+                const client=useExplicitClient?target(name,browserValue):js;
                 entries['./'+name]={
                     ...(leaf.types?{types:target(name,leaf.types)}:{}),
                     'react-server':client,browser:client,node:{import:cjs,require:cjs,default:cjs},
                     import:client,require:cjs,default:cjs
                 };
-                if(!enablingClosedPilot&&browserValue) {
+                if(!useExplicitClient&&browserValue) {
                     // The draft must not accidentally activate the test-only
                     // nested browser remapping when the complete proof is absent.
                     delete leaf.browser;
@@ -144,7 +149,15 @@ for(const theme of ['aura','lara-light-blue','lara-dark-blue']){
     // resolution, server mode, and pre-existing direct resource path imports.
     write(token,read(fallback));
 }
+if(enablingExpandedStatic){
+    for(const theme of ['aura','lara-light-blue','lara-dark-blue']){
+        const original='./themes/'+theme+'.css';
+        const expanded='./themes/'+theme+'.expanded.css';
+        assert.ok(fs.existsSync(path.join(pkg,expanded)));
+        entries[original]={'react-server':expanded,browser:expanded,default:original};
+    }
+}
 entries['./*']='./*'; // Explicit existing file paths, CSS, fonts, and deep imports.
 metadata.exports=entries;
 write('package.json',JSON.stringify(metadata,null,2)+'\n');
-console.log(JSON.stringify({barrelBindings:bindings.size,subpathEntries:Object.keys(entries).length,closedPilot:enablingClosedPilot},null,2));
+console.log(JSON.stringify({barrelBindings:bindings.size,subpathEntries:Object.keys(entries).length,closedPilot:enablingClosedPilot,expandedStatic:enablingExpandedStatic},null,2));

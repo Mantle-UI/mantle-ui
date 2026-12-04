@@ -67,7 +67,7 @@ export async function runPackedAuraBrowser({ fixture, verify, name, presetNames,
                     response
                         .writeHead(200, { 'content-type': 'text/html; charset=utf-8' })
                         .end(
-                            '<!doctype html><html><head><meta charset="utf-8"><style>*, *::before, *::after {transition:none!important;}</style>' +
+                            '<!doctype html><html><head><meta charset="utf-8"><link rel="icon" href="data:,"><style>*, *::before, *::after {transition:none!important;}</style>' +
                                 (runtime ? (stylesheet.has('/' + companion) ? '<link rel="stylesheet" href="/' + companion + '">' : '') : '<link rel="stylesheet" href="/' + theme + '.css">') +
                                 '</head><body><main id="app"></main><script type="module" src="/' +
                                 entryAsset +

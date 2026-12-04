@@ -59191,6 +59191,14 @@
                             "description": "Component-only token overrides, scoped to this instance and its portal parts. Requires a token preset."
                         },
                         {
+                            "name": "inputId",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "string",
+                            "default": "",
+                            "description": "Identifier of the native checkbox for use with a label element."
+                        },
+                        {
                             "name": "invalid",
                             "optional": true,
                             "readonly": false,

@@ -96,7 +96,7 @@ See the [acceptance matrix](packed-v11-acceptance-matrix.md) for the latest exac
 
 ### checkbox
 
-- Verified: checkbox and switch toggle with Space and checked paint; disabled/read-only block selection; focus paint tracked separately. (16 browser sessions; [test-v11-packed-form-controls.mjs](../test-v11-packed-form-controls.mjs).)
+- Verified: InputSwitch toggles with Space, paints checked state, and blocks mutation when disabled. (16 browser sessions; [test-v11-packed-form-controls.mjs](../test-v11-packed-form-controls.mjs).)
 - Unverified: check groups and controlled indeterminate overlay composition.
 
 ### chip
@@ -250,9 +250,10 @@ See the [acceptance matrix](packed-v11-acceptance-matrix.md) for the latest exac
 
 ### inputswitch
 
-- Verified: checkbox and switch toggle with Space and checked paint; disabled/read-only block selection; focus paint tracked separately. (16 browser sessions; [test-v11-packed-form-controls.mjs](../test-v11-packed-form-controls.mjs).)
+- Verified: InputSwitch toggles with Space, paints checked state, and blocks mutation when disabled. (16 browser sessions; [test-v11-packed-form-controls.mjs](../test-v11-packed-form-controls.mjs).)
 - Additional verified: named InputSwitch appears once in actual FormData when checked, retains platform checkbox value, and resets through ordinary app state on a native reset event. [Native form fixture](../test-v11-packed-native-forms.mjs).
-- Unverified: nested scopes with custom checked appearance.
+- Verified: only one accessible switch and native focus stop, linked labels, actual form/reset and focus paint (24 packaged browser contexts plus React 17 SSR and React 19 hydration; [native control fixture](../test-v11-packed-native-binary-accessibility.mjs)).
+- Unverified: nested scopes with custom checked appearance, hardware screen readers and physical touch devices.
 
 ### inputtext
 
@@ -542,7 +543,8 @@ See the [acceptance matrix](packed-v11-acceptance-matrix.md) for the latest exac
 ### tristatecheckbox
 
 - Verified: TriStateCheckbox cycles true/false/null and readonly state blocks keyboard. (4 browser sessions; [test-v11-packed-numeric-and-choices.mjs](../test-v11-packed-numeric-and-choices.mjs).)
-- Unverified: native input path and visible box roles separately, pointer, disabled and invalid branding.
+- Verified: only the native checkbox owns the role, label, and focus stop; the visual box still paints focus. Trusted label clicks, Space/Enter, rapid changes, native form submission, reset, disabled/read-only and imperative focus were exercised in 24 packaged browser contexts and React 17 SSR/React 19 hydration. [Native control fixture](../test-v11-packed-native-binary-accessibility.mjs).
+- Unverified: invalid-state brand overrides, arbitrary Pass Through selectors, hardware screen readers and physical touch devices.
 
 ### virtualscroller
 

@@ -445,7 +445,12 @@ function addPackageJson() {
 }`;
 
     !fs.existsSync(outputDir) && fs.mkdirSync(outputDir);
-    fs.writeFileSync(path.resolve(outputDir, 'package.json'), packageJson);
+    const manifest = path.resolve(outputDir, 'package.json');
+
+    // Keep an already linkable package usable while the watch cycle builds.
+    if (NPM_LINK || process.env.ROLLUP_WATCH !== 'true' || !fs.existsSync(manifest)) {
+        fs.writeFileSync(manifest, packageJson);
+    }
 }
 
 addIcon();

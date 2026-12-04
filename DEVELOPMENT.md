@@ -92,7 +92,10 @@ These scripts perform:
 - `npm run build:dist`
   Runs the full library packaging pipeline.
 - `npm run build:dist:watch`
-  Runs the packaging pipeline and leaves Rollup in watch mode.
+  Runs the packaging pipeline and leaves Rollup in watch mode. The local
+  package's selective static and runtime imports are ready after
+  `Mantle package watch build is ready.` appears. Use this package watch
+  workflow rather than raw Rollup watch when testing the selective imports.
 - `npm run build:verify`
   Runs the repository verification gate, including `security:check`.
 

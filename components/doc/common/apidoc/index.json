@@ -31097,7 +31097,7 @@
                             "readonly": false,
                             "type": "boolean",
                             "default": "false",
-                            "description": "Whether the content is displayed or not. To use in controlled mode you must implement  `onToggle`  callback at a minimum."
+                            "description": "Whether the content is displayed. Supply  `onToggle`  to control it and update  `active`  to accept a request."
                         },
                         {
                             "name": "ariaLabel",
@@ -31187,7 +31187,7 @@
                                 }
                             ],
                             "returnType": "void",
-                            "description": "Callback to invoke when inplace is closed."
+                            "description": "Callback for a user request to close. Receiving a different  `active`  prop does not invoke it."
                         },
                         {
                             "name": "onOpen",
@@ -31200,7 +31200,7 @@
                                 }
                             ],
                             "returnType": "void",
-                            "description": "Callback to invoke when inplace is opened."
+                            "description": "Callback for a user request to open. Receiving a different  `active`  prop does not invoke it."
                         },
                         {
                             "name": "onToggle",
@@ -31213,7 +31213,7 @@
                                 }
                             ],
                             "returnType": "void",
-                            "description": "Callback to invoke when inplace is opened or closed."
+                            "description": "Callback for a user toggle request in controlled mode. Update  `active`  to accept the requested value."
                         }
                     ]
                 }
@@ -47185,7 +47185,7 @@
                             "name": "dt",
                             "optional": true,
                             "readonly": false,
-                            "type": "AuraLocalOverrides<{ root: { background: true; borderRadius: true }; circle: { borderRadius: true }; wave: { background: true } }>",
+                            "type": "AuraLocalOverrides<{ root: { background: true; borderRadius: true }; circle: { borderRadius: true }; wave: { background: true }; colorScheme: { dark: { root: { background: true }; wave: { background: true } } } }>",
                             "default": "",
                             "description": "Component-only token overrides, scoped to this instance and its portal parts. Requires a token preset."
                         },
@@ -51796,6 +51796,7 @@
             }
         }
     },
+    "themecompiler/themecompiler": {},
     "themes/aura-tokens": {
         "types": {
             "description": "Defines the custom types used by the module.",
@@ -52197,6 +52198,39 @@
                 "MantleTokenPath": {
                     "values": "AuraTokenPath | string & Record<never, never>",
                     "description": "Built-in paths are suggested; paths from custom presets and extend are also accepted."
+                }
+            }
+        }
+    },
+    "themeselective/themeselective": {
+        "functions": {
+            "description": "Defines the custom functions used by the module.",
+            "values": {
+                "createSelectivePreset": {
+                    "name": "createSelectivePreset",
+                    "parameters": [
+                        {
+                            "name": "common",
+                            "type": "MantleThemePreset"
+                        },
+                        {
+                            "name": "fragments",
+                            "type": "MantleThemePreset[]"
+                        }
+                    ],
+                    "returnType": "MantleThemePreset",
+                    "description": "Combines common token data with component fragments from the same named\npreset. Uses the normal runtime appearance and Mantle theme compiler."
+                },
+                "assertSelectivePreset": {
+                    "name": "assertSelectivePreset",
+                    "parameters": [
+                        {
+                            "name": "preset",
+                            "type": "T"
+                        }
+                    ],
+                    "returnType": "T",
+                    "description": "Fails before mount if either scheme has an unresolved token reference."
                 }
             }
         }

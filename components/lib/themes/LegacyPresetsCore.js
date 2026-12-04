@@ -1,5 +1,5 @@
 import { Aura } from './Aura';
-import { definePreset, getPresetStyles, withPresetStyles } from '../themeinternals/themeinternals';
+import { getPresetStyles, mergePreset as definePreset, withPresetStyles } from '../themecompiler/themecompiler';
 
 const fixedAura = new Map();
 

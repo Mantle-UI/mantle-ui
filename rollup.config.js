@@ -206,8 +206,19 @@ function addEntry(name, input, output, isComponent = true) {
     };
 
     const get_CJS_ESM = (isMinify) => {
+        const entry = getEntry(isMinify, name === 'MantleUI');
+
+        if (!NPM_LINK && (name === 'MantleUI.themes' || name === 'MantleUI.themeselective')) {
+            // Share the compiler in package builds; standalone browser scripts
+            // retain the compiler inside their existing IIFE bundle.
+            const compiler = '@mantle-ui/react/themecompiler';
+
+            entry.plugins.unshift(alias({ entries: [{ find: '../themecompiler/themecompiler', replacement: compiler }] }));
+            entry.external.push(compiler);
+        }
+
         return {
-            ...getEntry(isMinify, name === 'MantleUI'),
+            ...entry,
             output: [
                 ...(NPM_LINK
                     ? []

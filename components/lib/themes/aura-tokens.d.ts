@@ -2083,7 +2083,7 @@ export type AuraComponentShapes = {
     };
     progressbar: { root: { background: true; borderRadius: true; height: true }; value: { background: true; borderRadius: true; indeterminateBackground: true }; label: { color: true; fontSize: true; fontWeight: true } };
     progressspinner: { root: { size: true; margin: true }; circle: { color: true } };
-    skeleton: { root: { background: true; borderRadius: true }; circle: { borderRadius: true }; wave: { background: true } };
+    skeleton: { root: { background: true; borderRadius: true }; circle: { borderRadius: true }; wave: { background: true }; colorScheme: { dark: { root: { background: true }; wave: { background: true } } } };
     avatar: {
         root: {
             background: true;

@@ -96,6 +96,10 @@ These scripts perform:
   package's selective static and runtime imports are ready after
   `Mantle package watch build is ready.` appears. Use this package watch
   workflow rather than raw Rollup watch when testing the selective imports.
+  Static theme assets are generated at startup, not on subsequent Rollup
+  rebuilds. After changing preset tokens, component appearance, or theme CSS,
+  restart package watch or run a full package build before comparing static
+  and runtime themes.
 - `npm run build:verify`
   Runs the repository verification gate, including `security:check`.
 

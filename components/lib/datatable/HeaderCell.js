@@ -8,6 +8,7 @@ import { Tooltip } from '../tooltip/Tooltip';
 import { DomHandler, IconUtils, ObjectUtils, classNames } from '../utils/Utils';
 import { ColumnFilter } from './ColumnFilter';
 import { HeaderCheckbox } from './HeaderCheckbox';
+import { getFrozenColumnOffset, getFrozenSide } from './FrozenColumn';
 
 export const HeaderCell = React.memo((props) => {
     const [styleObjectState, setStyleObjectState] = React.useState({});
@@ -100,77 +101,46 @@ export const HeaderCell = React.memo((props) => {
     };
 
     const updateStickyPosition = () => {
-        if (getColumnProp('frozen')) {
-            let styleObject = { ...styleObjectState };
-            let align = getColumnProp('alignFrozen');
+        const element = elementRef.current;
 
-            if (align === 'right') {
-                let right = 0;
-                let next = elementRef.current && elementRef.current.nextElementSibling;
+        if (getColumnProp('frozen') && element) {
+            const side = getFrozenSide(getColumnProp('alignFrozen'));
+            const thead = element.closest('thead');
+            const groupedLeftHeader = side === 'left' && props.metaData.props.headerColumnGroup && thead?.querySelectorAll('tr').length > 1;
+            let offset = getFrozenColumnOffset(element, side);
 
-                if (next && next.classList.contains('p-frozen-column')) {
-                    right = DomHandler.getOuterWidth(next) + parseFloat(next.style.right || 0);
-                }
+            if (groupedLeftHeader) {
+                // Grouped header rows can carry frozen rowspan cells outside the current row.
+                const scrollLeft = thead.parentElement.parentElement.scrollLeft || 0;
+                const targetLeft = element.offsetLeft - scrollLeft;
 
-                styleObject.right = right + 'px';
-            } else {
-                let left = 0;
-                let prev = elementRef.current?.previousElementSibling;
+                for (const cell of thead.querySelectorAll('th[data-p-frozen-side="left"]')) {
+                    const cellRight = cell.offsetLeft + DomHandler.getOuterWidth(cell) - scrollLeft;
 
-                const thead = elementRef.current?.closest('thead');
-                const scrollContainer = thead?.parentElement.parentElement;
-                const scrollLeft = scrollContainer?.scrollLeft || 0;
-
-                const isMultiRow = thead && thead.querySelectorAll('tr').length > 1;
-
-                if (elementRef.current) {
-                    if (!isMultiRow) {
-                        while (prev) {
-                            if (prev.classList.contains('p-frozen-column')) {
-                                left = DomHandler.getOuterWidth(prev) + parseFloat(prev.style.left || 0);
-                                break;
-                            }
-
-                            prev = prev.previousElementSibling;
-                        }
-                    } else {
-                        const targetLeft = elementRef.current.offsetLeft - scrollLeft;
-                        const frozenCells = Array.from(thead.querySelectorAll('th.p-frozen-column'));
-
-                        let candidate = null;
-
-                        for (const cell of frozenCells) {
-                            const cellLeft = cell.offsetLeft - scrollLeft;
-                            const cellRight = cellLeft + DomHandler.getOuterWidth(cell);
-
-                            if (cellRight <= targetLeft && (!candidate || cellRight > candidate.offsetLeft + DomHandler.getOuterWidth(candidate))) {
-                                candidate = cell;
-                            }
-                        }
-
-                        if (candidate) {
-                            left = candidate.offsetLeft + DomHandler.getOuterWidth(candidate) - scrollLeft;
-                        }
+                    if (cellRight <= targetLeft) {
+                        offset = Math.max(offset, cellRight);
                     }
                 }
-
-                styleObject.left = left + 'px';
             }
 
-            let filterRow = elementRef.current.parentElement.nextElementSibling;
+            const nextStyle = { [side]: `${offset}px` };
 
-            if (filterRow) {
-                let index = DomHandler.index(elementRef.current);
+            if (!props.metaData.props.headerColumnGroup && props.filterDisplay === 'row') {
+                const filterCell = element.parentElement.nextElementSibling?.children[DomHandler.index(element)];
+                const opposite = side === 'left' ? 'right' : 'left';
 
-                if (filterRow.children[index]) {
-                    filterRow.children[index].style.left = styleObject.left;
-                    filterRow.children[index].style.right = styleObject.right;
+                if (filterCell) {
+                    if (styleObjectState[opposite] && filterCell.style[opposite] === styleObjectState[opposite]) {
+                        filterCell.style[opposite] = '';
+                    }
+
+                    filterCell.style[side] = nextStyle[side];
                 }
             }
 
-            const isSameStyle = styleObjectState.left === styleObject.left && styleObjectState.right === styleObject.right;
-
-            !isSameStyle && setStyleObjectState(styleObject);
+            if (nextStyle.left !== styleObjectState.left || nextStyle.right !== styleObjectState.right) {
+                setStyleObjectState(nextStyle);
+            }
         }
     };
 
@@ -431,7 +401,8 @@ export const HeaderCell = React.memo((props) => {
                 'data-p-resizable-column': props.resizableColumns,
                 'data-p-highlight': sortMeta.sorted,
                 'data-p-filter-column': !props.metaData.props.headerColumnGroup && props.filterDisplay === 'row',
-                'data-p-frozen-column': getColumnProp('frozen'),
+                'data-p-frozen-column': frozen,
+                'data-p-frozen-side': frozen ? getFrozenSide(getColumnProp('alignFrozen')) : undefined,
                 'data-p-reorderable-column': props.reorderableColumns
             },
             getColumnPTOptions('root'),

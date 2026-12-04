@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { getFrozenSide } from './FrozenColumn';
 import { ariaLabel } from '../api/Api';
 import { ColumnBase } from '../column/ColumnBase';
 import { useEventListener, useMergeProps, useUnmountEffect, useUpdateEffect } from '../hooks/Hooks';
@@ -653,7 +654,8 @@ export const Cell = (props) => {
                 'data-p-selection-column': getColumnProp('selectionMode') != null,
                 'data-p-editable-column': isEditable() != null,
                 'data-p-cell-editing': editingState,
-                'data-p-frozen-column': frozen
+                'data-p-frozen-column': frozen,
+                'data-p-frozen-side': frozen ? getFrozenSide(props.alignFrozenCol) : undefined
             },
             getColumnPTOptions('root'),
             getColumnPTOptions('bodyCell')
@@ -679,7 +681,7 @@ export const RadioCheckCell = React.memo(
     (prevProps, nextProps) => {
         if (nextProps.cellMemo === false) return false;
 
-        const keysToCompare = ['isRowSelected', 'field', 'allowCellSelection', 'isCellSelected', 'editMode', 'index', 'tabIndex', 'editing', 'expanded', 'editingMeta', 'rowData'];
+        const keysToCompare = ['isRowSelected', 'field', 'allowCellSelection', 'isCellSelected', 'editMode', 'index', 'tabIndex', 'editing', 'expanded', 'editingMeta', 'rowData', 'frozenCol', 'alignFrozenCol'];
 
         return ObjectUtils.selectiveCompare(prevProps, nextProps, keysToCompare);
     }

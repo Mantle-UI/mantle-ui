@@ -32,4 +32,11 @@ A component used inside your own template should use its own selective Aura entr
 
 There is no aggregate selective-Aura barrel. Import the component subpath so the bundler can associate its token CSS with that component. Plain Node imports resolve the JavaScript without attempting to execute CSS. For server rendering, first paint still depends on the framework or application's normal CSS asset collection.
 
+## Server rendering and saved color preferences
+
+- **System preference:** The selective Aura CSS uses `prefers-color-scheme`. A class such as `html.dark` does not change it.
+- **Saved light/dark choice:** If your server already knows the user's choice (for example, from a cookie), use ordinary component imports. Build or serve the full `@mantle-ui/react/themes/aura-light-emerald.css` and `@mantle-ui/react/themes/aura-dark-emerald.css` as separate stylesheet assets, and link only the chosen asset in the initial document head. A dark choice then works even when the OS prefers light, without waiting for JavaScript. Do not also import selective Aura CSS in that app.
+
+With a backend such as PHP and a Vite build, collect the first response's styles from the [client manifest](https://vite.dev/guide/backend-integration), including static imports and any entry for content already rendered in that response. A client-only Dialog can wait for its own chunk. Putting a dark class on the initial HTML is an alternative only when the CSS was generated for that same selector.
+
 Button, Calendar, Dialog, and DataTable have explicit packed browser coverage. The distribution manifest records which further entrypoints are generated mechanically and which incompatible module shapes, if any, were excluded. The ordinary full-Aura paths remain the compatibility fallback.

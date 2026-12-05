@@ -6,6 +6,7 @@ import { TabPanel, TabView } from './TabView';
 function MountedPane({ name, events }) {
     useEffect(() => {
         events.push('mount ' + name);
+
         return () => events.push('unmount ' + name);
     }, [events, name]);
 

@@ -160,6 +160,12 @@ export const Chips = React.memo(
 
             switch (event.key) {
                 case 'Backspace':
+                    if (props.readOnly) {
+                        event.preventDefault();
+
+                        return;
+                    }
+
                     if (inputValue.length === 0 && values.length > 0) {
                         removeItem(event, values.length - 1);
                     }
@@ -397,6 +403,7 @@ export const Chips = React.memo(
                     onFocus: (e) => onFocus(e),
                     onBlur: (e) => onBlur(e),
                     readOnly: props.readOnly,
+                    tabIndex: props.readOnly && !props.disabled ? 0 : undefined,
                     ...ariaProps
                 },
                 ptm('input')

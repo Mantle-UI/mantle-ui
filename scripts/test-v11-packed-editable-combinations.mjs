@@ -166,7 +166,11 @@ async function chips(page) {
     assert.equal(await page.locator('#disabled-chips').isDisabled(), true);
     const readOnly = page.locator('#read-only-chips');
     assert.equal(await readOnly.evaluate((el) => el.readOnly), true);
+    await readOnly.focus();
+    assert.ok(await readOnly.evaluate((el) => el === document.activeElement), 'Read-only Chips stays keyboard-focusable');
+    const beforeBackspace = page.url();
     await readOnly.press('Backspace');
+    assert.equal(page.url(), beforeBackspace, 'Backspace on read-only Chips must not navigate away');
     assert.equal(await tokens.getByText('Read only', { exact: true }).count(), 1);
     return 'Chips separator and Enter, duplicate/max limits, keyboard/pointer removals and callbacks, disabled and read-only';
 }

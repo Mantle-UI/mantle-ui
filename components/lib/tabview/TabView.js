@@ -495,7 +495,7 @@ export const TabView = React.forwardRef((inProps, ref) => {
             ptm('panelcontainer')
         );
         const contents = React.Children.map(props.children, (tab, index) => {
-            if (shouldUseTab(tab) && (!props.renderActiveOnly || isSelected(index))) {
+            if (shouldUseTab(tab)) {
                 const selected = isSelected(index);
                 const contentId = idState + index + '_content';
                 const ariaLabelledBy = idState + '_header_' + index;
@@ -505,6 +505,7 @@ export const TabView = React.forwardRef((inProps, ref) => {
                         className: cx('tab.content', { props, selected, getTabProp, tab, isSelected, shouldUseTab, index }),
                         style: sx('tab.content', { props, getTabProp, tab, isSelected, shouldUseTab, index }),
                         role: 'tabpanel',
+                        hidden: !selected,
                         'aria-labelledby': ariaLabelledBy
                     },
                     TabPanelBase.getCOtherProps(tab),
@@ -512,7 +513,7 @@ export const TabView = React.forwardRef((inProps, ref) => {
                     getTabPT(tab, 'content', index)
                 );
 
-                return <div {...contentProps}>{!props.renderActiveOnly ? getTabProp(tab, 'children') : selected && getTabProp(tab, 'children')}</div>;
+                return <div {...contentProps}>{(!props.renderActiveOnly || selected) && getTabProp(tab, 'children')}</div>;
             }
         });
 

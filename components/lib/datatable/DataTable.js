@@ -11,6 +11,7 @@ import { Paginator } from '../paginator/Paginator';
 import { DomHandler, IconUtils, ObjectUtils, UniqueComponentId, classNames } from '../utils/Utils';
 import { VirtualScroller } from '../virtualscroller/VirtualScroller';
 import { DataTableBase } from './DataTableBase';
+import { useFrozenColumnLayout } from './FrozenColumn';
 import { TableBody } from './TableBody';
 import { TableFooter } from './TableFooter';
 import { TableHeader } from './TableHeader';
@@ -32,6 +33,7 @@ export const DataTable = React.forwardRef((inProps, ref) => {
     const [d_rowsState, setD_rowsState] = React.useState(props.rows);
     const [d_filtersState, setD_filtersState] = React.useState({});
     const [isStateRestored, setIsStateRestored] = React.useState(false);
+    const [frozenColumnLayout, setFrozenColumnLayout] = React.useState('');
     const metaData = {
         props,
         state: {
@@ -45,6 +47,7 @@ export const DataTable = React.forwardRef((inProps, ref) => {
             groupRowsSortMeta: groupRowsSortMetaState,
             editingMeta: editingMetaState,
             frozenEditingMeta: frozenEditingMetaState,
+            frozenColumnLayout,
             d_rows: d_rowsState,
             d_filters: d_filtersState
         },
@@ -61,6 +64,7 @@ export const DataTable = React.forwardRef((inProps, ref) => {
     const wrapperRef = React.useRef(null);
     const bodyRef = React.useRef(null);
     const frozenBodyRef = React.useRef(null);
+
     const virtualScrollerRef = React.useRef(null);
     const reorderIndicatorUpRef = React.useRef(null);
     const reorderIndicatorDownRef = React.useRef(null);
@@ -1503,6 +1507,10 @@ export const DataTable = React.forwardRef((inProps, ref) => {
 
         return data;
     };
+
+    const observeFrozenColumns = props.scrollable && (Boolean(props.headerColumnGroup || props.footerColumnGroup) || getColumns().some((column) => getColumnProp(column, 'frozen') && !getColumnProp(column, 'hidden')));
+
+    useFrozenColumnLayout(tableRef, observeFrozenColumns, setFrozenColumnLayout);
 
     useMountEffect(() => {
         if (elementRef.current) {

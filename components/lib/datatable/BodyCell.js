@@ -26,6 +26,7 @@ export const Cell = (props) => {
     const editingRowDataStateRef = React.useRef(null);
     const { ptm, ptmo, cx } = props.ptCallbacks;
     const getColumnProp = (name) => ColumnBase.getCProp(props.column, name);
+    const frozenColumnLayout = props.frozenCol ? props.metaData.state.frozenColumnLayout : undefined;
 
     const getColumnPTOptions = (key) => {
         const columnMetaData = {
@@ -324,7 +325,9 @@ export const Cell = (props) => {
 
     React.useEffect(() => {
         if (props.frozenCol) props.updateStickyPosition(elementRef, props.frozenCol, props.alignFrozenCol, styleObjectState, setStyleObjectState);
+    }, [props.frozenCol, props.alignFrozenCol, frozenColumnLayout]); // eslint-disable-line react-hooks/exhaustive-deps
 
+    React.useEffect(() => {
         if (props.editMode === 'cell' || props.editMode === 'row') props.focusOnElement(focusTimeout, editingState, elementRef, keyHelperRef);
     }, [props.editMode, props.editing, editingState, props.frozenCol, props.alignFrozenCol]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -679,7 +682,7 @@ export const RadioCheckCell = React.memo(
         return <Cell {...props} />;
     },
     (prevProps, nextProps) => {
-        if (nextProps.cellMemo === false) return false;
+        if (nextProps.cellMemo === false || (nextProps.frozenCol && prevProps.metaData.state.frozenColumnLayout !== nextProps.metaData.state.frozenColumnLayout)) return false;
 
         const keysToCompare = ['isRowSelected', 'field', 'allowCellSelection', 'isCellSelected', 'editMode', 'index', 'tabIndex', 'editing', 'expanded', 'editingMeta', 'rowData', 'frozenCol', 'alignFrozenCol'];
 
@@ -696,7 +699,7 @@ export const BodyCell = React.memo(
         return <Cell {...props} />;
     },
     (prevProps, nextProps) => {
-        if (nextProps.cellMemo === false) return false;
+        if (nextProps.cellMemo === false || (nextProps.frozenCol && prevProps.metaData.state.frozenColumnLayout !== nextProps.metaData.state.frozenColumnLayout)) return false;
 
         const memoProps = nextProps.cellMemoProps;
         const keysToCompare = Array.isArray(memoProps) && memoProps.every((prop) => typeof prop === 'string') ? memoProps : defaultKeysToCompare;

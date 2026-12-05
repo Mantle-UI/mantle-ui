@@ -96,7 +96,7 @@ See the [acceptance matrix](packed-v11-acceptance-matrix.md) for the latest exac
 
 ### checkbox
 
-- Verified: InputSwitch toggles with Space, paints checked state, and blocks mutation when disabled. (16 browser sessions; [test-v11-packed-form-controls.mjs](../test-v11-packed-form-controls.mjs).)
+- Verified: Checkbox toggles with Space, paints the checked and invalid states, and blocks mutation when disabled or read-only. (16 browser sessions; [test-v11-packed-form-controls.mjs](../test-v11-packed-form-controls.mjs).)
 - Unverified: check groups and controlled indeterminate overlay composition.
 
 ### chip

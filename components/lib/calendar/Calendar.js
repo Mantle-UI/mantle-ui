@@ -3642,7 +3642,6 @@ export const Calendar = React.memo(
             const dayLabelProps = mergeProps(
                 {
                     className: cx('dayLabel', { className }),
-                    'aria-selected': selected,
                     'aria-disabled': !date.selectable,
                     onMouseDown: (e) => e.preventDefault(),
                     onClick: (e) => onDateSelect(e, date),
@@ -3676,7 +3675,9 @@ export const Calendar = React.memo(
                 const dayProps = mergeProps(
                     {
                         className: cx('day', { date }),
+                        role: 'gridcell',
                         'aria-label': formattedValue,
+                        'aria-selected': content ? selected : undefined,
                         'data-p-today': date.today,
                         'data-p-other-month': date.otherMonth,
                         'data-p-day': date.day,

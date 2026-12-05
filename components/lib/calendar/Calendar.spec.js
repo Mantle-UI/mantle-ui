@@ -19,6 +19,18 @@ describe('Calendar', () => {
         return dates;
     }
 
+    test('Exposes day selection on grid cells rather than their generic inner elements', () => {
+        const { getByRole } = render(<Calendar value={new Date(2026, 2, 27)} inline dateFormat="dd/mm/yy" disabledDates={[new Date(2026, 2, 28)]} />);
+        const selected = getByRole('gridcell', { name: '27/03/2026' });
+        const disabled = getByRole('gridcell', { name: '28/03/2026' });
+
+        expect(selected).toHaveAttribute('aria-selected', 'true');
+        expect(disabled).toHaveAttribute('aria-selected', 'false');
+        expect(selected.querySelector('span')).not.toHaveAttribute('aria-selected');
+        expect(disabled.querySelector('span')).not.toHaveAttribute('aria-selected');
+        expect(disabled.querySelector('span')).toHaveAttribute('aria-disabled', 'true');
+    });
+
     test('When the days of the year are disabled, then the years and month should be disabled', async () => {
         const { container } = render(
             <MantleProvider>

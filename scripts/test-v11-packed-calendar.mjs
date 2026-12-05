@@ -65,11 +65,19 @@ async function run(page, url, mode, scheme) {
         ['strict', false],
         ['keep', true]
     ]) {
-        await input(id).fill('invalid text');
+        await input(id).focus();
+        await input(id).selectText();
+        await page.keyboard.press('Backspace');
+        assert.equal(await input(id).inputValue(), '');
+        await page.keyboard.type('invalid text');
         await outside.click();
         await settleValue(id, keep ? 'invalid text' : '');
         assert.equal(await input(id).inputValue(), keep ? 'invalid text' : '');
-        await input(id).fill('04/15/2026');
+        await input(id).focus();
+        await input(id).selectText();
+        await page.keyboard.press('Backspace');
+        assert.equal(await input(id).inputValue(), '');
+        await page.keyboard.type('04/15/2026');
         await outside.click();
         await settleValue(id, expected(15));
     }

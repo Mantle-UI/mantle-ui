@@ -36,6 +36,7 @@ export const TreeTableFooter = React.memo((props) => {
             {
                 className: getColumnProp(column, 'footerClassName') || getColumnProp(column, 'className'),
                 style: getColumnProp(column, 'footerStyle') || getColumnProp(column, 'style'),
+                role: props.metaData.props.scrollable ? undefined : 'gridcell',
                 rowSpan: getColumnProp(column, 'rowSpan'),
                 colSpan: getColumnProp(column, 'colSpan')
             },

@@ -158,7 +158,7 @@ async function run(page, url, mode, scheme) {
     await waitHistory(table, 'requested:table');
     await toggler.click();
     await waitHistory(table, 'collapsed:table');
-    assert.equal(await parentRow.getAttribute('aria-expanded'), 'false');
+    assert.equal(await toggler.getAttribute('aria-expanded'), 'false');
     await table.getByRole('button', { name: 'Resolve remote table branch' }).click();
     await waitHistory(table, 'resolved:table');
     assert.equal(await leftChild.count(), 0);

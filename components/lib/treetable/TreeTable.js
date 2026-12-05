@@ -19,6 +19,7 @@ export const TreeTable = React.forwardRef((inProps, ref) => {
     const mergeProps = useMergeProps();
     const context = React.useContext(MantleContext);
     const props = TreeTableBase.getProps(inProps, context);
+    const { 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledBy, ...rootOtherProps } = TreeTableBase.getOtherProps(props);
     const [expandedKeysState, setExpandedKeysState] = React.useState(props.expandedKeys);
     const [firstState, setFirstState] = React.useState(props.first);
     const [rowsState, setRowsState] = React.useState(props.rows);
@@ -1321,7 +1322,10 @@ export const TreeTable = React.forwardRef((inProps, ref) => {
 
         const tableProps = mergeProps(
             {
-                role: 'table',
+                role: 'treegrid',
+                'aria-label': ariaLabel ?? (typeof props.header === 'string' ? props.header : 'Tree table'),
+                'aria-labelledby': ariaLabelledBy,
+                'aria-multiselectable': props.selectionMode === 'multiple' ? true : undefined,
                 style: props.tableStyle,
                 className: classNames(props.tableClassName, ptCallbacks.cx('table'))
             },
@@ -1433,13 +1437,15 @@ export const TreeTable = React.forwardRef((inProps, ref) => {
     const rootProps = mergeProps(
         ptCallbacks.ptm('root'),
         {
-            role: 'table',
+            role: props.scrollable && (ariaLabel || ariaLabelledBy) ? 'group' : undefined,
+            'aria-label': props.scrollable ? ariaLabel : undefined,
+            'aria-labelledby': props.scrollable ? ariaLabelledBy : undefined,
             id: props.id,
             className: classNames(props.className, ptCallbacks.cx('root', { isRowSelectionMode })),
             style: props.style,
             'data-scrollselectors': '.p-treetable-wrapper'
         },
-        TreeTableBase.getOtherProps(props)
+        rootOtherProps
     );
 
     return (

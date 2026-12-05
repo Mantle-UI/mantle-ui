@@ -230,6 +230,14 @@ export function TokenPresetsDoc(props) {
                 selector; a document theme can use the default selector. Do not fetch a component's tokens for the first time after it mounts.
             </p>
             <DocSectionCode code={{ basic: code.selectiveLazy }} hideToggleCode hideStackBlitz />
+            <p>
+                If several lazy views can stay mounted, keep one collection of loaded fragments for the active preset. When an import finishes, regenerate from that collection and apply app overrides last. The
+                <code>applyPreset</code> call replaces the active preset, so applying just the new view's fragments can remove values still used by another view.
+            </p>
+            <p>
+                When changing presets, start a new selection and discard results from the previous selection, even if the user switches back to the same preset name. Load the matching fragments for the views you will render. Alias validation checks
+                references, not which preset supplied a fragment.
+            </p>
 
             <h3>Use Aura colors in Tailwind CSS</h3>
             <p>

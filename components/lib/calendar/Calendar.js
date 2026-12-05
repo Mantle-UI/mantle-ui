@@ -3642,6 +3642,9 @@ export const Calendar = React.memo(
             const dayLabelProps = mergeProps(
                 {
                     className: cx('dayLabel', { className }),
+                    role: 'button',
+                    // The focused day needs month and year even if the input format only displays the day.
+                    'aria-label': formatDate(new Date(date.year, date.month, date.day), 'DD, MM d, yy'),
                     'aria-disabled': !date.selectable,
                     onMouseDown: (e) => e.preventDefault(),
                     onClick: (e) => onDateSelect(e, date),

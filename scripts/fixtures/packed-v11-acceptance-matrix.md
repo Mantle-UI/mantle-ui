@@ -4,6 +4,17 @@
 
 Candidate: exact local npm archive SHA-256 `CB3CC18F82BFD4C1BE05449A6D30BE61E0B46E9CCA86D2E50B5FB159E99BB6F7`. All results on another archive or browser must be identified separately. Static means the packaged stylesheet without the runtime engine; runtime means the independently imported preset via MantleProvider.
 
+## Selective-token candidate follow-up
+
+The archive built from `985e03b6a` (SHA-256 `C447758136A95062729961CF62F1AAB91D9BA8C7428189412C0B31AE75EFC0A5`) passed separate, bounded checks:
+
+- [Core theme matrix](../test-v11-packed-theme-matrix.mjs): 236 live Chromium contexts across 59 preset entrypoints, both system preferences and both styling modes. The 118 static/runtime pairs match the sampled appearance.
+- [Complex data fixture](../mantle-audit-data-complex.mjs): 944 Calendar, DataTable, Tree and TreeTable journeys across the same 236 contexts, with 118 matching sampled style pairs. Firefox and WebKit also passed representative Aura and Lara Dark Cyan cases. The Calendar accessibility probe reports the browser tree, not spoken output.
+- [Concurrent selective runtime](../test-v11-packed-lazy-union.mjs): 24 cases across Chromium, Firefox and WebKit. Both lazy resolution orders retain active tokens and overrides; stale Aura completion cannot overwrite a current Lara Dialog.
+- Cloned documentation markup: 4,158 captured targets on 97 routes, across 60 preset/scheme pairs (named fixed presets and both adaptive Aura schemes). Default and browser-forced hover, active and focus-visible comparisons matched after correcting an obsolete Tree selector in the captured fixture. The 253 omitted sections and live behavior are not covered by this sweep.
+
+Live interactions with authored templates, touch/IME, many advanced state combinations and Windows assistive-technology output remain independent. Do not equate this evidence with complete component-state sign-off.
+
 ## Component and state map
 
 | Family                           | Component groups                                                                                                                                                                                | Strongest packed evidence                                                                                                                        | Next coverage to close                                                                                                                                                      |

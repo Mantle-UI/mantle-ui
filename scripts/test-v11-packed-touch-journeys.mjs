@@ -84,7 +84,7 @@ const journey = {
         const picked = exactDay(calendar, 15);
         await picked.tap();
         await waitResult(page, 'day', [2026, 1, 15]);
-        assert.equal(await picked.getAttribute('aria-selected'), 'true');
+        assert.equal(await picked.locator('xpath=ancestor::td').getAttribute('aria-selected'), 'true');
         assert.deepEqual((await result(page)).events, ['inline']);
         const paint = await picked.evaluate((day) => {
             const panel = day.closest('.p-datepicker');

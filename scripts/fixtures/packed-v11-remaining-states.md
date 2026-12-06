@@ -87,7 +87,7 @@ See the [acceptance matrix](packed-v11-acceptance-matrix.md) for the latest exac
 - Fixed packed keyboard regression: published v10.15.1 missed 29 of 34 physical fast Space/Escape pairs across light/dark; the focused trigger lacked combobox/expanded/list association, and keyboard activated a loading selector. Repaired v11 had zero misses in six Aura light/dark and Lara Light static/runtime sessions, restores trigger focus, exposes the linked listbox and blocks disabled/loading activation. [Keyboard fixture](../test-v11-packed-keyboard-tranche.mjs).
 
 - Verified: CascadeSelect grouped body portal: pointer commit and list-focused Escape preserve choice; trigger focus and semantics recorded separately. (All 59 presets; [test-v11-packed-tree-and-workflows.mjs](../test-v11-packed-tree-and-workflows.mjs).)
-- Unverified: keyboard path selection, disabled, responsive, touch, alternate portal owner, mismatched trigger semantics/Escape (inherited).
+- Unverified: Keyboard selection through grouped nodes, disabled states outside the focused keyboard fixture, responsive layout, touch, and alternate portal owners.
 
 ### chart
 
@@ -171,7 +171,7 @@ See the [acceptance matrix](packed-v11-acceptance-matrix.md) for the latest exac
 
 - Verified: filter input and portaled options; disabled pointer selection ignored; keyboard commit, Escape, focus restored; filter reset/reopen and sibling hydration; scoped runtime colors in body portal via SSR hydration fixture. (All 59 presets; [test-v11-packed-selectors.mjs](../test-v11-packed-selectors.mjs).)
 - Additional verified: Editable keyboard/caret and literal typing versus real option commit; disabled grouped option pointer rejection and real enabled keyboard selection; previously portal scope and filter/reset. (12 additional exact Chromium sessions; [test-v11-packed-selector-advanced.mjs](../test-v11-packed-selector-advanced.mjs).)
-- Unverified: Virtual/lazy option focus, editable suggestion race under asynchronously replaced data, inherited exact-disabled-label Enter issue below.
+- Unverified: Virtual/lazy option focus, editable suggestion races during asynchronous option replacement, IME, and the distinct server-filter subtype of issue #185.
 
 ### editor
 
@@ -189,12 +189,12 @@ See the [acceptance matrix](packed-v11-acceptance-matrix.md) for the latest exac
 
 - Verified: exact archive; default drop target geometry; validation error and size text; highlight and accepted/vetoed/disabled file drop; cancellation clears pending files; XMLHttpRequest 201/422, progress, callbacks and dismiss; custom auto-upload, clear, no implicit XHR. (Targeted modes as noted in fixture; [test-v11-packed-fileupload.mjs](../test-v11-packed-fileupload.mjs).)
 - Additional verified: Real native XHR: HTTP 422/503 and consumer-held XHR abort (status 0) emit onError without a Completed badge/row. After 422 and 503, fileLimit=1 still allows a retry; HTTP 201 alone shows Completed and consumes the slot. The Upload and Cancel buttons expose accessible names and roles. Built-in Cancel only clears the pending queue and is disabled in flight; public clear is not transport abort. Captured XHR/AbortController separately verify real native/custom transport cancellation and cleanup. Exact v10.15.1 reproduced erroneous badges for 422/503/0 and hidden actions; four repaired packed Aura styled sessions and four basic FileUpload sessions passed. [Lifecycle fixture](../test-v11-packed-fileupload-lifecycle.mjs).
-- Unverified: Retry/failed retention policy, successful row removal quota UX, before-select replacement callback and credentialed upload. Built-in transport abort is not exposed/documented; clear is queue-only. False success for status 0 or 422 remains open.
+- Unverified: Failed-file retention and retry variants beyond the verified XHR checks, successful-row removal and quota behavior, before-select replacement callback, and credentialed upload. Built-in transport abort is not exposed/documented; clear is queue-only.
 
 ### floatlabel
 
 - Verified: FloatLabel with both IconField/InputIcon positions: real label focus/filled/empty placement, measured icon centering and reserved text padding. (10 browser sessions; [test-v11-packed-editable-combinations.mjs](../test-v11-packed-editable-combinations.mjs).)
-- Unverified: idle placeholder overlaps floating label (inherited), focus/filled with textarea.
+- Unverified: Broader focused/filled textarea states and custom field combinations beyond the placeholder visibility and IconField fixtures.
 
 ### galleria
 
@@ -217,7 +217,7 @@ See the [acceptance matrix](packed-v11-acceptance-matrix.md) for the latest exac
 ### inplace
 
 - Verified: Inplace controlled keyboard open/edit/close, updated display and disabled disclosure. (10 browser sessions; [test-v11-packed-editable-combinations.mjs](../test-v11-packed-editable-combinations.mjs).)
-- Unverified: controlled lifecycle callback duplication (inherited), focus in nested dialogs.
+- Unverified: Focus in nested dialogs, switching control mode mid-instance, asynchronous focus restoration, and deeper editor templates.
 
 ### inputgroup
 
@@ -273,7 +273,7 @@ See the [acceptance matrix](packed-v11-acceptance-matrix.md) for the latest exac
 - Fixed packed keyboard regression: step=5 arrow goes 20→25 and back to 20, PageUp/Down use ten configured steps with min/max clamp, and readonly/disabled keyboard paths emit nothing. v10.15.1 emitted 21 instead of 25, added only 10 units on PageUp, and readonly emitted updates. Repaired in six Aura light/dark and Lara Light static/runtime sessions. [Keyboard fixture](../test-v11-packed-keyboard-tranche.mjs).
 
 - Verified: Knob accessible numeric value and keyboard min/max; custom step and readonly emitted values separately reported. (4 browser sessions; [test-v11-packed-numeric-and-choices.mjs](../test-v11-packed-numeric-and-choices.mjs).)
-- Unverified: pointer/touch, step and keyboard read-only observations (inherited, only cases recorded), custom stroke colors and SVG geometry.
+- Unverified: Pointer/touch, keyboard steps and readonly combinations beyond the focused keyboard fixture, custom stroke colors, and SVG geometry.
 
 ### listbox
 
@@ -290,7 +290,7 @@ See the [acceptance matrix](packed-v11-acceptance-matrix.md) for the latest exac
 ### mention
 
 - Verified: Mention @ and # query/field routing, delayed suggestions, arrow-and-Enter and pointer selection, Escape cancellation and disabled textarea. (10 browser sessions; [test-v11-packed-editable-combinations.mjs](../test-v11-packed-editable-combinations.mjs).)
-- Unverified: field-array selection crashes if suggestions retained (inherited), IME and keyboard-during-async.
+- Unverified: IME, keyboard interaction during async replacement beyond the tested highlight/commit scenario, loading/errors, and custom templates.
 
 ### menu
 
@@ -443,7 +443,7 @@ See the [acceptance matrix](packed-v11-acceptance-matrix.md) for the latest exac
 - Fixed packed keyboard regression: Home no longer feeds the entire range into arithmetic. Each thumb Home/End stays finite and at the appropriate bound without crossing the other thumb; nonzero scalar bounds also pass. Packed v10.15.1 produced nonfinite values for both range handles. Repaired in six Aura light/dark and Lara Light static/runtime sessions. [Keyboard fixture](../test-v11-packed-keyboard-tranche.mjs).
 
 - Verified: Slider keyboard End/Arrow movements with range and step; Home result reported separately. (16 browser sessions; [test-v11-packed-extended-form-controls.mjs](../test-v11-packed-extended-form-controls.mjs).)
-- Unverified: touch drag, horizontal versus vertical, single and range crossings, nonzero minimum and aria value normalization; range Home NaN is inherited and open.
+- Unverified: Touch drag, orientation combinations, single and range crossings beyond the tested keyboard cases, nonzero range minima, and broader ARIA value normalization.
 
 ### speeddial
 
@@ -459,7 +459,7 @@ See the [acceptance matrix](packed-v11-acceptance-matrix.md) for the latest exac
 ### splitter
 
 - Verified: Splitter public separator orientation, held ArrowRight and physical drag resize and emit two panel sizes, session state restores after remount. (12 browser sessions; [test-v11-packed-layout-combinations.mjs](../test-v11-packed-layout-combinations.mjs).)
-- Unverified: single ArrowRight quick tap no change (inherited); vertical under min constraints, RTL and touch.
+- Unverified: Vertical resizing under minimum-size constraints, RTL, native touch, and other browser/input devices.
 
 ### stepper
 
@@ -481,7 +481,7 @@ See the [acceptance matrix](packed-v11-acceptance-matrix.md) for the latest exac
 - Fixed packed roving focus: the disabled tab header now exposes the marker used by the existing keyboard search. Both ArrowRight and ArrowLeft skip disabled headers, Home/End reach enabled endpoints, and Enter activates only an enabled tab. v10.15.1 landed on disabled in both directions for both eager/lazy panels; six repaired Aura/Lara styled sessions passed. [Tabs fixture](../test-v11-packed-tabs-accordion.mjs).
 
 - Verified: TabView keeps drafts with renderActiveOnly=false, discards on unmount when true, and honors close veto. (16 browser sessions; [test-v11-packed-tabs-accordion.mjs](../test-v11-packed-tabs-accordion.mjs).)
-- Unverified: scrollable header keyboard, reorder/controlled close and active panel edge cases; disabled ArrowRight target: inherited and open.
+- Unverified: Scrollable-header keyboard behavior, reorder/controlled close, and additional active-panel edge cases.
 
 ### tag
 

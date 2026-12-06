@@ -41,7 +41,10 @@ export const RowTogglerButton = React.memo((props) => {
     );
     const icon = props.expanded ? props.expandedRowIcon || <ChevronDownIcon {...rowGroupTogglerIconProps} /> : props.collapsedRowIcon || <ChevronRightIcon {...rowGroupTogglerIconProps} />;
     const togglerIcon = IconUtils.getJSXIcon(icon, { ...rowGroupTogglerIconProps }, { props });
-    const label = props.expanded ? ariaLabel('collapseLabel') : ariaLabel('expandLabel');
+    const action = props.expanded ? ariaLabel('collapseLabel') : ariaLabel('expandLabel');
+    const groupValue = props.groupValue;
+    const hasGroupLabel = (typeof groupValue === 'string' && groupValue.trim() !== '') || typeof groupValue === 'number';
+    const label = hasGroupLabel ? `${action} ${groupValue}` : action;
     const rowGroupTogglerProps = mergeProps(
         {
             type: 'button',

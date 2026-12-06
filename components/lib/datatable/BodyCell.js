@@ -497,7 +497,7 @@ export const Cell = (props) => {
                     ...expanderProps,
                     type: 'button',
                     'aria-expanded': props.expanded,
-                    'aria-controls': ariaControls,
+                    'aria-controls': props.expanded ? ariaControls : undefined,
                     tabIndex: props.tabIndex,
                     'aria-label': label
                 },

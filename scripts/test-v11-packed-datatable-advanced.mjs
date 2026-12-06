@@ -62,8 +62,16 @@ function Groups(){
    },h(Column,{field:'city',header:'City'}),h(Column,{field:'owner',header:'Owner'})),
    h('output',null,notes.join(' / ')));
 }
+
+function RowDisclosure(){
+ const [expanded,setExpanded]=useState({});
+ return h('section',{id:'row-disclosure'},h(DataTable,{value:small,dataKey:'id',expandedRows:expanded,onRowToggle:event=>setExpanded(event.data),
+   rowExpansionTemplate:row=>h('span',null,'Details for '+row.city)},
+   h(Column,{expander:true}),h(Column,{field:'city',header:'City',sortable:true})));
+}
+
 createRoot(document.getElementById('app')).render(h(MantleProvider,{themeMode:'controlled',value:{theme:PRESET,cssTransition:false}},
-    h('main',null,h(VirtualEditor),h(Columns),h(Groups))));
+    h('main',null,h(VirtualEditor),h(Columns),h(Groups),h(RowDisclosure))));
 `;
 
 async function exerciseVirtualRow(page) {
@@ -163,6 +171,11 @@ async function exerciseGroups(page) {
     const fr = groups.filter({ hasText: 'Country FR' }).getByRole('button');
     const search = table.getByRole('textbox', { name: 'Global query' });
     await de.waitFor();
+    await search.focus();
+    await page.keyboard.press('Tab');
+    assert.match(await table.locator(':focus').ariaSnapshot(), /button "Expand DE"/);
+    await page.keyboard.press('Tab');
+    assert.match(await table.locator(':focus').ariaSnapshot(), /button "Expand FR"/);
     const checkExpanded = async (target, state) => {
         if (process.env.MANTLE_TEST_GROUP_ARIA_STRICT === '1') assert.equal(await target.getAttribute('aria-expanded'), state);
     };
@@ -173,7 +186,7 @@ async function exerciseGroups(page) {
     await table.getByText('Berlin', { exact: true }).waitFor();
     await checkExpanded(de, 'true');
     await checkExpanded(fr, 'false');
-    assert.match((await de.getAttribute('aria-label')) ?? '', /collapse/i);
+    assert.match((await de.getAttribute('aria-label')) ?? '', /collapse DE/i);
     await fr.click();
     await table.getByText('Lyon', { exact: true }).waitFor();
     await search.fill('Bo');
@@ -182,7 +195,7 @@ async function exerciseGroups(page) {
     await table.getByText('Bonn', { exact: true }).waitFor();
     await search.fill('');
     await table.getByText('Berlin', { exact: true }).waitFor();
-    assert.match((await de.getAttribute('aria-label')) ?? '', /collapse/i);
+    assert.match((await de.getAttribute('aria-label')) ?? '', /collapse DE/i);
     await de.click();
     await table.getByText('Bonn', { exact: true }).waitFor({ state: 'hidden' });
     await checkExpanded(de, 'false');
@@ -191,12 +204,40 @@ async function exerciseGroups(page) {
     await table.locator('output').filter({ hasText: 'expand DE / expand FR / collapse DE' }).waitFor();
     return 'DataTable controlled expandable grouped rows preserve independent expansion while globally filtered and restored';
 }
+
+async function exerciseDisclosure(page) {
+    const table = page.locator('#row-disclosure');
+    const find = (name) => table.getByRole('button', { name, exact: true });
+    const checkTarget = async () => {
+        const id = await find('Collapse 1').getAttribute('aria-controls');
+
+        assert.ok(id);
+        assert.equal(await page.evaluate((target) => document.getElementById(target)?.textContent, id), 'Details for Berlin');
+
+        return id;
+    };
+
+    await find('Expand 1').waitFor();
+    assert.equal(await find('Expand 1').getAttribute('aria-controls'), null);
+    await find('Expand 1').press('Enter');
+    await table.getByText('Details for Berlin', { exact: true }).waitFor();
+    const beforeSort = await checkTarget();
+    await table.getByRole('columnheader', { name: 'City' }).click();
+    await table.getByRole('columnheader', { name: 'City' }).click();
+    assert.notEqual(await checkTarget(), beforeSort);
+    await find('Collapse 1').press('Enter');
+    await table.getByText('Details for Berlin', { exact: true }).waitFor({ state: 'detached' });
+    assert.equal(await find('Expand 1').getAttribute('aria-controls'), null);
+
+    return 'DataTable keyboard row expansion links to its mounted detail row, maintains ownership after sort and removes the link on collapse';
+}
+
 async function verify(page, url, mode, scheme) {
     const errors = [];
     const checks = [];
     const failures = [];
     page.on('pageerror', (error) => errors.push(error.message));
-    for (const [name, exercise] of Object.entries({ virtualRow: exerciseVirtualRow, columns: exerciseColumns, groups: exerciseGroups })) {
+    for (const [name, exercise] of Object.entries({ virtualRow: exerciseVirtualRow, columns: exerciseColumns, groups: exerciseGroups, disclosure: exerciseDisclosure })) {
         if (process.env.MANTLE_TEST_DATATABLE_CASE && process.env.MANTLE_TEST_DATATABLE_CASE !== name) continue;
         const before = errors.length;
         await page.goto(url);

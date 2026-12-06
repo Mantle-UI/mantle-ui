@@ -962,6 +962,7 @@ export const TableBody = React.memo(
                         hostName={props.hostName}
                         onClick={onRowToggle}
                         rowData={rowData}
+                        groupValue={ObjectUtils.resolveFieldData(rowData, props.groupRowsBy)}
                         expanded={expanded}
                         expandedRowIcon={props.expandedRowIcon}
                         collapsedRowIcon={props.collapsedRowIcon}

@@ -8,9 +8,10 @@ import { pathToFileURL } from 'node:url';
 
 // Test an extracted npm archive as a consumer does, in both styled delivery modes.
 // Bind to loopback because fixtures deliberately use no remote resources.
-export async function runPackedAuraBrowser({ fixture, verify, name, presetNames, modes = ['static', 'runtime'], extraCss = [], pageOptions = {}, v10CssPath = 'resources/themes/aura-light-emerald/theme.css' }) {
+export async function runPackedAuraBrowser({ fixture, verify, name, presetNames, modes = ['static', 'runtime'], extraCss = [], pageOptions = {}, useInstalledPackage = false, v10CssPath = 'resources/themes/aura-light-emerald/theme.css' }) {
     const packageRoot = path.resolve(process.argv[2]);
     const appRoot = path.resolve(process.env.MANTLE_TEST_VITE_FROM || process.cwd());
+    if (useInstalledPackage) assert.equal(packageRoot, path.join(appRoot, 'node_modules', '@mantle-ui', 'react'));
     const load = createRequire(path.join(appRoot, 'package.json'));
     const engine = process.env.MANTLE_TEST_BROWSER_ENGINE || 'chromium';
     assert.ok(['chromium', 'firefox', 'webkit'].includes(engine), 'MANTLE_TEST_BROWSER_ENGINE accepts chromium, firefox, or webkit.');
@@ -49,7 +50,7 @@ export async function runPackedAuraBrowser({ fixture, verify, name, presetNames,
                 root: temp,
                 configFile: false,
                 logLevel: 'error',
-                resolve: { alias: [{ find: '@mantle-ui/react', replacement: packageRoot }], dedupe: ['react', 'react-dom'] },
+                resolve: { alias: useInstalledPackage ? [] : [{ find: '@mantle-ui/react', replacement: packageRoot }], dedupe: ['react', 'react-dom'] },
                 build: { write: false, rollupOptions: { input: entry } }
             });
             const files = new Map(output.filter((item) => item.type === 'chunk').map((item) => ['/' + item.fileName, item.code]));

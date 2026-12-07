@@ -1,5 +1,5 @@
 import * as React from 'react';
-import MantleUI, { localeOption, MantleContext } from '../api/Api';
+import MantleUI, { ariaLabel, localeOption, MantleContext } from '../api/Api';
 import { useHandleStyle } from '../componentbase/ComponentBase';
 import { useMergeProps } from '../hooks/Hooks';
 import { BarsIcon } from '../icons/bars';
@@ -37,6 +37,7 @@ export const DataViewLayoutOptions = React.memo((inProps) => {
         {
             id: props.id,
             style: props.style,
+            role: 'group',
             className: classNames(props.className, cx('root'))
         },
         DataViewLayoutOptionsBase.getOtherProps(props)
@@ -46,6 +47,8 @@ export const DataViewLayoutOptions = React.memo((inProps) => {
         {
             type: 'button',
             className: cx('listButton'),
+            'aria-label': ariaLabel('listView'),
+            'aria-pressed': props.layout === 'list',
             onClick: (event) => changeLayout(event, 'list')
         },
         ptm('listButton')
@@ -55,6 +58,8 @@ export const DataViewLayoutOptions = React.memo((inProps) => {
         {
             type: 'button',
             className: cx('gridButton'),
+            'aria-label': ariaLabel('gridView'),
+            'aria-pressed': props.layout === 'grid',
             onClick: (event) => changeLayout(event, 'grid')
         },
         ptm('gridButton')

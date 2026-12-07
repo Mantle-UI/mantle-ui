@@ -12,6 +12,12 @@ import '../styles/layout/layout.scss';
 
 const THEME_STORAGE_KEY = 'mantle-ui-docs-theme';
 
+function getLoadedThemeDarkMode(fallback) {
+    const scheme = getComputedStyle(document.documentElement).getPropertyValue('--mantle-color-scheme-value').trim();
+
+    return scheme ? scheme === 'dark' : fallback;
+}
+
 function AppContent({ component: Component, pageProps }) {
     if (Component.getLayout) {
         return Component.getLayout(<Component {...pageProps} />);
@@ -39,7 +45,7 @@ export default function MyApp({ Component, pageProps }) {
         changeTheme: (newTheme, dark) => {
             if (newTheme !== theme) {
                 switchTheme(theme, newTheme, 'theme-link', () => {
-                    setDarkMode(dark);
+                    setDarkMode(getLoadedThemeDarkMode(dark));
                     setTheme(newTheme);
 
                     try {
@@ -74,7 +80,7 @@ export default function MyApp({ Component, pageProps }) {
 
             if (savedTheme && savedTheme !== theme) {
                 switchTheme(theme, savedTheme, 'theme-link', () => {
-                    setDarkMode(savedTheme.includes('-dark'));
+                    setDarkMode(getLoadedThemeDarkMode(savedTheme.includes('-dark')));
                     setTheme(savedTheme);
                 });
             }

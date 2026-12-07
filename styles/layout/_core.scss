@@ -10,6 +10,8 @@ body {
     overflow-x: hidden;
     overflow-y: auto;
     background-color: var(--surface-ground);
+    font-family: var(--font-family, system-ui, sans-serif);
+    font-feature-settings: var(--font-feature-settings, normal);
     font-weight: normal;
     color: var(--text-color);
     -webkit-font-smoothing: antialiased;
@@ -34,7 +36,7 @@ h1, h2, h3, h4, h5, h6 {
     font-family: inherit;
     font-weight: 600;
     line-height: 1.2;
-    color: var(--surface-900);
+    color: var(--text-color);
 
     &:first-child {
         margin-top: 0;

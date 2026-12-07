@@ -103,6 +103,13 @@ async function verify(page, url, mode, scheme, theme) {
         assert.equal(result.position, 'absolute', 'OverlayPanel close control must not occupy a row below the content.');
         assert.ok(result.inlineDeviation <= 2 && result.blockDeviation <= 2, 'Close button should straddle the top inline-end corner: ' + JSON.stringify(result));
     };
+    const settlePaint = () =>
+        page.evaluate(async () => {
+            await document.fonts.ready;
+            await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        });
+    await outside.waitFor();
+    await settlePaint();
     const expectPortal = async (target) => {
         assert.equal(await target.evaluate((element) => document.body.contains(element) && !document.getElementById('app').contains(element)), true);
     };
@@ -110,6 +117,7 @@ async function verify(page, url, mode, scheme, theme) {
         await locator.waitFor({ state: 'hidden' });
     };
     const snapshot = async (name, targets) => {
+        await settlePaint();
         images[name] = Object.fromEntries(
             await Promise.all(
                 Object.entries(targets).map(async ([label, locator]) => [
@@ -165,6 +173,7 @@ async function verify(page, url, mode, scheme, theme) {
             await close(overlay);
             await focus(trigger);
             assert.equal(await outcome.textContent(), type + ' published', 'Escape must not run a button action');
+            if (type === 'modal') await close(page.locator('.p-dialog-mask'));
             await snapshot(type + '-dismissed', { trigger });
         });
     }

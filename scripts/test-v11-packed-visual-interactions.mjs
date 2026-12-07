@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { assertPackedFrames } from './fixtures/packed-browser-coverage.mjs';
 import { runPackedAuraBrowser } from './fixtures/run-packed-aura-browser.mjs';
 
 const fixture = `
@@ -254,3 +255,5 @@ console.log(JSON.stringify({ ...summary, pairs: undefined, failures: undefined }
 assert.equal(summary.journeysPassed, summary.journeysAttempted);
 assert.equal(summary.browserErrors, 0);
 assert.equal(summary.matchingPairs, pairs.length);
+if (process.env.MANTLE_TEST_SCREENSHOTS) assert.equal(summary.screenshots, 7 * summary.contexts);
+assertPackedFrames(report, ['before', 'controls-on', 'select-open', 'select-filter-hover', 'dialog-focus', 'menu-open', 'menu-hover'], ({ visual }) => visual);

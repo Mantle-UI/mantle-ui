@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { assertPackedFrames } from './fixtures/packed-browser-coverage.mjs';
 import { runPackedAuraBrowser } from './fixtures/run-packed-aura-browser.mjs';
 // MANTLE_DATA_SHOT_DIR should be different for every shard.
 const outputDir = process.env.MANTLE_DATA_SHOT_DIR ? path.resolve(process.env.MANTLE_DATA_SHOT_DIR) : await mkdtemp(path.join(os.tmpdir(), 'mantle-data-screenshots-'));
@@ -170,3 +171,8 @@ console.log(JSON.stringify({ ...summary, outputDir, pairs: undefined }));
 assert.equal(summary.passed, summary.attempted, 'All declared data journeys must pass');
 assert.equal(summary.errors.length, 0, 'No browser page errors');
 assert.equal(summary.screenshots, 9 * summary.runs, 'Each session must create all nine screenshots');
+assert.ok(
+    summary.pairs.every((pair) => pair.static && pair.runtime),
+    'Every data screenshot must have a static and runtime companion'
+);
+assertPackedFrames(report, ['initial', 'row-edit', 'tree-partial', 'tree-full', 'tree-table-selected', 'virtual-scroll', 'virtual-loader', 'paginator-final', 'paginator-open'], ({ shots }) => shots);

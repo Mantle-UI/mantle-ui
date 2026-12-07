@@ -5,6 +5,7 @@ import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { assertPackedBrowserContexts, packedBrowserPlan } from './packed-browser-coverage.mjs';
 import { loadPackagedFonts } from './packed-font-assets.mjs';
 
 // Test an extracted npm archive as a consumer does, in both styled delivery modes.
@@ -26,8 +27,6 @@ export async function runPackedAuraBrowser({ fixture, verify, name, presetNames,
             : [process.env.MANTLE_TEST_BROWSER, browserType.executablePath()];
     const executablePath = candidates.find((file) => file && existsSync(file));
     assert.ok(executablePath, 'Install the Playwright browser or set MANTLE_TEST_BROWSER to a compatible ' + engine + ' executable.');
-    const temp = await mkdtemp(path.join(appRoot, 'mantle-v11-' + name + '-'));
-    const browser = await browserType.launch({ executablePath, args: engine === 'chromium' ? ['--disable-background-networking'] : [] });
     const report = [];
     const v10Static = process.env.MANTLE_TEST_V10_STATIC === '1';
     const themes = presetNames ?? (process.env.MANTLE_TEST_THEMES || 'aura').split(',').map((name) => name.trim());
@@ -36,8 +35,18 @@ export async function runPackedAuraBrowser({ fixture, verify, name, presetNames,
         'MANTLE_TEST_THEMES accepts comma-separated preset names.'
     );
 
+    const deliveryModes = v10Static ? ['v10-static'] : modes;
+    const plan = packedBrowserPlan({ themes, modes: deliveryModes, engine, fixedSchemeOnce: process.env.MANTLE_TEST_FIXED_SCHEME_ONCE === '1' });
+    const archiveSha256 = process.env.MANTLE_TEST_ARCHIVE_SHA256;
+
+    if (archiveSha256) assert.match(archiveSha256, /^[a-f0-9]{64}$/i);
+    if (process.env.MANTLE_TEST_OUTPUT) await writeFile(process.env.MANTLE_TEST_OUTPUT + '.plan.json', JSON.stringify({ fixture: name, archiveSha256, plan }, null, 2));
+
+    const temp = await mkdtemp(path.join(appRoot, 'mantle-v11-' + name + '-'));
+    const browser = await browserType.launch({ executablePath, args: engine === 'chromium' ? ['--disable-background-networking'] : [] });
+
     try {
-        for (const [theme, mode] of themes.flatMap((theme) => (v10Static ? ['v10-static'] : modes).map((mode) => [theme, mode]))) {
+        for (const [theme, mode] of themes.flatMap((theme) => deliveryModes.map((mode) => [theme, mode]))) {
             const runtime = mode === 'runtime';
             const entry = path.join(temp, theme + '-' + mode + '.mjs');
             const importPreset =
@@ -89,13 +98,12 @@ export async function runPackedAuraBrowser({ fixture, verify, name, presetNames,
             });
             await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
             try {
-                const schemes = process.env.MANTLE_TEST_FIXED_SCHEME_ONCE === '1' && theme !== 'aura' ? ['light'] : ['light', 'dark'];
-                for (const scheme of schemes) {
+                for (const { scheme } of plan.filter((context) => context.theme === theme && context.mode === mode)) {
                     const page = await browser.newPage({ ...pageOptions, colorScheme: scheme });
                     page.setDefaultTimeout(4000);
                     try {
                         const url = 'http://127.0.0.1:' + server.address().port;
-                        const result = { theme, ...(await verify(page, url, mode, scheme, theme)) };
+                        const result = { ...(await verify(page, url, mode, scheme, theme)), theme, mode, scheme, engine, archiveSha256 };
                         if (!v10Static) {
                             await page.waitForFunction((expected) => Boolean(document.querySelector('style[data-mantle-theme]')) === expected, runtime);
                             const active = await page.evaluate((isRuntime) => {
@@ -122,6 +130,8 @@ export async function runPackedAuraBrowser({ fixture, verify, name, presetNames,
         if (process.env.MANTLE_TEST_OUTPUT) {
             await writeFile(process.env.MANTLE_TEST_OUTPUT, JSON.stringify(report, null, 2));
         }
+        assertPackedBrowserContexts(plan, report);
+
         return report;
     } finally {
         await browser.close();

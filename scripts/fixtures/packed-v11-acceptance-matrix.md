@@ -68,6 +68,10 @@ On the exact `17e7fd33a` package, Firefox passed 8 selector contexts with 32 jou
 
 The [InputMask and InputNumber visual suite](../test-v11-packed-visual-input-edit-states.mjs) passed 100 journeys in 20 Chrome contexts with 200 PNGs and ten matching static/runtime paint pairs on the exact `17e7fd33a` package. It covers partial blur masking, cursor repair, Indian fractional grouping, prefix/suffix editing, bounded accessible values, and horizontal/vertical pointer and keyboard controls. It does not cover every locale or input setting.
 
+The exact clean `ab29c4ee5` archive (SHA-256 `56fac6f87a61823348529deef511b5615a80ad0b4573c37ee8c7b0860a98c553`) passed rehearsal, CI and a fresh consumer installation. The frozen Paginator/VirtualScroller suite passed 160 declared workflows in 16 Chromium contexts and retained 224 screenshots across named Light/Dark palettes, both style routes, and adaptive Aura.
+
+The [Slider/Knob fixture](../test-v11-packed-visual-slider-knob-pointer.mjs) passed 12 targeted Chrome contexts and 84 screenshots on isolated rebuilt outputs. Slider reports the actual handle values and removes disabled controls from Tab order; the former behavior was documented in [#311](https://github.com/Mantle-UI/mantle-ui/issues/311). Knob now preserves explicit paint props and SVG attribute overrides while omitted channels retain theme tokens and hover. Legacy Knob pointer clamp and disabled semantics were reproduced in v10 and remain separate. The [feedback timing fixture](../test-v11-packed-feedback-template-timing.mjs) passed eight exact `17e7fd33a` Chrome cases with 64 frames; the sampled Lara Light inline contrast was identical to published v10 and is not indicated as fixed.
+
 ## Selective-token candidate follow-up
 
 The archive built from `985e03b6a` (SHA-256 `C447758136A95062729961CF62F1AAB91D9BA8C7428189412C0B31AE75EFC0A5`) passed separate, bounded checks:

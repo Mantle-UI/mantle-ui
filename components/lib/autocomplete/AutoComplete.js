@@ -209,11 +209,16 @@ export const AutoComplete = React.memo(
         };
 
         const autoHighlightFirstOption = () => {
-            const element = getScrollableElement()?.firstChild?.firstChild;
+            const container = getScrollableElement();
+            const element = container?.querySelector('li[role="option"]:not([data-p-disabled="true"])');
 
             if (element) {
                 !isUnstyled() && DomHandler.addClass(element, 'p-highlight');
                 element.setAttribute('data-p-highlight', true);
+
+                if (props.optionGroupLabel) {
+                    DomHandler.scrollInView(container, element);
+                }
             }
         };
 

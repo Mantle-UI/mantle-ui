@@ -52,6 +52,10 @@ On the draft branch, a separate isolated source-overlay run verified the cascadi
 
 The exact clean archive at `3762b51b9` (SHA-256 `18959d23b73d941f1186abb8e66ad725f17798c53d12e2aa8ad93e70f2951fd4`) passed the full package rehearsal and fresh installation. On that installed archive, the move-list fixture passed 180 pointer/keyboard journeys in 20 Chrome contexts with 240 screenshots and no browser errors.
 
+A dedicated [media screenshot sweep](../test-v11-packed-visual-media.mjs) on the exact `244a93584` package passed **120/120** Chrome contexts and produced **1,800 screenshots**: 58 named fixed presets plus adaptive Aura in Light and Dark, both static and runtime. It covers finite Carousel movement, Galleria overlay and navigation, Image preview, and Skeleton replacement. There were no fullscreen Galleria contrast failures or Skeleton surface/geometry disagreements in 60 static/runtime pairs. Named Aura Light and Dark Emerald screenshots were also inspected directly. This checks only the exercised states and viewports.
+
+The exact combined archive at `17e7fd33a` (SHA-256 `ab78a76718311b9c8c0a40341d11b33b5f9e17fe21bbc43e8b3927c4285cf93d`) passed rehearsal, the `20.x` CI build, CodeQL, and a fresh consumer installation. Five frozen Chrome runs passed across the Aura, Lara and Soho named light/dark pairs and adaptive Aura: strict LTR and RTL menu cascades (32 contexts, 384 frames), selectors (16 contexts, 64 journeys, 224 frames), collections (16 contexts, 144 journeys, 192 frames), and upload/textarea/FloatLabel (16 contexts, 176 frames). These 80 contexts do not include the later PanelMenu and FileUpload removal color fixes.
+
 ## Selective-token candidate follow-up
 
 The archive built from `985e03b6a` (SHA-256 `C447758136A95062729961CF62F1AAB91D9BA8C7428189412C0B31AE75EFC0A5`) passed separate, bounded checks:

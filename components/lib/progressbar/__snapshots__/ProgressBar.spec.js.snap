@@ -54,6 +54,10 @@ exports[`ProgressBar mode determinate 1`] = `
       class="p-progressbar-value p-progressbar-value-animate"
       data-pc-section="value"
       style="width: 20%; display: flex;"
+    />
+    <div
+      class="p-progressbar-label-overlay p-progressbar-label-overlay-fill"
+      style="--p-progressbar-value-size: 20%;"
     >
       <div
         class="p-progressbar-label"
@@ -105,6 +109,10 @@ exports[`ProgressBar value 1`] = `
       class="p-progressbar-value p-progressbar-value-animate"
       data-pc-section="value"
       style="width: 50%; display: flex;"
+    />
+    <div
+      class="p-progressbar-label-overlay p-progressbar-label-overlay-fill"
+      style="--p-progressbar-value-size: 50%;"
     >
       <div
         class="p-progressbar-label"
@@ -132,6 +140,10 @@ exports[`ProgressBar value with unit 1`] = `
       class="p-progressbar-value p-progressbar-value-animate"
       data-pc-section="value"
       style="width: 50%; display: flex;"
+    />
+    <div
+      class="p-progressbar-label-overlay p-progressbar-label-overlay-fill"
+      style="--p-progressbar-value-size: 50%;"
     >
       <div
         class="p-progressbar-label"

@@ -88,7 +88,16 @@ export const auraMediaComponents = {
         root: surfaceTokens(),
         header: { background: '{galleria.root.background}', color: '{galleria.root.color}', padding: '1rem' },
         footer: { background: '{galleria.root.background}', color: '{galleria.root.color}', padding: '1rem' },
-        itemNavigator: actionTokens({ color: '{surface.0}', hoverBackground: 'rgba(255, 255, 255, 0.15)', hoverColor: '{surface.0}', activeBackground: 'rgba(255, 255, 255, 0.25)', activeColor: '{surface.0}', size: '3rem', iconSize: '1.5rem' }),
+        itemNavigator: actionTokens({
+            background: '{galleria.root.background}',
+            color: '{galleria.root.color}',
+            hoverBackground: 'color-mix(in srgb, {galleria.root.background}, {galleria.root.color} 8%)',
+            hoverColor: '{galleria.itemNavigator.color}',
+            activeBackground: 'color-mix(in srgb, {galleria.root.background}, {galleria.root.color} 14%)',
+            activeColor: '{galleria.itemNavigator.color}',
+            size: '3rem',
+            iconSize: '1.5rem'
+        }),
         closeButton: actionTokens({
             color: '{surface.0}',
             hoverBackground: 'rgba(255, 255, 255, 0.15)',

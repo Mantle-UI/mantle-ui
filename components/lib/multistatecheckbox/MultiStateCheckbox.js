@@ -33,6 +33,7 @@ export const MultiStateCheckbox = React.memo(
                 toggle(event);
             }
         };
+
         const onChange = (event) => {
             if (!props.disabled && !props.readOnly) {
                 toggle(event.originalEvent);

@@ -1,3 +1,4 @@
+import '@testing-library/jest-dom';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MultiStateCheckbox } from './MultiStateCheckbox';
 
@@ -10,7 +11,7 @@ describe('MultiStateCheckbox protected and writable controls', () => {
         render(<MultiStateCheckbox aria-label="Status" value="review" options={options} readOnly onChange={onChange} />);
         const input = screen.getByRole('checkbox', { name: 'Status' });
 
-        expect(input.hasAttribute('readonly')).toBe(true);
+        expect(input).toHaveAttribute('readonly');
         fireEvent.click(input);
         fireEvent.keyDown(input, { key: ' ', code: 'Space', keyCode: 32 });
         expect(onChange).not.toHaveBeenCalled();

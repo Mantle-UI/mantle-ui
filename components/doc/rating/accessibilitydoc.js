@@ -7,12 +7,12 @@ export function AccessibilityDoc() {
         <DocSectionText id="accessibility" label="Accessibility">
             <h3>Screen Reader</h3>
             <p>
-                Rating component internally uses radio buttons that are only visible to screen readers. The value to read for item is retrieved from the <Link href="/locale">locale</Link> API via <i>star</i> and <i>stars</i> of the <i>aria</i>{' '}
-                property.
+                Rating exposes its stars as a radio group. Give the group a name using <i>aria-label</i> or <i>aria-labelledby</i>. Star labels use <i>star</i> and <i>stars</i> in the <Link href="/locale">locale</Link> API. When available, Clear is a
+                separate button.
             </p>
 
             <h3>Keyboard Support</h3>
-            <p>Keyboard interaction is derived from the native browser handling of radio buttons in a group.</p>
+            <p>A rating has one tab stop for its stars, plus a separate stop for Clear if shown. Disabled and read-only ratings have no tab stop.</p>
             <div className="doc-tablewrapper">
                 <table className="doc-table">
                     <thead>
@@ -26,7 +26,7 @@ export function AccessibilityDoc() {
                             <td>
                                 <i>tab</i>
                             </td>
-                            <td>Moves focus to the star representing the value, if there is none then first star receives the focus.</td>
+                            <td>Enters the stars on the selected value, or on the first star if no value is set.</td>
                         </tr>
                         <tr>
                             <td>
@@ -35,7 +35,7 @@ export function AccessibilityDoc() {
                                     <i>up arrow</i>
                                 </span>
                             </td>
-                            <td>Moves focus to the previous star, if there is none then last radio button receives the focus.</td>
+                            <td>Selects and focuses the previous star, wrapping to the last. Left and Right swap in RTL.</td>
                         </tr>
                         <tr>
                             <td>
@@ -44,13 +44,13 @@ export function AccessibilityDoc() {
                                     <i>down arrow</i>
                                 </span>
                             </td>
-                            <td>Moves focus to the next star, if there is none then first star receives the focus.</td>
+                            <td>Selects and focuses the next star, wrapping to the first.</td>
                         </tr>
                         <tr>
                             <td>
-                                <i>space</i>
+                                <i>space</i> or <i>enter</i>
                             </td>
-                            <td>If the focused star does not represent the value, changes the value to the star value.</td>
+                            <td>Selects the focused star. On Clear, removes the value and moves focus to the first star.</td>
                         </tr>
                     </tbody>
                 </table>

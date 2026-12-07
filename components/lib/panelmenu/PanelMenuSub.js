@@ -64,6 +64,12 @@ export const PanelMenuSub = React.memo(
         };
 
         const onItemClick = (event, processedItem) => {
+            if (isItemDisabled(processedItem)) {
+                event.preventDefault();
+
+                return;
+            }
+
             if (!getItemProp(processedItem, 'url')) {
                 event.preventDefault();
             }
@@ -160,7 +166,7 @@ export const PanelMenuSub = React.memo(
             const key = getItemId(processedItem);
             const active = isItemActive(processedItem);
             const itemFocused = isItemFocused(processedItem);
-            const disabled = isItemDisabled(item);
+            const disabled = isItemDisabled(processedItem);
             const linkClassName = classNames('p-menuitem-link', { 'p-disabled': item.disabled });
             const iconClassName = classNames('p-menuitem-icon', item.icon);
             const iconProps = mergeProps(
@@ -238,6 +244,7 @@ export const PanelMenuSub = React.memo(
                     style: item.style,
                     role: 'treeitem',
                     'aria-label': item.label,
+                    'aria-disabled': disabled,
                     'aria-expanded': isItemGroup(item) ? active : undefined,
                     'aria-level': props.level + 1,
                     'aria-setsize': getAriaSetSize(),

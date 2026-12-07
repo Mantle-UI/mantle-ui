@@ -113,6 +113,8 @@ export const MediaCss = ({ prefix = 'mantle' } = {}) => {
             iconSelectors: ['.p-galleria .p-galleria-item-prev-icon', '.p-galleria .p-galleria-item-next-icon'],
             variable
         }),
+        // The fullscreen controls sit over the mask, not the inline gallery surface.
+        rule(['.p-galleria.p-galleria-fullscreen .p-galleria-item-nav', '.p-galleria.p-galleria-fullscreen .p-galleria-item-nav:enabled:not(.p-disabled):is(:hover, :active)'], `    color: ${variable('galleria.mask.color')};`),
         rule('.p-galleria-item-nav-onhover .p-galleria-item-wrapper:not(:hover) .p-galleria-item-nav:disabled', '    opacity: 0;'),
         rule('.p-galleria.p-galleria-enter-active .p-galleria-item-nav', '    opacity: 0;'),
         rule('.p-galleria .p-galleria-item-prev', `    border-start-start-radius: 0;\n    border-end-start-radius: 0;`),

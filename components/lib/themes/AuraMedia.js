@@ -89,14 +89,22 @@ export const auraMediaComponents = {
         header: { background: '{galleria.root.background}', color: '{galleria.root.color}', padding: '1rem' },
         footer: { background: '{galleria.root.background}', color: '{galleria.root.color}', padding: '1rem' },
         itemNavigator: actionTokens({ color: '{surface.0}', hoverBackground: 'rgba(255, 255, 255, 0.15)', hoverColor: '{surface.0}', activeBackground: 'rgba(255, 255, 255, 0.25)', activeColor: '{surface.0}', size: '3rem', iconSize: '1.5rem' }),
-        closeButton: actionTokens({ color: '{surface.0}', hoverBackground: 'rgba(255, 255, 255, 0.15)', hoverColor: '{surface.0}', activeBackground: 'rgba(255, 255, 255, 0.25)', activeColor: '{surface.0}', size: '3rem', iconSize: '1.5rem' }),
+        closeButton: actionTokens({
+            color: '{surface.0}',
+            hoverBackground: 'rgba(255, 255, 255, 0.15)',
+            hoverColor: '{galleria.closeButton.color}',
+            activeBackground: 'rgba(255, 255, 255, 0.25)',
+            activeColor: '{galleria.closeButton.color}',
+            size: '3rem',
+            iconSize: '1.5rem'
+        }),
         caption: { background: 'rgba(0, 0, 0, 0.65)', color: '{surface.0}', padding: '1rem' },
         thumbnailContainer: { background: '{overlay.background}', color: '{overlay.color}', padding: '1rem', gap: '0.5rem' },
         thumbnail: { opacity: '0.5', hoverOpacity: '1', selectedOpacity: '1', borderRadius: '{borderRadius.sm}', transitionDuration: '{transitionDuration}', focusRing: focusRingTokens() },
         thumbnailNavigator: actionTokens(),
         indicators: { background: 'transparent', onItemBackground: 'rgba(0, 0, 0, 0.4)', padding: '1rem', gap: '0.5rem' },
         indicator: { ...indicatorTokens(), width: '1rem', height: '1rem', borderRadius: '50%' },
-        mask: maskTokens()
+        mask: { ...maskTokens(), color: '{galleria.closeButton.color}' }
     },
     image: {
         root: { borderRadius: '{borderRadius.md}' },

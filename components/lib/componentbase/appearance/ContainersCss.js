@@ -419,7 +419,11 @@ ${surfaceCss({ prefix, component: 'splitter', selector: '.p-splitter' })}
 }
 
 .p-tabview.p-tabview-scrollable .p-tabview-nav {
+    box-sizing: border-box;
     flex-wrap: nowrap;
+    /* Paint the list surface and underline through the complete scroll extent. */
+    min-width: 100%;
+    width: max-content;
 }
 
 .p-tabview .p-tabview-nav > li > .p-tabview-nav-link {

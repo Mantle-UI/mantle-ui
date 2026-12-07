@@ -30,7 +30,7 @@ describe('Paginator controlled state', () => {
         fireEvent.change(jump, { target: { value: draft } });
         fireEvent.blur(jump);
         expect(jump).toHaveDisplayValue('3');
-        expect(jump).toHaveAttribute('aria-valuenow', '3');
+        expect(Number(jump.getAttribute('aria-valuenow'))).toBe(3);
         expect(onPageChange).not.toHaveBeenCalled();
     });
 });

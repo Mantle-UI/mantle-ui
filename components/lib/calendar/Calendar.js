@@ -64,6 +64,7 @@ export const Calendar = React.memo(
         useHandleStyle(CalendarBase.css.styles, isUnstyled, { name: 'calendar' });
         const elementRef = React.useRef(null);
         const overlayRef = React.useRef(null);
+        const timePickerRef = React.useRef(null);
         const inputRef = React.useRef(props.inputRef);
         const navigation = React.useRef(null);
         const ignoreFocusFunctionality = React.useRef(false);
@@ -102,7 +103,7 @@ export const Calendar = React.memo(
                 if (valid) {
                     if (type === 'outside') {
                         if (!isOverlayClicked.current && !isNavIconClicked(event.target)) {
-                            timeEditRef.current?.input.blur();
+                            finishTimeEdit();
                             hide('outside');
                         }
                     } else if ((context && context.hideOverlaysOnDocumentScrolling) || MantleUI.hideOverlaysOnDocumentScrolling) {
@@ -616,56 +617,83 @@ export const Calendar = React.memo(
             onPanelClick(event);
         };
 
+        const updateTimeEdit = (edit) => {
+            timeEditRef.current = edit;
+            setTimeEdit(edit);
+        };
+
         const clearTimeEdit = () => {
             if (timeEditRef.current) {
-                timeEditRef.current = null;
-                setTimeEdit(null);
+                updateTimeEdit(null);
             }
+        };
+
+        const finishTimeEdit = () => {
+            const picker = timePickerRef.current;
+            const active = picker?.ownerDocument.activeElement;
+
+            if (timeEditRef.current && active && picker.contains(active)) {
+                active.blur();
+            }
+
+            clearTimeEdit();
         };
 
         const onTimeInputChange = (event, unit, length) => {
             const value = event.currentTarget.value;
 
             if (/^\d*$/.test(value) && value.length <= length) {
-                const edit = { unit, value };
-
-                timeEditRef.current = { ...edit, input: event.currentTarget };
-                setTimeEdit(edit);
+                updateTimeEdit({ ...timeEditRef.current, [unit]: value });
             }
         };
 
-        const commitTimeEdit = (event, unit) => {
+        const commitTimeEdit = (event, retainUnresolved) => {
             const edit = timeEditRef.current;
 
-            if (!edit || edit.unit !== unit) {
+            if (!edit || props.disabled) {
+                clearTimeEdit();
+
                 return;
             }
 
-            clearTimeEdit();
-
-            if (props.disabled || !edit.value) {
-                return;
-            }
-
-            const value = Number(edit.value);
             const currentTime = getCurrentDateTime();
             const twelveHours = props.hourFormat === '12';
-            const minimum = unit === 'hour' && twelveHours ? 1 : 0;
-            const maximum = unit === 'hour' ? (twelveHours ? 12 : 23) : unit === 'millisecond' ? 999 : 59;
+            const limits = { hour: [twelveHours ? 1 : 0, twelveHours ? 12 : 23], minute: [0, 59], second: [0, 59], millisecond: [0, 999] };
+            const valid = Object.fromEntries(
+                Object.entries(edit).filter(([unit, text]) => {
+                    const [minimum, maximum] = limits[unit];
+                    const value = Number(text);
 
-            if (value < minimum || value > maximum || !isValidDate(currentTime)) {
+                    return text !== '' && value >= minimum && value <= maximum;
+                })
+            );
+
+            if (!Object.keys(valid).length || !isValidDate(currentTime)) {
+                clearTimeEdit();
+
                 return;
             }
 
-            const hour = unit === 'hour' ? convertTo24Hour(value, currentTime.getHours() >= 12) : currentTime.getHours();
-            const minute = unit === 'minute' ? value : currentTime.getMinutes();
-            const second = unit === 'second' ? value : currentTime.getSeconds();
-            const millisecond = unit === 'millisecond' ? value : currentTime.getMilliseconds();
+            // A legal field value can produce an illegal time until another unit is edited.
+            const unresolved = () => {
+                if (!retainUnresolved) {
+                    clearTimeEdit();
+                } else if (Object.keys(valid).length !== Object.keys(edit).length) {
+                    updateTimeEdit(valid);
+                }
+            };
+
+            const hour = valid.hour === undefined ? currentTime.getHours() : convertTo24Hour(Number(valid.hour), currentTime.getHours() >= 12);
+            const minute = valid.minute === undefined ? currentTime.getMinutes() : Number(valid.minute);
+            const second = valid.second === undefined ? currentTime.getSeconds() : Number(valid.second);
+            const millisecond = valid.millisecond === undefined ? currentTime.getMilliseconds() : Number(valid.millisecond);
             const next = cloneDate(currentTime);
 
             next.setHours(hour, minute, second, millisecond);
 
             if (next.getHours() !== hour || next.getMinutes() !== minute) {
+                unresolved();
+
                 return;
             }
 
@@ -676,20 +704,28 @@ export const Calendar = React.memo(
                 const precision = props.showMillisec ? 1 : props.showSeconds ? 1000 : 60000;
 
                 if (Math.floor(next.getTime() / precision) !== Math.floor(bound.getTime() / precision)) {
+                    unresolved();
+
                     return;
                 }
 
                 next.setTime(bound.getTime());
             }
 
-            if (next.getTime() === currentTime.getTime() || (isRangeSelection() && props.value?.[1] && next < props.value[0])) {
+            if (isRangeSelection() && props.value?.[1] && next < props.value[0]) {
+                unresolved();
+
                 return;
             }
 
-            updateTime(event, next.getHours(), next.getMinutes(), next.getSeconds(), next.getMilliseconds());
+            clearTimeEdit();
+
+            if (next.getTime() !== currentTime.getTime()) {
+                updateTime(event, next.getHours(), next.getMinutes(), next.getSeconds(), next.getMilliseconds());
+            }
         };
 
-        const onTimeInputKeyDown = (event, unit) => {
+        const onTimeInputKeyDown = (event) => {
             if (event.nativeEvent.isComposing) {
                 return;
             }
@@ -697,13 +733,23 @@ export const Calendar = React.memo(
             if (event.key === 'Enter') {
                 event.preventDefault();
                 event.stopPropagation();
-                commitTimeEdit(event, unit);
-            } else if (event.key === 'Escape' && timeEditRef.current?.unit === unit) {
+                commitTimeEdit(event, true);
+            } else if (event.key === 'Tab' && !props.inline) {
+                trapFocus(event);
+            }
+        };
+
+        const onTimePickerKeyDownCapture = (event) => {
+            if (event.key === 'Escape' && !event.nativeEvent.isComposing && timeEditRef.current) {
                 event.preventDefault();
                 event.stopPropagation();
                 clearTimeEdit();
-            } else if (event.key === 'Tab' && !props.inline) {
-                trapFocus(event);
+            }
+        };
+
+        const onTimePickerBlur = (event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) {
+                clearTimeEdit();
             }
         };
 
@@ -1010,6 +1056,7 @@ export const Calendar = React.memo(
         };
 
         const toggleAmPm = (event) => {
+            clearTimeEdit();
             const currentTime = getCurrentDateTime();
             const currentHour = currentTime.getHours();
             const newHour = currentHour >= 12 ? currentHour - 12 : currentHour + 12;
@@ -2193,7 +2240,7 @@ export const Calendar = React.memo(
                 !isUnstyled() && DomHandler.addMultipleClasses(touchUIMask.current, 'p-component-overlay p-datepicker-mask p-datepicker-mask-scrollblocker p-component-overlay-enter');
 
                 touchUIMaskClickListener.current = () => {
-                    timeEditRef.current?.input.blur();
+                    finishTimeEdit();
                     disableModality();
                     hide();
                 };
@@ -4059,10 +4106,10 @@ export const Calendar = React.memo(
                     disabled: props.disabled,
                     'aria-label': timeLabels[unit],
                     className: cx('timeInput'),
-                    value: timeEdit?.unit === unit ? timeEdit.value : String(value).padStart(length, '0'),
+                    value: timeEdit?.[unit] ?? String(value).padStart(length, '0'),
                     onChange: (event) => onTimeInputChange(event, unit, length),
-                    onBlur: (event) => commitTimeEdit(event, unit),
-                    onKeyDown: (event) => onTimeInputKeyDown(event, unit)
+                    onBlur: (event) => commitTimeEdit(event, timePickerRef.current?.contains(event.relatedTarget)),
+                    onKeyDown: onTimeInputKeyDown
                 },
                 ptm(unit + 'Input')
             );
@@ -4390,7 +4437,10 @@ export const Calendar = React.memo(
             if ((props.showTime || props.timeOnly) && currentView === 'date') {
                 const timePickerProps = mergeProps(
                     {
-                        className: cx('timePicker')
+                        ref: timePickerRef,
+                        className: cx('timePicker'),
+                        onBlur: onTimePickerBlur,
+                        onKeyDownCapture: onTimePickerKeyDownCapture
                     },
                     ptm('timePicker')
                 );

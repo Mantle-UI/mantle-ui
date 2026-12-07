@@ -33,6 +33,7 @@ function Scene(){return h(Card,{id:'canvas',title:'Editable Calendar time fields
   h(Sample,{name:'time-only-popup',initial:date(8,31,12,208),config:{timeOnly:true,showSeconds:true,showMillisec:true}}),
   h(Sample,{name:'twelve',initial:date(21,8,7,9),config:{inline:true,timeOnly:true,hourFormat:'12',showSeconds:true}}),
   h(Sample,{name:'millis-alone',initial:date(8,2,13,22),config:{inline:true,timeOnly:true,showMillisec:true}}),
+  h(Sample,{name:'cross-hour',initial:date(13,55,17,125),config:{timeOnly:true,minDate:date(13,45,0,0),maxDate:date(14,15,0,0)}}),
   h(Sample,{name:'limits',initial:date(9,17,18,150),config:{inline:true,timeOnly:true,showSeconds:true,showMillisec:true,minDate:date(9,15,10,110),maxDate:date(10,20,30,330)}}),
   h(Sample,{name:'hidden-precision-limit',initial:date(9,35,13,22),config:{inline:true,timeOnly:true,minDate:date(9,20,40,55)}}),
   h(Sample,{name:'disabled',initial:date(9,17,18,150),config:{inline:true,timeOnly:true,hourFormat:'12',showSeconds:true,showMillisec:true,disabled:true}}),
@@ -209,6 +210,47 @@ async function verify(page, url, mode, scheme, theme) {
     equal('millisecond-flag-does-not-enable-second-field', await field(millisAlone, 'second').count(), 0);
     await commit(field(millisAlone, 'millisecond'), '777');
     await checkEvent('milliseconds-alone-preserve-hidden-second', 'millis-alone', [8, 2, 13, 777]);
+
+    const crossMain = page.locator('#cross-hour input');
+    await crossMain.click();
+    const crossPicker = page.locator('[id="' + (await crossMain.getAttribute('aria-controls')) + '"]');
+    const crossHour = field(crossPicker, 'hour');
+    const crossMinute = field(crossPicker, 'minute');
+
+    await crossHour.fill('14');
+    await crossHour.press('Tab');
+    await frames(page);
+    equal('bounded-cross-hour-keeps-hour-draft-while-in-picker', await crossHour.inputValue(), '14');
+    await checkEvent('bounded-cross-hour-does-not-emit-invalid-intermediate', 'cross-hour', null);
+    await commit(crossMinute, '02');
+    await checkEvent('bounded-cross-hour-commits-valid-combined-value-once', 'cross-hour', [14, 2, 17, 125]);
+
+    await crossMinute.fill('55');
+    await commit(crossHour, '13');
+    await checkEvent('bounded-cross-hour-combines-minute-first-too', 'cross-hour', [13, 55, 17, 125]);
+
+    await crossHour.fill('14');
+    await crossMinute.focus();
+    await crossMinute.press('Escape');
+    const crossOpen = await crossMain.getAttribute('aria-expanded');
+    equal('bounded-cross-hour-first-escape-keeps-popup-open', crossOpen, 'true');
+    if (crossOpen !== 'true') {
+        await crossPicker.waitFor({ state: 'hidden' });
+        await crossMain.click();
+    }
+    equal('bounded-cross-hour-first-escape-discards-unresolved-draft', await crossHour.inputValue(), '13');
+    await checkEvent('bounded-cross-hour-escape-emits-nothing', 'cross-hour', null);
+
+    await crossHour.fill('14');
+    await crossMinute.focus();
+    await page.locator('#outside').click();
+    await frames(page);
+    equal('bounded-cross-hour-outside-click-closes-popup', await crossMain.getAttribute('aria-expanded'), 'false');
+    await checkEvent('bounded-cross-hour-outside-click-emits-nothing', 'cross-hour', null);
+    await crossPicker.waitFor({ state: 'hidden' });
+    await crossMain.click();
+    equal('bounded-cross-hour-reopen-restores-committed-value', await crossHour.inputValue(), '13');
+    await page.locator('#outside').click();
 
     const limits = section('limits');
     await commit(field(limits, 'hour'), '08');

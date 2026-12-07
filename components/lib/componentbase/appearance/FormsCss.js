@@ -305,7 +305,10 @@ ${fieldCss({
 
 .p-autocomplete .p-autocomplete-multiple-container {
     box-sizing: border-box;
-    min-block-size: calc(1lh + var(--${prefix}-autocomplete-input-padding-y) * 2 + var(--${prefix}-autocomplete-input-border-width) * 2);
+    min-block-size: max(
+        calc(1lh + (var(--${prefix}-autocomplete-input-padding-y) + var(--${prefix}-autocomplete-input-border-width)) * 2),
+        calc(1lh + (var(--${prefix}-autocomplete-token-padding-y) + var(--${prefix}-autocomplete-multiple-container-padding-y) + var(--${prefix}-autocomplete-multiple-container-border-width)) * 2)
+    );
     gap: var(--${prefix}-autocomplete-multiple-container-gap);
 }
 

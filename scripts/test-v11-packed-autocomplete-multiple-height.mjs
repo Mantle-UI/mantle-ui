@@ -78,7 +78,8 @@ const verify = async (page, url, mode, scheme, theme) => {
     const findings = [];
 
     for (const [name, state] of Object.entries({ empty, one, cleared })) {
-        if (!near(state.single.h, state.multi.h)) findings.push(name + ': single and multiple fields differ in height');
+        if (state.multi.h < state.single.h - 1) findings.push(name + ': multiple field is shorter than the same themed single field');
+        if (!near(state.multi.h, empty.multi.h) || !near(state.combo.h, empty.combo.h)) findings.push(name + ': the first chip or clearing changes the single-row height');
         if (state.input.fs !== state.single.fs || state.input.font !== state.single.font) findings.push(name + ': the multiple input uses different typography');
     }
 
@@ -94,4 +95,4 @@ const verify = async (page, url, mode, scheme, theme) => {
 
 const result = await runPackedAuraBrowser({ fixture, verify, name: 'autocomplete-multiple-size' });
 
-assert.equal(result.flatMap(({ findings }) => findings).length, 0, 'Multiple AutoComplete must retain single-field height until chips wrap');
+assert.equal(result.flatMap(({ findings }) => findings).length, 0, 'Multiple AutoComplete must retain its initial one-row height until chips wrap');

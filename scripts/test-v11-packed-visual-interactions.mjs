@@ -71,10 +71,8 @@ async function paint(locator, trackOnly = false) {
     );
 }
 
-async function activeIs(locator) {
-    await locator.evaluate((element) => {
-        if (document.activeElement !== element) throw new Error('Expected focus on ' + element.id);
-    });
+async function activeIs(page, locator) {
+    await locator.and(page.locator(':focus')).waitFor({ state: 'attached' });
 }
 
 async function verify(page, url, mode, scheme, theme) {
@@ -115,7 +113,7 @@ async function verify(page, url, mode, scheme, theme) {
         assert.equal(await inherited.isChecked(), true);
         await portrait('before', { checkboxBox, inheritedBox, slider, action });
         await mail.focus();
-        await activeIs(mail);
+        await activeIs(page, mail);
         await page.keyboard.press('Space');
         assert.equal(await mail.isChecked(), true);
         await alert.focus();
@@ -166,12 +164,12 @@ async function verify(page, url, mode, scheme, theme) {
         await portrait('dialog-focus', { dialog, cancel });
         await page.keyboard.press('Escape');
         await dialog.waitFor({ state: 'hidden' });
-        await activeIs(opener);
+        await activeIs(page, opener);
         await opener.click();
         await dialog.waitFor();
         await cancel.click();
         await dialog.waitFor({ state: 'hidden' });
-        await activeIs(opener);
+        await activeIs(page, opener);
 
         journeys.push('dialog focus/Escape/cancel/return');
 
@@ -197,7 +195,7 @@ async function verify(page, url, mode, scheme, theme) {
         await menu.waitFor();
         await page.keyboard.press('Escape');
         await menu.waitFor({ state: 'hidden' });
-        await activeIs(action);
+        await activeIs(page, action);
         journeys.push('menu disabled/action/hover/Escape/return');
     } catch (error) {
         failure = { step, message: error.message };

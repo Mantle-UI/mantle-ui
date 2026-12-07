@@ -20,6 +20,12 @@ On the packed artifact from `f8ffe58ba`, the [data visual fixture](../test-v11-p
 
 The 2,124 screenshots make 1,062 static/runtime pairs. Of these, 1,032 are pixel-identical. Sixteen differences are in the native test harness or canvas for the dark browser preference with Vela, and the other 14 differ by 1–38 pixels each with no geometry changes. This covers the named journeys, not all sorting, selection, editing or virtualization combinations.
 
+## Control and overlay interaction screenshots
+
+The [control and overlay fixture](../test-v11-packed-visual-interactions.mjs) covered the declared Checkbox, InputSwitch, Dropdown, Dialog, and Menu interactions in 236 Chrome contexts (59 presets, static and runtime, both browser preferences). The fixture failed the disabled Dropdown ARIA assertion on the original packed artifact. An isolated copy of that artifact with only the four Dropdown outputs rebuilt from the corrected source passed all 1,180 interaction journeys, with no browser errors and 118/118 matching sampled paint pairs. Two initial asynchronous focus assertions passed when the fixture waited for focus to return after closing the dialog.
+
+The 1,652 screenshots yielded 826 static/runtime pairs: 786 were pixel-identical and 12 differed by at most ten levels in any channel. The other 28 differences cover at most eight pixels each in filter-hover frames. This verifies the listed journeys, not every prop combination or a fresh release tarball.
+
 ## Selective-token candidate follow-up
 
 The archive built from `985e03b6a` (SHA-256 `C447758136A95062729961CF62F1AAB91D9BA8C7428189412C0B31AE75EFC0A5`) passed separate, bounded checks:

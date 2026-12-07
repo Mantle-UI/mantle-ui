@@ -66,11 +66,15 @@ export const AutoComplete = React.memo(
             return props.multiple ? event.target === multiContainerRef.current || multiContainerRef.current.contains(event.target) : event.target === inputRef.current;
         };
 
-        const onInputChange = (event) => {
-            //Cancel the search request if user types within the timeout
-            if (timeout.current) {
+        const clearSearchTimeout = () => {
+            if (timeout.current !== null) {
                 clearTimeout(timeout.current);
+                timeout.current = null;
             }
+        };
+
+        const onInputChange = (event) => {
+            clearSearchTimeout();
 
             const query = event.target.value;
 
@@ -83,6 +87,7 @@ export const AutoComplete = React.memo(
                 props.onClear && props.onClear(event);
             } else if (query.length >= props.minLength) {
                 timeout.current = setTimeout(() => {
+                    timeout.current = null;
                     search(event, query, 'input');
                 }, props.delay);
             } else {
@@ -241,6 +246,8 @@ export const AutoComplete = React.memo(
         };
 
         const onDropdownClick = (event) => {
+            clearSearchTimeout();
+
             if (props.dropdownAutoFocus) {
                 DomHandler.focus(inputRef.current, props.dropdownAutoFocus);
             }
@@ -440,7 +447,15 @@ export const AutoComplete = React.memo(
         };
 
         const onInputBlur = (event) => {
+            const next = event.relatedTarget;
+
             setFocusedState(false);
+
+            if (!next?.nodeType || (!elementRef.current?.contains(next) && !overlayRef.current?.contains(next))) {
+                // A completion that arrives after leaving the control must not open the panel.
+                clearSearchTimeout();
+                setSearchingState(false);
+            }
 
             if (props.forceSelection) {
                 forceItemSelection(event);
@@ -533,10 +548,7 @@ export const AutoComplete = React.memo(
         });
 
         useUnmountEffect(() => {
-            if (timeout.current) {
-                clearTimeout(timeout.current);
-            }
-
+            clearSearchTimeout();
             ZIndexUtils.clear(overlayRef.current);
         });
 

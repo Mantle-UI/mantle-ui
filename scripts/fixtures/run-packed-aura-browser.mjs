@@ -5,11 +5,13 @@ import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { loadPackagedFonts } from './packed-font-assets.mjs';
 
 // Test an extracted npm archive as a consumer does, in both styled delivery modes.
 // Bind to loopback because fixtures deliberately use no remote resources.
 export async function runPackedAuraBrowser({ fixture, verify, name, presetNames, modes = ['static', 'runtime'], extraCss = [], pageOptions = {}, useInstalledPackage = false, v10CssPath = 'resources/themes/aura-light-emerald/theme.css' }) {
     const packageRoot = path.resolve(process.argv[2]);
+    const fonts = await loadPackagedFonts(packageRoot);
     const appRoot = path.resolve(process.env.MANTLE_TEST_VITE_FROM || process.cwd());
     if (useInstalledPackage) assert.equal(packageRoot, path.join(appRoot, 'node_modules', '@mantle-ui', 'react'));
     const load = createRequire(path.join(appRoot, 'package.json'));
@@ -76,14 +78,9 @@ export async function runPackedAuraBrowser({ fixture, verify, name, presetNames,
                         );
                 } else if (stylesheet.has(request.url)) {
                     response.writeHead(200, { 'content-type': 'text/css' }).end(stylesheet.get(request.url));
-                } else if (/^\/resources\/themes\/[a-z0-9-]+\/fonts\/[A-Za-z0-9_.-]+\.woff2?$/.test(request.url)) {
-                    try {
-                        const font = await readFile(path.join(packageRoot, request.url.slice(1)));
-                        response.writeHead(200, { 'content-type': 'font/woff2' }).end(font);
-                    } catch {
-                        if (!response.headersSent) response.writeHead(404);
-                        response.end();
-                    }
+                } else if (fonts.has(request.url)) {
+                    const { content, contentType } = fonts.get(request.url);
+                    response.writeHead(200, { 'content-type': contentType }).end(content);
                 } else if (files.has(request.url)) {
                     response.writeHead(200, { 'content-type': 'text/javascript' }).end(files.get(request.url));
                 } else {

@@ -113,7 +113,11 @@ async function verifySplitter(page) {
     const draggedWidth = await leftPane.locator('..').evaluate((pane) => pane.getBoundingClientRect().width);
     assert.ok(draggedWidth - keyboardWidth > 45);
     await page.locator('#splitter-remount').click();
-    assert.ok(Math.abs((await leftPane.locator('..').evaluate((pane) => pane.getBoundingClientRect().width)) - draggedWidth) < 2);
+    // Restoration runs in a passive effect after the new panels mount.
+    await page.waitForFunction((width) => {
+        const pane = document.querySelector('#layout-splitter [data-pc-section="splitterpanel.root"]');
+        return pane && Math.abs(pane.getBoundingClientRect().width - width) < 2;
+    }, draggedWidth);
     return { oldWidth, shortTapWidth, keyboardWidth, draggedWidth };
 }
 

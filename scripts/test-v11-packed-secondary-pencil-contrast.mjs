@@ -18,8 +18,8 @@ function Fixture() {
 const configured = [PRESET,][0];
 const globalPreset = ${globally};
 if (globalPreset) {
-    document.documentElement.dataset.ugwColorScheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    applyPreset(configured.preset, {darkModeSelector:'[data-ugw-color-scheme="dark"]'});
+    document.documentElement.dataset.fixtureColorScheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    applyPreset(configured.preset, {darkModeSelector:'[data-fixture-color-scheme="dark"]'});
 }
 const provider = globalPreset ? {value:{cssTransition:false}} : {themeMode:'controlled',value:{theme:configured,cssTransition:false}};
 createRoot(document.getElementById('app')).render(h(MantleProvider,provider,h(Fixture)));

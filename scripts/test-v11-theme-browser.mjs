@@ -5,8 +5,10 @@ import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { loadPackagedFonts } from './fixtures/packed-font-assets.mjs';
 
 const packageRoot = path.resolve(process.argv[2]);
+const fonts = await loadPackagedFonts(packageRoot);
 const requireFromPackage = createRequire(path.join(packageRoot, 'package.json'));
 const requireFromApp = createRequire(path.join(path.resolve(process.env.MANTLE_TEST_VITE_FROM || process.cwd()), 'package.json'));
 const { build } = await import(pathToFileURL(requireFromApp.resolve('vite')).href);
@@ -259,14 +261,9 @@ try {
             } else if (stylesheets.has(request.url)) {
                 response.setHeader('content-type', 'text/css');
                 response.end(stylesheets.get(request.url));
-            } else if (/^\/resources\/themes\/[a-z0-9-]+\/fonts\/[\w.\-]+\.woff2?$/i.test(request.url)) {
-                try {
-                    const data = await readFile(path.join(packageRoot, request.url.slice(1)));
-                    response.setHeader('content-type', 'font/woff2');
-                    response.end(data);
-                } catch {
-                    response.writeHead(404).end();
-                }
+            } else if (fonts.has(request.url)) {
+                const { content, contentType } = fonts.get(request.url);
+                response.writeHead(200, { 'content-type': contentType }).end(content);
             } else if (chunks.has(request.url)) {
                 response.setHeader('content-type', 'text/javascript');
                 response.end(chunks.get(request.url));

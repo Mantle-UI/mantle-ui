@@ -4,6 +4,12 @@
 
 Candidate: exact local npm archive SHA-256 `CB3CC18F82BFD4C1BE05449A6D30BE61E0B46E9CCA86D2E50B5FB159E99BB6F7`. All results on another archive or browser must be identified separately. Static means the packaged stylesheet without the runtime engine; runtime means the independently imported preset via MantleProvider.
 
+## Release rehearsal at `f8ffe58ba`
+
+The packed 11.0.0 artifact (SHA-256 `0c70e51f66c45cc694ffac6d416576fd29588a31329a09c795ba2cdb00b6e5cc`) passed a fresh Vite 8.4.1 consumer install, 236/236 core Chromium browser contexts with 118 matching static/runtime paint pairs, and 944/944 Calendar, DataTable, Tree and TreeTable journeys across all 59 preset entrypoints. The two suite counts are separate. On the same artifact, concurrent selective tokens passed eight Chromium cases covering both arrival orders and both color preferences. The #185 unfiltered loader passed all four Aura cases; the sample application filter still throws on unloaded records, and the separately reported server-filtered scenario remains open.
+
+For [Calendar #67](https://github.com/Mantle-UI/mantle-ui/issues/67), the earlier packed static candidate at `47630758e` announced the full date via Tab in Windows Narrator with scan mode off. With scan mode on, the initial attempt did not reach a day. That is a separate navigation observation, not a passed case.
+
 ## Selective-token candidate follow-up
 
 The archive built from `985e03b6a` (SHA-256 `C447758136A95062729961CF62F1AAB91D9BA8C7428189412C0B31AE75EFC0A5`) passed separate, bounded checks:
@@ -91,7 +97,7 @@ On exact v11 archive `E013F87B…`, **12/12** contexts (Chromium, Firefox and We
 
 Exact npm 10.15.1 also passed the isolated Chromium fixture in stock runtime Aura and separately in the prebuilt Aura Light/Dark Emerald CSS. These stock results do not explain or negate a consuming app's specific runtime integration report; its token scope and cascade need separate verification. They do rule out treating the isolated stock Button in 10.15.1 as the failing reproduction.
 
-The same fixture also tested the app-style startup path without app CSS: global `applyPreset(Aura, { darkModeSelector: '[data-ugw-color-scheme="dark"]' })`, a matching document-root attribute, and an uncontrolled MantleProvider. Exact npm 10.15.1 and exact local v11 each passed both Chromium schemes, with the same ratios as stock runtime. That isolates the global API and selector from the app report; it does not verify the deployed app or its local cascade.
+The same fixture also tested the app-style startup path without app CSS: global `applyPreset(Aura, { darkModeSelector: '[data-fixture-color-scheme="dark"]' })`, a matching document-root attribute, and an uncontrolled MantleProvider. Exact npm 10.15.1 and exact local v11 each passed both Chromium schemes, with the same ratios as stock runtime. That isolates the global API and selector in a standalone consumer.
 
 ### Native RadioButton read-only activation and form ownership
 

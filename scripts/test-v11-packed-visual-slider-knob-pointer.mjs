@@ -15,8 +15,9 @@ import {createRoot} from 'react-dom/client';
 import {MantleProvider} from '@mantle-ui/react/api';
 import {Slider} from '@mantle-ui/react/slider';
 import {Knob} from '@mantle-ui/react/knob';
+import {Card} from '@mantle-ui/react/card';
 IMPORT_PRESET
-const css=document.createElement('style');css.textContent='body{margin:0;font:16px system-ui;background:var(--mantle-surface-ground,#f4f4f5);color:var(--mantle-text-color,#202020)}.fixture{padding:24px;width:840px}.fixture h1{margin-top:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.box{padding:16px;border:1px solid var(--mantle-surface-border,#aaa);border-radius:8px}.box h2{margin:0 0 18px;font-size:17px}.bar{margin:25px 16px}.reading{display:block;font-variant-numeric:tabular-nums}.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}.dial{min-width:120px}.vertical{margin:16px 27px}.flow{display:flex;gap:40px}.gap{min-height:180px}';document.head.append(css);
+const css=document.createElement('style');css.textContent='body{margin:0;font:16px system-ui;background:var(--mantle-surface-ground,#f4f4f5);color:var(--mantle-text-color,#202020)}.fixture{padding:24px;width:840px;background:var(--mantle-overlay-background,#f4f4f5);color:var(--mantle-overlay-color,var(--mantle-text-color,#202020))}.fixture h1{margin-top:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.box{padding:16px;border:1px solid var(--mantle-surface-border,#aaa);border-radius:8px}.box h2{margin:0 0 18px;font-size:17px}.bar{margin:25px 16px}.reading{display:block;font-variant-numeric:tabular-nums}.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}.dial{min-width:120px}.vertical{margin:16px 27px}.flow{display:flex;gap:40px}.gap{min-height:180px}';document.head.append(css);
 const selectedTheme=[PRESET,][0]; const instanceTokens={range:{color:'#345678',hoverColor:'#456789'},value:{color:'#123456',hoverColor:'#234567'},text:{color:'#56789a'}}; const fixedPaint={'--mantle-knob-range-color':'#345678','--mantle-knob-range-hover-color':'#456789','--mantle-knob-value-color':'#123456','--mantle-knob-value-hover-color':'#234567','--mantle-knob-text-color':'#56789a'}; const localPaint=selectedTheme?{dt:instanceTokens}:{style:fixedPaint};
 function App(){
  const [single,S]=useState(35),[range,R]=useState([30,70]),[vertical,V]=useState(10),[knob,K]=useState(30),[offStep,O]=useState(19);
@@ -43,7 +44,7 @@ function App(){
  box('Knob scoped colors',h('div',{className:'row'},dial('Instance tokens',{value:50,size:95,ariaLabel:'Instance tokens',...localPaint}),dial('Mixed explicit and tokens',{value:50,size:95,ariaLabel:'Mixed explicit and tokens',...localPaint,valueColor:'#9b31f5'}),dial('Pass-through paint',{value:50,size:95,ariaLabel:'Pass-through paint',...localPaint,pt:{range:{stroke:'#9838a4'}}}))),
  h('div',{className:'row'},reading('pointer-events',events),reading('blocked-events',blocked)));
 }
-createRoot(document.querySelector('#app')).render(h(MantleProvider,{themeMode:'controlled',value:{theme:selectedTheme,cssTransition:false,ripple:false}},h(App)));
+createRoot(document.querySelector('#app')).render(h(MantleProvider,{themeMode:'controlled',value:{theme:selectedTheme,cssTransition:false,ripple:false}},h(Card,{id:'theme-surface-probe','aria-hidden':true,style:{visibility:'hidden',position:'absolute',width:0,height:0,overflow:'hidden'}}),h(App)));
 `;
 
 const read = async (page, id) => JSON.parse(await page.locator('#' + id).textContent());
@@ -127,6 +128,17 @@ async function verify(page, url, mode, scheme, theme) {
     const disabledDial = page.getByRole('slider', { name: 'Disabled knob' });
 
     await single.waitFor();
+    await page.waitForFunction(() => getComputedStyle(document.getElementById('theme-surface-probe')).backgroundColor !== 'rgba(0, 0, 0, 0)');
+    details.surface = await page.locator('#theme-surface-probe').evaluate((surface) => {
+        const { backgroundColor, color } = getComputedStyle(surface);
+        const canvas = document.querySelector('.fixture');
+
+        canvas.style.backgroundColor = backgroundColor;
+        canvas.style.color = color;
+        document.body.style.backgroundColor = backgroundColor;
+
+        return backgroundColor;
+    });
     assert.equal(await range.count(), 2);
 
     details.singleInitial = await geometry(single);
@@ -191,6 +203,10 @@ async function verify(page, url, mode, scheme, theme) {
     await knob.hover();
     await checkPaint(knob, expectedPaint, 'all explicit colors persist on hover');
     await photograph('knob-instance-tokens-explicit-and-pt');
+
+    if (process.env.MANTLE_TEST_SLIDER_KNOB_PAINT_SWEEP === '1') {
+        return { screenshots, findings, details };
+    }
 
     await page.locator('#disabled-before').focus();
     await page.keyboard.press('Tab');

@@ -26,6 +26,14 @@ The [control and overlay fixture](../test-v11-packed-visual-interactions.mjs) co
 
 The 1,652 screenshots yielded 826 static/runtime pairs: 786 were pixel-identical and 12 differed by at most ten levels in any channel. The other 28 differences cover at most eight pixels each in filter-hover frames. This verifies the listed journeys, not every prop combination or a fresh release tarball.
 
+## Clean package rehearsal at `ec60cd8cc`
+
+The full Ubuntu build and clean 11.0.0 install passed on Node 22.23.5 and npm 12.2.3. Tarball SHA-256: `efd7123a328e76d4f6e053d6674d2dacdcea34b0da0f36dbe319c161ff40b447`. Installed preset assets, public entry points, SSR smoke and migration imports resolved. This archive passed 60 real Chrome contexts with 596 screenshots: 12 control and overlay, 16 media, and 32 LTR/RTL navigation. Those navigation checks cover keyboard and background geometry, not RTL pointer scroll control.
+
+The fullscreen Galleria fix was checked separately across all 59 preset entrypoints, both delivery paths, and both adaptive Aura schemes. Including the later inline styling change, the isolated rebuilt package passed 120 fullscreen and 120 inline Chrome contexts, totaling 2,160 screenshot-backed contrast measurements. Minimum measured contrast was 4.77:1 for fullscreen controls and 4.36:1 for inline controls on the tested images and states. Inline author overrides were checked with CSS variables and runtime `dt`.
+
+Subsequent isolated browser checks verified the first outside click after OverlayPanel reopen (12 target Chrome contexts and 24 existing overlay regression contexts), and disabled Password visibility, read-only OTP, and deletion of the focused OTP digit (12 Chrome contexts with 180 value-entry journeys). These fixes were not in the `ec60cd8cc` archive. Test the next combined archive separately.
+
 ## Selective-token candidate follow-up
 
 The archive built from `985e03b6a` (SHA-256 `C447758136A95062729961CF62F1AAB91D9BA8C7428189412C0B31AE75EFC0A5`) passed separate, bounded checks:

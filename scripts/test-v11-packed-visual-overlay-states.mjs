@@ -24,6 +24,8 @@ document.head.append(shim);
 function App(){
  const panel=useRef();
  const toast=useRef();
+ const rtlPanel=useRef();
+ const plainPanel=useRef();
  const [last,setLast]=useState('');
  const request=(event,type)=>{
    const open=type==='modal'?confirmDialog:confirmPopup;
@@ -43,6 +45,10 @@ function App(){
       h(Button,{id:'hover-help',label:'Publication help','aria-describedby':'base-hint',text:true}),
       h(Button,{id:'focus-help',label:'Accessibility help',text:true}),
       h(Button,{id:'show-toast',label:'Save draft',onClick:()=>toast.current.show(toastItems.map(item=>({...item,sticky:true})))})),
+   h('div',{className:'scene-row'},
+      h(Button,{id:'rtl-panel-trigger',label:'RTL details',outlined:true,onClick:event=>rtlPanel.current.toggle(event,event.currentTarget)}),
+      h(Button,{id:'plain-panel-trigger',label:'No close icon',outlined:true,onClick:event=>plainPanel.current.toggle(event,event.currentTarget)}),
+      h(Button,{id:'disabled-panel-trigger',label:'Unavailable details',outlined:true,disabled:true,onClick:event=>plainPanel.current.toggle(event,event.currentTarget)})),
    h('span',{id:'base-hint',hidden:true},'Publishing rules apply.'),
    h(Button,{id:'outside',className:'fixture-outside',severity:'secondary',text:true,label:'Outside'}),
    h('output',{className:'fixture-log',id:'outcome'},last),
@@ -53,6 +59,8 @@ function App(){
    h(OverlayPanel,{ref:panel,dismissable:true,showCloseIcon:true},
       h('label',{htmlFor:'detail-title'},'Draft title '),
       h(InputText,{id:'detail-title',defaultValue:'Release notes'})),
+   h(OverlayPanel,{id:'rtl-panel',ref:rtlPanel,dismissable:true,showCloseIcon:true,pt:{root:{dir:'rtl'}},style:{'--mantle-overlaypanel-close-button-size':'2.75rem'}},h('p',null,'RTL details')),
+   h(OverlayPanel,{id:'plain-panel',ref:plainPanel,showCloseIcon:false},h('p',null,'No close icon here')),
    h(Toast,{ref:toast,appendTo:document.body,position:'top-right',onRemove:item=>setLast('closed '+item.summary)})
  );
 }
@@ -75,6 +83,26 @@ async function verify(page, url, mode, scheme, theme) {
     const outside = page.locator('#outside');
     const outcome = page.locator('#outcome');
     const focus = (locator) => locator.and(page.locator(':focus')).waitFor({ state: 'attached' });
+    const placement = (button) =>
+        button.evaluate((element) => {
+            const panel = element.closest('.p-overlaypanel');
+            const buttonBox = element.getBoundingClientRect();
+            const panelBox = panel.getBoundingClientRect();
+            const direction = getComputedStyle(panel).direction;
+            const inlineEnd = direction === 'rtl' ? panelBox.left : panelBox.right;
+            return {
+                position: getComputedStyle(element).position,
+                direction,
+                width: buttonBox.width,
+                inlineDeviation: Math.abs(buttonBox.x + buttonBox.width / 2 - inlineEnd),
+                blockDeviation: Math.abs(buttonBox.y + buttonBox.height / 2 - panelBox.top)
+            };
+        });
+    const checkPlacement = (result, direction) => {
+        assert.equal(result.direction, direction);
+        assert.equal(result.position, 'absolute', 'OverlayPanel close control must not occupy a row below the content.');
+        assert.ok(result.inlineDeviation <= 2 && result.blockDeviation <= 2, 'Close button should straddle the top inline-end corner: ' + JSON.stringify(result));
+    };
     const expectPortal = async (target) => {
         assert.equal(await target.evaluate((element) => document.body.contains(element) && !document.getElementById('app').contains(element)), true);
     };
@@ -168,7 +196,7 @@ async function verify(page, url, mode, scheme, theme) {
 
     await check('overlay-panel', async () => {
         const trigger = page.locator('#panel-trigger');
-        const panel = page.locator('.p-overlaypanel');
+        const panel = page.locator('.p-overlaypanel').filter({ has: page.locator('#detail-title') });
         const input = panel.getByRole('textbox', { name: 'Draft title' });
         const closeButton = panel.getByRole('button', { name: /close/i });
         await trigger.click();
@@ -178,6 +206,7 @@ async function verify(page, url, mode, scheme, theme) {
         await focus(input);
         await input.click();
         assert.ok(await panel.isVisible(), 'Normal inside click must keep OverlayPanel open.');
+        const ltr = await placement(closeButton);
         await snapshot('panel-input-focus', { panel, input, closeButton });
         await closeButton.hover();
         await snapshot('panel-close-hover', { panel, closeButton });
@@ -194,6 +223,27 @@ async function verify(page, url, mode, scheme, theme) {
             throw new Error('First outside click did not dismiss reopened OverlayPanel.', { cause: error });
         });
         await snapshot('panel-dismissed', { trigger });
+        checkPlacement(ltr, 'ltr');
+
+        assert.ok(await page.locator('#disabled-panel-trigger').isDisabled());
+        await page.locator('#plain-panel-trigger').click();
+        const plain = page.locator('#plain-panel');
+        await plain.waitFor();
+        assert.equal(await plain.getByRole('button', { name: /close/i }).count(), 0);
+        await snapshot('panel-no-close-control', { panel: plain });
+        await page.keyboard.press('Escape');
+        await close(plain);
+
+        await page.locator('#rtl-panel-trigger').click();
+        const rtl = page.locator('#rtl-panel');
+        const rtlClose = rtl.getByRole('button', { name: /close/i });
+        await rtl.waitFor();
+        const positioned = await placement(rtlClose);
+        checkPlacement(positioned, 'rtl');
+        assert.equal(positioned.width, 44, 'Position is derived from the overridden close-button size.');
+        await snapshot('panel-rtl-size-override', { panel: rtl, closeButton: rtlClose });
+        await rtlClose.click();
+        await close(rtl);
     });
 
     await check('toast', async () => {

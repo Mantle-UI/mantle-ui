@@ -3586,6 +3586,7 @@ export const Calendar = React.memo(
             return (
                 <div {...titleProps} key="title">
                     {showMonthAfterYear ? year : month}
+                    {month && year ? ' ' : null}
                     {showMonthAfterYear ? month : year}
                     {decade}
                 </div>

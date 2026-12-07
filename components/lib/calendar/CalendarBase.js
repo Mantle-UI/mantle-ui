@@ -70,6 +70,7 @@ const styles = `
 
     .p-datepicker-header .p-datepicker-title {
         margin: 0 auto;
+        column-gap: 0.25em;
     }
 
     .p-datepicker-prev,

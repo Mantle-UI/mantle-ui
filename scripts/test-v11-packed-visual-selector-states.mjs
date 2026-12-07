@@ -205,7 +205,13 @@ async function verify(page, url, mode, scheme, theme) {
         await load(input, loader, 'zz', []);
         const empty = panel.getByText('No matching cities', { exact: true });
         await empty.waitFor();
+        // WebKit can preserve pointer hover across the previous portal's replacement.
+        await page.mouse.move(1, 1);
+        assert.equal(await empty.evaluate((element) => element.matches(':hover')), false);
         await snapshot('auto-empty', { panel, empty });
+        await empty.hover();
+        assert.equal(await empty.evaluate((element) => element.matches(':hover')), true);
+        await snapshot('auto-empty-hover', { panel, empty });
         await page.locator('#outside').click();
         await panel.waitFor({ state: 'detached' });
         assert.equal(await input.inputValue(), '');

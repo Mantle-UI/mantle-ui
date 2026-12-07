@@ -62,6 +62,12 @@ The corrected [FileUpload row text sweep](../test-v11-packed-fileupload-row-text
 
 The [Paginator and VirtualScroller fixture](../test-v11-packed-paginator-virtual-lifecycle.mjs) passed 120 interactions in 12 Chrome contexts with 168 frames on isolated rebuilt outputs. It checks page-count callbacks, valid and invalid controlled jumps, width and link wrapping, virtual window replacement and delay cancellation, and retained rows during append-only custom loading. The three corrected behaviors were also reproduced on v10.15.1. Full final archive retesting is separate.
 
+The exact clean `d098705ca` package (SHA-256 `38c946c7bd885bf0eee4a3ee293d91317e1bd7e814efe16109fd1a8528ae5c80`) passed rehearsal, installation, CI, and two frozen Chrome suites. Strict Accordion/PanelMenu checks passed 16 contexts and 160 frames; FileUpload row text checks passed 16 contexts and 112 frames with zero findings. Both suites used named Aura, Lara and Soho light/dark pairs and adaptive Aura, with CSS and runtime tokens.
+
+On the exact `17e7fd33a` package, Firefox passed 8 selector contexts with 32 journeys and 112 PNGs. An initial WebKit capture occasionally compared an actual pointer-hovered AutoComplete empty row with a non-hovered one. With distinct, asserted rest and hover states, WebKit and Chromium each passed 8 contexts with 32 journeys, 120 screenshots and four matching sampled paint pairs.
+
+The [InputMask and InputNumber visual suite](../test-v11-packed-visual-input-edit-states.mjs) passed 100 journeys in 20 Chrome contexts with 200 PNGs and ten matching static/runtime paint pairs on the exact `17e7fd33a` package. It covers partial blur masking, cursor repair, Indian fractional grouping, prefix/suffix editing, bounded accessible values, and horizontal/vertical pointer and keyboard controls. It does not cover every locale or input setting.
+
 ## Selective-token candidate follow-up
 
 The archive built from `985e03b6a` (SHA-256 `C447758136A95062729961CF62F1AAB91D9BA8C7428189412C0B31AE75EFC0A5`) passed separate, bounded checks:

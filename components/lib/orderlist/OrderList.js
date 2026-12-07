@@ -388,11 +388,27 @@ export const OrderList = React.memo(
             return prevItem ? (!DomHandler.getAttribute(prevItem, 'data-pc-section') === 'item' ? findPrevItem(prevItem) : prevItem) : null;
         };
 
+        const mergeReorderedValues = (value) => {
+            if (!hasFilter) {
+                return value;
+            }
+
+            // Filtering preserves item identity. Only replace visible slots in the complete list.
+            const visibleItems = new Set(visibleList);
+            let visibleIndex = 0;
+
+            return props.value.map((item) => (visibleItems.has(item) ? value[visibleIndex++] : item));
+        };
+
+        const onDragReorder = (event) => {
+            props.onChange?.({ ...event, value: mergeReorderedValues(event.value) });
+        };
+
         const onReorder = (event) => {
             if (props.onChange) {
                 props.onChange({
                     event: event.originalEvent,
-                    value: event.value
+                    value: mergeReorderedValues(event.value)
                 });
             }
 
@@ -516,7 +532,7 @@ export const OrderList = React.memo(
                     isUnstyled={isUnstyled}
                     itemTemplate={props.itemTemplate}
                     listStyle={props.listStyle}
-                    onChange={props.onChange}
+                    onChange={onDragReorder}
                     onFilter={onFilter}
                     onFilterInputChange={onFilterInputChange}
                     onItemClick={onItemClick}

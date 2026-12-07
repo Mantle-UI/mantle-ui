@@ -1,3 +1,4 @@
+import '@testing-library/jest-dom';
 import { fireEvent, render, screen } from '@testing-library/react';
 import React from 'react';
 import { InputOtp } from './InputOtp';
@@ -28,7 +29,7 @@ describe('InputOtp keyboard and read-only state', () => {
         fireEvent.keyDown(inputs[2], { key: 'Delete', code: 'Delete' });
         expect(onChange.mock.calls[0][0].value).toBe('786');
         expect(inputs.map((input) => input.value)).toEqual(['7', '8', '6', '']);
-        expect(document.activeElement).toBe(inputs[3]);
+        expect(inputs[3]).toHaveFocus();
     });
 
     it.each([{ readOnly: true }, { readonly: true }])('enforces input read-only for %o', (props) => {

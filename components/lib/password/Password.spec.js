@@ -1,3 +1,4 @@
+import '@testing-library/jest-dom';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import React from 'react';
 import { Password } from './Password';
@@ -9,7 +10,7 @@ describe('Password visibility while disabled', () => {
         const { container } = render(<Password disabled ref={ref} toggleMask value="test-only" />);
         const input = () => container.querySelector('input');
 
-        expect(screen.queryByRole('switch')).toBeNull();
+        expect(screen.queryByRole('switch')).not.toBeInTheDocument();
         act(() => ref.current.toggleMask());
         expect(input().type).toBe('password');
     });
@@ -23,7 +24,7 @@ describe('Password visibility while disabled', () => {
         expect(input().type).toBe('text');
         rerender(<Password {...props} disabled />);
         expect(input().type).toBe('password');
-        expect(screen.queryByRole('switch')).toBeNull();
+        expect(screen.queryByRole('switch')).not.toBeInTheDocument();
         rerender(<Password {...props} />);
         expect(input().type).toBe('password');
         fireEvent.click(screen.getByRole('switch'));

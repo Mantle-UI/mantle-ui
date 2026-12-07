@@ -149,6 +149,7 @@ export const InputOtp = React.memo(
 
                 case 'Delete': {
                     event.preventDefault();
+
                     if (!isAllEmpty(tokens, props.length)) {
                         updateTokens(event, index, '');
                         moveToNextInput(event);

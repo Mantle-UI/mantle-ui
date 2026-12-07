@@ -125,6 +125,12 @@ async function verify(page, url, mode, scheme, theme) {
 
     await check('mask-backspace-repair', async () => {
         assert.equal(await caret.inputValue(), '123-45');
+        await caret.focus();
+        // InputMask selects the value asynchronously after focus.
+        await page.waitForFunction(() => {
+            const field = document.getElementById('caret-mask');
+            return field.selectionStart === 0 && field.selectionEnd === field.value.length;
+        });
         await caret.press('End');
         await caret.press('Backspace');
         assert.equal(await caret.inputValue(), '123-4_');

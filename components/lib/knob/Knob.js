@@ -125,11 +125,9 @@ export const Knob = React.memo(
                 return;
             }
 
-            if (props.onChange) {
-                props.onChange({
-                    value: Math.round((mappedValue - props.min) / props.step) * props.step + props.min
-                });
-            }
+            const steppedValue = Math.round((mappedValue - props.min) / props.step) * props.step + props.min;
+
+            updateModelValue(steppedValue);
         };
 
         const updateModelValue = (newValue) => {
@@ -257,6 +255,7 @@ export const Knob = React.memo(
                 'aria-valuemin': props.min,
                 'aria-valuemax': props.max,
                 'aria-valuenow': props.value,
+                'aria-disabled': props.disabled || undefined,
                 'aria-readonly': props.readOnly || undefined,
                 'aria-labelledby': props.ariaLabelledby,
                 'aria-label': props.ariaLabel,

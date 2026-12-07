@@ -46,6 +46,10 @@ The clean package at `244a93584` (SHA-256 `d8f745049ec4edf6b0a8a8b5c38b53b11b21b
 
 The isolated [move-list fixture](../test-v11-packed-move-lists-visual.mjs) passed 216 journeys in 24 Chrome contexts, with 288 screenshots, after correcting OrderList and PickList. It checks full filtered reorder payloads, names on the actual PickList listboxes, wide RTL transfer indicators, and unchanged stacked indicators.
 
+The same exact archive passed 236/236 bounded Chrome core contexts across all 59 preset entrypoints, both styling paths, and both browser preferences. All 118 sampled static/runtime paint pairs matched. Fixed presets and browser preferences are recorded separately. It also passed 60 targeted Chrome contexts across the Avatar/Badge/progress and LTR/RTL navigation suites.
+
+On the draft branch, a separate isolated source-overlay run verified the cascading-menu RTL correction: 20/20 Chrome contexts, 240 viewport screenshots, and 40 measured collision flips. The cases cover ContextMenu and TieredMenu logical keyboard navigation, pointer commands, viewport positioning, and mirrored default indicators across both style paths, both directions, and a named light/dark preset sample. The final combined tarball is not yet verified.
+
 ## Selective-token candidate follow-up
 
 The archive built from `985e03b6a` (SHA-256 `C447758136A95062729961CF62F1AAB91D9BA8C7428189412C0B31AE75EFC0A5`) passed separate, bounded checks:

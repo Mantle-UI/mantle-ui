@@ -114,6 +114,8 @@ export const OverlayPanel = React.forwardRef((inProps, ref) => {
     };
 
     const openAt = (target) => {
+        // A close button click can bubble through the panel after the old session closed.
+        isPanelClicked.current = false;
         currentTargetRef.current = target;
         setVisibleState(true);
 

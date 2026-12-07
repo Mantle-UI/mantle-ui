@@ -2,15 +2,62 @@ import { useEffect, useRef } from 'react';
 
 export const getFrozenSide = (alignFrozen) => (alignFrozen === 'right' ? 'right' : 'left');
 
-export const getFrozenColumnOffset = (element, side) => {
+// alignFrozen names a physical edge. DOM order is reversed only for RTL.
+const frozenCellsFollow = (element, side) => {
     const rtl = element.ownerDocument.defaultView?.getComputedStyle(element).direction === 'rtl';
-    // alignFrozen names a physical edge. DOM order is reversed only for RTL.
-    const step = (side === 'right') !== rtl ? 'nextElementSibling' : 'previousElementSibling';
+
+    return (side === 'right') !== rtl;
+};
+
+export const getFrozenColumnOffset = (element, side) => {
+    const step = frozenCellsFollow(element, side) ? 'nextElementSibling' : 'previousElementSibling';
     let offset = 0;
 
     for (let sibling = element[step]; sibling; sibling = sibling[step]) {
         if (sibling.dataset.pFrozenSide === side) {
             offset += sibling.getBoundingClientRect().width;
+        }
+    }
+
+    return offset;
+};
+
+export const getGroupedFrozenColumnOffset = (element, side) => {
+    const rowIndex = element.parentElement.sectionRowIndex;
+    const rows = element.parentElement.parentElement.rows;
+    const grid = Array.from({ length: rowIndex + 1 }, () => []);
+
+    // A row-spanning header still occupies its column slots in each covered row.
+    for (let row = 0; row <= rowIndex; row++) {
+        let column = 0;
+
+        for (const cell of rows[row].cells) {
+            while (grid[row][column]) {
+                column++;
+            }
+
+            const columnEnd = column + cell.colSpan;
+            const rowEnd = cell.rowSpan === 0 ? rowIndex + 1 : Math.min(rowIndex + 1, row + cell.rowSpan);
+
+            for (let index = row; index < rowEnd; index++) {
+                for (let slot = column; slot < columnEnd; slot++) {
+                    grid[index][slot] = cell;
+                }
+            }
+
+            column = columnEnd;
+        }
+    }
+
+    const slots = grid[rowIndex];
+    const start = slots.indexOf(element);
+    const outward = frozenCellsFollow(element, side) ? slots.slice(start + element.colSpan) : slots.slice(0, start);
+    let offset = 0;
+
+    // A spanning header contributes its rendered width once, not once per slot.
+    for (const cell of new Set(outward)) {
+        if (cell?.dataset.pFrozenSide === side) {
+            offset += cell.getBoundingClientRect().width;
         }
     }
 

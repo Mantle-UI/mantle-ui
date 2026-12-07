@@ -8,7 +8,7 @@ import { Tooltip } from '../tooltip/Tooltip';
 import { DomHandler, IconUtils, ObjectUtils, classNames } from '../utils/Utils';
 import { ColumnFilter } from './ColumnFilter';
 import { HeaderCheckbox } from './HeaderCheckbox';
-import { getFrozenColumnOffset, getFrozenSide } from './FrozenColumn';
+import { getFrozenColumnOffset, getFrozenSide, getGroupedFrozenColumnOffset } from './FrozenColumn';
 
 export const HeaderCell = React.memo((props) => {
     const [styleObjectState, setStyleObjectState] = React.useState({});
@@ -106,23 +106,8 @@ export const HeaderCell = React.memo((props) => {
         if (getColumnProp('frozen') && element) {
             const side = getFrozenSide(getColumnProp('alignFrozen'));
             const thead = element.closest('thead');
-            const groupedLeftHeader = side === 'left' && props.metaData.props.headerColumnGroup && thead?.querySelectorAll('tr').length > 1;
-            let offset = getFrozenColumnOffset(element, side);
-
-            if (groupedLeftHeader) {
-                // Grouped header rows can carry frozen rowspan cells outside the current row.
-                const scrollLeft = thead.parentElement.parentElement.scrollLeft || 0;
-                const targetLeft = element.offsetLeft - scrollLeft;
-
-                for (const cell of thead.querySelectorAll('th[data-p-frozen-side="left"]')) {
-                    const cellRight = cell.offsetLeft + DomHandler.getOuterWidth(cell) - scrollLeft;
-
-                    if (cellRight <= targetLeft) {
-                        offset = Math.max(offset, cellRight);
-                    }
-                }
-            }
-
+            const grouped = props.metaData.props.headerColumnGroup && thead?.rows.length > 1;
+            const offset = grouped ? getGroupedFrozenColumnOffset(element, side) : getFrozenColumnOffset(element, side);
             const nextStyle = { [side]: `${offset}px` };
 
             if (!props.metaData.props.headerColumnGroup && props.filterDisplay === 'row') {

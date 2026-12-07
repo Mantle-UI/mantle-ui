@@ -237,16 +237,21 @@ export const GalleriaItem = React.memo(
             return null;
         };
 
+        const slideId = (index) => props.id + '_item_' + index;
+        const slidePickerId = (index) => props.id + (props.showIndicators ? '_indicator_' : '_thumbnail_') + index;
+        const hasSlidePickers = props.showIndicators || props.showThumbnails;
+
         const createIndicator = (index) => {
             const key = 'p-galleria-indicator-' + index;
             const isActive = props.activeItemIndex === index;
             const indicator = props.indicator && props.indicator(index);
             const tabProps = {
+                id: props.id + '_indicator_' + index,
                 role: 'tab',
                 tabIndex: (focusedIndicator ?? props.activeItemIndex) === index ? 0 : -1,
                 'aria-label': ariaPageLabel(index + 1),
                 'aria-selected': isActive,
-                'aria-controls': isActive ? props.id + '_item_' + props.activeItemIndex : undefined
+                'aria-controls': slideId(index)
             };
 
             const indicatorProps = mergeProps(
@@ -326,19 +331,30 @@ export const GalleriaItem = React.memo(
         const itemProps = mergeProps(
             {
                 className: cx('item'),
-                id: props.id + '_item_' + props.activeItemIndex,
-                role: 'group',
-                'aria-label': ariaSlideNumber(props.activeItemIndex + 1),
-                'aria-roledescription': localeOption('aria') ? localeOption('aria').slide : undefined
+                id: slideId(props.activeItemIndex),
+                ...(hasSlidePickers
+                    ? {
+                          role: 'tabpanel',
+                          'aria-labelledby': slidePickerId(props.activeItemIndex)
+                      }
+                    : {
+                          role: 'group',
+                          'aria-label': ariaSlideNumber(props.activeItemIndex + 1),
+                          'aria-roledescription': localeOption('aria') ? localeOption('aria').slide : undefined
+                      })
             },
             getPTOptions('item')
         );
+
+        // Keep a target for every tab without rendering an inactive slide's content.
+        const inactivePanels = hasSlidePickers ? props.value.map((_, index) => (index === props.activeItemIndex ? null : <div key={index} id={slideId(index)} role="tabpanel" aria-labelledby={slidePickerId(index)} hidden />)) : null;
 
         return (
             <div {...itemWrapperProps}>
                 <div {...itemContainerProps}>
                     {backwardNavigator}
                     <div {...itemProps}>{content}</div>
+                    {inactivePanels}
                     {forwardNavigator}
                     {caption}
                 </div>

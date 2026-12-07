@@ -265,6 +265,7 @@ export const Galleria = React.memo(
                             circular={props.circular}
                             caption={props.caption}
                             showIndicators={props.showIndicators}
+                            showThumbnails={props.showThumbnails}
                             itemPrevIcon={props.itemPrevIcon}
                             itemNextIcon={props.itemNextIcon}
                             changeItemOnIndicatorHover={props.changeItemOnIndicatorHover}

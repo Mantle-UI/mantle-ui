@@ -479,6 +479,7 @@ export const MultiSelect = React.memo(
                     }
 
                     hide();
+                    DomHandler.focus(inputRef.current);
                     break;
 
                 case 'Tab':

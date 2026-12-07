@@ -291,12 +291,26 @@ async function verify(page, url, mode, scheme, theme) {
         const enabledOptionAria = await first.getAttribute('aria-disabled');
         geometry.multiLtr = await checkboxGeometry(first);
         await snapshot('multi-selected-disabled', { panel, first, disabled });
+        // The filtered row may move under the prior click; isolate keyboard selection.
+        await page.mouse.move(1, 1);
         await filter.fill('Ber');
         const berlin = panel.getByRole('option', { name: 'Berlin' });
+        // Berlin is already in the unfiltered list. Wait for the debounced result, not for Berlin alone.
+        await first.waitFor({ state: 'hidden' });
         await berlin.waitFor();
+        assert.equal(await panel.getByRole('option').count(), 1);
         await filter.press('ArrowDown');
         await page.keyboard.press('Enter');
         await output.filter({ hasText: 'ams, ber' }).waitFor();
+        assert.equal(await berlin.evaluate((element) => element.matches(':hover')), false);
+        await berlin.and(panel.locator('.p-focus[aria-selected="true"]')).waitFor();
+        // The row changes both its selection and focus paint in this interaction.
+        // Let browser style recalculation start its transition before comparing the final paint.
+        await berlin.evaluate(async (element) => {
+            await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+            const running = element.getAnimations().filter((animation) => Number.isFinite(animation.effect?.getComputedTiming().endTime));
+            await Promise.allSettled(running.map((animation) => animation.finished));
+        });
         await snapshot('multi-filter-keyboard-selected', { panel, berlin, filter });
         await dismissFromFilter('populated');
         await input.press('ArrowDown');

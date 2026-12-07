@@ -39,6 +39,14 @@ const styles = `
         margin-left: auto;
     }
     
+    .p-paginator-pages {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        min-inline-size: 0;
+        max-inline-size: 100%;
+    }
+
     .p-paginator-page,
     .p-paginator-next,
     .p-paginator-last,

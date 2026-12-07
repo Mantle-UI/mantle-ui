@@ -153,6 +153,30 @@ const styles = `
         flex-direction: column;
     }
 
+    .p-timepicker .p-timepicker-input {
+        box-sizing: content-box;
+        width: 2ch;
+        min-width: 0;
+        padding: 0.0625em 0.25em;
+        border: 1px solid currentColor;
+        border-color: color-mix(in srgb, currentColor 32%, transparent);
+        border-radius: 0.25em;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        font-variant-numeric: tabular-nums;
+        text-align: center;
+    }
+
+    .p-timepicker .p-millisecond-picker .p-timepicker-input {
+        width: 3ch;
+    }
+
+    .p-timepicker .p-timepicker-input:focus-visible {
+        outline: 1px solid currentColor;
+        outline-offset: 2px;
+    }
+
     /* Touch UI */
     .p-datepicker-touch-ui,
     .p-calendar .p-datepicker-touch-ui {
@@ -217,6 +241,7 @@ const classes = {
     decrementButton: 'p-link',
     title: 'p-datepicker-title',
     timePicker: 'p-timepicker',
+    timeInput: 'p-timepicker-input',
     monthTitle: 'p-datepicker-month p-link',
     yearTitle: 'p-datepicker-year p-link',
     decadeTitle: 'p-datepicker-decade',

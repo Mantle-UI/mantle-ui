@@ -199,6 +199,10 @@ export interface CalendarPassThroughOptions {
      */
     hour?: CalendarPassThroughType<React.HTMLAttributes<HTMLSpanElement>>;
     /**
+     * Attributes for the hour input.
+     */
+    hourInput?: CalendarPassThroughType<React.InputHTMLAttributes<HTMLInputElement>>;
+    /**
      * Uses to pass attributes to the separatorc ontainer's DOM element.
      */
     separatorContainer?: CalendarPassThroughType<React.HTMLAttributes<HTMLDivElement>>;
@@ -215,6 +219,10 @@ export interface CalendarPassThroughOptions {
      */
     minute?: CalendarPassThroughType<React.HTMLAttributes<HTMLSpanElement>>;
     /**
+     * Attributes for the minute input.
+     */
+    minuteInput?: CalendarPassThroughType<React.InputHTMLAttributes<HTMLInputElement>>;
+    /**
      * Uses to pass attributes to the second picker's DOM element.
      */
     secondPicker?: CalendarPassThroughType<React.HTMLAttributes<HTMLDivElement>>;
@@ -222,6 +230,14 @@ export interface CalendarPassThroughOptions {
      * Uses to pass attributes to the second's DOM element.
      */
     second?: CalendarPassThroughType<React.HTMLAttributes<HTMLSpanElement>>;
+    /**
+     * Attributes for the second input.
+     */
+    secondInput?: CalendarPassThroughType<React.InputHTMLAttributes<HTMLInputElement>>;
+    /**
+     * Attributes for the millisecond input.
+     */
+    millisecondInput?: CalendarPassThroughType<React.InputHTMLAttributes<HTMLInputElement>>;
     /**
      * Uses to pass attributes to the ampm picker's DOM element.
      */

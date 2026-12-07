@@ -303,6 +303,7 @@ See the [acceptance matrix](packed-v11-acceptance-matrix.md) for the latest exac
 
 - Verified: grouped Menu body portal, disabled item skipped, Home/ArrowDown/Enter execute correct command. (All 59 presets; [test-v11-packed-menus.mjs](../test-v11-packed-menus.mjs).)
 - Additional verified on an isolated Menu rebuild over exact `43ce46ace`: focused popup Escape closes only Menu, restores its trigger, and leaves a second Escape to the parent Dialog when enabled. Modal/nonmodal, inline/portaled and all opt-out combinations passed 48/48 journeys (prior 32 failures), across four actual named Light/Dark palettes, static/runtime. The unchanged composition fixture passed a separate 16 LTR/RTL contexts. [Focused fixture](../test-v11-packed-menu-dialog-escape.mjs).
+- Additional verified on exact `73b789423` (SHA-256 `b65d526e9e3ba0f6c8744b1aa8ce453bbafbda725e5d5cfbd2ba1445df435aee`): all six focused Escape journeys passed in 120 Chrome contexts (720 journeys, 1,920 screenshots). Covers 58 fixed named variants and both schemes of adaptive Aura, static and runtime; a passed focused matrix does not cover every Menu interaction.
 - Unverified: inline custom templates keyboard and tab behavior.
 
 ### menubar

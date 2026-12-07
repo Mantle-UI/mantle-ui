@@ -203,3 +203,7 @@ Exact archive `4CB337AC715E9A9931C7B14B2B77EF0CF91A17ED77BBD2B4EF9AAD03C7205F02`
 ## Exact `43ce46ace` follow-up
 
 The clean 11.0.0 rehearsal and fresh consumer install passed (SHA-256 `3aa6f3e09dac419c70385fc1ca02831ccc1402973842fdcabea1b44cf13e9766`). Exact GitHub Node.js and CodeQL were green. Knob pointer bounds and readonly/disabled states passed all 236 Chrome contexts (944 screenshots): 58 fixed named entries plus adaptive Aura, both static/runtime and both browser preferences. DataTable frozen page selection and checkbox AX uniqueness passed 28 Chrome contexts each, spanning actual named Emerald, Indigo and Soho Light/Dark plus adaptive Aura. These are scoped suites, not a component-state completion claim. With the test waiting on actual Dialog state, the combined Toolbar/Panel/Fieldset fixture reached all 28 contexts (252 screenshots); each retained the same open Menu Escape/Dialog dismissal finding. The Fieldset name checks passed independently.
+
+### Exact `73b789423` Menu
+
+Clean npm rehearsal and GitHub CI/CodeQL passed for SHA-256 `b65d526e9e3ba0f6c8744b1aa8ce453bbafbda725e5d5cfbd2ba1445df435aee`. The strict [Menu Escape fixture](../test-v11-packed-menu-dialog-escape.mjs) completed **720/720** journeys in **120** Chrome contexts and retained 1,920 screenshots (all 58 fixed named presets in both delivery paths, plus adaptive Aura in Light and Dark). The representative exact Toolbar/Panel/Fieldset run passed all 16 contexts, 144 screenshots, with no Escape finding. Other Menu states remain open in the state ledger.

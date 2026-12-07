@@ -395,7 +395,13 @@ ${surfaceCss({ prefix, component: 'splitter', selector: '.p-splitter' })}
     overflow: hidden;
 }
 
+.p-tabview.p-tabview-scrollable > .p-tabview-nav-container {
+    display: flex;
+}
+
 .p-tabview.p-tabview-scrollable > .p-tabview-nav-container > .p-tabview-nav-content {
+    flex: 1 1 0%;
+    min-width: 0;
     overflow-x: auto;
     scrollbar-width: none;
 }
@@ -508,16 +514,15 @@ ${surfaceCss({ prefix, component: 'splitter', selector: '.p-splitter' })}
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 100%;
+    align-self: stretch;
+    flex: 0 0 auto;
+    height: auto;
     padding: 0;
-    position: absolute;
-    top: 0;
+    position: relative;
+    inset: auto;
     width: var(--${prefix}-tabview-nav-button-width);
     z-index: 1;
 }
-
-.p-tabview > .p-tabview-nav-container > .p-tabview-nav-prev { left: 0; }
-.p-tabview > .p-tabview-nav-container > .p-tabview-nav-next { right: 0; }
 
 .p-tabview > .p-tabview-nav-container > .p-tabview-nav-btn:enabled:hover {
     background: var(--${prefix}-tabview-nav-button-hover-background);

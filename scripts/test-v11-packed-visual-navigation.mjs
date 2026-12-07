@@ -108,6 +108,101 @@ async function examineScrolledTab(area, tab) {
     );
 }
 
+async function checkTabLabelVisible(page, label) {
+    await page.waitForFunction((name) => {
+        const scroller = document.querySelector('#tabs .p-tabview-nav-content');
+        const text = [...scroller.querySelectorAll('.p-tabview-title')].find((item) => item.textContent === name);
+        const box = text?.getBoundingClientRect();
+        const viewport = scroller.getBoundingClientRect();
+
+        return box && box.left >= viewport.left - 1 && box.right <= viewport.right + 1;
+    }, label);
+}
+
+async function verifyScrollButtons({ scroller, next, previous, direction, portrait, tabs }) {
+    const sign = direction === 'rtl' ? -1 : 1;
+    const position = () => scroller.evaluate((element) => ({ raw: element.scrollLeft, extent: element.scrollWidth - element.clientWidth }));
+    const readControls = () =>
+        scroller.evaluate((element) => {
+            const { left, right } = element.getBoundingClientRect();
+            const root = element.parentElement;
+            const rect = (selector) => {
+                const box = root.querySelector(selector)?.getBoundingClientRect();
+                return box && { left: box.left, right: box.right };
+            };
+            return { left, right, previous: rect('.p-tabview-nav-prev'), next: rect('.p-tabview-nav-next') };
+        });
+    const checkPlacement = async () => {
+        const controls = await readControls();
+        if (controls.previous) {
+            assert.ok(direction === 'rtl' ? controls.previous.left >= controls.right - 1 : controls.previous.right <= controls.left + 1, JSON.stringify(controls));
+        }
+        if (controls.next) {
+            assert.ok(direction === 'rtl' ? controls.next.right <= controls.left + 1 : controls.next.left >= controls.right - 1, JSON.stringify(controls));
+        }
+    };
+    const settle = () =>
+        scroller.evaluate(
+            (element) =>
+                new Promise((resolve) => {
+                    let latest = element.scrollLeft;
+                    let stable = 0;
+                    function frame() {
+                        const current = element.scrollLeft;
+                        stable = Math.abs(current - latest) < 0.1 ? stable + 1 : 0;
+                        latest = current;
+                        if (stable >= 6) {
+                            resolve();
+                        } else {
+                            requestAnimationFrame(frame);
+                        }
+                    }
+                    requestAnimationFrame(frame);
+                })
+        );
+    async function move(button, forwards) {
+        const before = await position();
+        await button.click();
+        await scroller.page().waitForFunction(
+            ({ before, sign, forwards }) => {
+                const offset = (document.querySelector('#tabs .p-tabview-nav-content').scrollLeft - before) * sign;
+                return forwards ? offset > 3 : offset < -3;
+            },
+            { before: before.raw, sign, forwards }
+        );
+        await settle();
+        await checkPlacement();
+        return position();
+    }
+
+    assert.equal(await previous.count(), 0, 'Previous is hidden at the logical start');
+    await checkPlacement();
+    const middle = await move(next, true);
+    assert.ok(middle.raw * sign > 0 && middle.raw * sign < middle.extent - 1);
+    await previous.waitFor();
+    await portrait('tabs-pointer-overflow-middle', tabs, [previous, next]);
+    let end = middle;
+    for (let attempt = 0; attempt < 12 && (await next.count()); attempt++) {
+        end = await move(next, true);
+    }
+    await next.waitFor({ state: 'hidden' });
+    assert.ok(end.raw * sign >= end.extent - 2, JSON.stringify(end));
+    await portrait('tabs-pointer-overflow-end', tabs, [previous]);
+
+    const returning = await move(previous, false);
+    assert.ok(returning.raw * sign < end.raw * sign - 3 && returning.raw * sign > 0);
+    await next.waitFor();
+    let start = returning;
+    for (let attempt = 0; attempt < 12 && (await previous.count()); attempt++) {
+        start = await move(previous, false);
+    }
+    await previous.waitFor({ state: 'hidden' });
+    assert.ok(Math.abs(start.raw) <= 1, JSON.stringify(start));
+    await next.waitFor();
+    await portrait('tabs-pointer-returned-start', tabs, [next]);
+    return { middle, end, returning, start };
+}
+
 async function verify(page, url, mode, scheme, theme) {
     const errors = [];
     const snapshots = {};
@@ -173,19 +268,11 @@ async function verify(page, url, mode, scheme, theme) {
     await next.waitFor();
     assert.ok(await tabScroller.evaluate((element) => element.scrollWidth > element.clientWidth), 'Tab strip must actually overflow');
     await portrait('tabs-initial-overflow', tabs, [first, disabled, next]);
-    if (direction === 'ltr') {
-        await next.click();
-        await previous.waitFor();
-        await page.waitForFunction(() => document.querySelector('#tabs .p-tabview-nav-content').scrollLeft > 0);
-        await portrait('tabs-next-scrolled', tabs, [previous, next]);
-    }
+    const scrollProof = await verifyScrollButtons({ scroller: tabScroller, next, previous, direction, portrait, tabs });
     await first.focus();
     await page.keyboard.press('End');
     await checkFocused(final);
-    await page.waitForFunction(() => {
-        const scroller = document.querySelector('#tabs .p-tabview-nav-content');
-        return Math.abs(scroller.scrollLeft) + scroller.clientWidth >= scroller.scrollWidth - 2;
-    });
+    await checkTabLabelVisible(page, 'Archive report');
     await portrait('tabs-end-focused', tabs, [final, tabScroller]);
     await page.keyboard.press('Enter');
     assert.equal(await final.getAttribute('aria-selected'), 'true');
@@ -200,7 +287,7 @@ async function verify(page, url, mode, scheme, theme) {
     }
     await page.keyboard.press('Home');
     await checkFocused(first);
-    await page.waitForFunction(() => Math.abs(document.querySelector('#tabs .p-tabview-nav-content').scrollLeft) < 2);
+    await checkTabLabelVisible(page, 'Summary report');
 
     const shortTabs = page.locator('#short-tabs');
     const shortGeometry = await shortTabs.locator('.p-tabview-nav-content').evaluate((element) => {
@@ -264,9 +351,10 @@ async function verify(page, url, mode, scheme, theme) {
         direction,
         frames,
         scrolledTab,
+        scrollProof,
         shortGeometry,
         checks: [
-            'Scrollable TabView real buttons and End/Home, focus and activation without re-enabling a disabled tab',
+            'Scrollable TabView real buttons progress through both logical edges without covering labels, End/Home, activation and disabled tab',
             'Nested Accordion custom heading, Home/End, mutually exclusive inner panels and child remount to initial state',
             'Keyboard and pointer PanelMenu single expansion, disabled branch and command'
         ],

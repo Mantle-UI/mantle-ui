@@ -9,6 +9,15 @@ import { Ripple } from '../ripple/Ripple';
 import { DomHandler, IconUtils, ObjectUtils, UniqueComponentId, classNames } from '../utils/Utils';
 import { TabPanelBase, TabViewBase } from './TabViewBase';
 
+function getScrollMetrics(content) {
+    const direction = content.ownerDocument.defaultView.getComputedStyle(content).direction;
+    const sign = direction === 'rtl' ? -1 : 1;
+    const extent = Math.max(0, content.scrollWidth - content.clientWidth);
+    const offset = Math.min(extent, Math.max(0, content.scrollLeft * sign));
+
+    return { extent, offset, sign };
+}
+
 export const TabPanel = () => {};
 
 export const TabView = React.forwardRef((inProps, ref) => {
@@ -18,7 +27,8 @@ export const TabView = React.forwardRef((inProps, ref) => {
 
     const [idState, setIdState] = React.useState(props.id);
     const [backwardIsDisabledState, setBackwardIsDisabledState] = React.useState(true);
-    const [forwardIsDisabledState, setForwardIsDisabledState] = React.useState(false);
+    const [forwardIsDisabledState, setForwardIsDisabledState] = React.useState(true);
+    const [isRtlState, setIsRtlState] = React.useState(false);
     const [hiddenTabsState, setHiddenTabsState] = React.useState([]);
     const [activeIndexState, setActiveIndexState] = React.useState(props.activeIndex);
     const elementRef = React.useRef(null);
@@ -27,6 +37,7 @@ export const TabView = React.forwardRef((inProps, ref) => {
     const inkbarRef = React.useRef(null);
     const prevBtnRef = React.useRef(null);
     const nextBtnRef = React.useRef(null);
+    const keyboardFocusedTabRef = React.useRef(null);
     const tabsRef = React.useRef({});
     const activeIndex = props.onTabChange ? props.activeIndex : activeIndexState;
     const count = React.Children.count(props.children);
@@ -235,6 +246,7 @@ export const TabView = React.forwardRef((inProps, ref) => {
 
     const changeFocusedTab = (element) => {
         if (element) {
+            keyboardFocusedTabRef.current = element;
             DomHandler.focus(element);
             updateScrollBar({ element });
         }
@@ -255,41 +267,35 @@ export const TabView = React.forwardRef((inProps, ref) => {
         }
     };
 
-    const updateButtonState = () => {
-        const { scrollLeft, scrollWidth } = contentRef.current;
-        const width = DomHandler.getWidth(contentRef.current);
+    const updateButtonState = React.useCallback(() => {
+        const content = contentRef.current;
+        const { extent, offset, sign } = getScrollMetrics(content);
+        // Decide whether the strip needs buttons without counting their occupied space.
+        const hasOverflow = content.scrollWidth > content.parentElement.clientWidth + 1;
 
-        setBackwardIsDisabledState(scrollLeft === 0);
-        setForwardIsDisabledState(parseInt(scrollLeft) === scrollWidth - width);
-    };
+        setIsRtlState(sign === -1);
+        setBackwardIsDisabledState(!hasOverflow || offset <= 1);
+        setForwardIsDisabledState(!hasOverflow || extent - offset <= 1);
+    }, []);
 
     const onScroll = (event) => {
         props.scrollable && updateButtonState();
         event.preventDefault();
     };
 
-    const getVisibleButtonWidths = () => {
-        return [prevBtnRef.current, nextBtnRef.current].reduce((acc, el) => (el ? acc + DomHandler.getWidth(el) : acc), 0);
-    };
+    const scrollTabs = (pages) => {
+        keyboardFocusedTabRef.current = null;
 
-    const navBackward = () => {
-        const width = DomHandler.getWidth(contentRef.current) - getVisibleButtonWidths();
-        const pos = contentRef.current.scrollLeft - width;
+        const content = contentRef.current;
+        const { extent, offset, sign } = getScrollMetrics(content);
+        const target = Math.min(extent, Math.max(0, offset + pages * content.clientWidth));
 
-        contentRef.current.scrollLeft = pos <= 0 ? 0 : pos;
-    };
-
-    const navForward = () => {
-        const width = DomHandler.getWidth(contentRef.current) - getVisibleButtonWidths();
-        const pos = contentRef.current.scrollLeft + width;
-        const lastPos = contentRef.current.scrollWidth - width;
-
-        contentRef.current.scrollLeft = pos >= lastPos ? lastPos : pos;
+        content.scrollLeft = target * sign;
     };
 
     const reset = () => {
         setBackwardIsDisabledState(true);
-        setForwardIsDisabledState(false);
+        setForwardIsDisabledState(true);
         setHiddenTabsState([]);
 
         if (props.onTabChange) {
@@ -301,15 +307,52 @@ export const TabView = React.forwardRef((inProps, ref) => {
 
     React.useEffect(() => {
         updateInkBar();
-        updateButtonState();
+        props.scrollable && updateButtonState();
     });
+
+    React.useEffect(() => {
+        const content = contentRef.current;
+        const tab = keyboardFocusedTabRef.current;
+
+        if (!props.scrollable || !tab || content.ownerDocument.activeElement !== tab) {
+            return;
+        }
+
+        // A button appearing after keyboard scroll starts reduces the viewport.
+        // Keep the focused tab visible with the new width without moving the page.
+        const viewport = content.getBoundingClientRect();
+        const header = tab.getBoundingClientRect();
+        const offset = Math.min(0, header.left - viewport.left) || Math.max(0, header.right - viewport.right);
+
+        if (Math.abs(offset) > 1) {
+            content.scrollBy({ left: offset, behavior: 'instant' });
+        }
+    }, [props.scrollable, backwardIsDisabledState, forwardIsDisabledState]);
+
+    React.useEffect(() => {
+        const ResizeObserver = contentRef.current?.ownerDocument.defaultView.ResizeObserver;
+
+        if (!props.scrollable || !ResizeObserver) {
+            return;
+        }
+
+        const observer = new ResizeObserver(updateButtonState);
+
+        observer.observe(contentRef.current.parentElement);
+        observer.observe(navRef.current);
+
+        return () => observer.disconnect();
+    }, [props.scrollable, updateButtonState]);
 
     useMountEffect(() => {
         if (!idState) {
             setIdState(UniqueComponentId());
         }
 
-        contentRef.current.style.scrollPaddingInline = Math.max(DomHandler.getWidth(prevBtnRef.current), DomHandler.getWidth(nextBtnRef.current), 0) + 'px';
+        if (isUnstyled()) {
+            contentRef.current.style.scrollPaddingInline = Math.max(DomHandler.getWidth(prevBtnRef.current), DomHandler.getWidth(nextBtnRef.current), 0) + 'px';
+        }
+
         updateScrollBar({ index: props.activeIndex });
     });
 
@@ -527,7 +570,7 @@ export const TabView = React.forwardRef((inProps, ref) => {
             },
             ptm('previcon')
         );
-        const icon = props.prevButton || <ChevronLeftIcon {...prevIconProps} />;
+        const icon = props.prevButton || (isRtlState ? <ChevronRightIcon {...prevIconProps} /> : <ChevronLeftIcon {...prevIconProps} />);
         const leftIcon = IconUtils.getJSXIcon(icon, { ...prevIconProps }, { props });
         const prevButtonProps = mergeProps(
             {
@@ -535,7 +578,7 @@ export const TabView = React.forwardRef((inProps, ref) => {
                 type: 'button',
                 className: cx('prevbutton'),
                 'aria-label': ariaLabel('prevPageLabel'),
-                onClick: (e) => navBackward(e)
+                onClick: () => scrollTabs(-1)
             },
             ptm('prevbutton')
         );
@@ -559,7 +602,7 @@ export const TabView = React.forwardRef((inProps, ref) => {
             },
             ptm('nexticon')
         );
-        const icon = props.nextButton || <ChevronRightIcon {...nextIconProps} />;
+        const icon = props.nextButton || (isRtlState ? <ChevronLeftIcon {...nextIconProps} /> : <ChevronRightIcon {...nextIconProps} />);
         const rightIcon = IconUtils.getJSXIcon(icon, { ...nextIconProps }, { props });
         const nextButtonProps = mergeProps(
             {
@@ -567,7 +610,7 @@ export const TabView = React.forwardRef((inProps, ref) => {
                 type: 'button',
                 className: cx('nextbutton'),
                 'aria-label': ariaLabel('nextPageLabel'),
-                onClick: (e) => navForward(e)
+                onClick: () => scrollTabs(1)
             },
             ptm('nextbutton')
         );

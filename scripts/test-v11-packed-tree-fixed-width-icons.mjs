@@ -22,7 +22,7 @@ createRoot(document.getElementById('app')).render(
 async function verify(page, url, mode, scheme, theme) {
     await page.goto(url);
     const icons = page.locator('.p-treenode-icon');
-    await icons.last().waitFor();
+    await icons.last().waitFor({ state: 'attached' });
     const measurements = {};
 
     for (const order of ['icons-first', 'icons-last']) {

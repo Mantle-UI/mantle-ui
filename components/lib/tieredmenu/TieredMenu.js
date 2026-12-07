@@ -126,6 +126,8 @@ export const TieredMenu = React.memo(
 
         const onKeyDown = (event) => {
             const metaKey = event.metaKey || event.ctrlKey;
+            const target = event.currentTarget;
+            const rtl = target.ownerDocument.defaultView.getComputedStyle(target).direction === 'rtl';
 
             switch (event.code) {
                 case 'ArrowDown':
@@ -137,11 +139,11 @@ export const TieredMenu = React.memo(
                     break;
 
                 case 'ArrowLeft':
-                    onArrowLeftKey(event);
+                    (rtl ? onArrowRightKey : onArrowLeftKey)(event);
                     break;
 
                 case 'ArrowRight':
-                    onArrowRightKey(event);
+                    (rtl ? onArrowLeftKey : onArrowRightKey)(event);
                     break;
 
                 case 'Home':
@@ -296,17 +298,15 @@ export const TieredMenu = React.memo(
         };
 
         const onArrowLeftKey = (event) => {
-            const processedItem = visibleItems[focusedItemInfo.index];
-            const parentItem = activeItemPath.find((p) => p.key === processedItem.parentKey);
-            const root = ObjectUtils.isEmpty(processedItem.parent);
+            const parentIndex = activeItemPath.findIndex((item) => item.key === focusedItemInfo.parentKey);
 
-            if (!root) {
-                setFocusedItemInfo({ index: -1, parentKey: parentItem ? parentItem.parentKey : '' });
+            if (parentIndex >= 0) {
+                const { index, level, parentKey } = activeItemPath[parentIndex];
+
+                setActiveItemPath(activeItemPath.slice(0, parentIndex));
+                setFocusedItemInfo({ index, level, parentKey });
                 searchValue.current = '';
-                setTimeout(() => setFocusTrigger(true), 0);
             }
-
-            setActiveItemPath(activeItemPath.filter((p) => p.parentKey !== focusedItemInfo.parentKey));
 
             event.preventDefault();
         };

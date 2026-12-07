@@ -706,10 +706,11 @@ export const DataTable = React.forwardRef((inProps, ref) => {
         } else {
             const { originalEvent, checked } = e;
             const data = props.selectionPageOnly ? dataToRender(processedData) : processedData;
-            let selection = props.selectionPageOnly && props.selection ? props.selection.filter((s) => !data.some((d) => isEquals(s, d))) : [];
+            const visibleData = ObjectUtils.isNotEmpty(props.frozenValue) ? [...props.frozenValue, ...data] : data;
+            let selection = props.selectionPageOnly && props.selection ? props.selection.filter((s) => !visibleData.some((d) => isEquals(s, d))) : [];
 
             if (checked) {
-                selection = ObjectUtils.isNotEmpty(props.frozenValue) ? [...selection, ...props.frozenValue, ...data] : [...selection, ...data];
+                selection = [...selection, ...visibleData];
                 selection = getSelectableData(selection);
 
                 props.onAllRowsSelect && props.onAllRowsSelect({ originalEvent, data: selection, type: 'all' });

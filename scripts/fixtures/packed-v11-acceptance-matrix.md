@@ -34,6 +34,18 @@ The fullscreen Galleria fix was checked separately across all 59 preset entrypoi
 
 Subsequent isolated browser checks verified the first outside click after OverlayPanel reopen (12 target Chrome contexts and 24 existing overlay regression contexts), and disabled Password visibility, read-only OTP, and deletion of the focused OTP digit (12 Chrome contexts with 180 value-entry journeys). These fixes were not in the `ec60cd8cc` archive. Test the next combined archive separately.
 
+## Follow-up package and visual corrections
+
+The exact clean archive at `e1110d5dd` (SHA-256 `31696316be9ba375366b9f27d02a774eec2dead7a1255f6aa03cf6c1f0db0115`) passed six targeted Chrome suites: 72 contexts and 936 screenshots across value entry, overlays, inline and fullscreen media, and LTR and RTL navigation. This includes the OverlayPanel dismissal and close positioning, disabled Password visibility, read-only and focused-delete OTP, and TabView logical arrow movement. A later TabView correction preserves the existing Aura Dark hover foreground on the intended dark surface. Aura Light hover contrast was unchanged from the earlier archive; its sampled 2.30:1 is not visual sign-off.
+
+The [Avatar, Badge and progress fixture](../test-v11-packed-visual-avatars-badges-progress.mjs) passed 120 Chrome contexts on an isolated rebuilt package: all 59 preset entrypoints, both modes, and both adaptive Aura schemes. All 720 viewport screenshots were retained and all 60 sampled static/runtime color pairs matched. The 600 newly shown track captions cleared 4.5:1 on the tested backgrounds (minimum 5.25:1) without enlarging the measured fill. The existing Badge severity and normal on-fill progress palettes still have low-contrast pairs; this verification did not change those palettes or mark them resolved.
+
+OrderList reproduced filtered-out rows disappearing on real drag and on the keyboard reorder path. Its isolated corrected package passed 24 contexts and 96 workflows and the focused regression tests passed; the correction preserves hidden rows in their original slots. MultiSelect filter Escape focus restoration and disabled-option ARIA passed 12 targeted contexts on a separately rebuilt package. Neither change is part of the `e1110d5dd` archive.
+
+The clean package at `244a93584` (SHA-256 `d8f745049ec4edf6b0a8a8b5c38b53b11b21be07e60da646ebd1f24871cea3f1`) passed npm install, asset and alias validation, and all GitHub checks. On this installed archive, the declared Avatar/progress journeys also passed eight Firefox and eight WebKit contexts across Aura and Lara Dark Indigo, both modes and preferences, with 96 viewport screenshots. This is cross-engine evidence for that fixture, not a full cross-engine component sweep.
+
+The isolated [move-list fixture](../test-v11-packed-move-lists-visual.mjs) passed 216 journeys in 24 Chrome contexts, with 288 screenshots, after correcting OrderList and PickList. It checks full filtered reorder payloads, names on the actual PickList listboxes, wide RTL transfer indicators, and unchanged stacked indicators.
+
 ## Selective-token candidate follow-up
 
 The archive built from `985e03b6a` (SHA-256 `C447758136A95062729961CF62F1AAB91D9BA8C7428189412C0B31AE75EFC0A5`) passed separate, bounded checks:

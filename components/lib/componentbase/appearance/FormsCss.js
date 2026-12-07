@@ -304,6 +304,8 @@ ${fieldCss({
 }
 
 .p-autocomplete .p-autocomplete-multiple-container {
+    box-sizing: border-box;
+    min-block-size: calc(1lh + var(--${prefix}-autocomplete-input-padding-y) * 2 + var(--${prefix}-autocomplete-input-border-width) * 2);
     gap: var(--${prefix}-autocomplete-multiple-container-gap);
 }
 
@@ -312,6 +314,7 @@ ${fieldCss({
 }
 
 .p-autocomplete .p-autocomplete-multiple-container .p-autocomplete-input-token input {
+    font: inherit;
     background: var(--${prefix}-autocomplete-multiple-input-background);
     border: 0;
     border-radius: 0;

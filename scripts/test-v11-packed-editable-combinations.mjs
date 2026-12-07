@@ -27,6 +27,20 @@ function ColorCase() {
         h('output', {id: 'inline-result'}, JSON.stringify(inline)));
 }
 
+function ObjectColorCase({format, channels}) {
+    const [value, setValue] = useState({...channels, a: 4 / 255});
+    const [changes, setChanges] = useState(0);
+    return h('section', {id: format + '-color-case'},
+        h(ColorPicker, {inline: true, alpha: true, format, value, alphaLabel: format + ' opacity',
+            onChange: event => {
+                setValue(event.value);
+                setChanges(count => count + 1);
+            }}),
+        h('button', {type: 'button', id: format + '-set-zero', onClick: () => setValue({...channels, a: 0})}, 'Set zero opacity'),
+        h('button', {type: 'button', id: format + '-set-49', onClick: () => setValue({...channels, a: 0.49})}, 'Set 49% opacity'),
+        h('output', {id: format + '-color-result'}, JSON.stringify({value, changes})));
+}
+
 function ChipsCase() {
     const [value, setValue] = useState(['Alpha']);
     const [removed, setRemoved] = useState([]);
@@ -104,7 +118,8 @@ function FloatingCase() {
 }
 
 createRoot(document.getElementById('app')).render(h(MantleProvider, {themeMode: 'controlled', value: {theme: PRESET, cssTransition: false}},
-    h(ColorCase), h(ChipsCase), h(MentionCase), h(EditorCase), h(InplaceCase), h(FloatingCase)));
+    h(ColorCase), h(ObjectColorCase, {format: 'rgb', channels: {r: 12, g: 34, b: 56}}),
+    h(ObjectColorCase, {format: 'hsb', channels: {h: 217, s: 31, b: 62}}), h(ChipsCase), h(MentionCase), h(EditorCase), h(InplaceCase), h(FloatingCase)));
 `;
 
 async function colorPicker(page) {
@@ -138,6 +153,65 @@ async function colorPicker(page) {
     await inline.press('Home');
     assert.equal(await page.locator('#inline-result').textContent(), inlineBefore);
     return 'ColorPicker keyboard opens body portal and focuses opacity; real hue click preserves 04; arrow/Home/End change alpha; Escape returns focus; disabled and inline read-only are enforced';
+}
+
+async function colorPickerObjectFormats(page) {
+    for (const [format, channels] of [
+        ['rgb', { r: 12, g: 34, b: 56 }],
+        ['hsb', { h: 217, s: 31, b: 62 }]
+    ]) {
+        const scope = page.locator('#' + format + '-color-case');
+        const output = scope.locator('output');
+        const read = async () => JSON.parse(await output.textContent());
+        const opacity = scope.getByRole('slider', { name: format + ' opacity', exact: true });
+        const plane = scope.locator('.p-colorpicker-color-selector');
+        await opacity.waitFor();
+        assert.deepEqual(await read(), { value: { ...channels, a: 4 / 255 }, changes: 0 });
+        assert.equal(await opacity.getAttribute('aria-valuetext'), '2%');
+
+        await plane.click({ position: { x: 65, y: 30 } });
+        const edited = await read();
+        assert.ok(edited.changes > 0);
+        const { a, ...editedChannels } = edited.value;
+        assert.equal(a, 4 / 255, format + ' color edit preserves sub-percent precision');
+        assert.notDeepEqual(editedChannels, channels);
+
+        await scope.locator('#' + format + '-set-zero').click();
+        assert.deepEqual(await read(), { value: { ...channels, a: 0 }, changes: edited.changes });
+        assert.equal(await opacity.inputValue(), '0');
+        await plane.click({ position: { x: 47, y: 58 } });
+        const zeroEdited = await read();
+        assert.ok(zeroEdited.changes > edited.changes);
+        assert.equal(zeroEdited.value.a, 0, format + ' color edit preserves zero alpha');
+
+        await scope.locator('#' + format + '-set-49').click();
+        assert.deepEqual(await read(), { value: { ...channels, a: 0.49 }, changes: zeroEdited.changes });
+        await opacity.press('ArrowRight');
+        const stepped = await read();
+        assert.deepEqual(stepped, { value: { ...channels, a: 0.5 }, changes: zeroEdited.changes + 1 });
+
+        await opacity.scrollIntoViewIfNeeded();
+        const bounds = await opacity.boundingBox();
+        assert.ok(bounds && bounds.x > 5, 'Native opacity slider has room for a leftward drag');
+        const { x, y, width, height } = bounds;
+        const centerY = y + height / 2;
+        await page.mouse.move(x + width / 2, centerY);
+        await page.mouse.down();
+        try {
+            await page.mouse.move(x - 5, centerY, { steps: 4 });
+            const minimum = await read();
+            assert.deepEqual(minimum.value, { ...channels, a: 0 });
+            assert.ok(minimum.changes > stepped.changes);
+            await page.mouse.move(x + width + 5, centerY, { steps: 8 });
+            const maximum = await read();
+            assert.deepEqual(maximum.value, { ...channels, a: 1 });
+            assert.ok(maximum.changes > minimum.changes);
+        } finally {
+            await page.mouse.up();
+        }
+    }
+
+    return 'ColorPicker controlled RGB and HSB preserve precise/zero alpha on color edits, keep channels on opacity-only edits, and clamp real slider drags at both ends';
 }
 
 async function chips(page) {
@@ -369,7 +443,7 @@ async function verify(page, url, mode, scheme) {
     const checks = [];
     const failed = [];
     const observed = {};
-    const journeys = [colorPicker, chips, mention, editor, inplace, floating, mentionArrayFields, inplaceCallbacks, floatingPlaceholder];
+    const journeys = [colorPicker, colorPickerObjectFormats, chips, mention, editor, inplace, floating, mentionArrayFields, inplaceCallbacks, floatingPlaceholder];
     const only = process.env.MANTLE_TEST_EDITABLE_ONLY;
     assert.ok(!only || journeys.some((test) => test.name === only), 'Unknown editable journey: ' + only);
     for (const test of journeys.filter((test) => !only || test.name === only)) {

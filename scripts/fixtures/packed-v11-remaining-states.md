@@ -112,7 +112,8 @@ See the [acceptance matrix](packed-v11-acceptance-matrix.md) for the latest exac
 ### colorpicker
 
 - Verified: ColorPicker keyboard opens body portal and focuses opacity; real hue click preserves 04; arrow/Home/End change alpha; Escape returns focus; disabled and inline read-only are enforced. (10 browser sessions; [test-v11-packed-editable-combinations.mjs](../test-v11-packed-editable-combinations.mjs).)
-- Unverified: RGB/HSB versus HEX alpha serializers, alpha typing and drag boundaries.
+- Additional verified: Controlled RGB and HSB preserve exact 4/255 and 0 alpha during color edits, keep channels unchanged during opacity-only edits, emit no callback for an external zero-alpha update, and clamp pointer drags outside the native slider. HEX, portal focus, read-only and disabled checks also passed. (24 browser contexts per journey: Aura and Lara Light Indigo, static/runtime, light/dark, Chromium/Firefox/WebKit.)
+- Unverified: Other presets and native touch for the alpha control.
 
 ### confirmdialog
 

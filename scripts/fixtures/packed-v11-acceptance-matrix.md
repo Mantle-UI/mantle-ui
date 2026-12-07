@@ -50,6 +50,8 @@ The same exact archive passed 236/236 bounded Chrome core contexts across all 59
 
 On the draft branch, a separate isolated source-overlay run verified the cascading-menu RTL correction: 20/20 Chrome contexts, 240 viewport screenshots, and 40 measured collision flips. The cases cover ContextMenu and TieredMenu logical keyboard navigation, pointer commands, viewport positioning, and mirrored default indicators across both style paths, both directions, and a named light/dark preset sample. The final combined tarball is not yet verified.
 
+The exact clean archive at `3762b51b9` (SHA-256 `18959d23b73d941f1186abb8e66ad725f17798c53d12e2aa8ad93e70f2951fd4`) passed the full package rehearsal and fresh installation. On that installed archive, the move-list fixture passed 180 pointer/keyboard journeys in 20 Chrome contexts with 240 screenshots and no browser errors.
+
 ## Selective-token candidate follow-up
 
 The archive built from `985e03b6a` (SHA-256 `C447758136A95062729961CF62F1AAB91D9BA8C7428189412C0B31AE75EFC0A5`) passed separate, bounded checks:

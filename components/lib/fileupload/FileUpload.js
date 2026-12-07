@@ -730,10 +730,11 @@ export const FileUpload = React.memo(
                 {
                     className: classNames(chooseOptions.className, cx('basicButton', { hasFiles, disabled, focusedState })),
                     style: chooseOptions.style,
-                    tabIndex: 0,
-                    onClick: onSimpleUploaderClick,
-                    onKeyDown: (e) => onKeyDown(e),
-                    onFocus,
+                    tabIndex: disabled ? -1 : 0,
+                    'aria-disabled': disabled || undefined,
+                    onClick: disabled ? undefined : onSimpleUploaderClick,
+                    onKeyDown: disabled ? undefined : onKeyDown,
+                    onFocus: disabled ? undefined : onFocus,
                     onBlur
                 },
                 FileUploadBase.getOtherProps(props),

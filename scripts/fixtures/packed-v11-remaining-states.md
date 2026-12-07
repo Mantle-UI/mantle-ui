@@ -128,6 +128,7 @@ See the [acceptance matrix](packed-v11-acceptance-matrix.md) for the latest exac
 ### contextmenu
 
 - Verified: ContextMenu actual secondary click, stays inside viewport, disabled action, cascading command and Escape. (All 59 presets; [test-v11-packed-feedback-overlays.mjs](../test-v11-packed-feedback-overlays.mjs).)
+- Additional verified on isolated rebuilt outputs: LTR and RTL logical arrow behavior, real pointer travel into a submenu, and collision flips near viewport edges. (20 shared navigation contexts; [cascade fixture](../test-v11-packed-visual-menu-cascades.mjs).)
 - Unverified: global, touch, owner document and viewport resize with nested focus.
 
 ### datascroller
@@ -146,7 +147,8 @@ See the [acceptance matrix](packed-v11-acceptance-matrix.md) for the latest exac
 ### dataview
 
 - Verified: DataView layout buttons change all rendered items between list and grid. (16 browser sessions; [test-v11-packed-collection-controls.mjs](../test-v11-packed-collection-controls.mjs).)
-- Unverified: sort, filter, loading, paged list/grid and empty renderer interactions.
+- Additional verified on isolated rebuilt outputs: named layout controls with pressed state, keyboard switching after sorting, loading overlay, empty content and restore. (12 shared collection contexts; [collection fixture](../test-v11-packed-visual-collections.mjs).)
+- Unverified: consumer filter changes, lazy paging over multiple list/grid pages, and alternate custom empty renderers.
 
 ### dialog
 
@@ -329,7 +331,8 @@ See the [acceptance matrix](packed-v11-acceptance-matrix.md) for the latest exac
 
 - Verified: filter input and portaled list; disabled pointer selection ignored; keyboard commit, Escape, focus cleanup; filter reset on reopen. (All 59 presets; [test-v11-packed-selectors.mjs](../test-v11-packed-selectors.mjs).)
 - Additional verified: Controlled select-all under a group/filter with disabled options; capped selection and real keyboard chip removal. (12 additional exact Chromium sessions; [test-v11-packed-selector-advanced.mjs](../test-v11-packed-selector-advanced.mjs).)
-- Unverified: Lazy virtual focus across controlled updates, stress tests with changing filters and partial selection, RTL and secondary browser engines.
+- Additional verified on isolated rebuilt outputs: visible separation between selected-option checkbox and text in LTR and RTL, and Escape from populated and empty filters restores focus. (12 Chrome contexts; [selector visual fixture](../test-v11-packed-visual-selector-states.mjs).)
+- Unverified: lazy virtual focus across controlled updates, stress tests with changing filters and partial selection, deeper RTL interaction coverage and secondary browser engines.
 
 ### multistatecheckbox
 
@@ -344,7 +347,8 @@ See the [acceptance matrix](packed-v11-acceptance-matrix.md) for the latest exac
 ### organizationchart
 
 - Verified: OrganizationChart custom node, controlled selectable highlight, nonselectable node, Enter and Space collapse/expand preserving selection. (12 browser sessions; [test-v11-packed-layout-combinations.mjs](../test-v11-packed-layout-combinations.mjs).)
-- Unverified: multiple selection with parent disable, hidden branches and custom template.
+- Additional verified on isolated rebuilt outputs: empty roots render safely, initially collapsed nodes open with Enter, and multi-selection excludes a nonselectable leaf while keyboard/pointer expansion preserves selection. (12 shared collection contexts; [collection fixture](../test-v11-packed-visual-collections.mjs).)
+- Unverified: multiple selection with a disabled parent, deeper collapsed branches, and interactive custom node templates.
 
 ### overlay
 
@@ -497,7 +501,8 @@ See the [acceptance matrix](packed-v11-acceptance-matrix.md) for the latest exac
 ### tieredmenu
 
 - Verified: TieredMenu body portal, disabled nested item skipped, arrows enter/leave two levels, Enter command and Escape restore focus. (All 59 presets; [test-v11-packed-menus.mjs](../test-v11-packed-menus.mjs).)
-- Unverified: RTL two-level menus, detached portal owner document and no-room placement.
+- Additional verified on isolated rebuilt outputs: LTR and RTL keyboard direction, default indicators, real pointer travel, RTL portal placement and collision flips at viewport edges. (20 shared navigation contexts; [cascade fixture](../test-v11-packed-visual-menu-cascades.mjs).)
+- Unverified: deeper RTL nesting, detached portal owner document and placement when neither side has enough room.
 
 ### timeline
 

@@ -17,3 +17,34 @@ describe('InputOtp paste', () => {
         expect(inputs.map((input) => input.value)).toEqual(['8', '7', '6', '5']);
     });
 });
+
+describe('InputOtp keyboard and read-only state', () => {
+    it('deletes the targeted digit without requiring DOM ids', () => {
+        const onChange = jest.fn();
+
+        render(<InputOtp value="7896" onChange={onChange} />);
+        const inputs = screen.getAllByRole('textbox');
+
+        fireEvent.keyDown(inputs[2], { key: 'Delete', code: 'Delete' });
+        expect(onChange.mock.calls[0][0].value).toBe('786');
+        expect(inputs.map((input) => input.value)).toEqual(['7', '8', '6', '']);
+        expect(document.activeElement).toBe(inputs[3]);
+    });
+
+    it.each([{ readOnly: true }, { readonly: true }])('enforces input read-only for %o', (props) => {
+        const onChange = jest.fn();
+
+        render(<InputOtp value="1234" onChange={onChange} {...props} />);
+        const inputs = screen.getAllByRole('textbox');
+
+        expect(inputs.every((input) => input.readOnly)).toBe(true);
+        fireEvent.paste(inputs[0], { clipboardData: { getData: () => '9876' } });
+        fireEvent.keyDown(inputs[1], { key: 'Delete', code: 'Delete' });
+        expect(onChange).not.toHaveBeenCalled();
+    });
+
+    it('gives canonical readOnly priority if both spellings are present', () => {
+        render(<InputOtp readOnly={false} readonly value="1234" />);
+        expect(screen.getAllByRole('textbox').every((input) => !input.readOnly)).toBe(true);
+    });
+});

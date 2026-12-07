@@ -12,6 +12,7 @@ export const InputOtp = React.memo(
         const mergeProps = useMergeProps();
         const context = useContext(MantleContext);
         const props = InputOtpBase.getProps(inProps, context);
+        const readOnly = inProps.readOnly ?? props.readonly ?? props.readOnly;
         const { ptm, cx, isUnstyled } = InputOtpBase.setMetaData({
             props,
             ...props.__parentMetadata,
@@ -66,8 +67,7 @@ export const InputOtp = React.memo(
             });
         };
 
-        const updateTokens = (event, index) => {
-            const inputValue = event.target.value;
+        const updateTokens = (event, index, inputValue = event.target.value) => {
             let newTokens = [...tokens];
 
             newTokens[index] = inputValue;
@@ -79,7 +79,7 @@ export const InputOtp = React.memo(
         };
 
         const onInput = (event, index) => {
-            if (props.disabled || props.readOnly) {
+            if (props.disabled || readOnly) {
                 return;
             }
 
@@ -97,7 +97,7 @@ export const InputOtp = React.memo(
         };
 
         const onPaste = (event) => {
-            if (props.disabled || props.readOnly) {
+            if (props.disabled || readOnly) {
                 return;
             }
 
@@ -124,8 +124,8 @@ export const InputOtp = React.memo(
             props?.blur?.(event);
         };
 
-        const onKeydown = (event) => {
-            if (props.disabled || props.readOnly) {
+        const onKeydown = (event, index) => {
+            if (props.disabled || readOnly) {
                 return;
             }
 
@@ -149,10 +149,8 @@ export const InputOtp = React.memo(
 
                 case 'Delete': {
                     event.preventDefault();
-                    const idx = Number(event.target.id);
-
-                    if (!Number.isNaN(idx) && !isAllEmpty(tokens, props.length)) {
-                        updateTokens({ ...event, target: { ...event.target, value: '' } }, idx);
+                    if (!isAllEmpty(tokens, props.length)) {
+                        updateTokens(event, index, '');
                         moveToNextInput(event);
                     }
 
@@ -217,7 +215,7 @@ export const InputOtp = React.memo(
             const inputElementIndex = props.length - remainingInputs;
             const inputElementEvents = {
                 onInput: (event) => onInput(event, inputElementIndex),
-                onKeyDown: onKeydown,
+                onKeyDown: (event) => onKeydown(event, inputElementIndex),
                 onFocus,
                 onBlur,
                 onPaste
@@ -226,7 +224,7 @@ export const InputOtp = React.memo(
                 value: tokens[inputElementIndex] || '',
                 type: props?.mask ? 'password' : 'text',
                 variant: props?.variant,
-                readOnly: props?.readOnly,
+                readOnly,
                 disabled: props?.disabled,
                 tabIndex: props?.tabIndex,
                 autoFocus: props?.autoFocus && inputElementIndex === 0,

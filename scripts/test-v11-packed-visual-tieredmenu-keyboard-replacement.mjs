@@ -12,7 +12,7 @@ const fixture = [
     'IMPORT_PRESET',
     'const scenarios = new URLSearchParams(location.hash.slice(1));',
     "document.documentElement.dir = scenarios.get('dir') || 'ltr';",
-    "document.body.style.cssText = 'padding:48px 260px;';",
+    "document.body.style.cssText = 'padding:48px 260px;background:#888;';",
     'function App() {',
     '    const [replacement, setReplacement] = useState(false);',
     "    const [activated, setActivated] = useState('');",

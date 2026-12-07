@@ -141,8 +141,8 @@ async function verify(page, url, mode, scheme, theme) {
                 .getAttribute('data-payload-group'),
             group
         );
-        assert.equal(await action(key, 'accept').innerText(), 'Confirm ' + key[1]);
-        assert.equal(await action(key, 'reject').innerText(), 'Dismiss ' + key[1]);
+        assert.equal((await action(key, 'accept').innerText()).trim(), 'Confirm ' + key[1]);
+        assert.equal((await action(key, 'reject').innerText()).trim(), 'Dismiss ' + key[1]);
         assert.equal(await overlay(key).evaluate((element) => !element.closest('#scope-' + element.querySelector('[data-footer-owner]').dataset.footerOwner[1])), true);
     };
 

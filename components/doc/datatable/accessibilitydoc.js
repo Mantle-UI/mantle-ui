@@ -13,9 +13,8 @@ export function AccessibilityDoc() {
             </p>
 
             <p>
-                Built-in checkbox and radiobutton components for row selection use <i>checkbox</i> and <i>radiobutton</i> roles respectively with <i>aria-checked</i> state attribute. The label to describe them is retrieved from the
-                <i>aria.selectRow</i> and <i>aria.unselectRow</i> properties of the <Link href="/locale">locale</Link> API. Similarly header checkbox uses <i>selectAll</i> and <i>unselectAll</i> keys. When a row is selected, <i>aria-selected</i> is
-                set to true on a row.
+                Row selection uses checkbox or radio controls. Row checkboxes get their action labels from <i>aria.selectRow</i> and <i>aria.unselectRow</i> in the <Link href="/locale">locale</Link> API. For example, an unchecked checkbox can be named
+                Select row North and a checked one Deselect row North. The checkbox exposes its checked state separately. The header checkbox uses <i>selectAll</i> and <i>unselectAll</i>. Selected rows have <i>aria-selected</i> set to true.
             </p>
 
             <p>

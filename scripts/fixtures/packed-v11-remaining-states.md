@@ -113,7 +113,8 @@ See the [acceptance matrix](packed-v11-acceptance-matrix.md) for the latest exac
 
 - Verified: ColorPicker keyboard opens body portal and focuses opacity; real hue click preserves 04; arrow/Home/End change alpha; Escape returns focus; disabled and inline read-only are enforced. (10 browser sessions; [test-v11-packed-editable-combinations.mjs](../test-v11-packed-editable-combinations.mjs).)
 - Additional verified: Controlled RGB and HSB preserve exact 4/255 and 0 alpha during color edits, keep channels unchanged during opacity-only edits, emit no callback for an external zero-alpha update, and clamp pointer drags outside the native slider. HEX, portal focus, read-only and disabled checks also passed. (24 browser contexts per journey: Aura and Lara Light Indigo, static/runtime, light/dark, Chromium/Firefox/WebKit.)
-- Unverified: Other presets and native touch for the alpha control.
+- Additional verified on exact `67d71a9b4`: browser mouse and emulated touch drag at both opacity endpoints, precise HEX/RGB/HSB alpha, disabled/read-only, and legacy no-opacity behavior (all named Light/Dark, both delivery paths; 600 journeys). [Alpha and pointer fixture](../test-v11-packed-visual-colorpicker-alpha-pointer.mjs).
+- Unverified: Physical touchscreen behavior and cross-engine touch across the remaining named presets.
 
 ### confirmdialog
 
@@ -134,7 +135,8 @@ See the [acceptance matrix](packed-v11-acceptance-matrix.md) for the latest exac
 ### datascroller
 
 - Verified: DataScroller public load() triggers distinct lazy ranges and retains prior rows. (16 browser sessions; [test-v11-packed-collection-controls.mjs](../test-v11-packed-collection-controls.mjs).)
-- Unverified: inline and document automatic wheel thresholds under updates, imperative reset.
+- Additional verified in the isolated `13313588b` build: genuine inline/document scroll, live threshold/rows/callback updates, runtime imperative reset, automatic/manual transitions and listener cleanup after unmount (120 Chrome contexts; [automatic wheel fixture](../test-v11-packed-datascroller-automatic-wheel.mjs)).
+- Unverified: nested documents and physical touch scrolling with lazy data.
 
 ### datatable
 
@@ -344,7 +346,8 @@ See the [acceptance matrix](packed-v11-acceptance-matrix.md) for the latest exac
 ### multistatecheckbox
 
 - Verified: MultiStateCheckbox cycles custom options to null and disabled input stays disabled. (4 browser sessions; [test-v11-packed-numeric-and-choices.mjs](../test-v11-packed-numeric-and-choices.mjs).)
-- Unverified: empty=false, readonly, custom SVG template, disabled option groups.
+- Additional verified on exact `67d71a9b4`: readonly Space, disabled control, authored SVG icons and single native input/label pointer callbacks (480 journeys; [protected-state fixture](../test-v11-packed-visual-multistatecheckbox-readonly.mjs)).
+- Unverified: empty=false and disabled option groups.
 
 ### orderlist
 
@@ -417,7 +420,8 @@ See the [acceptance matrix](packed-v11-acceptance-matrix.md) for the latest exac
 ### rating
 
 - Verified: Rating four-star selection, clear and readonly state. (16 browser sessions; [test-v11-packed-extended-form-controls.mjs](../test-v11-packed-extended-form-controls.mjs).)
-- Unverified: keyboard focus and selection, no-cancel, disabled and custom icons.
+- Additional verified on exact `67d71a9b4`: physical roving focus, arrows, Space/Enter clear, RTL, no-cancel, disabled/read-only and custom icons (with TriStateCheckbox; 720 journeys; [keyboard fixture](../test-v11-packed-visual-rating-state-checkbox.mjs)).
+- Unverified: physical touch and broader consumer-provided templates.
 
 ### scrollpanel
 
@@ -461,13 +465,15 @@ See the [acceptance matrix](packed-v11-acceptance-matrix.md) for the latest exac
 ### speeddial
 
 - Verified: SpeedDial true circle, right direction, disabled command and trigger, activation and Escape. (16 browser sessions; [test-v11-packed-compound-overlays.mjs](../test-v11-packed-compound-overlays.mjs).)
-- Unverified: circle/semi-circle and quarter-circle positioning, mask outside and controlled visible props.
+- Additional verified on exact `67d71a9b4`: real controlled outside clicks and opt-out, circle/semi-circle/quarter-circle hit targets, first/late mount and changed action sizes (120 contexts each; [lifecycle](../test-v11-packed-visual-speeddial-splitbutton-lifecycle.mjs), [radial geometry](../test-v11-packed-speeddial-radial-geometry.mjs)).
+- Unverified: physical touch and remaining navigation/mask combinations.
 
 ### splitbutton
 
 - Verified: Basic, icon/small, severity and outlined/rounded SplitButton without overlap, joined borders and distinct default/menu commands; disabled, portal, Escape and focus restore. (16 browser sessions; [test-v11-packed-compound-overlays.mjs](../test-v11-packed-compound-overlays.mjs).)
 - Verified physical LTR and RTL joins for ordinary and outlined splits; real RTL primary and portaled menu command still run. See the RTL join matrix below.
-- Unverified: custom menus and root loading combinations.
+- Additional verified on exact `67d71a9b4`: custom narrow portaled menu, loading, Escape focus return, hide and show while expanded, and initial visibility false (120 contexts; [lifecycle fixture](../test-v11-packed-visual-speeddial-splitbutton-lifecycle.mjs)).
+- Unverified: remaining loading/disabled/template combinations and physical touch.
 
 ### splitter
 

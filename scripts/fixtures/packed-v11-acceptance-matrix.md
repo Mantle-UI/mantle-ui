@@ -207,3 +207,9 @@ The clean 11.0.0 rehearsal and fresh consumer install passed (SHA-256 `3aa6f3e09
 ### Exact `73b789423` Menu
 
 Clean npm rehearsal and GitHub CI/CodeQL passed for SHA-256 `b65d526e9e3ba0f6c8744b1aa8ce453bbafbda725e5d5cfbd2ba1445df435aee`. The strict [Menu Escape fixture](../test-v11-packed-menu-dialog-escape.mjs) completed **720/720** journeys in **120** Chrome contexts and retained 1,920 screenshots (all 58 fixed named presets in both delivery paths, plus adaptive Aura in Light and Dark). The representative exact Toolbar/Panel/Fieldset run passed all 16 contexts, 144 screenshots, with no Escape finding. Other Menu states remain open in the state ledger.
+
+### Exact `67d71a9b4` component regression sweep
+
+Clean install, static and runtime rendering, legacy alias and migrations passed for SHA-256 `6c11291585817afb2791dc2d57ff65d82dbcb23b60f4fe97e5f5937bfde3182a`. Each suite ran 120 Chrome contexts on that package: all 58 actual named Light and Dark presets in both styling paths, plus adaptive Aura in Light and Dark. MultiStateCheckbox passed 480 journeys (480 screenshots); Rating/TriStateCheckbox passed 720 journeys (1,080 screenshots); SpeedDial radial positioning passed 2,400 center measurements (360 screenshots); SpeedDial/SplitButton lifecycle had no findings (840 screenshots); DataTable English and custom locale had 240 passing flows (480 screenshots). ColorPicker independently ran on that same archive: 600 journeys and 1,200 screenshots. These are scoped suites, not a component-state completion claim.
+
+An isolated rebuild of the DataScroller fix passed 120 Chrome contexts (2,400 assertions, 480 screenshots), plus 16 collection companion contexts. The newer exact combined package is a separate verification.

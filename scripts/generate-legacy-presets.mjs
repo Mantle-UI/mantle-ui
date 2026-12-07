@@ -598,6 +598,11 @@ export async function generateLegacyPresets({ check = false } = {}) {
             set(tokens, 'components.picklist.item.selectedColor', '{surface.900}');
         }
 
+        if (/^mdc?-(?:light|dark)-/.test(name)) {
+            // These legacy presets disable the global focus ring. Keep an inset indicator on keyboard-focused accordion headings.
+            set(tokens, 'components.accordion.header.focusShadow', 'inset 0 0 0 2px {accordion.header.color}');
+        }
+
         const calendarCompact = parseStyles(css, 'screen and (max-width: 769px)');
         for (const [part, element] of [
             ['Header', 'th'],

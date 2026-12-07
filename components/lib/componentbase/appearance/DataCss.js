@@ -301,7 +301,9 @@ export const DataCss = ({ prefix = 'mantle' } = {}) => {
         rule(':where(.p-tree) .p-treenode-content.p-disabled', `color: ${variable('tree.node.disabledColor')};`),
         rule(':where(.p-tree) .p-treenode-content.p-treenode-dragover', `background: ${variable('tree.node.dragoverBackground')}; color: ${variable('tree.node.dragoverColor')};`),
         rule(':where(.p-tree) .p-treenode-children', `padding-left: ${variable('tree.children.indent')};`),
-        rule(':where(.p-tree) .p-treenode-icon', `color: ${variable('tree.nodeIcon.color')}; width: ${variable('tree.nodeIcon.size')}; height: ${variable('tree.nodeIcon.size')}; font-size: ${variable('tree.nodeIcon.size')};`),
+        rule(':where(.p-tree) .p-treenode-icon', `color: ${variable('tree.nodeIcon.color')}; height: ${variable('tree.nodeIcon.size')}; font-size: ${variable('tree.nodeIcon.size')};`),
+        // Fixed-width icon classes scale their width in ems; keep that width independent of stylesheet order.
+        rule(':where(.p-tree) .p-treenode-icon:not(:where(.mi-fw, .pi-fw))', `width: ${variable('tree.nodeIcon.size')};`),
         rule(':where(.p-tree) .p-treenode-content.p-highlight .p-treenode-icon', `color: ${variable('tree.nodeIcon.selectedColor')};`),
         iconButtonCss('tree', 'toggler', ':where(.p-tree) .p-tree-toggler'),
         checkboxCss('tree', ':where(.p-tree)'),

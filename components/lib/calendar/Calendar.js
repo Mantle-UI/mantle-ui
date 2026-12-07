@@ -15,7 +15,7 @@ import { DomHandler, IconUtils, ObjectUtils, UniqueComponentId, ZIndexUtils, cla
 import { CalendarBase } from './CalendarBase';
 import { CalendarPanel } from './CalendarPanel';
 
-const timeInputLabels = { hour: 'Hours', minute: 'Minutes', second: 'Seconds', millisecond: 'Milliseconds' };
+const timeInputLabels = { hour: 'Hours', minute: 'Minutes' };
 
 function getTimeInputLabels(locale) {
     return Object.fromEntries(
@@ -639,10 +639,10 @@ export const Calendar = React.memo(
             clearTimeEdit();
         };
 
-        const onTimeInputChange = (event, unit, length) => {
+        const onTimeInputChange = (event, unit) => {
             const value = event.currentTarget.value;
 
-            if (/^\d*$/.test(value) && value.length <= length) {
+            if (/^\d*$/.test(value) && value.length <= 2) {
                 updateTimeEdit({ ...timeEditRef.current, [unit]: value });
             }
         };
@@ -658,7 +658,7 @@ export const Calendar = React.memo(
 
             const currentTime = getCurrentDateTime();
             const twelveHours = props.hourFormat === '12';
-            const limits = { hour: [twelveHours ? 1 : 0, twelveHours ? 12 : 23], minute: [0, 59], second: [0, 59], millisecond: [0, 999] };
+            const limits = { hour: [twelveHours ? 1 : 0, twelveHours ? 12 : 23], minute: [0, 59] };
             const valid = Object.fromEntries(
                 Object.entries(edit).filter(([unit, text]) => {
                     const [minimum, maximum] = limits[unit];
@@ -685,11 +685,9 @@ export const Calendar = React.memo(
 
             const hour = valid.hour === undefined ? currentTime.getHours() : convertTo24Hour(Number(valid.hour), currentTime.getHours() >= 12);
             const minute = valid.minute === undefined ? currentTime.getMinutes() : Number(valid.minute);
-            const second = valid.second === undefined ? currentTime.getSeconds() : Number(valid.second);
-            const millisecond = valid.millisecond === undefined ? currentTime.getMilliseconds() : Number(valid.millisecond);
             const next = cloneDate(currentTime);
 
-            next.setHours(hour, minute, second, millisecond);
+            next.setHours(hour, minute);
 
             if (next.getHours() !== hour || next.getMinutes() !== minute) {
                 unresolved();
@@ -4095,19 +4093,18 @@ export const Calendar = React.memo(
         const decrementIcon = IconUtils.getJSXIcon(props.decrementIcon || <ChevronDownIcon {...decrementIconProps} />, { ...decrementIconProps }, { props });
 
         const createTimeInput = (unit, value) => {
-            const length = unit === 'millisecond' ? 3 : 2;
             const inputProps = mergeProps(
                 {
                     type: 'text',
                     inputMode: 'numeric',
                     autoComplete: 'off',
-                    maxLength: length,
-                    size: length,
+                    maxLength: 2,
+                    size: 2,
                     disabled: props.disabled,
                     'aria-label': timeLabels[unit],
                     className: cx('timeInput'),
-                    value: timeEdit?.[unit] ?? String(value).padStart(length, '0'),
-                    onChange: (event) => onTimeInputChange(event, unit, length),
+                    value: timeEdit?.[unit] ?? String(value).padStart(2, '0'),
+                    onChange: (event) => onTimeInputChange(event, unit),
                     onBlur: (event) => commitTimeEdit(event, timePickerRef.current?.contains(event.relatedTarget)),
                     onKeyDown: onTimeInputKeyDown
                 },
@@ -4289,7 +4286,7 @@ export const Calendar = React.memo(
                             <React.Fragment key="icon">{incrementIcon}</React.Fragment>
                             <Ripple key="ripple" />
                         </button>
-                        <span {...secondProps}>{createTimeInput('second', second)}</span>
+                        <span {...secondProps}>{String(second).padStart(2, '0')}</span>
                         <button {...decrementButtonProps}>
                             <React.Fragment key="icon">{decrementIcon}</React.Fragment>
                             <Ripple key="ripple" />
@@ -4350,7 +4347,7 @@ export const Calendar = React.memo(
                             <React.Fragment key="icon">{incrementIcon}</React.Fragment>
                             <Ripple key="ripple" />
                         </button>
-                        <span {...millisecondProps}>{createTimeInput('millisecond', millisecond)}</span>
+                        <span {...millisecondProps}>{String(millisecond).padStart(3, '0')}</span>
                         <button {...decrementButtonProps}>
                             <React.Fragment key="icon">{decrementIcon}</React.Fragment>
                             <Ripple key="ripple" />

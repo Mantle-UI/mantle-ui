@@ -12,7 +12,7 @@ export function TimeDoc(props) {
         basic: `
 <Calendar value={datetime12h} onChange={(e) => setDateTime12h(e.value)} showTime hourFormat="12" />
 <Calendar value={datetime24h} onChange={(e) => setDateTime24h(e.value)} showTime hourFormat="24" />
-<Calendar value={time} onChange={(e) => setTime(e.value)} timeOnly showSeconds showMillisec />
+<Calendar value={time} onChange={(e) => setTime(e.value)} timeOnly />
         `,
         javascript: `
 import React, { useState } from "react";
@@ -41,7 +41,7 @@ export default function TimeDemo() {
                 <label htmlFor="calendar-timeonly" className="font-bold block mb-2">
                     Time Only
                 </label>
-                <Calendar id="calendar-timeonly" value={time} onChange={(e) => setTime(e.value)} timeOnly showSeconds showMillisec />
+                <Calendar id="calendar-timeonly" value={time} onChange={(e) => setTime(e.value)} timeOnly />
             </div>
         </div>
     )
@@ -75,7 +75,7 @@ export default function TimeDemo() {
                 <label htmlFor="calendar-timeonly" className="font-bold block mb-2">
                     Time Only
                 </label>
-                <Calendar id="calendar-timeonly" value={time} onChange={(e) => setTime(e.value)} timeOnly showSeconds showMillisec />
+                <Calendar id="calendar-timeonly" value={time} onChange={(e) => setTime(e.value)} timeOnly />
             </div>
         </div>
     )
@@ -90,8 +90,8 @@ export default function TimeDemo() {
                     Enable <i>showTime</i> to display a time picker and use <i>hourFormat</i> to choose 12- or 24-hour time. With <i>timeOnly</i>, the date section is hidden. Use <i>showSeconds</i> and <i>showMillisec</i> to show those fields.
                 </p>
                 <p>
-                    Type directly into any time field, or adjust it with its arrow buttons. Press Enter or leave the field to apply the edit. Escape cancels an edit, and empty or invalid entries leave the previous time in place. Step settings apply
-                    to the arrow buttons, not to values you type.
+                    Type hours and minutes directly, or adjust them with the arrow buttons. Optional seconds and milliseconds use the arrow buttons. Press Enter or leave the field to apply the edit. Escape cancels an edit, and empty or invalid
+                    entries leave the previous time in place. Step settings apply to the arrow buttons, not to values you type.
                 </p>
             </DocSectionText>
             <div className="card flex flex-wrap gap-3 p-fluid">
@@ -111,7 +111,7 @@ export default function TimeDemo() {
                     <label htmlFor="calendar-timeonly" className="font-bold block mb-2">
                         Time Only
                     </label>
-                    <Calendar id="calendar-timeonly" value={time} onChange={(e) => setTime(e.value)} timeOnly showSeconds showMillisec />
+                    <Calendar id="calendar-timeonly" value={time} onChange={(e) => setTime(e.value)} timeOnly />
                 </div>
             </div>
             <DocSectionCode code={code} />

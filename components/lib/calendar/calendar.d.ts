@@ -231,14 +231,6 @@ export interface CalendarPassThroughOptions {
      */
     second?: CalendarPassThroughType<React.HTMLAttributes<HTMLSpanElement>>;
     /**
-     * Attributes for the second input.
-     */
-    secondInput?: CalendarPassThroughType<React.InputHTMLAttributes<HTMLInputElement>>;
-    /**
-     * Attributes for the millisecond input.
-     */
-    millisecondInput?: CalendarPassThroughType<React.InputHTMLAttributes<HTMLInputElement>>;
-    /**
      * Uses to pass attributes to the ampm picker's DOM element.
      */
     ampmPicker?: CalendarPassThroughType<React.HTMLAttributes<HTMLDivElement>>;

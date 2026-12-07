@@ -97,18 +97,30 @@ async function verify(page, url, mode, scheme, theme) {
     const time = popup.locator('.p-timepicker');
     const hour = field(time, 'hour');
     const minute = field(time, 'minute');
-    const second = field(time, 'second');
-    const millisecond = field(time, 'millisecond');
+    const second = time.locator('.p-second-picker span').filter({ hasText: /^\d+$/ });
+    const millisecond = time.locator('.p-millisecond-picker span').filter({ hasText: /^\d+$/ });
     const editable = await time.locator('input').count();
 
     if (process.env.MANTLE_TEST_CALENDAR_EDITABLE_TIME_OBSERVE === '1' && editable === 0) {
-        return { observations: { editable }, findings: [{ key: 'time-fields-are-not-editable', actual: editable, expected: 4 }], images };
+        return { observations: { editable }, findings: [{ key: 'time-fields-are-not-editable', actual: editable, expected: 2 }], images };
     }
 
-    equal('four-editable-text-fields', editable, 4);
+    equal('only-hours-and-minutes-are-editable', editable, 2);
     equal('main-readOnlyInput-retains-its-scope', (await mainInput.getAttribute('readonly')) !== null, true);
-    equal('numeric-keyboard-not-native-time-control', await time.locator('input').evaluateAll((nodes) => nodes.map((i) => [i.type, i.inputMode, i.readOnly])), Array(4).fill(['text', 'numeric', false]));
+    equal('numeric-keyboard-not-native-time-control', await time.locator('input').evaluateAll((nodes) => nodes.map((i) => [i.type, i.inputMode, i.readOnly])), Array(2).fill(['text', 'numeric', false]));
     equal('actual-off-step-minute-not-visually-rounded', await minute.inputValue(), '17');
+    equal(
+        'time-inputs-have-form-control-size',
+        await time.locator('input').evaluateAll((nodes) =>
+            nodes.every((input) => {
+                const box = input.getBoundingClientRect();
+                const fontSize = parseFloat(getComputedStyle(input).fontSize);
+
+                return box.width >= fontSize * 3.9 && box.height >= fontSize * 2.45;
+            })
+        ),
+        true
+    );
     equal(
         'idle-time-inputs-have-visible-theme-aware-boundaries',
         await time.locator('input').evaluateAll((nodes) =>
@@ -138,15 +150,18 @@ async function verify(page, url, mode, scheme, theme) {
     await frames(page);
     await checkEvent('tab-commits-exact-off-step-minute', 'popup', [12, 23, 28, 345]);
     equal('exact-off-step-minute-visible-after-commit', await minute.inputValue(), '23');
-    await commit(second, '48');
-    await checkEvent('seconds-commit-with-milliseconds-preserved', 'popup', [12, 23, 48, 345]);
-    await commit(millisecond, '901');
-    await checkEvent('milliseconds-commit-with-seconds-preserved', 'popup', [12, 23, 48, 901]);
+    equal('seconds-still-pad-and-display-without-input', await second.textContent(), '28');
+    equal('milliseconds-still-pad-and-display-without-input', await millisecond.textContent(), '345');
+    await time.locator('.p-second-picker button').first().click();
+    await checkEvent('seconds-arrow-still-uses-step-four', 'popup', [12, 23, 32, 345]);
+    await time.locator('.p-millisecond-picker button').first().press('Space');
+    await frames(page);
+    await checkEvent('millisecond-arrow-still-uses-step-ten', 'popup', [12, 23, 32, 355]);
     await capture(popup, 'popup-all-precision');
 
-    await commit(second, '99');
-    await checkEvent('invalid-second-does-not-commit', 'popup', null);
-    equal('invalid-second-restores-last-value', await second.inputValue(), '48');
+    await commit(minute, '99');
+    await checkEvent('invalid-minute-does-not-commit', 'popup', null);
+    equal('invalid-minute-restores-last-value', await minute.inputValue(), '23');
     await commit(minute, '');
     await checkEvent('empty-input-is-not-zero-or-null', 'popup', null);
     equal('empty-input-restores-last-value', await minute.inputValue(), '23');
@@ -157,17 +172,17 @@ async function verify(page, url, mode, scheme, theme) {
     equal('first-escape-restores-last-minute', await minute.inputValue(), '23');
     await checkEvent('escape-does-not-emit-model-change', 'popup', null);
     await commit(minute, '35');
-    await checkEvent('prepare-exact-minute-for-stepped-arrow', 'popup', [12, 35, 48, 901]);
+    await checkEvent('prepare-exact-minute-for-stepped-arrow', 'popup', [12, 35, 32, 355]);
     await time.getByRole('button', { name: 'Next Hour' }).click();
-    await checkEvent('mouse-hour-arrow-still-uses-step-two', 'popup', [14, 35, 48, 901]);
+    await checkEvent('mouse-hour-arrow-still-uses-step-two', 'popup', [14, 35, 32, 355]);
     await time.getByRole('button', { name: 'Next Minute' }).press('Space');
     await frames(page);
-    await checkEvent('keyboard-space-minute-arrow-still-uses-step-five', 'popup', [14, 40, 48, 901]);
+    await checkEvent('keyboard-space-minute-arrow-still-uses-step-five', 'popup', [14, 40, 32, 355]);
 
     await minute.fill('44');
     await page.locator('#outside').click();
     await popup.waitFor({ state: 'hidden' });
-    await checkEvent('mouse-outside-blur-commits-once', 'popup', [14, 44, 48, 901]);
+    await checkEvent('mouse-outside-blur-commits-once', 'popup', [14, 44, 32, 355]);
     await mainInput.click();
     await popup.waitFor();
     equal('popup-reopen-reflects-last-committed-minute', await minute.inputValue(), '44');
@@ -188,8 +203,8 @@ async function verify(page, url, mode, scheme, theme) {
     await frames(page);
     await checkEvent('time-only-popup-can-edit-next-field-sequentially', 'time-only-popup', [18, 7, 12, 208]);
     equal('time-only-popup-shows-edited-minute', await minute.inputValue(), '07');
-    await second.focus();
-    await second.press('Escape');
+    await minute.focus();
+    await minute.press('Escape');
     await popup.waitFor({ state: 'hidden' });
 
     const twelve = section('twelve');
@@ -208,8 +223,8 @@ async function verify(page, url, mode, scheme, theme) {
 
     const millisAlone = section('millis-alone');
     equal('millisecond-flag-does-not-enable-second-field', await field(millisAlone, 'second').count(), 0);
-    await commit(field(millisAlone, 'millisecond'), '777');
-    await checkEvent('milliseconds-alone-preserve-hidden-second', 'millis-alone', [8, 2, 13, 777]);
+    await millisAlone.locator('.p-millisecond-picker button').first().click();
+    await checkEvent('millisecond-arrow-preserves-hidden-second', 'millis-alone', [8, 2, 13, 23]);
 
     const crossMain = page.locator('#cross-hour input');
     await crossMain.click();
@@ -259,22 +274,14 @@ async function verify(page, url, mode, scheme, theme) {
     await checkEvent('same-date-maximum-hour-with-valid-other-units', 'limits', [10, 17, 18, 150]);
     await commit(field(limits, 'minute'), '20');
     await checkEvent('same-date-boundary-minute-accepts-valid-seconds', 'limits', [10, 20, 18, 150]);
-    await commit(field(limits, 'second'), '31');
-    await checkEvent('same-date-maximum-time-rejects-later-second', 'limits', null);
-    await commit(field(limits, 'second'), '30');
-    await checkEvent('same-date-boundary-second-imparts-no-rounding', 'limits', [10, 20, 30, 150]);
-    await commit(field(limits, 'millisecond'), '331');
-    await checkEvent('same-date-maximum-time-rejects-later-ms', 'limits', null);
-    await commit(field(limits, 'millisecond'), '330');
-    await checkEvent('same-date-exact-boundary-ms-is-accepted', 'limits', [10, 20, 30, 330]);
     await commit(field(section('hidden-precision-limit'), 'minute'), '20');
     await checkEvent('hidden-precision-adjusts-just-to-visible-boundary', 'hidden-precision-limit', [9, 20, 40, 55]);
 
     const disabled = section('disabled').locator('button,input');
-    equal('disabled-inline-native-fields-and-buttons-are-disabled', await disabled.evaluateAll((nodes) => nodes.length === 14 && nodes.every((node) => node.disabled)), true);
+    equal('disabled-inline-native-fields-and-buttons-are-disabled', await disabled.evaluateAll((nodes) => nodes.length === 12 && nodes.every((node) => node.disabled)), true);
     const locale = section('locale');
-    equal('localized-labels-and-custom-pt-override', await locale.locator('input').evaluateAll((inputs) => inputs.map((input) => input.getAttribute('aria-label'))), ['horas', 'Custom minute label', 'segundos', 'milisegundos']);
-    equal('legacy-span-pt-still-wraps-second-input', await locale.locator('[data-original-second-wrapper=retained] input').count(), 1);
+    equal('localized-labels-and-custom-pt-override', await locale.locator('input').evaluateAll((inputs) => inputs.map((input) => input.getAttribute('aria-label'))), ['horas', 'Custom minute label']);
+    equal('legacy-second-span-pt-retained', await locale.locator('[data-original-second-wrapper=retained]').textContent(), '18');
     await page.setViewportSize({ width: 390, height: 790 });
     await frames(page);
     const narrow = await locale.evaluate((node) => {

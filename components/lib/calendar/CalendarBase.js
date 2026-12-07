@@ -153,27 +153,27 @@ const styles = `
         flex-direction: column;
     }
 
+    .p-timepicker > .p-hour-picker,
+    .p-timepicker > .p-minute-picker {
+        row-gap: 0.1875rem;
+    }
+
     .p-timepicker .p-timepicker-input {
-        box-sizing: content-box;
-        width: 2ch;
-        min-width: 0;
-        padding: 0.0625em 0.25em;
-        border: 1px solid currentColor;
-        border-color: color-mix(in srgb, currentColor 32%, transparent);
-        border-radius: 0.25em;
-        background: transparent;
-        color: inherit;
+        box-sizing: border-box;
+        inline-size: 4em;
+        min-block-size: 2.5em;
+        padding: var(--mantle-form-field-padding-y, 0.5em) 0.5em;
+        border: 1px solid var(--mantle-form-field-border-color, currentColor);
+        border-radius: var(--mantle-form-field-border-radius, var(--border-radius, 0.375em));
+        background: var(--mantle-form-field-background, var(--surface-ground, transparent));
+        color: var(--mantle-form-field-color, inherit);
         font: inherit;
         font-variant-numeric: tabular-nums;
         text-align: center;
     }
 
-    .p-timepicker .p-millisecond-picker .p-timepicker-input {
-        width: 3ch;
-    }
-
     .p-timepicker .p-timepicker-input:focus-visible {
-        outline: 1px solid currentColor;
+        outline: 1px solid var(--mantle-form-field-focus-border-color, currentColor);
         outline-offset: 2px;
     }
 

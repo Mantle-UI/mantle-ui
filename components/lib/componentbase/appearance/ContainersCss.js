@@ -396,6 +396,8 @@ ${surfaceCss({ prefix, component: 'splitter', selector: '.p-splitter' })}
 }
 
 .p-tabview.p-tabview-scrollable > .p-tabview-nav-container {
+    background: var(--${prefix}-tabview-nav-background);
+    border-radius: var(--${prefix}-tabview-root-border-radius) var(--${prefix}-tabview-root-border-radius) 0 0;
     display: flex;
 }
 
@@ -425,9 +427,11 @@ ${surfaceCss({ prefix, component: 'splitter', selector: '.p-splitter' })}
 }
 
 .p-tabview.p-tabview-scrollable .p-tabview-nav {
+    /* The container paints scrollable strips and both arrow backgrounds once. */
+    background: transparent;
     box-sizing: border-box;
     flex-wrap: nowrap;
-    /* Paint the list surface and underline through the complete scroll extent. */
+    /* Extend the list's underline through the complete scroll extent. */
     min-width: 100%;
     width: max-content;
 }

@@ -65,7 +65,7 @@ async function examineScrolledTab(area, tab) {
         return {
             probes: probes.map((x) => ({ x, y: title.y + title.height / 2 })),
             color: getComputedStyle(element).color,
-            navBackground: getComputedStyle(nav).backgroundColor,
+            navBackground: getComputedStyle(viewport.parentElement).backgroundColor,
             navWidth: nav.getBoundingClientRect().width,
             scrollWidth: viewport.scrollWidth,
             scrollLeft: viewport.scrollLeft
@@ -108,6 +108,35 @@ async function examineScrolledTab(area, tab) {
     );
 }
 
+async function examineArrowPaint(button) {
+    const png = await button.screenshot({ animations: 'disabled' });
+
+    return button.evaluate(async (element, encoded) => {
+        const image = new Image();
+        image.src = 'data:image/png;base64,' + encoded;
+        await image.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = image.width;
+        canvas.height = image.height;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(image, 0, 0);
+        const background = [...ctx.getImageData(7, Math.floor(image.height / 2), 1, 1).data];
+        ctx.clearRect(0, 0, 1, 1);
+        ctx.fillStyle = getComputedStyle(element).color;
+        ctx.fillRect(0, 0, 1, 1);
+        const foreground = [...ctx.getImageData(0, 0, 1, 1).data];
+        const luminance = (rgb) =>
+            rgb
+                .slice(0, 3)
+                .map((value) => value / 255)
+                .map((value) => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4))
+                .reduce((sum, value, i) => sum + value * [0.2126, 0.7152, 0.0722][i], 0);
+        const fg = luminance(foreground);
+        const bg = luminance(background);
+        return { foreground, background, contrast: (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05) };
+    }, png.toString('base64'));
+}
+
 async function checkTabLabelVisible(page, label) {
     await page.waitForFunction((name) => {
         const scroller = document.querySelector('#tabs .p-tabview-nav-content');
@@ -119,7 +148,7 @@ async function checkTabLabelVisible(page, label) {
     }, label);
 }
 
-async function verifyScrollButtons({ scroller, next, previous, direction, portrait, tabs }) {
+async function verifyScrollButtons({ scroller, next, previous, direction, portrait, tabs, theme, scheme }) {
     const sign = direction === 'rtl' ? -1 : 1;
     const position = () => scroller.evaluate((element) => ({ raw: element.scrollLeft, extent: element.scrollWidth - element.clientWidth }));
     const readControls = () =>
@@ -180,6 +209,11 @@ async function verifyScrollButtons({ scroller, next, previous, direction, portra
     const middle = await move(next, true);
     assert.ok(middle.raw * sign > 0 && middle.raw * sign < middle.extent - 1);
     await previous.waitFor();
+    await next.hover();
+    const hoveredArrow = await examineArrowPaint(next);
+    if ((theme === 'aura' && scheme === 'dark') || theme === 'lara-dark-cyan') {
+        assert.ok(hoveredArrow.contrast >= 3, 'Hovered scroll arrow must stay readable: ' + JSON.stringify(hoveredArrow));
+    }
     await portrait('tabs-pointer-overflow-middle', tabs, [previous, next]);
     let end = middle;
     for (let attempt = 0; attempt < 12 && (await next.count()); attempt++) {
@@ -200,7 +234,7 @@ async function verifyScrollButtons({ scroller, next, previous, direction, portra
     assert.ok(Math.abs(start.raw) <= 1, JSON.stringify(start));
     await next.waitFor();
     await portrait('tabs-pointer-returned-start', tabs, [next]);
-    return { middle, end, returning, start };
+    return { middle, end, returning, start, hoveredArrow };
 }
 
 async function verify(page, url, mode, scheme, theme) {
@@ -255,7 +289,7 @@ async function verify(page, url, mode, scheme, theme) {
     await first.waitFor();
     await tabs.evaluate((area) => {
         const tabView = area.querySelector('.p-tabview');
-        const nav = area.querySelector('.p-tabview-nav');
+        const nav = area.querySelector('.p-tabview-nav-container');
 
         // Transparent legacy presets intentionally let the application surface show.
         // Match that surface only for transparent presets, never hide missing opaque paint.
@@ -268,7 +302,7 @@ async function verify(page, url, mode, scheme, theme) {
     await next.waitFor();
     assert.ok(await tabScroller.evaluate((element) => element.scrollWidth > element.clientWidth), 'Tab strip must actually overflow');
     await portrait('tabs-initial-overflow', tabs, [first, disabled, next]);
-    const scrollProof = await verifyScrollButtons({ scroller: tabScroller, next, previous, direction, portrait, tabs });
+    const scrollProof = await verifyScrollButtons({ scroller: tabScroller, next, previous, direction, portrait, tabs, theme, scheme });
     await first.focus();
     await page.keyboard.press('End');
     await checkFocused(final);

@@ -243,23 +243,46 @@ export const Chips = React.memo(
         };
 
         const onPaste = (event) => {
-            if (props.separator) {
-                let separator = props.separator.replace('\\n', '\n').replace('\\r', '\r').replace('\\t', '\t');
-                let pastedData = (event.clipboardData || window.clipboardData).getData('Text');
+            if (props.disabled || props.readOnly) {
+                return;
+            }
 
+            if (!props.separator) {
                 if (props.keyfilter) {
                     KeyFilter.onPaste(event, props.keyfilter);
                 }
 
-                if (pastedData) {
-                    let values = props.value || [];
-                    let pastedValues = pastedData.split(separator);
+                return;
+            }
 
-                    pastedValues = pastedValues.filter((val) => (props.allowDuplicate || values.indexOf(val) === -1) && val.trim().length);
-                    values = [...values, ...pastedValues];
+            const separator = props.separator.replace('\\n', '\n').replace('\\r', '\r').replace('\\t', '\t');
+            const pastedData = (event.clipboardData || window.clipboardData).getData('Text');
 
-                    updateInput(event, values, true);
+            if (!pastedData) {
+                return;
+            }
+
+            const original = props.value || [];
+            const values = [...original];
+            const keyfilter = props.keyfilter && KeyFilter.getRegex(props.keyfilter);
+            const filter = keyfilter instanceof RegExp ? new RegExp(keyfilter.source, keyfilter.flags.replace(/[gy]/g, '')) : null;
+
+            for (const item of pastedData.split(separator)) {
+                if (isMaxedOut(values)) {
+                    break;
                 }
+
+                if (!item.trim().length || (!props.allowDuplicate && values.includes(item)) || (filter && ![...item].every((character) => filter.test(character)))) {
+                    continue;
+                }
+
+                values.push(item);
+            }
+
+            if (values.length > original.length) {
+                updateInput(event, values, true);
+            } else {
+                event.preventDefault();
             }
         };
 
@@ -292,8 +315,8 @@ export const Chips = React.memo(
             props.onBlur && props.onBlur(event);
         };
 
-        const isMaxedOut = () => {
-            return props.max && props.value && props.max === props.value.length;
+        const isMaxedOut = (values = props.value) => {
+            return props.max && values && values.length >= props.max;
         };
 
         const currentValue = inputRef.current && inputRef.current.value;

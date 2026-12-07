@@ -6,6 +6,8 @@ import { InputText } from '../inputtext/InputText';
 import { ObjectUtils } from '../utils/Utils';
 import { InputOtpBase } from './BaseInputOtp';
 
+const isDigit = (value) => /^[0-9]$/.test(value);
+
 export const InputOtp = React.memo(
     React.forwardRef((inProps, ref) => {
         const elementRef = useRef(ref);
@@ -101,12 +103,14 @@ export const InputOtp = React.memo(
                 return;
             }
 
-            let paste = event.clipboardData.getData('text');
+            const paste = event.clipboardData.getData('text');
+
+            event.preventDefault();
 
             if (paste.length) {
-                let pastedCode = paste.substring(0, props.length);
+                const pastedCode = paste.substring(0, props.length);
 
-                if (!props.integerOnly || !isNaN(pastedCode)) {
+                if (!props.integerOnly || [...pastedCode].every(isDigit)) {
                     const newTokens = pastedCode.split('');
 
                     setTokens(newTokens);
@@ -187,7 +191,7 @@ export const InputOtp = React.memo(
                     const target = event.target;
                     const hasSelection = target.selectionStart !== target.selectionEnd;
                     const isAtMaxLength = tokens.join('').length >= props.length;
-                    const isValidKey = props.integerOnly ? /^[0-9]$/.test(event.key) : true;
+                    const isValidKey = !props.integerOnly || isDigit(event.key);
 
                     if (!isValidKey || (isAtMaxLength && event.code !== 'Delete' && !hasSelection)) {
                         event.preventDefault();

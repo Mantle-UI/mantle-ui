@@ -56,6 +56,12 @@ A dedicated [media screenshot sweep](../test-v11-packed-visual-media.mjs) on the
 
 The exact combined archive at `17e7fd33a` (SHA-256 `ab78a76718311b9c8c0a40341d11b33b5f9e17fe21bbc43e8b3927c4285cf93d`) passed rehearsal, the `20.x` CI build, CodeQL, and a fresh consumer installation. Five frozen Chrome runs passed across the Aura, Lara and Soho named light/dark pairs and adaptive Aura: strict LTR and RTL menu cascades (32 contexts, 384 frames), selectors (16 contexts, 64 journeys, 224 frames), collections (16 contexts, 144 journeys, 192 frames), and upload/textarea/FloatLabel (16 contexts, 176 frames). These 80 contexts do not include the later PanelMenu and FileUpload removal color fixes.
 
+A widened isolated [selector screenshot sweep](../test-v11-packed-visual-selector-states.mjs) completed **236/236 Chrome contexts**, **944/944 workflows**, and **3,304 screenshots** over all 59 preset entrypoints, both styling paths, and both browser preferences. All 118 sampled paint pairs matched; screenshot comparison is tracked independently from computed paint. It verifies the declared AutoComplete, ListBox, MultiSelect, and TreeSelect interactions, not every selector state.
+
+The corrected [FileUpload row text sweep](../test-v11-packed-fileupload-row-text.mjs) passed 120 Chrome contexts and 840 frames on isolated rebuilt theme artifacts. All 60 paired static/runtime paints matched; real row removal, basic/toolbar paint, and custom filled row tokens stayed intact. The Rhea standalone danger palette already uses the same low-contrast color; the scoped fix restores parity with the standalone text button rather than changing a legacy palette.
+
+The [Paginator and VirtualScroller fixture](../test-v11-packed-paginator-virtual-lifecycle.mjs) passed 120 interactions in 12 Chrome contexts with 168 frames on isolated rebuilt outputs. It checks page-count callbacks, valid and invalid controlled jumps, width and link wrapping, virtual window replacement and delay cancellation, and retained rows during append-only custom loading. The three corrected behaviors were also reproduced on v10.15.1. Full final archive retesting is separate.
+
 ## Selective-token candidate follow-up
 
 The archive built from `985e03b6a` (SHA-256 `C447758136A95062729961CF62F1AAB91D9BA8C7428189412C0B31AE75EFC0A5`) passed separate, bounded checks:

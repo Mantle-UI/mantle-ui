@@ -201,20 +201,20 @@ async function verify(page, url, mode, scheme, theme) {
         await input.press('ArrowDown');
         await input.press('Enter');
         assert.equal(await input.inputValue(), 'Amsterdam');
-        await close(panel);
+        await panel.waitFor({ state: 'detached' });
         await load(input, loader, 'zz', []);
         const empty = panel.getByText('No matching cities', { exact: true });
         await empty.waitFor();
         await snapshot('auto-empty', { panel, empty });
         await page.locator('#outside').click();
-        await close(panel);
+        await panel.waitFor({ state: 'detached' });
         assert.equal(await input.inputValue(), '');
         await load(rtlInput, rtlLoader, 'Berlin West', [], async () => {
             geometry.loaderRtl = await loaderGeometry(rtlLoader);
             await snapshot('auto-rtl-dropdown-loading', { input: rtlInput, loader: rtlLoader, dropdown: rtlRoot.locator('.p-autocomplete-dropdown') });
         });
         await page.locator('#outside').click();
-        await close(panel);
+        await panel.waitFor({ state: 'detached' });
         checkLoader(geometry.loaderLtr, 'ltr', false);
         checkLoader(geometry.loaderRtl, 'rtl', true);
     });

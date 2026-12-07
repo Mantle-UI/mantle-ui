@@ -57,7 +57,7 @@ function App(){
        h(Fieldset,{id:'override-legend',legend:h('strong',null,'Visible override legend'),pt:{toggler:{'aria-label':'Author override'}},toggleable:true,collapsed:true},'Author named'),
        h(Fieldset,{id:'hidden-legend',legend:h('span',{'aria-hidden':'true'},'Decorative only'),toggleable:true,collapsed:true},'Decorative legend content'),
        h(Fieldset,{id:'empty-legend',toggleable:true,collapsed:true},'Unnamed content')),
-   btn('Open report dialog',()=>setShowDialog(true)),
+   btn('Open report dialog',()=>setShowDialog(true),{'aria-expanded':showDialog}),
    h(Dialog,{header:'Report dialog',visible:showDialog,modal:true,onHide:()=>setShowDialog(false),style:{width:'min(490px, 96vw)'}},
        h(Panel,{id:'report-panel',header:'Report panel',toggleable:true,collapsed:true,
            expandIcon:h(Svg,{kind:'closed'}),collapseIcon:h(Svg,{kind:'opened'}),
@@ -267,9 +267,13 @@ async function verify(page, url, mode, scheme, theme) {
     assert.ok(focusedMenuItem.active && focusedMenuItem.selected === 'Refresh report');
     await page.keyboard.press('Escape');
     await configPopup.waitFor({ state: 'hidden' });
-    observe('Escape dismisses Panel configuration menu but leaves its Dialog open', await dialog.isVisible(), { alignment, focusedMenuItem });
-    if (!(await dialog.isVisible())) {
-        await page.getByRole('button', { name: 'Open report dialog' }).click();
+    const dialogOpener = page.getByRole('button', { name: 'Open report dialog' });
+    const dialogStillOpen = (await dialogOpener.getAttribute('aria-expanded')) === 'true';
+    observe('Escape dismisses Panel configuration menu but leaves its Dialog open', dialogStillOpen, { alignment, focusedMenuItem });
+    if (!dialogStillOpen) {
+        await dialog.waitFor({ state: 'hidden' });
+        await dialogOpener.click();
+        await panel.waitFor();
     }
     if ((await toggler.getAttribute('aria-expanded')) === 'false') {
         await toggler.press('Enter');

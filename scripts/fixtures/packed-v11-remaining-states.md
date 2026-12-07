@@ -142,7 +142,8 @@ See the [acceptance matrix](packed-v11-acceptance-matrix.md) for the latest exac
 - Additional verified: Animated and measured real row editing with one left and two right frozen columns in a virtual window; pointer or keyboard invokes editor, invalid save stays open, cancel discards, valid save commits a body-portaled Dropdown selection, and scrolling out and back preserves commit. Physical column drag persists across remount and hide/show; expanding separate row groups survives global filter changes. (12 exact Chromium sessions over adaptive Aura and four fixed presets; [test-v11-packed-datatable-advanced.mjs](../test-v11-packed-datatable-advanced.mjs).)
 - Additional verified: An independent frozen row with a frozen ID column commits and stays pinned while a real wheel triggers 50:75. Pending loaders disappear after the controlled response and fetched records intersect the viewport. An ordinary unsaved row draft survives virtual unmount/remount and commits once after returning. (8 Aura sessions: 95 ms/zero delay, static/runtime, light/dark.) [Combined lazy/frozen fixture](../test-v11-packed-datatable-lazy-editing.mjs).
 - Additional verified: exact 24/24 Chromium/Firefox/WebKit CSS/runtime contexts for real horizontal wheel and nonoverlapping physical frozen columns in LTR and RTL, including header/filter/body/footer. [Packed frozen columns](../test-v11-packed-datatable-frozen-physical.mjs).
-- Unverified: complex grouped spanning with frozen RTL columns, in-place direction changes, and combined custom resize/width interactions.
+- Additional verified on clean `43ce46ace`: pinned rows stay unique and clear on page selection, ordinary filtering preserves hidden selections and excludes disabled rows, and each selection checkbox has a single named AX node. Both fixtures ran in 28 Chrome contexts each (168 selection screenshots and 112 AX screenshots; adaptive Aura and named Emerald, Indigo and Soho Light/Dark, both styling routes). [Page selection](../test-v11-packed-datatable-selection-pages.mjs) / [checkbox accessibility](../test-v11-packed-datatable-checkbox-ax.mjs).
+- Unverified: English per-row selection labels appear inverted; complex grouped spanning with frozen RTL columns, in-place direction changes, and combined custom resize/width interactions remain open.
 
 ### dataview
 
@@ -174,7 +175,8 @@ See the [acceptance matrix](packed-v11-acceptance-matrix.md) for the latest exac
 
 - Verified: filter input and portaled options; disabled pointer selection ignored; keyboard commit, Escape, focus restored; filter reset/reopen and sibling hydration; scoped runtime colors in body portal via SSR hydration fixture. (All 59 presets; [test-v11-packed-selectors.mjs](../test-v11-packed-selectors.mjs).)
 - Additional verified: Editable keyboard/caret and literal typing versus real option commit; disabled grouped option pointer rejection and real enabled keyboard selection; previously portal scope and filter/reset. (12 additional exact Chromium sessions; [test-v11-packed-selector-advanced.mjs](../test-v11-packed-selector-advanced.mjs).)
-- Unverified: Virtual/lazy option focus, editable suggestion races during asynchronous option replacement, IME, and the distinct server-filter subtype of issue #185.
+- Additional verified: The valid 10-of-50 backend filter in [#185](https://github.com/Mantle-UI/mantle-ui/issues/185) and the separate lazy keyboard fix both passed the clean `63c0f0139` package (16 Chrome contexts, 112 checks). Includes real wheel fetching, ArrowDown reaching loaded options, skipping a disabled option, fetched selection, zero/reset and the fixture-side stale request guard. The original issue remains open for review. [Server-filter fixture](../test-v11-packed-dropdown-185-server-filter.mjs).
+- Unverified: Editable suggestion races outside that server-filter fixture, IME, and other virtual/lazy configurations.
 
 ### editor
 
@@ -184,7 +186,8 @@ See the [acceptance matrix](packed-v11-acceptance-matrix.md) for the latest exac
 ### fieldset
 
 - Verified: Fieldset controlled Space/Enter collapse and expand updates ARIA and content, separate initially collapsed uncontrolled toggle opens on click. (12 browser sessions; [test-v11-packed-layout-combinations.mjs](../test-v11-packed-layout-combinations.mjs).)
-- Unverified: custom legend and nested collapse states.
+- Additional verified: Nested collapse/remount and actual Chrome AX names for JSX and text legends, a custom PT override, and decorative-only or absent legends passed 16 isolated browser contexts. [Composition fixture](../test-v11-packed-toolbar-panel-fieldset-composition.mjs).
+- Unverified: Other nested custom legend, browser and keyboard combinations; Menu Escape inside Dialog is separately open.
 
 ### fileupload
 
@@ -276,7 +279,8 @@ See the [acceptance matrix](packed-v11-acceptance-matrix.md) for the latest exac
 - Fixed packed keyboard regression: step=5 arrow goes 20→25 and back to 20, PageUp/Down use ten configured steps with min/max clamp, and readonly/disabled keyboard paths emit nothing. v10.15.1 emitted 21 instead of 25, added only 10 units on PageUp, and readonly emitted updates. Repaired in six Aura light/dark and Lara Light static/runtime sessions. [Keyboard fixture](../test-v11-packed-keyboard-tranche.mjs).
 
 - Verified: Knob accessible numeric value and keyboard min/max; custom step and readonly emitted values separately reported. (4 browser sessions; [test-v11-packed-numeric-and-choices.mjs](../test-v11-packed-numeric-and-choices.mjs).)
-- Unverified: Pointer/touch, keyboard steps and readonly combinations beyond the focused keyboard fixture, custom stroke colors, and SVG geometry.
+- Additional verified: Explicit SVG stroke colors at rest and hover, with theme tokens on omitted channels, passed the scoped [Slider/Knob paint fixture](../test-v11-packed-visual-slider-knob-pointer.mjs) on clean `873c3ed1d` (16 Chrome contexts). Bounded off-step pointer click/drag, readonly focus and disabled semantics passed clean `43ce46ace` across all 59 preset entrypoints, both style routes and browser preferences (236 Chrome contexts, 944 screenshots). [Pointer bounds fixture](../test-v11-packed-knob-pointer-bounds-disabled.mjs).
+- Unverified: Physical touch, other SVG geometries and keyboard/readonly combinations outside the focused fixtures.
 
 ### listbox
 
@@ -368,7 +372,8 @@ See the [acceptance matrix](packed-v11-acceptance-matrix.md) for the latest exac
 ### paginator
 
 - Verified: Paginator keyboard next, pointer last, edge disabled and page-size reset. (16 browser sessions; [test-v11-packed-collection-controls.mjs](../test-v11-packed-collection-controls.mjs).)
-- Unverified: ellipsis/link sizing around narrow widths, mobile layout, custom and controlled deep links.
+- Additional verified: 390px wrapping, controlled deep-link change, custom Page 4 and single-page hiding passed on exact `ab29c4ee5` in the 16-context Chrome [lifecycle fixture](../test-v11-packed-paginator-virtual-lifecycle.mjs).
+- Unverified: Ellipsis and link sizing at other narrow widths and other custom layouts or deep-link restoration paths.
 
 ### panel
 
@@ -557,7 +562,8 @@ See the [acceptance matrix](packed-v11-acceptance-matrix.md) for the latest exac
 - Verified: imperative vertical scrollToIndex updates mounted range; real horizontal wheel mounts offscreen columns; imperative two-axis index brings grid target into range; lazy range event changes, custom loading visible then loaded items appear. (Targeted modes as noted in fixture; [test-v11-packed-virtual-scroller.mjs](../test-v11-packed-virtual-scroller.mjs).)
 - Additional verified: Exact v11, six sessions (Aura static/runtime light/dark, Lara Light Indigo static/runtime): append-only forward/reverse wheel preserves the original item DOM identity and index zero; LTR numeric backward scroll returns actual cells; RTL stock and consumer-aligned horizontal support physical negative wheel and scrollTo coordinates with positive logical indices; scrollToIndex and scrollInView put the expected cells on-screen; RTL two-axis grid supports forward index and native backward offset; root id is rendered. The same runs verify real resize, coalescing of three delayed wheel events, and controlled loader lifecycle. Published v10.15.1 reproduced the five defect groups in both schemes. [Advanced virtual scroller fixture](../test-v11-packed-virtual-scroller-advanced.mjs).
 - Additional transition coverage: mounted vertical → RTL horizontal → LTR horizontal → both → vertical, each with a fresh imperative jump and physically in-view target; changing the lazy step 12 → 7 yields a seven-index request and the distant expected row remains visible. Orientation changes intentionally start a new viewport rather than preserving incompatible old offsets. The actual row-zero DOM stays attached through the controlled and local delayed loaders in append-only mode. [Packed transition fixture](../test-v11-packed-virtual-transitions.mjs).
-- Unverified: preserving focus across an orientation reset, arbitrary item-list replacement/restoration, canceled delayed loaders, append-only with custom loader-disabled replacements, unusual two-axis layouts, and non-Chromium native scrolling.
+- Additional verified: Delayed load canceled on unmount and append-only retention with a consumer loader, including retained row identity when updating rows, passed on exact `ab29c4ee5` in the 16-context Chrome [lifecycle fixture](../test-v11-packed-paginator-virtual-lifecycle.mjs).
+- Unverified: Focus across an orientation reset, arbitrary list restoration or custom replacements outside the tested lifecycle, unusual two-axis layouts, and non-Chromium native scrolling.
 
 ## Physical joins in RTL
 

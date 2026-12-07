@@ -301,13 +301,13 @@ const legacyPresetOverrides = {
             },
             chip: { root: { background: '#424b57', color: 'rgba(255, 255, 255, 0.87)', borderRadius: '16px' }, label: { lineHeight: '1.5' }, image: { size: '2.25rem' }, removeIcon: { borderRadius: '6px', focusRing: { offset: '0' } } },
             message: {
-                root: { borderRadius: '6px', padding: '0.75rem 0.75rem' },
+                root: { borderRadius: '6px', padding: '0.75rem 0.75rem', borderWidth: '1px' },
                 icon: { size: '1rem' },
                 text: { fontSize: '1rem' },
-                success: { background: 'rgba(16, 185, 129, 0.2)', color: '#6ee7b7' },
-                info: { background: 'rgba(59, 130, 246, 0.2)', color: '#93c5fd' },
-                warn: { background: 'rgba(234, 179, 8, 0.2)', color: '#fde047' },
-                error: { background: 'rgba(239, 68, 68, 0.2)', color: '#fca5a5' }
+                success: { background: 'rgba(16, 185, 129, 0.2)', color: '#6ee7b7', borderColor: '#10b981' },
+                info: { background: 'rgba(59, 130, 246, 0.2)', color: '#93c5fd', borderColor: '#3b82f6' },
+                warn: { background: 'rgba(234, 179, 8, 0.2)', color: '#fde047', borderColor: '#eab308' },
+                error: { background: 'rgba(239, 68, 68, 0.2)', color: '#fca5a5', borderColor: '#ef4444' }
             },
             messages: {
                 root: { borderRadius: '6px', margin: '1rem 0' },

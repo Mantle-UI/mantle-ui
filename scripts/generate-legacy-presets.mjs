@@ -208,6 +208,24 @@ function getBorder(theme, selector) {
     };
 }
 
+function migrateInlineMessageBorders(tokens, theme) {
+    const severities = ['success', 'info', 'warn', 'error'];
+    const borders = severities.map((severity) => getBorder(theme, '.p-inline-message.p-inline-message-' + severity));
+    const commonWidth = borders[0].borderWidth;
+
+    // Legacy widths live on the severity selectors, but the token is shared.
+    // Only collapse compatible declarations; never pick an arbitrary severity.
+    if (commonWidth !== undefined && borders.every(({ borderStyle, borderWidth }) => borderWidth === commonWidth && (borderStyle === 'solid' || (borderStyle === 'none' && parseFloat(borderWidth) === 0)))) {
+        set(tokens, 'components.message.root.borderWidth', commonWidth);
+    }
+
+    borders.forEach(({ borderStyle, borderColor }, index) => {
+        if (borderStyle === 'solid') {
+            set(tokens, 'components.message.' + severities[index] + '.borderColor', borderColor);
+        }
+    });
+}
+
 function migrateControls(tokens, theme) {
     const buttonSelector = '.p-button';
     const inputSelector = '.p-inputtext';
@@ -573,6 +591,7 @@ export async function generateLegacyPresets({ check = false } = {}) {
         migrateSemantics(tokens, name, theme);
         migrateControls(tokens, theme);
         migrateDialog(tokens, theme);
+        migrateInlineMessageBorders(tokens, theme);
 
         const calendarCompact = parseStyles(css, 'screen and (max-width: 769px)');
         for (const [part, element] of [

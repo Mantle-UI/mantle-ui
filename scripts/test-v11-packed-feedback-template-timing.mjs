@@ -72,13 +72,17 @@ createRoot(document.getElementById('app')).render(h(MantleProvider,{themeMode:'c
 
 async function paintContrast(root, text) {
     const { x, y } = await root.boundingBox();
+    const boundary = await root.evaluate((el) => {
+        const css = getComputedStyle(el);
+        return { topWidth: css.borderTopWidth, style: css.borderTopStyle, color: css.borderTopColor, token: css.getPropertyValue('--mantle-message-root-border-width').trim() };
+    });
     const ink = await text.evaluate((element) => {
         const { x, y, height } = element.getBoundingClientRect();
         return { x, y, height, color: getComputedStyle(element).color };
     });
     const data = await root.screenshot({ animations: 'disabled' });
     return root.evaluate(
-        async (_, { x, y, ink, encoded }) => {
+        async (_, { x, y, ink, encoded, boundary }) => {
             const image = new Image();
             image.src = 'data:image/png;base64,' + encoded;
             await image.decode();
@@ -87,6 +91,9 @@ async function paintContrast(root, text) {
             canvas.height = image.height;
             const ctx = canvas.getContext('2d', { willReadFrequently: true });
             ctx.drawImage(image, 0, 0);
+            const xCenter = Math.floor(image.width / 2);
+            const edge = [...ctx.getImageData(xCenter, 0, 1, 1).data];
+            const insideEdge = [...ctx.getImageData(xCenter, 2, 1, 1).data];
             const sample = [...ctx.getImageData(Math.round(ink.x - x) - 3, Math.round(ink.y - y + ink.height / 2), 1, 1).data];
             ctx.clearRect(0, 0, 1, 1);
             ctx.fillStyle = ink.color;
@@ -102,9 +109,9 @@ async function paintContrast(root, text) {
                     .reduce((sum, value, i) => sum + value * [0.2126, 0.7152, 0.0722][i], 0);
             const a = luminance(foreground);
             const b = luminance(sample);
-            return { foreground, background: sample, ratio: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) };
+            return { foreground, background: sample, boundary, edge, insideEdge, ratio: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) };
         },
-        { x, y, ink, encoded: data.toString('base64') }
+        { x, y, ink, encoded: data.toString('base64'), boundary }
     );
 }
 
@@ -142,6 +149,29 @@ async function verify(page, url, mode, scheme, theme) {
         customIcon: await paintContrast(inlineIcon, inlineIcon.locator('[data-ink=inline-icon]')),
         template: await paintContrast(template, template.locator('[data-ink=inline-template]'))
     };
+    if (process.env.MANTLE_TEST_EXPECT_LEGACY_INLINE_BORDERS === '1') {
+        const expected = {
+            'lara-light-indigo': { width: '0px', customIcon: [59, 130, 246], template: [30, 169, 124] },
+            'lara-dark-cyan': { width: '1px', customIcon: [59, 130, 246], template: [16, 185, 129] },
+            'viva-light': { width: '2px', customIcon: [225, 242, 247], template: [242, 248, 225] },
+            'viva-dark': { width: '2px', customIcon: [163, 215, 230], template: [191, 212, 127] }
+        }[theme];
+        if (expected) {
+            for (const [label, pair] of Object.entries(palette)) {
+                if (
+                    pair.boundary.topWidth !== expected.width ||
+                    pair.boundary.color !== 'rgb(' + expected[label].join(', ') + ')' ||
+                    (expected.width === '0px' ? pair.edge.join(',') !== pair.insideEdge.join(',') : pair.edge.slice(0, 3).join(',') !== expected[label].join(','))
+                ) {
+                    findings.push({ label: 'Legacy inline Message border mismatch', component: label, expectedWidth: expected.width, expectedColor: expected[label], evidence: pair });
+                }
+            }
+        }
+        if (theme === 'aura') {
+            assert.equal(palette.customIcon.boundary.topWidth, '1px', 'Adaptive Aura still uses its authored width');
+            assert.equal(palette.template.boundary.topWidth, '1px', 'Adaptive Aura still uses its authored width');
+        }
+    }
     for (const [label, pair] of Object.entries(palette)) {
         if (pair.ratio < 4.5) {
             findings.push({ label: 'Custom inline Message ' + label + ' text contrast falls below 4.5:1', evidence: pair });
@@ -225,6 +255,12 @@ async function verify(page, url, mode, scheme, theme) {
     assert.equal(callbacks.filter((event) => event === 'lower-template-action').length, 1);
     assert.ok(callbacks.includes('upper-enter') && callbacks.includes('upper-leave'));
     assert.deepEqual(errors, []);
+    if (process.env.MANTLE_TEST_FAIL_LEGACY_INLINE_BORDERS === '1') {
+        assert.deepEqual(
+            findings.filter((entry) => entry.label === 'Legacy inline Message border mismatch'),
+            []
+        );
+    }
     return { frames, findings, palette, callbacks, geometry, ground };
 }
 await runPackedAuraBrowser({ fixture, verify, name: 'feedback-template-timing', useInstalledPackage: true, pageOptions: { viewport: { width: 1100, height: 850 } } });

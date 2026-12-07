@@ -295,7 +295,7 @@ const legacyPresetOverrides = {
             },
             chip: { root: { background: '#263238', color: 'rgba(255, 255, 255, 0.87)', borderRadius: '16px' }, label: { lineHeight: '1.5' }, image: { size: '2rem' }, removeIcon: { borderRadius: '6px', focusRing: { offset: '0' } } },
             message: {
-                root: { borderRadius: '6px', padding: '0.5rem 0.75rem' },
+                root: { borderRadius: '6px', padding: '0.5rem 0.75rem', borderWidth: '2px' },
                 icon: { size: '1rem' },
                 text: { fontSize: '1rem' },
                 success: { background: '#bfd47f', borderColor: '#bfd47f', color: '#0e1315' },

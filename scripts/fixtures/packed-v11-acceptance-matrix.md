@@ -72,6 +72,12 @@ The exact clean `ab29c4ee5` archive (SHA-256 `56fac6f87a61823348529deef511b5615a
 
 The [Slider/Knob fixture](../test-v11-packed-visual-slider-knob-pointer.mjs) passed 12 targeted Chrome contexts and 84 screenshots on isolated rebuilt outputs. Slider reports the actual handle values and removes disabled controls from Tab order; the former behavior was documented in [#311](https://github.com/Mantle-UI/mantle-ui/issues/311). Knob now preserves explicit paint props and SVG attribute overrides while omitted channels retain theme tokens and hover. Legacy Knob pointer clamp and disabled semantics were reproduced in v10 and remain separate. The [feedback timing fixture](../test-v11-packed-feedback-template-timing.mjs) passed eight exact `17e7fd33a` Chrome cases with 64 frames; the sampled Lara Light inline contrast was identical to published v10 and is not indicated as fixed.
 
+A second live documentation run passed 18 shell/typography/color-scheme cases on Tokenized Styling, Slider, and Knob in actual Aura, Lara, and Soho light/dark pairs, including a real Aura toggle. This does not substitute for the component interaction suites.
+
+The named legacy Message generator now migrates the shared width and each supplied standard-severity border color without changing Aura. The exact old draft showed 16 inline border mismatches; an isolated regenerated candidate had none across 12 Chrome contexts with 96 frames. The fixture samples named 0px, 1px, and 2px legacy cases and leaves previously existing foreground contrast separate. All 56 legacy overrides passed source-data verification.
+
+The documented 10-of-50 remote-filter case related to [#185](https://github.com/Mantle-UI/mantle-ui/issues/185) passed its five journeys in all 12 exact `17e7fd33a` Chrome contexts, including a same-size filter change with a fixture-side stale request guard. A separate inherited filter arrow bug was corrected on isolated rebuilt Dropdown outputs: 84/84 checks, 156 PNGs, active focus inside loaded rows with no scroll jump, and unaffected ordinary filtering. The issue stays open for review.
+
 ## Selective-token candidate follow-up
 
 The archive built from `985e03b6a` (SHA-256 `C447758136A95062729961CF62F1AAB91D9BA8C7428189412C0B31AE75EFC0A5`) passed separate, bounded checks:

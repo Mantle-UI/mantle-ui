@@ -242,11 +242,12 @@ const legacyPresetOverrides = {
                 loading: { iconSize: '2rem' }
             },
             datascroller: { header: { background: '#ffffff', color: '#6c6c6c', fontWeight: '600' }, footer: { background: '#ffffff', color: '#6c6c6c', fontWeight: '600' }, content: { background: '#ffffff', color: '#6c6c6c' } },
-            tree: { root: { background: '#ffffff', color: '#6c6c6c', borderRadius: '6px', padding: '1rem' }, loading: { iconSize: '2rem' } },
+            tree: { root: { background: '#ffffff', color: '#6c6c6c', borderRadius: '6px', padding: '1rem' }, loading: { iconSize: '2rem' }, node: { selectedColor: '{surface.900}' } },
             orderlist: {
                 header: { background: '#ffffff', color: '#6c6c6c', fontWeight: '600', borderRadius: '6px' },
                 list: { background: '#ffffff', color: '#6c6c6c', padding: '0.5rem 0.5rem' },
-                filterContainer: { background: '#ffffff', padding: '1rem' }
+                filterContainer: { background: '#ffffff', padding: '1rem' },
+                item: { selectedColor: '{surface.900}' }
             },
             picklist: {
                 header: { background: '#ffffff', color: '#6c6c6c', fontWeight: '600', borderRadius: '6px' },

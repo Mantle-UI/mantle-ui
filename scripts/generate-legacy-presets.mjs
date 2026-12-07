@@ -598,6 +598,12 @@ export async function generateLegacyPresets({ check = false } = {}) {
             set(tokens, 'components.picklist.item.selectedColor', '{surface.900}');
         }
 
+        if (['luna-amber', 'luna-green', 'viva-light'].includes(name)) {
+            // In these palettes the regular label falls below readable contrast on the selected focus tint.
+            set(tokens, 'components.orderlist.item.selectedColor', '{surface.900}');
+            set(tokens, 'components.tree.node.selectedColor', '{surface.900}');
+        }
+
         if (/^mdc?-(?:light|dark)-/.test(name)) {
             // These legacy presets disable the global focus ring. Keep an inset indicator on keyboard-focused accordion headings.
             set(tokens, 'components.accordion.header.focusShadow', 'inset 0 0 0 2px {accordion.header.color}');

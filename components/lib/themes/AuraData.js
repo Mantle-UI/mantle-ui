@@ -190,9 +190,9 @@ export const auraDataComponents = {
         root: { ...frame(), borderWidth: '1px', padding: '0.75rem', disabledOpacity: '{disabledOpacity}' },
         header: section(),
         footer: section(),
-        node: { ...item(), gap: '0.5rem', disabledColor: '{text.mutedColor}', dragoverBackground: 'color-mix(in srgb, {primary.color}, transparent 76%)', dragoverColor: '{primary.color}' },
+        node: { ...item(), selectedColor: '{tree.node.color}', gap: '0.5rem', disabledColor: '{text.mutedColor}', dragoverBackground: 'color-mix(in srgb, {primary.color}, transparent 76%)', dragoverColor: '{primary.color}' },
         children: { indent: '1rem' },
-        nodeIcon: { color: '{text.mutedColor}', selectedColor: '{selectionSurface.selectedText}', size: '1rem' },
+        nodeIcon: { color: '{text.mutedColor}', selectedColor: '{tree.node.selectedColor}', size: '1rem' },
         toggler: iconButton(),
         checkbox: checkbox(),
         partialCheckbox: { background: '{primary.color}', borderColor: '{primary.color}', color: '{primary.contrastColor}' },
@@ -202,7 +202,7 @@ export const auraDataComponents = {
         loading: loading(),
         droppoint: { background: 'transparent', activeBackground: '{primary.color}', size: '0.5rem' }
     },
-    orderlist: { ...transferList(), droppoint: { background: 'transparent', activeBackground: '{primary.color}', size: '0.5rem' } },
+    orderlist: { ...transferList(), item: { ...item(), selectedColor: '{orderlist.item.color}' }, droppoint: { background: 'transparent', activeBackground: '{primary.color}', size: '0.5rem' } },
     picklist: {
         ...transferList(),
         // Selection is a tint over the list surface, not a solid accent fill.

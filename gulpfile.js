@@ -8,6 +8,9 @@ var gulp = require('gulp'),
     Transform = require('stream').Transform,
     rootPackage = require('./package.json');
 
+
+const { buildMigrationCli } = require('./scripts/build-migration-cli.cjs');
+
 function addPackageVersion() {
     return new Transform({
         objectMode: true,
@@ -109,7 +112,7 @@ gulp.task('copy-package.json', function () {
 });
 
 gulp.task('copy-bin', function () {
-    return gulp.src(['bin/mantle-ui-migrate.cjs']).pipe(gulp.dest('./' + process.env.OUTPUT_DIR + 'bin'));
+    return buildMigrationCli(process.env.OUTPUT_DIR);
 });
 
 //Building project with run sequence

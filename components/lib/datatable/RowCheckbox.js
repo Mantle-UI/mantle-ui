@@ -43,7 +43,6 @@ export const RowCheckbox = React.memo((props) => {
     const tabIndex = props.disabled ? null : '0';
 
     const checkboxProps = {
-        role: 'checkbox',
         tabIndex: tabIndex,
         onChange: onChange,
         'aria-label': props.ariaLabel,

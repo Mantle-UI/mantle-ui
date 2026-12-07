@@ -20,13 +20,13 @@ await mkdir(target, { recursive: true });
 
 const browser = await chromium.launch({ executablePath: process.env.MANTLE_TEST_CHROME || undefined });
 const report = [];
-const jobs = presets.flatMap((preset) => routes.map((route) => ({ preset, route })));
+const jobs = presets.flatMap((preset) => routes.map((route) => ({ preset, route }))).map((job, index) => ({ ...job, index }));
 
-async function examine({ preset, route }) {
+async function examine({ preset, route, index }) {
     const context = await browser.newContext({ colorScheme: preset.colorScheme, viewport: { width: 1440, height: 900 } });
     const page = await context.newPage();
     const failingThemeAssets = [];
-    const key = preset.name + '-' + route.replace(/[^a-z0-9]+/gi, '-');
+    const screenshot = 'case-' + (index + 1) + '.png';
 
     try {
         await page.addInitScript((name) => localStorage.setItem('mantle-ui-docs-theme', name), preset.name);
@@ -108,7 +108,7 @@ async function examine({ preset, route }) {
             };
         });
 
-        await page.screenshot({ path: path.join(target, key + '.png'), animations: 'disabled' });
+        await page.screenshot({ path: path.join(target, screenshot), animations: 'disabled' });
         const normalize = (value) => value.replace(/["']/g, '').replace(/\s+/g, ' ').trim();
 
         assert.ok(result.font);
@@ -136,9 +136,9 @@ async function examine({ preset, route }) {
             await page.screenshot({ path: path.join(target, 'aura-after-dark-toggle.png'), animations: 'disabled' });
         }
 
-        report.push({ route, preset: preset.name, ...result, passed: true });
+        report.push({ route, preset: preset.name, screenshot, ...result, passed: true });
     } catch (error) {
-        report.push({ route, preset: preset.name, passed: false, error: error.message, failingThemeAssets });
+        report.push({ route, preset: preset.name, screenshot, passed: false, error: error.message, failingThemeAssets });
     } finally {
         await context.close();
     }

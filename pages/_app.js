@@ -15,7 +15,8 @@ const THEME_STORAGE_KEY = 'mantle-ui-docs-theme';
 function getLoadedThemeDarkMode(fallback) {
     const scheme = getComputedStyle(document.documentElement).getPropertyValue('--mantle-color-scheme-value').trim();
 
-    return scheme ? scheme === 'dark' : fallback;
+    // Vela has a fixed dark palette but declares both native color schemes.
+    return scheme ? scheme.split(/\s+/).includes('dark') : fallback;
 }
 
 function AppContent({ component: Component, pageProps }) {

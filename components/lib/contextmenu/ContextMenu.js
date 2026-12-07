@@ -190,32 +190,25 @@ export const ContextMenu = React.memo(
             if (event) {
                 let left = event.pageX + 1;
                 let top = event.pageY + 1;
-                let width = menuRef.current.offsetParent ? menuRef.current.offsetWidth : DomHandler.getHiddenElementOuterWidth(menuRef.current);
-                let height = menuRef.current.offsetParent ? menuRef.current.offsetHeight : DomHandler.getHiddenElementOuterHeight(menuRef.current);
-                let viewport = DomHandler.getViewport();
+                const menu = menuRef.current;
+                const { defaultView, documentElement, body } = menu.ownerDocument;
+                const viewportWidth = defaultView?.innerWidth || documentElement.clientWidth || body.clientWidth;
+                const viewportHeight = defaultView?.innerHeight || documentElement.clientHeight || body.clientHeight;
+                const scrollLeft = defaultView?.pageXOffset ?? documentElement.scrollLeft ?? body.scrollLeft;
+                const scrollTop = defaultView?.pageYOffset ?? documentElement.scrollTop ?? body.scrollTop;
+                const width = menu.offsetParent ? menu.offsetWidth : DomHandler.getHiddenElementOuterWidth(menu);
+                const height = menu.offsetParent ? menu.offsetHeight : DomHandler.getHiddenElementOuterHeight(menu);
 
-                //flip
-                if (left + width - document.body.scrollLeft > viewport.width) {
-                    left = left - width;
+                if (left + width - scrollLeft > viewportWidth) {
+                    left -= width;
                 }
 
-                //flip
-                if (top + height - document.body.scrollTop > viewport.height) {
-                    top = top - height;
+                if (top + height - scrollTop > viewportHeight) {
+                    top -= height;
                 }
 
-                //fit
-                if (left < document.body.scrollLeft) {
-                    left = document.body.scrollLeft;
-                }
-
-                //fit
-                if (top < document.body.scrollTop) {
-                    top = document.body.scrollTop;
-                }
-
-                menuRef.current.style.left = left + 'px';
-                menuRef.current.style.top = top + 'px';
+                menu.style.left = Math.max(left, scrollLeft) + 'px';
+                menu.style.top = Math.max(top, scrollTop) + 'px';
             }
         };
 

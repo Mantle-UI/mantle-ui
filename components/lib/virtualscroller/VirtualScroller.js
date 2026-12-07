@@ -524,7 +524,7 @@ const VirtualScrollerView = React.memo(
         const loadedItems = () => {
             const items = props.items;
 
-            if (items && (!loadingState || (props.appendOnly && !props.loaderDisabled))) {
+            if (items && (!loadingState || props.appendOnly)) {
                 if (both) {
                     return items.slice(props.appendOnly ? 0 : firstState.rows, lastState.rows).map((item) => (props.columns ? item : item.slice(props.appendOnly ? 0 : firstState.cols, lastState.cols)));
                 } else if (horizontal && props.columns) {

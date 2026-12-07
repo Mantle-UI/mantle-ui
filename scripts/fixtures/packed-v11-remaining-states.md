@@ -302,6 +302,7 @@ See the [acceptance matrix](packed-v11-acceptance-matrix.md) for the latest exac
 ### menu
 
 - Verified: grouped Menu body portal, disabled item skipped, Home/ArrowDown/Enter execute correct command. (All 59 presets; [test-v11-packed-menus.mjs](../test-v11-packed-menus.mjs).)
+- Additional verified on an isolated Menu rebuild over exact `43ce46ace`: focused popup Escape closes only Menu, restores its trigger, and leaves a second Escape to the parent Dialog when enabled. Modal/nonmodal, inline/portaled and all opt-out combinations passed 48/48 journeys (prior 32 failures), across four actual named Light/Dark palettes, static/runtime. The unchanged composition fixture passed a separate 16 LTR/RTL contexts. [Focused fixture](../test-v11-packed-menu-dialog-escape.mjs).
 - Unverified: inline custom templates keyboard and tab behavior.
 
 ### menubar

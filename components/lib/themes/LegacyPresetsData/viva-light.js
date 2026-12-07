@@ -251,7 +251,8 @@ const legacyPresetOverrides = {
             picklist: {
                 header: { background: '#ffffff', color: '#6c6c6c', fontWeight: '600', borderRadius: '6px' },
                 list: { background: '#ffffff', color: '#6c6c6c', padding: '0.5rem 0.5rem' },
-                filterContainer: { background: '#ffffff', padding: '1rem' }
+                filterContainer: { background: '#ffffff', padding: '1rem' },
+                item: { selectedColor: '{surface.900}' }
             },
             breadcrumb: { root: { background: '#ffffff', borderRadius: '6px', padding: '1rem' } },
             dock: { container: { background: 'rgba(255, 255, 255, 0.1)', borderRadius: '0.5rem', padding: '0.5rem 0.5rem' } },

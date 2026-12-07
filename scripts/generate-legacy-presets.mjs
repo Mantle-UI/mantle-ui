@@ -593,6 +593,11 @@ export async function generateLegacyPresets({ check = false } = {}) {
         migrateDialog(tokens, theme);
         migrateInlineMessageBorders(tokens, theme);
 
+        if (name === 'viva-light') {
+            // Its lighter body text is readable on white, but not on the selected-row tint.
+            set(tokens, 'components.picklist.item.selectedColor', '{surface.900}');
+        }
+
         const calendarCompact = parseStyles(css, 'screen and (max-width: 769px)');
         for (const [part, element] of [
             ['Header', 'th'],

@@ -205,6 +205,8 @@ export const auraDataComponents = {
     orderlist: { ...transferList(), droppoint: { background: 'transparent', activeBackground: '{primary.color}', size: '0.5rem' } },
     picklist: {
         ...transferList(),
+        // Selection is a tint over the list surface, not a solid accent fill.
+        item: { ...item(), selectedColor: '{picklist.item.color}' },
         source: { listBackground: '{formField.background}', listColor: '{formField.color}', listBorderColor: '{formField.borderColor}', headerBackground: '{selectionSurface.subtle}', headerColor: '{text.color}' },
         target: { listBackground: '{formField.background}', listColor: '{formField.color}', listBorderColor: '{formField.borderColor}', headerBackground: '{selectionSurface.subtle}', headerColor: '{text.color}' }
     },

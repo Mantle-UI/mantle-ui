@@ -10,6 +10,16 @@ The packed 11.0.0 artifact (SHA-256 `0c70e51f66c45cc694ffac6d416576fd29588a31329
 
 For [Calendar #67](https://github.com/Mantle-UI/mantle-ui/issues/67), the earlier packed static candidate at `47630758e` announced the full date via Tab in Windows Narrator with scan mode off. With scan mode on, the initial attempt did not reach a day. That is a separate navigation observation, not a passed case.
 
+## Live documentation appearance
+
+The [documentation browser fixture](../test-v11-docs-appearance.mjs) opened the running Next.js documentation and saved a viewport screenshot for each of 174 passing cases: 29 named light presets and 29 named dark presets on Tokenized Styling, Button, and DataTable. The sweep checked that the preset font was actually applied, verified packaged font loading where required, and measured the contrast of sampled headings, sidebar text, and the version label. The fixture also exercised the actual Aura light/dark switch in both directions. Vela’s fixed dark palette needed a follow-up because it declares both native color schemes; its dark documentation chrome and the originally incomplete cases passed on the targeted rerun. These are checks of the documentation shell and sampled text, not sign-off on the component examples on those routes.
+
+## Data interaction screenshots
+
+On the packed artifact from `f8ffe58ba`, the [data visual fixture](../test-v11-packed-data-visual.mjs) completed 236 Chromium contexts: all 59 preset entrypoints, both operating-system color preferences, and CSS/runtime delivery. All 1,180 documented journeys passed: DataTable row edit/save, Tree partial/full checkbox state, TreeTable expansion and selection, Paginator boundaries and rows-per-page popup, and VirtualScroller scrolling plus loading.
+
+The 2,124 screenshots make 1,062 static/runtime pairs. Of these, 1,032 are pixel-identical. Sixteen differences are in the native test harness or canvas for the dark browser preference with Vela, and the other 14 differ by 1–38 pixels each with no geometry changes. This covers the named journeys, not all sorting, selection, editing or virtualization combinations.
+
 ## Selective-token candidate follow-up
 
 The archive built from `985e03b6a` (SHA-256 `C447758136A95062729961CF62F1AAB91D9BA8C7428189412C0B31AE75EFC0A5`) passed separate, bounded checks:

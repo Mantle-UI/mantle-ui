@@ -13,8 +13,8 @@ export function AccessibilityDoc() {
             </p>
 
             <p>
-                Row selection uses checkbox or radio controls. Row checkboxes get their action labels from <i>aria.selectRow</i> and <i>aria.unselectRow</i> in the <Link href="/locale">locale</Link> API. For example, an unchecked checkbox can be named
-                Select row North and a checked one Deselect row North. The checkbox exposes its checked state separately. The header checkbox uses <i>selectAll</i> and <i>unselectAll</i>. Selected rows have <i>aria-selected</i> set to true.
+                Row selection uses checkbox or radio controls. Row checkboxes get their action labels from <i>aria.selectRow</i> and <i>aria.unselectRow</i> in the <Link href="/locale">locale</Link> API. For example, an unchecked checkbox can be
+                named Select row North and a checked one Deselect row North. The checkbox exposes its checked state separately. The header checkbox uses <i>selectAll</i> and <i>unselectAll</i>. Selected rows have <i>aria-selected</i> set to true.
             </p>
 
             <p>

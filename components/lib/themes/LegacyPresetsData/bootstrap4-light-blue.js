@@ -263,7 +263,7 @@ const legacyPresetOverrides = {
             dock: { container: { background: 'rgba(255, 255, 255, 0.1)', borderRadius: '0.5rem', padding: '0.5rem 0.5rem' } },
             menubar: {
                 root: { background: '#efefef', color: 'rgba(0, 0, 0, 0.9)', borderRadius: '4px', padding: '0.5rem 1rem' },
-                item: { color: '#212529', borderRadius: '0' },
+                item: { color: '#212529', borderRadius: '0', activeColor: '{menubar.item.color}' },
                 submenu: { background: '#ffffff', padding: '0.5rem 0', shadow: 'none' }
             },
             panelmenu: { content: { background: '#ffffff', color: '#212529', padding: '0.5rem 0' } },

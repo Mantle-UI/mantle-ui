@@ -306,7 +306,8 @@ const legacyPresetOverrides = {
             cascadeselect: {
                 root: { background: '#1e1e1e', borderRadius: '4px', filledBackground: 'hsla(0, 0%, 100%, 0.06)' },
                 label: { placeholderColor: 'rgba(255, 255, 255, 0.6)' },
-                trigger: { color: 'rgba(255, 255, 255, 0.6)', width: '2.357rem' }
+                trigger: { color: 'rgba(255, 255, 255, 0.6)', width: '2.357rem' },
+                option: { selectedColor: '{cascadeselect.option.color}' }
             },
             slider: {
                 root: { background: 'hsla(0, 0%, 100%, 0.3)', borderRadius: '4px', size: '2px' },

@@ -310,7 +310,12 @@ const legacyPresetOverrides = {
                 panel: { background: '#ffffff', borderRadius: '4px', color: 'rgba(0, 0, 0, 0.87)', shadow: '0 5px 5px -3px rgba(0, 0, 0, 0.2), 0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12)' },
                 header: { background: '#ffffff', color: 'rgba(0, 0, 0, 0.87)', padding: '0.75rem' }
             },
-            cascadeselect: { root: { background: '#ffffff', borderRadius: '4px', filledBackground: '#f5f5f5' }, label: { placeholderColor: 'rgba(0, 0, 0, 0.6)' }, trigger: { color: 'rgba(0, 0, 0, 0.6)', width: '2.357rem' } },
+            cascadeselect: {
+                root: { background: '#ffffff', borderRadius: '4px', filledBackground: '#f5f5f5' },
+                label: { placeholderColor: 'rgba(0, 0, 0, 0.6)' },
+                trigger: { color: 'rgba(0, 0, 0, 0.6)', width: '2.357rem' },
+                option: { selectedColor: '{cascadeselect.option.color}' }
+            },
             slider: {
                 root: { background: '#c1c1c1', borderRadius: '4px', size: '2px' },
                 range: { background: '#673AB7' },

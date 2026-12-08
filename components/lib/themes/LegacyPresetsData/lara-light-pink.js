@@ -187,7 +187,12 @@ const legacyPresetOverrides = {
                 panel: { background: '#ffffff', borderRadius: '6px', color: '#4b5563', shadow: '0 2px 12px 0 rgba(0, 0, 0, 0.1)' },
                 header: { background: '#f9fafb', color: '#374151', padding: '0.75rem 1.25rem' }
             },
-            cascadeselect: { root: { background: '#ffffff', borderRadius: '6px', filledBackground: '#f3f4f6' }, label: { placeholderColor: '#6b7280' }, trigger: { color: '#6b7280', width: '3rem' } },
+            cascadeselect: {
+                root: { background: '#ffffff', borderRadius: '6px', filledBackground: '#f3f4f6' },
+                label: { placeholderColor: '#6b7280' },
+                trigger: { color: '#6b7280', width: '3rem' },
+                option: { selectedColor: '{cascadeselect.option.color}' }
+            },
             slider: {
                 root: { background: '#e5e7eb', borderRadius: '6px', size: '0.286rem' },
                 range: { background: '#ec4899' },
@@ -240,7 +245,7 @@ const legacyPresetOverrides = {
             dock: { container: { background: 'rgba(255, 255, 255, 0.1)', borderRadius: '0.5rem', padding: '0.5rem 0.5rem' } },
             menubar: {
                 root: { background: '#f9fafb', color: '#4b5563', borderRadius: '6px', padding: '0.5rem' },
-                item: { color: '#4b5563', borderRadius: '0' },
+                item: { color: '#4b5563', borderRadius: '0', activeColor: '{menubar.item.color}' },
                 submenu: { background: '#ffffff', padding: '0.5rem 0', shadow: '0 2px 12px 0 rgba(0, 0, 0, 0.1)' }
             },
             panelmenu: { content: { background: '#ffffff', color: '#4b5563', padding: '0.5rem 0' } },

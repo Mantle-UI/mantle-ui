@@ -973,12 +973,80 @@ function migrateLegacyInputSwitchContrast(tokens, name, theme) {
 }
 
 function migrateLegacyCascadeSelectContrast(tokens, name) {
-    if (['bootstrap4-dark-blue', 'bootstrap4-dark-purple', 'bootstrap4-light-blue', 'bootstrap4-light-purple', 'lara-light-amber', 'nano', 'nova', 'nova-accent', 'nova-alt'].includes(name)) {
+    const readableForeground = [
+        'bootstrap4-dark-blue',
+        'bootstrap4-dark-purple',
+        'bootstrap4-light-blue',
+        'bootstrap4-light-purple',
+        'lara-light-amber',
+        'lara-light-cyan',
+        'lara-light-green',
+        'lara-light-pink',
+        'md-dark-deeppurple',
+        'md-dark-indigo',
+        'md-light-deeppurple',
+        'md-light-indigo',
+        'mdc-dark-deeppurple',
+        'mdc-dark-indigo',
+        'mdc-light-deeppurple',
+        'mdc-light-indigo',
+        'nano',
+        'nova',
+        'nova-accent',
+        'nova-alt',
+        'soho-dark',
+        'viva-dark',
+    ];
+
+    if (readableForeground.includes(name)) {
         // The translucent active fill does not provide the contrast assumed by the legacy selected text.
         set(tokens, 'components.cascadeselect.option.selectedColor', '{cascadeselect.option.color}');
     } else if (['luna-amber', 'luna-blue', 'luna-green', 'luna-pink'].includes(name)) {
         // Luna needs more contrast on the selected keyboard-focus tint than its usual muted option foreground.
         set(tokens, 'components.cascadeselect.option.selectedColor', '#fff');
+    }
+}
+
+function migrateLegacyMenubarActiveContrast(tokens, name) {
+    const readableActiveText = [
+        'arya-purple',
+        'bootstrap4-dark-purple',
+        'bootstrap4-light-blue',
+        'bootstrap4-light-purple',
+        'fluent-light',
+        'lara-dark-amber',
+        'lara-dark-blue',
+        'lara-dark-cyan',
+        'lara-dark-green',
+        'lara-dark-indigo',
+        'lara-dark-pink',
+        'lara-dark-purple',
+        'lara-dark-teal',
+        'lara-light-amber',
+        'lara-light-blue',
+        'lara-light-cyan',
+        'lara-light-green',
+        'lara-light-indigo',
+        'lara-light-pink',
+        'lara-light-purple',
+        'mira',
+        'nano',
+        'nova',
+        'nova-accent',
+        'nova-alt',
+        'rhea',
+        'saga-blue',
+        'saga-green',
+        'saga-orange',
+        'vela-purple',
+    ];
+
+    if (readableActiveText.includes(name)) {
+        // Keep the existing active color override and background; use the readable ordinary option foreground.
+        set(tokens, 'components.menubar.item.activeColor', '{menubar.item.color}');
+    } else if (name === 'viva-light') {
+        // Its regular muted foreground is also too faint on the active background tint.
+        set(tokens, 'components.menubar.item.activeColor', '{surface.900}');
     }
 }
 
@@ -1188,6 +1256,7 @@ export async function generateLegacyPresets({ check = false } = {}) {
         migrateLegacyTerminalContrast(tokens, name, theme);
         migrateLegacyTimelineContrast(tokens, name);
         migrateLegacyCascadeSelectContrast(tokens, name);
+        migrateLegacyMenubarActiveContrast(tokens, name);
 
         const carouselNavigatorPaint = carouselLegacyNavigatorPaint[name];
 

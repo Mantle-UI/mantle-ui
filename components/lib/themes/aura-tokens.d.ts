@@ -1429,8 +1429,10 @@ export type AuraComponentShapes = {
             padding: true;
             gap: true;
             fontWeight: true;
+            focusColor: true;
             focusShadow: true;
         };
+        colorScheme: { light: { header: { focusColor: true } } };
         icon: { color: true; activeColor: true };
         content: { background: true; borderColor: true; borderRadius: true; color: true; padding: true };
     };
@@ -2447,6 +2449,7 @@ export type AuraTokenPath =
     | 'accordion.header.borderColor'
     | 'accordion.header.borderRadius'
     | 'accordion.header.color'
+    | 'accordion.header.focusColor'
     | 'accordion.header.focusShadow'
     | 'accordion.header.fontWeight'
     | 'accordion.header.gap'

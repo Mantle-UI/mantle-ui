@@ -79,6 +79,7 @@ export const AccordionTabBase = ComponentBase.extend({
         headerTemplate: null,
         style: null,
         tabIndex: 0,
+        unstyled: false,
         children: undefined
     },
     getCProp: (tab, name) => ObjectUtils.getComponentProp(tab, name, AccordionTabBase.defaultProps),

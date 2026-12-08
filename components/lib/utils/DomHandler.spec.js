@@ -111,8 +111,7 @@ describe('DomHandler.getCursorOffset', () => {
             expect(first).toHaveProperty('textContent', 'A & B <strong>example</strong>');
             expect(ghost.querySelector('strong')).toBeNull();
             expect([br1, br2, br3].every((node) => node.nodeName === 'BR')).toBe(true);
-            expect(second.textContent).toBe('second');
-            expect(third.textContent).toBe('third');
+            expect([second.textContent, third.textContent]).toEqual(['second', 'third']);
             expect(ghost.parentNode).toBeNull();
         } finally {
             append.mockRestore();

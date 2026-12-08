@@ -32,7 +32,13 @@ export const auraContainerComponents = {
             padding: '1.25rem',
             gap: '0.5rem',
             fontWeight: '600',
-            focusShadow: '0 0 0 {focusRing.width} {focusRing.color}'
+            focusColor: '{focusRing.color}',
+            focusShadow: '0 0 0 {focusRing.width} {accordion.header.focusColor}'
+        },
+        colorScheme: {
+            light: {
+                header: { focusColor: '{primary.600}' }
+            }
         },
         icon: {
             color: '{text.mutedColor}',

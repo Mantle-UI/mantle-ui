@@ -626,6 +626,51 @@ function mapExistingDeclarations(tokens, theme, mapping) {
     }
 }
 
+const accordionLowContrastFocusPresets = new Set([
+    'bootstrap4-light-blue',
+    'bootstrap4-light-purple',
+    'lara-dark-amber',
+    'lara-dark-blue',
+    'lara-dark-cyan',
+    'lara-dark-green',
+    'lara-dark-indigo',
+    'lara-dark-pink',
+    'lara-dark-purple',
+    'lara-dark-teal',
+    'lara-light-amber',
+    'lara-light-blue',
+    'lara-light-cyan',
+    'lara-light-green',
+    'lara-light-indigo',
+    'lara-light-pink',
+    'lara-light-purple',
+    'lara-light-teal',
+    'mira',
+    'nano',
+    'nova',
+    'nova-accent',
+    'nova-alt',
+    'rhea',
+    'saga-blue',
+    'saga-green',
+    'saga-orange',
+    'saga-purple',
+    'soho-light',
+    'viva-light'
+]);
+
+function migrateAccordionFocus(tokens, name, colorScheme) {
+    if (accordionLowContrastFocusPresets.has(name)) {
+        // These palettes' original translucent or light ring failed 3:1 against the
+        // actual unfocused edge. Keep focus inside the readable heading surface.
+        set(tokens, 'components.accordion.header.focusShadow', 'inset 0 0 0 2px {accordion.header.color}');
+    } else if (colorScheme === 'light' && !tokens.components?.accordion?.header?.focusShadow) {
+        // Fixed legacy Light presets keep the original global ring color if it
+        // was already readable, independently from the new adaptive Aura Light color.
+        set(tokens, 'components.accordion.header.focusColor', '{focusRing.color}');
+    }
+}
+
 const progressBarDarkInkPresets = new Set([
     'arya-purple',
     'bootstrap4-light-blue',
@@ -755,6 +800,7 @@ export async function generateLegacyPresets({ check = false } = {}) {
         }
 
         migrateProgressBarCaption(tokens, name);
+        migrateAccordionFocus(tokens, name, theme.colorScheme);
 
         const calendarCompact = parseStyles(css, 'screen and (max-width: 769px)');
         for (const [part, element] of [

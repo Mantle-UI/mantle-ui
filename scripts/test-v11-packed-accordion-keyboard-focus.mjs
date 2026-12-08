@@ -58,9 +58,12 @@ const measure = (locator) =>
             token: css.getPropertyValue('--mantle-accordion-header-focus-shadow').trim()
         };
     });
+const focusPadding = 12;
+const materialInsets = /^(?:md|mdc)-(?:light|dark)-(?:indigo|deeppurple)$/;
+
 const allPixels = (page, images) =>
     page.evaluate(
-        async (photos) => {
+        async ({ photos, padding }) => {
             const load = async (data) => {
                 const image = new Image();
                 image.src = 'data:image/png;base64,' + data;
@@ -88,17 +91,37 @@ const allPixels = (page, images) =>
                     const value = pixels[offset + channel] / 255;
                     return sum + weight * (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
                 }, 0);
-            let edgeContrast = 1;
-            const y = Math.floor(a[1] / 2);
-            for (let x = 0; x < Math.min(7, a[0]); x++) {
-                const offset = (y * a[0] + x) * 4;
+            // External outlines and glows are real focus paint too. Sample both sides
+            // of each edge without counting centered labels or rounded corner pixels.
+            const [width, height] = a;
+            const edgeDepth = padding + 6;
+            const ratios = [];
+            const ratioAt = (x, y) => {
+                const offset = (y * width + x) * 4;
                 const aLight = luminance(a[2], offset);
                 const bLight = luminance(b[2], offset);
-                edgeContrast = Math.max(edgeContrast, (Math.max(aLight, bLight) + 0.05) / (Math.min(aLight, bLight) + 0.05));
+
+                return (Math.max(aLight, bLight) + 0.05) / (Math.min(aLight, bLight) + 0.05);
+            };
+
+            for (const fraction of [0.35, 0.5, 0.65]) {
+                const x = Math.floor(width * fraction);
+                const y = Math.floor(height * fraction);
+                let peak = 1;
+
+                for (let offset = 0; offset < edgeDepth; offset++) {
+                    peak = Math.max(peak, ratioAt(offset, y), ratioAt(width - 1 - offset, y), ratioAt(x, offset), ratioAt(x, height - 1 - offset));
+                }
+
+                ratios.push(peak);
             }
+
+            // Require at least two separated edge samples, not a single lucky pixel.
+            const edgeContrast = ratios.sort((first, second) => first - second)[1];
+
             return { sameDimensions: true, pixels: n, maxChannelDelta: delta, edgeContrast };
         },
-        images.map((x) => x.toString('base64'))
+        { photos: images.map((x) => x.toString('base64')), padding: focusPadding }
     );
 const settle = (locator) =>
     locator.evaluate(async (el) => {
@@ -122,7 +145,19 @@ async function verify(page, url, mode, scheme, theme) {
     const capture = async (target, label) => {
         const file = [theme, mode, scheme, label].join('-') + '.png';
         images.push(file);
-        return target.screenshot({ path: join(screenshots, file), animations: 'allow' });
+        const bounds = await target.boundingBox();
+
+        assert.ok(bounds, label + ' has visible header bounds');
+        const left = Math.floor(bounds.x) - focusPadding;
+        const top = Math.floor(bounds.y) - focusPadding;
+
+        assert.ok(left >= 0 && top >= 0, label + ' has room for exterior focus paint');
+
+        return page.screenshot({
+            path: join(screenshots, file),
+            animations: 'allow',
+            clip: { x: left, y: top, width: Math.ceil(bounds.x + bounds.width) + focusPadding - left, height: Math.ceil(bounds.y + bounds.height) + focusPadding - top }
+        });
     };
     const state = (id, i) => header(page, id, i);
     page.on('pageerror', (error) => findings.push({ name: 'browser console error', actual: error.message }));
@@ -158,7 +193,9 @@ async function verify(page, url, mode, scheme, theme) {
         same('collapsed keyboard focus visibly changes pixels', closed.pixels > 20, true);
         same('painted focus edge differs by at least 3:1 from its unfocused pixels', [opened.edgeContrast >= 3, closed.edgeContrast >= 3], [true, true]);
         same('both focus states honor the public heading focusShadow token', [keyOpen.states[0].boxShadow, keyClosed.states[0].boxShadow], [keyOpen.expectedBoxShadow, keyClosed.expectedBoxShadow]);
-        same('preset focus indicator is visibly painted as an inset shadow', keyOpen.states[0].boxShadow.includes('inset') && keyClosed.states[0].boxShadow.includes('inset'), true);
+        if (materialInsets.test(theme)) {
+            same('Material focus indicator is visibly painted as an inset shadow', keyOpen.states[0].boxShadow.includes('inset') && keyClosed.states[0].boxShadow.includes('inset'), true);
+        }
     }
     await first.click();
     await page.mouse.move(2, 2);
@@ -184,5 +221,7 @@ async function verify(page, url, mode, scheme, theme) {
 
 const legacyTheme = (process.env.MANTLE_TEST_THEMES || 'md-light-indigo').split(',')[0];
 const report = await runPackedAuraBrowser({ fixture, verify, name: 'accordion-keyboard-focus-visual', v10CssPath: 'resources/themes/' + legacyTheme + '/theme.css', pageOptions: { viewport: { width: 960, height: 720 } } });
-console.log(JSON.stringify({ scenarios: report.length, checks: report.reduce((n, r) => n + r.checks.length, 0), findings: report.flatMap((r) => r.findings) }));
-assert.equal(report.flatMap((r) => r.findings).length, 0);
+const findings = report.flatMap(({ theme, mode, scheme, findings }) => findings.map((finding) => ({ theme, mode, scheme, ...finding })));
+
+console.log(JSON.stringify({ scenarios: report.length, checks: report.reduce((n, r) => n + r.checks.length, 0), findings }));
+assert.equal(findings.length, 0);

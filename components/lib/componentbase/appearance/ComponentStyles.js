@@ -39,6 +39,18 @@ const NativeSelectionCss = `
     cursor: inherit;
 }
 
+.p-radiobutton .p-radiobutton-icon {
+    backface-visibility: hidden;
+    visibility: hidden;
+    transform: translateZ(0) scale(0.1);
+    transition: visibility var(--mantle-transition-duration, 0.2s), transform var(--mantle-transition-duration, 0.2s);
+}
+
+.p-radiobutton.p-highlight .p-radiobutton-icon {
+    visibility: visible;
+    transform: translateZ(0) scale(1);
+}
+
 .p-checkbox-box,
 .p-radiobutton-box {
     display: flex;

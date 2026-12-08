@@ -849,6 +849,28 @@ const breadcrumbCurrentContrastRegressions = new Set([
     'viva-light'
 ]);
 
+// Radio palettes with a neutral checked fill historically use a colored inner dot.
+const legacyRadioDotPalettes = new Set([
+    'fluent-light',
+    'md-dark-deeppurple',
+    'md-dark-indigo',
+    'md-light-deeppurple',
+    'md-light-indigo',
+    'mdc-dark-deeppurple',
+    'mdc-dark-indigo',
+    'mdc-light-deeppurple',
+    'mdc-light-indigo'
+]);
+
+function migrateLegacyRadioCheckedIcon(tokens, name, theme) {
+    if (legacyRadioDotPalettes.has(name)) {
+        const color = theme.get('.p-radiobutton .p-radiobutton-box .p-radiobutton-icon', 'background-color', 'background');
+
+        assert.ok(color, 'The preset needs its historical RadioButton checked icon color: ' + name);
+        set(tokens, 'components.radiobutton.icon.color', color);
+    }
+}
+
 function migrateLegacyBreadcrumbStates(tokens, name, theme) {
     if (breadcrumbCurrentContrastRegressions.has(name)) {
         const legacyItem = '.p-breadcrumb .p-breadcrumb-list li';
@@ -944,6 +966,7 @@ export async function generateLegacyPresets({ check = false } = {}) {
         migrateInlineMessageBorders(tokens, theme);
         migrateLegacyBadgeContrast(tokens, name, theme.colorScheme);
         migrateLegacyBreadcrumbStates(tokens, name, theme);
+        migrateLegacyRadioCheckedIcon(tokens, name, theme);
 
         const carouselNavigatorPaint = carouselLegacyNavigatorPaint[name];
 

@@ -104,10 +104,31 @@ async function verify(page, url, mode, scheme, theme) {
         return canvas;
     });
     if (mode === 'static') {
-        referenceCanvases.set(canvasKey, originalCanvas);
+        const authored = theme.startsWith('aura')
+            ? {}
+            : await frameDut.evaluate((element) => {
+                  const probe = document.createElement('span');
+                  element.append(probe);
+                  try {
+                      return Object.fromEntries(
+                          ['ground', 'card'].flatMap((surface) => {
+                              const name = '--mantle-surface-' + surface;
+                              if (!getComputedStyle(element).getPropertyValue(name).trim()) {
+                                  return [];
+                              }
+                              probe.style.color = 'var(' + name + ')';
+                              return [[surface, getComputedStyle(probe).color]];
+                          })
+                      );
+                  } finally {
+                      probe.remove();
+                  }
+              });
+        referenceCanvases.set(canvasKey, { ground: authored.ground ?? originalCanvas, card: authored.card ?? authored.ground ?? originalCanvas });
     }
-    const comparisonCanvas = referenceCanvases.get(canvasKey);
-    assert.ok(comparisonCanvas, 'Capture the classic host canvas before its runtime counterpart.');
+    const reference = referenceCanvases.get(canvasKey);
+    assert.ok(reference, 'Capture the classic host canvas before its runtime counterpart.');
+    const { ground: comparisonCanvas, card: comparisonCardCanvas } = reference;
     await frameDut.evaluate((element, color) => {
         element.style.backgroundColor = color;
     }, comparisonCanvas);
@@ -230,6 +251,45 @@ async function verify(page, url, mode, scheme, theme) {
         await page.keyboard.press('Tab');
         assert.equal(await activeId(page), 'end', status + ' skips all variants in Tab order');
     }
+    // A consumer can override Link without recoloring Warning Solid, Text or Outlined.
+    await page.evaluate(() => globalThis.auditStatus('enabled'));
+    await page.waitForFunction(() => document.querySelector('#demo').dataset.status === 'enabled');
+    await page.mouse.move(0, 0);
+    await page.locator('#start').focus();
+    const peers = ['warning-solid', 'warning-outlined', 'warning-text'];
+    const beforeLinkOverride = await Promise.all(peers.map((id) => capturePaint(page, id)));
+    const linkOverride = {
+        rest: ['rgb(18, 52, 86)', 'rgb(231, 236, 241)'],
+        hover: ['rgb(35, 69, 103)', 'rgb(218, 227, 236)'],
+        pressed: ['rgb(52, 86, 120)', 'rgb(204, 218, 232)']
+    };
+    await frameDut.evaluate((element, values) => {
+        for (const [phase, [color, background]] of Object.entries(values)) {
+            const suffix = phase === 'rest' ? '' : phase === 'hover' ? 'hover-' : 'active-';
+            element.style.setProperty('--mantle-button-link-' + suffix + 'color', color);
+            element.style.setProperty('--mantle-button-link-' + suffix + 'background', background);
+        }
+    }, linkOverride);
+    const checkLinkOverride = async (state) => {
+        const [cell] = await capturePaint(page, 'warning-link');
+        const actual = [cell.computed[1], cell.computed[0]];
+        if (JSON.stringify(actual) !== JSON.stringify(linkOverride[state])) {
+            findings.push({ id: 'warning-link', state: 'explicit-link-override-' + state, actual, expected: linkOverride[state] });
+        }
+    };
+    await checkLinkOverride('rest');
+    await page.locator('#warning-link').hover();
+    await checkLinkOverride('hover');
+    await page.mouse.down();
+    try {
+        await checkLinkOverride('pressed');
+    } finally {
+        await page.mouse.move(0, 0);
+        await page.mouse.up();
+    }
+    await page.locator('#start').focus();
+    const afterLinkOverride = await Promise.all(peers.map((id) => capturePaint(page, id)));
+    assert.deepEqual(afterLinkOverride, beforeLinkOverride, 'Link overrides must leave the other Warning variants intact.');
     assert.deepEqual(errors, []);
     await cdp.detach();
     return {
@@ -240,10 +300,12 @@ async function verify(page, url, mode, scheme, theme) {
         versions,
         originalCanvas,
         comparisonCanvas,
+        comparisonCardCanvas,
         checks: [
             '8 severities x 4 variants each with rest, hover, keyboard focus, pointer and Space presses, disabled and loading, plus blocked hover',
             'trusted pointer click, Enter and Space activate and submit each variant exactly once',
-            'disabled and loading are native non-activating and excluded from keyboard tab order across the grid'
+            'disabled and loading are native non-activating and excluded from keyboard tab order across the grid',
+            'explicit Link foreground and background overrides do not affect Solid, Text or Outlined'
         ]
     };
 }
@@ -264,7 +326,7 @@ const pairs = report
         return {
             theme: css.theme,
             scheme: css.scheme,
-            hostCanvas: { static: css.originalCanvas, runtime: tokens.originalCanvas, comparison: css.comparisonCanvas },
+            hostCanvas: { static: css.originalCanvas, runtime: tokens.originalCanvas, comparison: css.comparisonCanvas, card: css.comparisonCardCanvas },
             computedPaintDifferences: states.filter((state) => JSON.stringify(css.paint[state]) !== JSON.stringify(tokens.paint[state])),
             imagesForReview: states.filter((state) => css.frames[state].sha256 !== tokens.frames[state].sha256)
         };
@@ -299,10 +361,15 @@ const quietContrast = report.flatMap((row) =>
             .filter(({ id }) => id.startsWith('contrast-') && id !== 'contrast-solid')
             .map((cell) => {
                 const foreground = cell.displayChildren[0]?.[1][1] ?? cell.computed[1];
-                const background = composite(readColor(cell.computed[0]), readColor(row.comparisonCanvas));
-                const text = composite(readColor(foreground), background);
-                const [low, high] = [luminance(background), luminance(text)].sort((first, second) => first - second);
-                return { theme: row.theme, mode: row.mode, scheme: row.scheme, state, id: cell.id, ratio: (high + 0.05) / (low + 0.05) };
+                const ratioOn = (surface) => {
+                    const background = composite(readColor(cell.computed[0]), readColor(surface));
+                    const text = composite(readColor(foreground), background);
+                    const [low, high] = [luminance(background), luminance(text)].sort((first, second) => first - second);
+                    return (high + 0.05) / (low + 0.05);
+                };
+                const groundRatio = ratioOn(row.comparisonCanvas);
+                const cardRatio = ratioOn(row.comparisonCardCanvas);
+                return { theme: row.theme, mode: row.mode, scheme: row.scheme, state, id: cell.id, groundRatio, cardRatio, ratio: Math.min(groundRatio, cardRatio) };
             })
     )
 );

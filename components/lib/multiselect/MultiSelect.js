@@ -631,6 +631,7 @@ export const MultiSelect = React.memo(
                     let frame = null;
                     let hasJumped = false;
                     const canScroll = () => viewport.clientHeight > 0 && viewport.scrollHeight > viewport.clientHeight;
+
                     const jumpToOption = () => {
                         hasJumped = true;
 
@@ -639,6 +640,7 @@ export const MultiSelect = React.memo(
 
                         scroller.scrollTo({ top, behavior: 'auto' });
                     };
+
                     const observer = new MutationObserver(() => {
                         if (frame !== null || (!viewport.querySelector(itemSelector) && (hasJumped || !canScroll()))) {
                             return;
@@ -665,6 +667,7 @@ export const MultiSelect = React.memo(
                             }
                         });
                     });
+
                     const cancel = () => {
                         observer.disconnect();
 

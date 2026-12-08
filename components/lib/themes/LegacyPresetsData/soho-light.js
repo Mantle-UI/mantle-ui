@@ -318,7 +318,12 @@ const legacyPresetOverrides = {
                 indicators: { padding: '1rem', onItemBackground: 'rgba(0, 0, 0, 0.5)' },
                 mask: { background: 'rgba(0, 0, 0, 0.9)' }
             },
-            timeline: { marker: { background: '#ffffff', borderRadius: '50%', size: '1rem' }, connector: { color: '#dfe7ef', size: '2px' }, content: { horizontalPadding: '1rem 0' }, opposite: { horizontalPadding: '1rem 0' } },
+            timeline: {
+                marker: { background: '#ffffff', borderRadius: '50%', size: '1rem' },
+                connector: { color: '#dfe7ef', size: '2px' },
+                content: { horizontalPadding: '1rem 0' },
+                opposite: { horizontalPadding: '1rem 0', color: '{timeline.root.color}' }
+            },
             inplace: { display: { borderRadius: '6px', padding: '0.75rem 0.75rem', hoverBackground: '#f6f9fc', hoverColor: '#043d75' } },
             terminal: { root: { background: '#ffffff', color: '#043d75', padding: '1.25rem' }, response: { color: '{terminal.root.color}' } },
             metergroup: { meterContainer: { background: '#dfe7ef', borderRadius: '6px', size: '0.5rem' }, meter: { background: '#7254f3' }, root: { gap: '1rem' } },
@@ -343,6 +348,7 @@ const legacyPresetOverrides = {
             iconfield: { root: { iconOffset: '0.75rem', inputPadding: '2.5rem' } },
             colorpicker: { panel: { background: '#323232' }, handle: { borderColor: '#ffffff' } },
             fileupload: { buttonbar: { background: '#eff3f8', color: '#708da9', padding: '1.25rem', gap: '0.5rem' }, content: { background: '#ffffff', color: '#043d75', padding: '2rem 1rem' } },
+            inputgroup: { addon: { minWidth: '3rem', paddingX: '0.75rem', paddingY: '0.75rem' } },
             accordion: { header: { focusShadow: 'inset 0 0 0 2px {accordion.header.color}' } }
         },
         semantic: {

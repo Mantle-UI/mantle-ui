@@ -197,7 +197,12 @@ const legacyPresetOverrides = {
                 panel: { background: '#ffffff', borderRadius: '3px', color: '#333333', shadow: '0 3px 6px 0 rgba(0, 0, 0, 0.16)' },
                 header: { background: '#ffffff', color: '#333333', padding: '0.429rem 0.857rem' }
             },
-            cascadeselect: { root: { background: '#ffffff', borderRadius: '3px', filledBackground: '#f4f4f4' }, label: { placeholderColor: '#666666' }, trigger: { color: '#848484', width: '2.357rem' } },
+            cascadeselect: {
+                root: { background: '#ffffff', borderRadius: '3px', filledBackground: '#f4f4f4' },
+                label: { placeholderColor: '#666666' },
+                trigger: { color: '#848484', width: '2.357rem' },
+                option: { selectedColor: '{cascadeselect.option.color}' }
+            },
             slider: {
                 root: { background: '#c8c8c8', borderRadius: '3px', size: '0.286rem' },
                 range: { background: '#007ad9' },
@@ -312,7 +317,12 @@ const legacyPresetOverrides = {
                 indicators: { padding: '1rem', onItemBackground: 'rgba(0, 0, 0, 0.5)' },
                 mask: { background: 'rgba(0, 0, 0, 0.9)' }
             },
-            timeline: { marker: { background: '#e02365', borderRadius: '50%', size: '1rem' }, connector: { color: '#c8c8c8', size: '2px' }, content: { horizontalPadding: '1rem 0' }, opposite: { horizontalPadding: '1rem 0' } },
+            timeline: {
+                marker: { background: '#e02365', borderRadius: '50%', size: '1rem' },
+                connector: { color: '#c8c8c8', size: '2px' },
+                content: { horizontalPadding: '1rem 0' },
+                opposite: { horizontalPadding: '1rem 0', color: '{timeline.root.color}' }
+            },
             inplace: { display: { borderRadius: '3px', padding: '0.429rem 0.429rem', hoverBackground: '#eaeaea', hoverColor: '#333333' } },
             terminal: { root: { background: '#ffffff', color: '#333333', padding: '0.571rem 1rem' }, prompt: { color: '{terminal.root.color}' }, response: { color: '{terminal.root.color}' }, input: { placeholderColor: '#666666' } },
             metergroup: { meterContainer: { background: '#eaeaea', borderRadius: '3px', size: '0.5rem' }, meter: { background: '#007ad9' }, root: { gap: '1rem' } },
@@ -337,6 +347,7 @@ const legacyPresetOverrides = {
             iconfield: { root: { iconOffset: '0.429rem', inputPadding: '1.858rem' } },
             colorpicker: { panel: { background: '#323232' }, handle: { borderColor: '#ffffff' } },
             fileupload: { buttonbar: { background: '#007ad9', color: '#ffffff', padding: '0.857rem 1rem', gap: '0.5rem' }, content: { background: '#ffffff', color: '#333333', padding: '0.571rem 1rem' } },
+            inputgroup: { addon: { minWidth: '2.357rem', paddingX: '0.429rem', paddingY: '0.429rem' } },
             accordion: { header: { focusShadow: 'inset 0 0 0 2px {accordion.header.color}' } }
         },
         semantic: {

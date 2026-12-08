@@ -78,7 +78,10 @@ export const auraFormComponents = {
         addon: {
             background: '{selectionSurface.filled}',
             color: '{formField.color}',
-            borderColor: '{formField.borderColor}'
+            borderColor: '{formField.borderColor}',
+            minWidth: '3rem',
+            paddingX: '{formField.paddingX}',
+            paddingY: '{formField.paddingY}'
         }
     },
     inputtext: {

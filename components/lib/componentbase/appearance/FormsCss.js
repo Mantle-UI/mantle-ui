@@ -525,6 +525,9 @@ ${buttonCss({ prefix, token: 'autocomplete-dropdown', selector: '.p-autocomplete
     background: var(--${prefix}-inputgroup-addon-background);
     color: var(--${prefix}-inputgroup-addon-color);
     border: var(--${prefix}-border-width) var(--${prefix}-border-style) var(--${prefix}-inputgroup-addon-border-color);
+    box-sizing: border-box;
+    min-width: var(--${prefix}-inputgroup-addon-min-width);
+    padding: var(--${prefix}-inputgroup-addon-padding-y) var(--${prefix}-inputgroup-addon-padding-x);
 }
 
 .p-inputgroup > .p-inputgroup-addon:not(:first-child) {

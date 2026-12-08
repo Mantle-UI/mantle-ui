@@ -271,6 +271,17 @@ const inputTextPlaceholderContrastRegressions = new Set([
     'viva-dark'
 ]);
 
+function migrateInputGroupSpacing(tokens, theme, name) {
+    const selector = '.p-inputgroup-addon';
+    const [paddingY, paddingX = paddingY] = words(theme.get(selector, 'padding'));
+    const minWidth = theme.get(selector, 'min-width');
+
+    assert.ok(paddingY && paddingX && minWidth, 'Missing legacy InputGroup addon spacing for ' + name);
+    set(tokens, 'components.inputgroup.addon.minWidth', minWidth);
+    set(tokens, 'components.inputgroup.addon.paddingX', paddingX);
+    set(tokens, 'components.inputgroup.addon.paddingY', paddingY);
+}
+
 function migrateControls(tokens, theme, presetName) {
     const buttonSelector = '.p-button';
     const isLegacyMaterialButton = /^mdc?-(?:light|dark)-(?:deeppurple|indigo)$/.test(presetName);
@@ -935,6 +946,42 @@ const terminalResponseContrastRegressions = new Set(['luna-amber', 'luna-blue', 
 
 const terminalPlaceholderContrastRegressions = new Set(['luna-amber', 'luna-blue', 'luna-green', 'luna-pink', 'mira', 'nova', 'nova-accent', 'nova-alt']);
 
+function migrateLegacyInputSwitchContrast(tokens, name, theme) {
+    // The generic mapper cannot match legacy unchecked hover selectors that lacked :not(.p-highlight).
+    if (!['fluent-light', 'mira'].includes(name) && !/^mdc?-dark-(?:indigo|deeppurple)$/.test(name)) {
+        return;
+    }
+
+    const track = '.p-inputswitch .p-inputswitch-slider';
+    const legacyHover = '.p-inputswitch:not(.p-disabled):has(.p-inputswitch-input:hover) .p-inputswitch-slider';
+    const hoverBackground = theme.get(legacyHover, 'background-color', 'background');
+
+    assert.ok(hoverBackground, 'Missing legacy InputSwitch hover fill for ' + name);
+    set(tokens, 'components.inputswitch.root.hoverBackground', hoverBackground);
+
+    if (name === 'fluent-light') {
+        const physicalHover = '.p-inputswitch:not(.p-disabled):hover .p-inputswitch-slider';
+        const border = getBorder(theme, track).borderColor;
+        const hoverBorder = theme.get(physicalHover, 'border-color');
+        const hoverHandle = theme.get(physicalHover + ':before', 'background-color', 'background');
+
+        assert.ok(border && hoverBorder && hoverHandle, 'Missing Fluent InputSwitch contrast colors');
+        set(tokens, 'components.inputswitch.root.borderColor', border);
+        set(tokens, 'components.inputswitch.root.hoverBorderColor', hoverBorder);
+        set(tokens, 'components.inputswitch.root.hoverHandleBackground', hoverHandle);
+    }
+}
+
+function migrateLegacyCascadeSelectContrast(tokens, name) {
+    if (['bootstrap4-dark-blue', 'bootstrap4-dark-purple', 'bootstrap4-light-blue', 'bootstrap4-light-purple', 'lara-light-amber', 'nano', 'nova', 'nova-accent', 'nova-alt'].includes(name)) {
+        // The translucent active fill does not provide the contrast assumed by the legacy selected text.
+        set(tokens, 'components.cascadeselect.option.selectedColor', '{cascadeselect.option.color}');
+    } else if (['luna-amber', 'luna-blue', 'luna-green', 'luna-pink'].includes(name)) {
+        // Luna needs more contrast on the selected keyboard-focus tint than its usual muted option foreground.
+        set(tokens, 'components.cascadeselect.option.selectedColor', '#fff');
+    }
+}
+
 function migrateLegacyTerminalContrast(tokens, name, theme) {
     // Restore the historical terminal foreground only in slots that lost readable contrast.
     if (terminalPromptContrastRegressions.has(name)) {
@@ -950,6 +997,45 @@ function migrateLegacyTerminalContrast(tokens, name, theme) {
 
         assert.ok(color, 'Missing legacy Terminal placeholder color for ' + name);
         set(tokens, 'components.terminal.input.placeholderColor', color);
+    }
+}
+
+function migrateLegacyInputSwitchTravel(tokens, name) {
+    // Keep the published checked position, but still let width, size, offset, and root font size remain overridable.
+    // Material: 1.5rem - (2.75rem - 1.5rem - 2 * -1px) = 0.25rem - 2px.
+    // Nano: 0.825rem - (2rem - 0.825rem - 2 * 0.165rem) = -0.02rem.
+    if (/^mdc?-(?:light|dark)-(?:indigo|deeppurple)$/.test(name)) {
+        set(tokens, 'components.inputswitch.handle.checkedTravelAdjustment', 'calc(0.25rem - 2px)');
+    } else if (name === 'nano') {
+        set(tokens, 'components.inputswitch.handle.checkedTravelAdjustment', '-0.02rem');
+    }
+}
+
+const timelineOppositeContrastRegressions = new Set([
+    'bootstrap4-light-blue',
+    'bootstrap4-light-purple',
+    'mira',
+    'nova',
+    'nova-accent',
+    'nova-alt',
+    'rhea',
+    'saga-blue',
+    'saga-green',
+    'saga-orange',
+    'saga-purple',
+    'soho-light',
+    'viva-light'
+]);
+
+function migrateLegacyTimelineContrast(tokens, name) {
+    // Restore the historical Timeline foreground only where the new muted treatment loses readable contrast.
+    if (timelineOppositeContrastRegressions.has(name)) {
+        set(tokens, 'components.timeline.opposite.color', '{timeline.root.color}');
+    }
+
+    if (name === 'rhea') {
+        // Rhea historically uses a borderless filled marker, unlike Aura's outlined default.
+        set(tokens, 'components.timeline.marker.borderWidth', '0');
     }
 }
 
@@ -1084,13 +1170,24 @@ export async function generateLegacyPresets({ check = false } = {}) {
         mapExistingDeclarations(tokens, theme, mapping);
         migrateSemantics(tokens, name, theme);
         migrateControls(tokens, theme, name);
+        migrateInputGroupSpacing(tokens, theme, name);
         migrateDialog(tokens, theme);
         migrateInlineMessageBorders(tokens, theme);
         migrateLegacyBadgeContrast(tokens, name, theme.colorScheme);
         migrateLegacyBreadcrumbStates(tokens, name, theme);
+        if (name === 'mira') {
+            const ratingIconColor = theme.get('.p-rating .p-rating-item .p-rating-icon', 'color');
+
+            assert.ok(ratingIconColor, 'Mira needs its original unselected Rating icon color');
+            set(tokens, 'components.rating.icon.color', ratingIconColor);
+        }
         migrateLegacyScrollTopActionFills(tokens, name, theme);
         migrateLegacyRadioCheckedIcon(tokens, name, theme);
+        migrateLegacyInputSwitchContrast(tokens, name, theme);
+        migrateLegacyInputSwitchTravel(tokens, name);
         migrateLegacyTerminalContrast(tokens, name, theme);
+        migrateLegacyTimelineContrast(tokens, name);
+        migrateLegacyCascadeSelectContrast(tokens, name);
 
         const carouselNavigatorPaint = carouselLegacyNavigatorPaint[name];
 

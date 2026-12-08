@@ -117,7 +117,20 @@ const legacyPresetOverrides = {
                 icon: { color: '#0078d4' }
             },
             inputswitch: {
-                root: { height: '20px', width: '40px', background: '#ffffff', borderRadius: '30px', handleBackground: '#605e5c', checkedBackground: '#0078d4', checkedHandleBackground: '#ffffff', checkedHoverBackground: '#005a9e' },
+                root: {
+                    height: '20px',
+                    width: '40px',
+                    background: '#ffffff',
+                    borderRadius: '30px',
+                    handleBackground: '#605e5c',
+                    checkedBackground: '#0078d4',
+                    checkedHandleBackground: '#ffffff',
+                    checkedHoverBackground: '#005a9e',
+                    hoverBackground: '#ffffff',
+                    borderColor: '#605e5c',
+                    hoverBorderColor: '#323130',
+                    hoverHandleBackground: '#323130'
+                },
                 handle: { size: '12px', offset: '0.25rem', borderRadius: '50%' }
             },
             dialog: {
@@ -354,6 +367,7 @@ const legacyPresetOverrides = {
             iconfield: { root: { iconOffset: '0.5rem', inputPadding: '2rem' } },
             colorpicker: { panel: { background: '#323232' }, handle: { borderColor: '#ffffff' } },
             fileupload: { buttonbar: { background: '#faf9f8', color: '#323130', padding: '1rem', gap: '0.5rem' }, content: { background: '#ffffff', color: '#323130', padding: '2rem 1rem' } },
+            inputgroup: { addon: { minWidth: '2.357rem', paddingX: '0.5rem', paddingY: '0.5rem' } },
             accordion: { header: { focusColor: '{focusRing.color}' } }
         },
         semantic: {

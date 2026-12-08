@@ -443,6 +443,9 @@ const basePreset = {
         inputswitch: {
             root: {
                 width: '3rem',
+                borderColor: 'transparent',
+                hoverBorderColor: 'initial',
+                hoverHandleBackground: 'initial',
                 height: '1.75rem',
                 borderRadius: '30px',
                 background: '{surface.500}',

@@ -250,6 +250,16 @@ export const SelectionsCss = ({ prefix = 'mantle' } = {}) => {
         rule('.p-rating:not(.p-disabled):not(.p-readonly) .p-rating-item.p-rating-item-active:hover .p-rating-icon', `color: ${variable('rating.icon.activeHoverColor')};`),
         rule('.p-rating .p-rating-icon.p-rating-cancel', `color: ${variable('rating.cancelIcon.color')};`),
         rule('.p-rating:not(.p-disabled):not(.p-readonly) .p-rating-cancel-item:hover .p-rating-icon.p-rating-cancel', `color: ${variable('rating.cancelIcon.hoverColor')};`),
+        `@media (forced-colors: active) {
+    .p-rating .p-rating-icon,
+    .p-rating .p-rating-item.p-rating-item-active .p-rating-icon,
+    .p-rating:not(.p-disabled):not(.p-readonly) .p-rating-item:hover .p-rating-icon,
+    .p-rating:not(.p-disabled):not(.p-readonly) .p-rating-item.p-rating-item-active:hover .p-rating-icon,
+    .p-rating .p-rating-icon.p-rating-cancel,
+    .p-rating:not(.p-disabled):not(.p-readonly) .p-rating-cancel-item:hover .p-rating-icon.p-rating-cancel {
+        color: CanvasText;
+    }
+}`,
         rule('.p-rating.p-disabled', `opacity: ${variable('rating.root.disabledOpacity')};`),
         rule('.p-knob > svg', `border-radius: ${variable('knob.root.borderRadius')};`),
         rule('.p-knob:not(.p-disabled) > svg:focus-visible', ring('knob.root.focusRing')),
@@ -308,7 +318,15 @@ export const SelectionsCss = ({ prefix = 'mantle' } = {}) => {
         ),
         rule('.p-radiobutton .p-radiobutton-icon', `background: ${variable('radiobutton.icon.color')}; border-radius: ${variable('radiobutton.icon.borderRadius')};`),
         rule('.p-inputswitch.p-disabled', `opacity: ${variable('inputswitch.root.disabledOpacity')};`),
-        rule('.p-inputswitch .p-inputswitch-slider', `border: ${variable('border.width')} ${variable('border.style')} transparent;`),
+        rule('.p-inputswitch .p-inputswitch-slider', `border: ${variable('border.width')} ${variable('border.style')} ${variable('inputswitch.root.borderColor')};`),
+        rule(
+            '.p-inputswitch:not(.p-disabled):not(.p-invalid):not(.p-highlight):not(:has(> .p-inputswitch-input:focus-visible)):has(> .p-inputswitch-input:hover) > .p-inputswitch-slider',
+            `border-color: var(${property('inputswitch.root.hoverBorderColor')}, ${variable('inputswitch.root.borderColor')});`
+        ),
+        rule(
+            '.p-inputswitch:not(.p-disabled):not(.p-highlight):has(> .p-inputswitch-input:hover) > .p-inputswitch-slider:before',
+            `background: var(${property('inputswitch.root.hoverHandleBackground')}, ${variable('inputswitch.root.handleBackground')});`
+        ),
         rule('.p-inputswitch:not(.p-disabled):has(> .p-inputswitch-input:focus-visible) > .p-inputswitch-slider', ring('inputswitch.root.focusRing')),
         rule(
             '.p-inputswitch.p-invalid.p-invalid.p-invalid .p-inputswitch-slider',
@@ -318,7 +336,10 @@ export const SelectionsCss = ({ prefix = 'mantle' } = {}) => {
             '.p-inputswitch .p-inputswitch-slider:before',
             `width: ${variable('inputswitch.handle.size')}; height: ${variable('inputswitch.handle.size')}; left: ${variable('inputswitch.handle.offset')}; margin-top: calc(${variable('inputswitch.handle.size')} / -2); border-radius: ${variable('inputswitch.handle.borderRadius')};`
         ),
-        rule('.p-inputswitch.p-highlight .p-inputswitch-slider:before', `transform: translateX(calc(${variable('inputswitch.root.width')} - ${variable('inputswitch.handle.size')} - 2 * ${variable('inputswitch.handle.offset')}));`),
+        rule(
+            '.p-inputswitch.p-highlight .p-inputswitch-slider:before',
+            `transform: translateX(calc(${variable('inputswitch.root.width')} - ${variable('inputswitch.handle.size')} - 2 * ${variable('inputswitch.handle.offset')} + ${variable('inputswitch.handle.checkedTravelAdjustment')}));`
+        ),
         rule('.p-selectbutton', `display: inline-flex; gap: ${variable('selectButton.root.gap')};`),
         buttonCss({
             name: 'selectButton',

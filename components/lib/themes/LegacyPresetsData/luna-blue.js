@@ -188,7 +188,7 @@ const legacyPresetOverrides = {
                 panel: { background: '#323232', borderRadius: '3px', color: '#dedede', shadow: '0 3px 6px 0 rgba(0, 0, 0, 0.16)' },
                 header: { background: '#252525', color: '#dedede', padding: '0.429rem 0.857rem' }
             },
-            cascadeselect: { root: { background: '#191919', borderRadius: '3px', filledBackground: '#4b4b4b' }, label: { placeholderColor: '#9b9b9b' }, trigger: { color: '#888888', width: '2.357rem' } },
+            cascadeselect: { root: { background: '#191919', borderRadius: '3px', filledBackground: '#4b4b4b' }, label: { placeholderColor: '#9b9b9b' }, trigger: { color: '#888888', width: '2.357rem' }, option: { selectedColor: '#fff' } },
             slider: {
                 root: { background: '#4b4b4b', borderRadius: '3px', size: '0.286rem' },
                 range: { background: '#81d4fa' },
@@ -327,7 +327,8 @@ const legacyPresetOverrides = {
             floatlabel: { label: { color: '#9b9b9b', offsetX: '0.429rem', transitionDuration: '0.2s' } },
             iconfield: { root: { iconOffset: '0.429rem', inputPadding: '1.858rem' } },
             colorpicker: { panel: { background: '#323232' }, handle: { borderColor: '#ffffff' } },
-            fileupload: { buttonbar: { background: '#191919', color: '#dedede', padding: '0.857rem 1rem', gap: '0.5rem' }, content: { background: '#323232', color: '#dedede', padding: '0.571rem 1rem' } }
+            fileupload: { buttonbar: { background: '#191919', color: '#dedede', padding: '0.857rem 1rem', gap: '0.5rem' }, content: { background: '#323232', color: '#dedede', padding: '0.571rem 1rem' } },
+            inputgroup: { addon: { minWidth: '2.357rem', paddingX: '0.429rem', paddingY: '0.429rem' } }
         },
         semantic: {
             colorSchemeValue: 'dark',

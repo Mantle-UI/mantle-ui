@@ -181,9 +181,10 @@ const legacyPresetOverrides = {
                     handleBackground: '#bdbdbd',
                     checkedBackground: 'rgba(206, 147, 216, 0.5)',
                     checkedHandleBackground: '#CE93D8',
-                    checkedHoverBackground: 'rgba(206, 147, 216, 0.5)'
+                    checkedHoverBackground: 'rgba(206, 147, 216, 0.5)',
+                    hoverBackground: 'hsla(0, 0%, 100%, 0.3)'
                 },
-                handle: { size: '1.5rem', offset: '-1px', borderRadius: '50%' }
+                handle: { size: '1.5rem', offset: '-1px', borderRadius: '50%', checkedTravelAdjustment: 'calc(0.25rem - 2px)' }
             },
             dialog: {
                 root: {
@@ -454,6 +455,7 @@ const legacyPresetOverrides = {
             iconfield: { root: { iconOffset: '1rem', inputPadding: '3rem' } },
             colorpicker: { panel: { background: '#2b2b2b' }, handle: { borderColor: '#ffffff' } },
             fileupload: { buttonbar: { background: '#1e1e1e', color: 'rgba(255, 255, 255, 0.87)', padding: '1rem', gap: '0.5rem' }, content: { background: '#1e1e1e', color: 'rgba(255, 255, 255, 0.87)', padding: '2rem 1rem' } },
+            inputgroup: { addon: { minWidth: '2.357rem', paddingX: '1rem', paddingY: '1rem' } },
             accordion: { header: { focusShadow: 'inset 0 0 0 2px {accordion.header.color}' } }
         },
         semantic: {

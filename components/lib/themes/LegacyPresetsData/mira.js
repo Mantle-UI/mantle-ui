@@ -90,7 +90,17 @@ const legacyPresetOverrides = {
                 }
             },
             inputswitch: {
-                root: { height: '1.75rem', width: '3rem', background: '#d8dee9', borderRadius: '30px', handleBackground: '#5e81ac', checkedBackground: '#5e81ac', checkedHandleBackground: '#ffffff', checkedHoverBackground: '#81a1c1' },
+                root: {
+                    height: '1.75rem',
+                    width: '3rem',
+                    background: '#d8dee9',
+                    borderRadius: '30px',
+                    handleBackground: '#5e81ac',
+                    checkedBackground: '#5e81ac',
+                    checkedHandleBackground: '#ffffff',
+                    checkedHoverBackground: '#81a1c1',
+                    hoverBackground: '#eceff4'
+                },
                 handle: { size: '1.25rem', offset: '0.25rem', borderRadius: '50%' }
             },
             dialog: {
@@ -208,7 +218,7 @@ const legacyPresetOverrides = {
                 range: { background: '#5e81ac' },
                 handle: { background: '#ffffff', borderRadius: '50%', width: '1.143rem', height: '1.143rem', hoverBackground: '#5e81ac', hoverBorderColor: '#5e81ac' }
             },
-            rating: { root: { gap: '0.5rem' }, item: { borderRadius: '50%' }, icon: { activeColor: '#5e81ac', hoverColor: '#5e81ac' } },
+            rating: { root: { gap: '0.5rem' }, item: { borderRadius: '50%' }, icon: { activeColor: '#5e81ac', hoverColor: '#5e81ac', color: '#4c566a' } },
             tooltip: {
                 root: { background: '#4c566a', borderRadius: '4px', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)', color: '#ffffff' },
                 text: { padding: '0.5rem 0.5rem' },
@@ -321,7 +331,12 @@ const legacyPresetOverrides = {
                 indicators: { padding: '1rem', onItemBackground: 'rgba(0, 0, 0, 0.5)' },
                 mask: { background: 'rgba(0, 0, 0, 0.9)' }
             },
-            timeline: { marker: { background: '#5e81ac', borderRadius: '50%', size: '1rem' }, connector: { color: '#e5e9f0', size: '2px' }, content: { horizontalPadding: '1rem 0' }, opposite: { horizontalPadding: '1rem 0' } },
+            timeline: {
+                marker: { background: '#5e81ac', borderRadius: '50%', size: '1rem' },
+                connector: { color: '#e5e9f0', size: '2px' },
+                content: { horizontalPadding: '1rem 0' },
+                opposite: { horizontalPadding: '1rem 0', color: '{timeline.root.color}' }
+            },
             inplace: { display: { borderRadius: '4px', padding: '0.5rem 0.5rem', hoverBackground: '#ffffff', hoverColor: '#4c566a' } },
             terminal: { root: { background: '#ffffff', color: '#4c566a', padding: '1rem' }, prompt: { color: '{terminal.root.color}' }, response: { color: '{terminal.root.color}' }, input: { placeholderColor: '#4c566a' } },
             metergroup: { meterContainer: { background: '#e5e9f0', borderRadius: '4px', size: '0.5rem' }, meter: { background: '#5e81ac' }, root: { gap: '1rem' } },
@@ -349,6 +364,7 @@ const legacyPresetOverrides = {
             iconfield: { root: { iconOffset: '0.5rem', inputPadding: '2rem' } },
             colorpicker: { panel: { background: '#323232' }, handle: { borderColor: '#ffffff' } },
             fileupload: { buttonbar: { background: '#ffffff', color: '#4c566a', padding: '1rem', gap: '0.5rem' }, content: { background: '#ffffff', color: '#4c566a', padding: '2rem 1rem' } },
+            inputgroup: { addon: { minWidth: '2.357rem', paddingX: '0.5rem', paddingY: '0.5rem' } },
             accordion: { header: { focusShadow: 'inset 0 0 0 2px {accordion.header.color}' } }
         },
         semantic: {

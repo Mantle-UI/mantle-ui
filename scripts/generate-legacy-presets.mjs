@@ -796,6 +796,26 @@ export async function generateLegacyPresets({ check = false } = {}) {
 
     const mapping = collectAppearanceMappings();
 
+    // Keep the readable v10.15.1 navigator state paint on the legacy presets
+    // whose inherited Aura action colors regress below 3:1. Do not change
+    // the default navigator, indicator styles or the actual Aura preset.
+    const laraLightNavigator = ['#374151', '#f3f4f6'];
+    const sagaNavigator = ['#495057', '#e9ecef'];
+    const carouselLegacyNavigatorPaint = {
+        'bootstrap4-light-blue': ['#495057', 'transparent'],
+        'lara-light-amber': laraLightNavigator,
+        'lara-light-blue': laraLightNavigator,
+        'lara-light-cyan': laraLightNavigator,
+        'lara-light-green': laraLightNavigator,
+        'lara-light-pink': laraLightNavigator,
+        'lara-light-teal': laraLightNavigator,
+        mira: ['#4c566a', '#ffffff'],
+        rhea: ['#666666', 'transparent'],
+        'saga-blue': sagaNavigator,
+        'saga-green': sagaNavigator,
+        'saga-orange': sagaNavigator
+    };
+
     for (const name of variants) {
         const css = fs.readFileSync(path.join(source, name, 'theme.css'), 'utf8');
         const theme = summarizeTheme(name, css);
@@ -807,6 +827,17 @@ export async function generateLegacyPresets({ check = false } = {}) {
         migrateDialog(tokens, theme);
         migrateInlineMessageBorders(tokens, theme);
         migrateLegacyBadgeContrast(tokens, name, theme.colorScheme);
+
+        const carouselNavigatorPaint = carouselLegacyNavigatorPaint[name];
+
+        if (carouselNavigatorPaint) {
+            const [color, background] = carouselNavigatorPaint;
+
+            for (const state of ['hover', 'active']) {
+                set(tokens, 'components.carousel.navigator.' + state + 'Color', color);
+                set(tokens, 'components.carousel.navigator.' + state + 'Background', background);
+            }
+        }
 
         if (name === 'viva-light') {
             // Its lighter body text is readable on white, but not on the selected-row tint.

@@ -290,7 +290,7 @@ const legacyPresetOverrides = {
                 danger: { background: '#ef4444', color: '#ffffff' }
             },
             avatar: { root: { background: '#e5e7eb', borderRadius: '6px' }, large: { width: '3rem', height: '3rem', fontSize: '1.5rem', iconSize: '1.5rem' }, xlarge: { width: '4rem', height: '4rem', fontSize: '2rem', iconSize: '2rem' } },
-            carousel: { indicators: { padding: '1rem' } },
+            carousel: { indicators: { padding: '1rem' }, navigator: { hoverColor: '#374151', hoverBackground: '#f3f4f6', activeColor: '#374151', activeBackground: '#f3f4f6' } },
             galleria: {
                 closeButton: { background: 'transparent', color: '#f9fafb', borderRadius: '50%', size: '4rem' },
                 caption: { background: 'rgba(0, 0, 0, 0.5)', color: '#f9fafb', padding: '1rem' },

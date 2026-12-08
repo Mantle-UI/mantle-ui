@@ -1832,7 +1832,7 @@ function restoreLegacyPanelMenuHeaderSurfaces(tokens, name) {
                 'vela-orange',
                 'viva-dark'
             ],
-            '#212529': ['bootstrap4-light-blue'],
+            '#212529': ['bootstrap4-light-blue', 'bootstrap4-light-purple'],
             '#323130': ['fluent-light'],
             '#6b7280': ['lara-light-amber', 'lara-light-blue', 'lara-light-cyan', 'lara-light-green', 'lara-light-indigo', 'lara-light-pink', 'lara-light-purple', 'lara-light-teal'],
             '#4c566a': ['mira'],
@@ -1870,7 +1870,7 @@ function restoreLegacyPanelMenuHeaderSurfaces(tokens, name) {
                 'viva-dark',
                 'viva-light'
             ],
-            '#efefef': ['bootstrap4-light-blue'],
+            '#efefef': ['bootstrap4-light-blue', 'bootstrap4-light-purple'],
             '#faf9f8': ['fluent-light'],
             '{surface.50}': ['lara-light-amber', 'lara-light-blue', 'lara-light-cyan', 'lara-light-green', 'lara-light-indigo', 'lara-light-pink', 'lara-light-purple', 'lara-light-teal'],
             '#f2f4f8': ['nano'],
@@ -2024,6 +2024,52 @@ function migrateLegacyInputSwitchTravel(tokens, name) {
 
 const timelineOppositeContrastRegressions = new Set(['bootstrap4-light-blue', 'bootstrap4-light-purple', 'mira', 'nova', 'nova-accent', 'nova-alt', 'rhea', 'saga-blue', 'saga-green', 'saga-orange', 'saga-purple', 'soho-light', 'viva-light']);
 
+// In these legacy states the panel and meter track still match the old paint.
+// Restore only the fill colors that fell below their previous readable contrast.
+const legacyPasswordMeterContrastGroups = [
+    [
+        'weak',
+        [
+            'bootstrap4-dark-blue',
+            'bootstrap4-dark-purple',
+            'lara-dark-amber',
+            'lara-dark-blue',
+            'lara-dark-cyan',
+            'lara-dark-green',
+            'lara-dark-indigo',
+            'lara-dark-pink',
+            'lara-dark-purple',
+            'lara-dark-teal',
+            'md-dark-deeppurple',
+            'md-dark-indigo',
+            'mdc-dark-deeppurple',
+            'mdc-dark-indigo',
+            'nano',
+            'saga-blue',
+            'saga-green',
+            'saga-orange',
+            'saga-purple',
+            'soho-dark',
+            'vela-blue',
+            'vela-green',
+            'vela-orange',
+            'vela-purple'
+        ]
+    ],
+    ['strong', ['lara-dark-indigo', 'vela-purple']]
+];
+
+function migrateLegacyPasswordMeterContrast(tokens, name, theme) {
+    for (const [state, presets] of legacyPasswordMeterContrastGroups) {
+        if (presets.includes(name)) {
+            const selector = '.p-password-panel .p-password-meter .p-password-strength.' + state;
+            const color = theme.get(selector, 'background-color', 'background');
+            assert.ok(color, 'Missing the legacy Password strength fill for ' + name + ' / ' + state);
+            set(tokens, 'components.password.meter.' + state + 'Background', color);
+        }
+    }
+}
+
 function migrateLegacyTimelineContrast(tokens, name) {
     // Restore the historical Timeline foreground only where the new muted treatment loses readable contrast.
     if (timelineOppositeContrastRegressions.has(name)) {
@@ -2090,6 +2136,66 @@ const messagesCloseRegressions = {
 function migrateLegacyMessagesClosePaint(tokens, name, theme) {
     const states = Object.hasOwn(messagesCloseRegressions, name) ? messagesCloseRegressions[name] : {};
     applyLegacyNoticeClosePaint(tokens, name, theme, { component: 'messages', button: '.p-message .p-message-close', states });
+}
+
+// These legacy palettes had readable strength copy inherited from the feedback panel.
+// Override only the measured regressions; keep Aura and the other states untouched.
+const legacyPasswordInfoColorGroups = [
+    [
+        ['weakColor'],
+        [
+            'arya-blue',
+            'arya-green',
+            'arya-orange',
+            'arya-purple',
+            'bootstrap4-dark-blue',
+            'bootstrap4-dark-purple',
+            'lara-dark-amber',
+            'lara-dark-blue',
+            'lara-dark-cyan',
+            'lara-dark-green',
+            'lara-dark-indigo',
+            'lara-dark-pink',
+            'lara-dark-purple',
+            'lara-dark-teal',
+            'md-dark-deeppurple',
+            'md-dark-indigo',
+            'mdc-dark-deeppurple',
+            'mdc-dark-indigo',
+            'soho-dark',
+            'vela-blue',
+            'vela-green',
+            'vela-orange'
+        ]
+    ],
+    [
+        ['weakColor', 'mediumColor', 'strongColor'],
+        ['bootstrap4-light-blue', 'lara-light-amber', 'lara-light-blue', 'lara-light-cyan', 'lara-light-green', 'lara-light-indigo', 'lara-light-pink', 'lara-light-purple', 'lara-light-teal', 'rhea', 'saga-blue', 'saga-green', 'saga-orange']
+    ],
+    [
+        ['weakColor', 'mediumColor'],
+        ['bootstrap4-light-purple', 'fluent-light', 'md-light-deeppurple', 'md-light-indigo', 'mdc-light-deeppurple', 'mdc-light-indigo', 'nano', 'saga-purple', 'tailwind-light']
+    ],
+    [
+        ['color', 'weakColor'],
+        ['luna-amber', 'luna-blue', 'luna-green', 'luna-pink']
+    ],
+    [
+        ['color', 'weakColor', 'mediumColor', 'strongColor'],
+        ['mira', 'nova', 'nova-accent', 'nova-alt', 'viva-light']
+    ],
+    [['color', 'weakColor', 'mediumColor'], ['soho-light']],
+    [['weakColor', 'strongColor'], ['vela-purple']]
+];
+
+function migrateLegacyPasswordInfoContrast(tokens, name) {
+    for (const [properties, presets] of legacyPasswordInfoColorGroups) {
+        if (presets.includes(name)) {
+            for (const property of properties) {
+                set(tokens, 'components.password.info.' + property, 'currentColor');
+            }
+        }
+    }
 }
 
 function migrateLegacyBreadcrumbStates(tokens, name, theme) {
@@ -2227,6 +2333,7 @@ export async function generateLegacyPresets({ check = false } = {}) {
         migrateDialog(tokens, theme);
         migrateInlineMessageBorders(tokens, theme);
         migrateLegacyBadgeContrast(tokens, name, theme.colorScheme);
+        migrateLegacyPasswordInfoContrast(tokens, name);
         migrateLegacyBreadcrumbStates(tokens, name, theme);
         if (name === 'mira') {
             const ratingIconColor = theme.get('.p-rating .p-rating-item .p-rating-icon', 'color');
@@ -2239,6 +2346,7 @@ export async function generateLegacyPresets({ check = false } = {}) {
         migrateLegacyInputSwitchContrast(tokens, name, theme);
         migrateLegacyInputSwitchTravel(tokens, name);
         migrateLegacyTerminalContrast(tokens, name, theme);
+        migrateLegacyPasswordMeterContrast(tokens, name, theme);
         migrateLegacyTimelineContrast(tokens, name);
         migrateLegacyChipsPlaceholderContrast(tokens, name, theme);
         migrateLegacyListBoxContrast(tokens, name, theme);

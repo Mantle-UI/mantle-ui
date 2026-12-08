@@ -229,7 +229,8 @@ const legacyPresetOverrides = {
             inputotp: { root: { gap: '0.5rem' } },
             password: {
                 panel: { background: '#1f2937', borderRadius: '6px', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)', color: 'rgba(255, 255, 255, 0.87)', padding: '1.25rem' },
-                meter: { background: '#424b57', marginBottom: '0.5rem' }
+                meter: { background: '#424b57', marginBottom: '0.5rem', weakBackground: '#eb9a9c' },
+                info: { weakColor: 'currentColor' }
             },
             mention: {
                 panel: { background: '#1f2937', borderRadius: '6px', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)', color: 'rgba(255, 255, 255, 0.87)' },

@@ -206,7 +206,11 @@ const legacyPresetOverrides = {
                 token: { background: '#dee2e6', borderRadius: '16px', color: '#212529' }
             },
             inputotp: { root: { gap: '0.5rem' } },
-            password: { panel: { background: '#ffffff', borderRadius: '4px', shadow: 'none', color: '#212529', padding: '1.25rem' }, meter: { background: '#e9ecef', marginBottom: '0.5rem' } },
+            password: {
+                panel: { background: '#ffffff', borderRadius: '4px', shadow: 'none', color: '#212529', padding: '1.25rem' },
+                meter: { background: '#e9ecef', marginBottom: '0.5rem' },
+                info: { weakColor: 'currentColor', mediumColor: 'currentColor' }
+            },
             mention: { panel: { background: '#ffffff', borderRadius: '4px', shadow: 'none', color: '#212529' }, option: { background: 'transparent', borderRadius: '0', color: '#212529', selectedBackground: '#883cae', selectedColor: '#ffffff' } },
             treeselect: {
                 root: { background: '#ffffff', borderRadius: '4px', filledBackground: '#efefef' },
@@ -276,7 +280,7 @@ const legacyPresetOverrides = {
                 item: { color: '#212529', borderRadius: '0', activeColor: '{menubar.item.color}' },
                 submenu: { background: '#ffffff', padding: '0.5rem 0', shadow: 'none' }
             },
-            panelmenu: { content: { background: '#ffffff', color: '#212529', padding: '0.5rem 0' } },
+            panelmenu: { content: { background: '#ffffff', color: '#212529', padding: '0.5rem 0' }, header: { activeColor: '#212529', activeBackground: '#efefef' } },
             steps: { connector: { offset: '50%' } },
             badge: {
                 root: { background: '#883cae', color: '#ffffff', fontSize: '0.75rem', fontWeight: '700', size: '1.5rem' },

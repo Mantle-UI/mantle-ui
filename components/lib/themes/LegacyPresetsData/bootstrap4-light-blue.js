@@ -200,7 +200,11 @@ const legacyPresetOverrides = {
                 token: { background: '#dee2e6', borderRadius: '16px', color: '#212529' }
             },
             inputotp: { root: { gap: '0.5rem' } },
-            password: { panel: { background: '#ffffff', borderRadius: '4px', shadow: 'none', color: '#212529', padding: '1.25rem' }, meter: { background: '#e9ecef', marginBottom: '0.5rem' } },
+            password: {
+                panel: { background: '#ffffff', borderRadius: '4px', shadow: 'none', color: '#212529', padding: '1.25rem' },
+                meter: { background: '#e9ecef', marginBottom: '0.5rem' },
+                info: { weakColor: 'currentColor', mediumColor: 'currentColor', strongColor: 'currentColor' }
+            },
             mention: { panel: { background: '#ffffff', borderRadius: '4px', shadow: 'none', color: '#212529' }, option: { background: 'transparent', borderRadius: '0', color: '#212529', selectedBackground: '#007bff', selectedColor: '#ffffff' } },
             treeselect: {
                 root: { background: '#ffffff', borderRadius: '4px', filledBackground: '#efefef' },

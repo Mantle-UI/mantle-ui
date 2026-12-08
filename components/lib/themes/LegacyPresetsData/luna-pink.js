@@ -177,7 +177,11 @@ const legacyPresetOverrides = {
             },
             chips: { multipleContainer: { focusBorderColor: '#f48fb1', focusShadow: '0 0 0 0.1rem white' }, input: { color: '#dedede' }, token: { background: '#4b4b4b', borderRadius: '16px', color: '#dedede' } },
             inputotp: { root: { gap: '0.5rem' } },
-            password: { panel: { background: '#323232', borderRadius: '3px', shadow: '0 3px 6px 0 rgba(0, 0, 0, 0.16)', color: '#dedede', padding: '0.571rem 1rem' }, meter: { background: '#eaeaea', marginBottom: '0.5rem' } },
+            password: {
+                panel: { background: '#323232', borderRadius: '3px', shadow: '0 3px 6px 0 rgba(0, 0, 0, 0.16)', color: '#dedede', padding: '0.571rem 1rem' },
+                meter: { background: '#eaeaea', marginBottom: '0.5rem' },
+                info: { color: 'currentColor', weakColor: 'currentColor' }
+            },
             mention: {
                 panel: { background: '#323232', borderRadius: '3px', shadow: '0 3px 6px 0 rgba(0, 0, 0, 0.16)', color: '#dedede' },
                 option: { background: 'transparent', borderRadius: '0', color: '#dedede', selectedBackground: '#f48fb1', selectedColor: '#212529' }

@@ -133,7 +133,7 @@ const legacyPresetOverrides = {
             },
             menu: {
                 root: { background: '#ffffff', borderRadius: '4px', color: '#4c566a', padding: '0.25rem 0' },
-                item: { color: '#4c566a', borderRadius: '0' },
+                item: { color: '#4c566a', borderRadius: '0', activeColor: 'rgb(76, 86, 106)', activeBackground: 'rgb(255, 255, 255)' },
                 separator: { margin: '0.25rem 0' },
                 submenuHeader: { background: '#ffffff', color: '#4c566a', padding: '0.75rem 1rem', fontWeight: '600' }
             },
@@ -218,11 +218,12 @@ const legacyPresetOverrides = {
                 option: { background: 'transparent', borderRadius: '0', color: '#4c566a', selectedBackground: '#d8dee9', selectedColor: '#2e3440' }
             },
             treeselect: {
-                root: { background: '#ffffff', borderRadius: '4px', filledBackground: '#eceff4' },
+                root: { background: '#ffffff', borderRadius: '4px', filledBackground: '#eceff4', filledFocusBackground: '#ffffff' },
                 label: { placeholderColor: '#4c566a' },
                 trigger: { color: '#81a1c1', width: '2.357rem' },
                 panel: { background: '#ffffff', borderRadius: '4px', color: '#4c566a', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)' },
-                header: { background: '#eceff4', color: '#4c566a', padding: '0.5rem 1rem' }
+                header: { background: '#eceff4', color: '#4c566a', padding: '0.5rem 1rem' },
+                emptyMessage: { color: '#4c566a' }
             },
             cascadeselect: { root: { background: '#ffffff', borderRadius: '4px', filledBackground: '#eceff4' }, label: { placeholderColor: '#4c566a' }, trigger: { color: '#81a1c1', width: '2.357rem' } },
             slider: {
@@ -240,7 +241,7 @@ const legacyPresetOverrides = {
                 root: { background: '#ffffff', borderRadius: '4px', shadow: '0px 11px 15px -7px rgba(0, 0, 0, 0.2), 0px 24px 38px 3px rgba(0, 0, 0, 0.14), 0px 9px 46px 8px rgba(0, 0, 0, 0.12)', color: '#4c566a' },
                 content: { padding: '1rem' },
                 footer: { padding: '0 1rem 1rem 1rem' },
-                icon: { size: '1.5rem' },
+                icon: { size: '1.5rem', color: '{confirmpopup.content.color}' },
                 arrow: { color: '#ffffff' }
             },
             slidemenu: { root: { background: '#ffffff', borderRadius: '4px', color: '#4c566a', padding: '0.25rem 0' }, backward: { color: '#4c566a', padding: '0.75rem 1rem' } },

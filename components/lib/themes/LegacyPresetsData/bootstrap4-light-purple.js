@@ -218,7 +218,8 @@ const legacyPresetOverrides = {
                 label: { placeholderColor: '#6c757d' },
                 trigger: { color: '#495057', width: '2.357rem' },
                 panel: { background: '#ffffff', borderRadius: '4px', color: '#212529', shadow: 'none' },
-                header: { background: '#efefef', color: '#212529', padding: '0.75rem 1.5rem' }
+                header: { background: '#efefef', color: '#212529', padding: '0.75rem 1.5rem' },
+                node: { selectedBackground: '#883cae', selectedHoverBackground: '#883cae', selectedFocusBackground: '#883cae', legacyFocusShadow: 'inset 0 0 0 0.15rem rgba(136, 60, 174, 0.5)' }
             },
             cascadeselect: {
                 root: { background: '#ffffff', borderRadius: '4px', filledBackground: '#efefef' },

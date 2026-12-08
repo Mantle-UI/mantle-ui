@@ -4,6 +4,9 @@ import MantleUI from './MantleUI';
 import { getThemeCompiler } from '../themebridge/themebridge';
 import { encodeThemeId, equalThemeValues, snapshotTheme, useThemeId } from '../themes/ThemeScope';
 
+// Write owned theme CSS before the first client paint when React supports it.
+const useThemeStyleEffect = React.useInsertionEffect ?? React.useEffect;
+
 export const MantleContext = React.createContext();
 
 export const MantleProvider = (props) => {
@@ -93,7 +96,7 @@ export const MantleProvider = (props) => {
         }
     }, [propsValue.theme, controlledTheme, props.themeRevision]);
 
-    React.useEffect(() => {
+    useThemeStyleEffect(() => {
         if (themeScope && typeof document !== 'undefined') {
             const registry = themeRegistry.current;
             const container = styleContainer || theme.options?.styleContainer || document.head;

@@ -1043,6 +1043,7 @@ export type AuraComponentShapes = {
             disabledOpacity: true;
             transitionDuration: true;
             focusRing: { width: true; style: true; color: true; offset: true };
+            filledFocusBackground: true;
         };
         label: { color: true; placeholderColor: true; paddingX: true; paddingY: true };
         trigger: { color: true; width: true };
@@ -1084,6 +1085,9 @@ export type AuraComponentShapes = {
             paddingY: true;
             disabledOpacity: true;
             gap: true;
+            selectedHoverColor: true;
+            selectedFocusColor: true;
+            legacyFocusShadow: true;
         };
         toggler: { color: true; hoverColor: true; hoverBackground: true; size: true; borderRadius: true; focusRing: { width: true; style: true; color: true; offset: true } };
         nodeIcon: { color: true; selectedColor: true };
@@ -6119,12 +6123,15 @@ export type AuraTokenPath =
     | 'treeselect.node.gap'
     | 'treeselect.node.hoverBackground'
     | 'treeselect.node.hoverColor'
+    | 'treeselect.node.legacyFocusShadow'
     | 'treeselect.node.paddingX'
     | 'treeselect.node.paddingY'
     | 'treeselect.node.selectedBackground'
     | 'treeselect.node.selectedColor'
     | 'treeselect.node.selectedFocusBackground'
+    | 'treeselect.node.selectedFocusColor'
     | 'treeselect.node.selectedHoverBackground'
+    | 'treeselect.node.selectedHoverColor'
     | 'treeselect.nodeIcon.color'
     | 'treeselect.nodeIcon.selectedColor'
     | 'treeselect.panel.background'
@@ -6139,6 +6146,7 @@ export type AuraTokenPath =
     | 'treeselect.root.color'
     | 'treeselect.root.disabledOpacity'
     | 'treeselect.root.filledBackground'
+    | 'treeselect.root.filledFocusBackground'
     | 'treeselect.root.focusBorderColor'
     | 'treeselect.root.focusRing.color'
     | 'treeselect.root.focusRing.offset'

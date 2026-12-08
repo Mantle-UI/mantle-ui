@@ -214,7 +214,7 @@ const legacyPresetOverrides = {
                 option: { background: 'transparent', borderRadius: '0', color: '#495057', selectedBackground: '#f3e5f5', selectedColor: '#495057' }
             },
             treeselect: {
-                root: { background: '#ffffff', borderRadius: '3px', filledBackground: '#f8f9fa' },
+                root: { background: '#ffffff', borderRadius: '3px', filledBackground: '#f8f9fa', filledFocusBackground: '#ffffff' },
                 label: { placeholderColor: '#6c757d' },
                 trigger: { color: '#6c757d', width: '2.357rem' },
                 panel: { background: '#ffffff', borderRadius: '3px', color: '#495057', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)' },

@@ -303,7 +303,8 @@ const legacyPresetOverrides = {
                 label: { placeholderColor: 'rgba(255, 255, 255, 0.6)' },
                 trigger: { color: 'rgba(255, 255, 255, 0.6)', width: '2.357rem' },
                 panel: { background: '#2b2b2b', borderRadius: '4px', color: 'rgba(255, 255, 255, 0.87)', shadow: '0 5px 5px -3px rgba(0, 0, 0, 0.2), 0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12)' },
-                header: { background: '#2b2b2b', color: 'rgba(255, 255, 255, 0.87)', padding: '1rem' }
+                header: { background: '#2b2b2b', color: 'rgba(255, 255, 255, 0.87)', padding: '1rem' },
+                node: { selectedHoverBackground: 'rgba(159, 168, 218, 0.16)', selectedFocusBackground: 'rgba(159, 168, 218, 0.16)' }
             },
             cascadeselect: {
                 root: { background: '#1e1e1e', borderRadius: '4px', filledBackground: 'hsla(0, 0%, 100%, 0.06)' },

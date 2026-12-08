@@ -123,9 +123,10 @@ const legacyPresetOverrides = {
             },
             menu: {
                 root: { background: '#ffffff', borderRadius: '6px', color: '#4b5563', padding: '0.5rem 0' },
-                item: { color: '#4b5563', borderRadius: '0' },
+                item: { color: '#4b5563', borderRadius: '0', activeColor: 'rgb(75, 85, 99)', activeBackground: 'rgb(243, 244, 246)' },
                 separator: { margin: '0.25rem 0' },
-                submenuHeader: { background: '#ffffff', color: '#374151', padding: '0.75rem 1.25rem', fontWeight: '700' }
+                submenuHeader: { background: '#ffffff', color: '#374151', padding: '0.75rem 1.25rem', fontWeight: '700' },
+                icon: { activeColor: 'rgb(107, 114, 128)' }
             },
             tieredmenu: {
                 root: { background: '#ffffff', borderRadius: '6px', color: '#4b5563', padding: '0.5rem 0', width: '12.5rem' },
@@ -206,11 +207,12 @@ const legacyPresetOverrides = {
                 option: { background: 'transparent', borderRadius: '0', color: '#4b5563', selectedBackground: '#fffbeb', selectedColor: '#b45309' }
             },
             treeselect: {
-                root: { background: '#ffffff', borderRadius: '6px', filledBackground: '#f3f4f6' },
+                root: { background: '#ffffff', borderRadius: '6px', filledBackground: '#f3f4f6', filledFocusBackground: '#ffffff' },
                 label: { placeholderColor: '#6b7280' },
                 trigger: { color: '#6b7280', width: '3rem' },
                 panel: { background: '#ffffff', borderRadius: '6px', color: '#4b5563', shadow: '0 2px 12px 0 rgba(0, 0, 0, 0.1)' },
-                header: { background: '#f9fafb', color: '#374151', padding: '0.75rem 1.25rem' }
+                header: { background: '#f9fafb', color: '#374151', padding: '0.75rem 1.25rem' },
+                node: { selectedBackground: '#fffbeb', selectedHoverBackground: '#fffbeb', selectedFocusBackground: '#fffbeb', legacyFocusShadow: 'inset 0 0 0 0.15rem #fef08a' }
             },
             cascadeselect: {
                 root: { background: '#ffffff', borderRadius: '6px', filledBackground: '#f3f4f6' },

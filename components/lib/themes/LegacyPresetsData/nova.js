@@ -122,9 +122,10 @@ const legacyPresetOverrides = {
             },
             menu: {
                 root: { background: '#ffffff', borderRadius: '3px', color: '#333333', padding: '0' },
-                item: { color: '#333333', borderRadius: '0' },
+                item: { color: '#333333', borderRadius: '0', activeColor: 'rgb(51, 51, 51)', activeBackground: 'rgb(234, 234, 234)' },
                 separator: { margin: '0' },
-                submenuHeader: { background: '#f4f4f4', color: '#333333', padding: '0.857rem', fontWeight: '700' }
+                submenuHeader: { background: '#f4f4f4', color: '#333333', padding: '0.857rem', fontWeight: '700' },
+                icon: { activeColor: 'rgb(51, 51, 51)' }
             },
             tieredmenu: {
                 root: { background: '#ffffff', borderRadius: '3px', color: '#333333', padding: '0', width: '12.5rem' },
@@ -211,7 +212,9 @@ const legacyPresetOverrides = {
                 label: { placeholderColor: '#666666' },
                 trigger: { color: '#848484', width: '2.357rem' },
                 panel: { background: '#ffffff', borderRadius: '3px', color: '#333333', shadow: '0 3px 6px 0 rgba(0, 0, 0, 0.16)' },
-                header: { background: '#ffffff', color: '#333333', padding: '0.429rem 0.857rem' }
+                header: { background: '#ffffff', color: '#333333', padding: '0.429rem 0.857rem' },
+                node: { selectedBackground: '#007ad9', selectedHoverBackground: '#007ad9', selectedFocusBackground: '#007ad9', selectedColor: '#080808', legacyFocusShadow: 'inset 0 0 0 0.15rem #8dcdff' },
+                emptyMessage: { color: '#333333' }
             },
             cascadeselect: {
                 root: { background: '#ffffff', borderRadius: '3px', filledBackground: '#f4f4f4' },

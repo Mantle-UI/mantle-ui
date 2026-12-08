@@ -861,6 +861,180 @@ export function migrateLegacyBadgeContrast(tokens, name, colorScheme) {
     }
 }
 
+// Retain the readable v10.15.1 Menu pointer-held paint in measured legacy regressions.
+const menuLegacyPressedPaint = {
+    'arya-purple': {
+        'item.activeColor': 'rgba(255, 255, 255, 0.87)',
+        'item.activeBackground': 'rgb(37, 37, 37)',
+        'icon.activeColor': 'rgba(255, 255, 255, 0.87)'
+    },
+    'bootstrap4-dark-purple': {
+        'item.activeColor': 'rgba(255, 255, 255, 0.87)',
+        'item.activeBackground': 'rgb(51, 58, 69)',
+        'icon.activeColor': 'rgba(255, 255, 255, 0.87)'
+    },
+    'bootstrap4-light-blue': {
+        'item.activeColor': 'rgb(33, 37, 41)',
+        'item.activeBackground': 'rgb(233, 236, 239)',
+        'icon.activeColor': 'rgb(33, 37, 41)'
+    },
+    'fluent-light': {
+        'item.activeColor': 'rgb(50, 49, 48)',
+        'item.activeBackground': 'rgb(243, 242, 241)',
+        'icon.activeColor': 'rgb(0, 120, 212)'
+    },
+    'lara-dark-amber': {
+        'item.activeColor': 'rgba(255, 255, 255, 0.87)',
+        'item.activeBackground': 'rgb(61, 71, 86)',
+        'icon.activeColor': 'rgba(255, 255, 255, 0.87)'
+    },
+    'lara-dark-blue': {
+        'item.activeColor': 'rgba(255, 255, 255, 0.87)',
+        'item.activeBackground': 'rgb(61, 71, 86)',
+        'icon.activeColor': 'rgba(255, 255, 255, 0.87)'
+    },
+    'lara-dark-cyan': {
+        'item.activeColor': 'rgba(255, 255, 255, 0.87)',
+        'item.activeBackground': 'rgb(61, 71, 86)',
+        'icon.activeColor': 'rgba(255, 255, 255, 0.87)'
+    },
+    'lara-dark-green': {
+        'item.activeColor': 'rgba(255, 255, 255, 0.87)',
+        'item.activeBackground': 'rgb(61, 71, 86)',
+        'icon.activeColor': 'rgba(255, 255, 255, 0.87)'
+    },
+    'lara-dark-indigo': {
+        'item.activeColor': 'rgba(255, 255, 255, 0.87)',
+        'item.activeBackground': 'rgb(61, 71, 86)',
+        'icon.activeColor': 'rgba(255, 255, 255, 0.87)'
+    },
+    'lara-dark-pink': {
+        'item.activeColor': 'rgba(255, 255, 255, 0.87)',
+        'item.activeBackground': 'rgb(61, 71, 86)',
+        'icon.activeColor': 'rgba(255, 255, 255, 0.87)'
+    },
+    'lara-dark-purple': {
+        'item.activeColor': 'rgba(255, 255, 255, 0.87)',
+        'item.activeBackground': 'rgb(61, 71, 86)',
+        'icon.activeColor': 'rgba(255, 255, 255, 0.87)'
+    },
+    'lara-dark-teal': {
+        'item.activeColor': 'rgba(255, 255, 255, 0.87)',
+        'item.activeBackground': 'rgb(61, 71, 86)',
+        'icon.activeColor': 'rgba(255, 255, 255, 0.87)'
+    },
+    'lara-light-amber': {
+        'item.activeColor': 'rgb(75, 85, 99)',
+        'item.activeBackground': 'rgb(243, 244, 246)',
+        'icon.activeColor': 'rgb(107, 114, 128)'
+    },
+    'lara-light-blue': {
+        'item.activeColor': 'rgb(75, 85, 99)',
+        'item.activeBackground': 'rgb(243, 244, 246)',
+        'icon.activeColor': 'rgb(107, 114, 128)'
+    },
+    'lara-light-cyan': {
+        'item.activeColor': 'rgb(75, 85, 99)',
+        'item.activeBackground': 'rgb(243, 244, 246)',
+        'icon.activeColor': 'rgb(107, 114, 128)'
+    },
+    'lara-light-green': {
+        'item.activeColor': 'rgb(75, 85, 99)',
+        'item.activeBackground': 'rgb(243, 244, 246)',
+        'icon.activeColor': 'rgb(107, 114, 128)'
+    },
+    'lara-light-indigo': {
+        'item.activeColor': 'rgb(75, 85, 99)',
+        'item.activeBackground': 'rgb(243, 244, 246)',
+        'icon.activeColor': 'rgb(107, 114, 128)'
+    },
+    'lara-light-pink': {
+        'item.activeColor': 'rgb(75, 85, 99)',
+        'item.activeBackground': 'rgb(243, 244, 246)',
+        'icon.activeColor': 'rgb(107, 114, 128)'
+    },
+    'lara-light-purple': {
+        'item.activeColor': 'rgb(75, 85, 99)',
+        'item.activeBackground': 'rgb(243, 244, 246)',
+        'icon.activeColor': 'rgb(107, 114, 128)'
+    },
+    'lara-light-teal': {
+        'item.activeColor': 'rgb(75, 85, 99)',
+        'item.activeBackground': 'rgb(243, 244, 246)',
+        'icon.activeColor': 'rgb(107, 114, 128)'
+    },
+    mira: {
+        'item.activeColor': 'rgb(76, 86, 106)',
+        'item.activeBackground': 'rgb(255, 255, 255)'
+    },
+    nano: {
+        'item.activeColor': 'rgb(52, 58, 63)',
+        'item.activeBackground': 'rgb(221, 225, 230)',
+        'icon.activeColor': 'rgb(105, 112, 119)'
+    },
+    nova: {
+        'item.activeColor': 'rgb(51, 51, 51)',
+        'item.activeBackground': 'rgb(234, 234, 234)',
+        'icon.activeColor': 'rgb(51, 51, 51)'
+    },
+    'nova-accent': {
+        'item.activeColor': 'rgb(51, 51, 51)',
+        'item.activeBackground': 'rgb(234, 234, 234)',
+        'icon.activeColor': 'rgb(51, 51, 51)'
+    },
+    'nova-alt': {
+        'item.activeColor': 'rgb(51, 51, 51)',
+        'item.activeBackground': 'rgb(234, 234, 234)',
+        'icon.activeColor': 'rgb(51, 51, 51)'
+    },
+    rhea: {
+        'item.activeColor': 'rgb(102, 102, 102)',
+        'item.activeBackground': 'rgb(234, 234, 234)',
+        'icon.activeColor': 'rgb(102, 102, 102)'
+    },
+    'saga-blue': {
+        'item.activeColor': 'rgb(73, 80, 87)',
+        'item.activeBackground': 'rgb(233, 236, 239)',
+        'icon.activeColor': 'rgb(108, 117, 125)'
+    },
+    'saga-green': {
+        'item.activeColor': 'rgb(73, 80, 87)',
+        'item.activeBackground': 'rgb(233, 236, 239)',
+        'icon.activeColor': 'rgb(108, 117, 125)'
+    },
+    'saga-orange': {
+        'item.activeColor': 'rgb(73, 80, 87)',
+        'item.activeBackground': 'rgb(233, 236, 239)',
+        'icon.activeColor': 'rgb(108, 117, 125)'
+    },
+    'soho-dark': {
+        'item.activeColor': 'rgba(255, 255, 255, 0.87)',
+        'item.activeBackground': 'rgb(57, 59, 74)',
+        'icon.activeColor': 'rgba(255, 255, 255, 0.87)'
+    },
+    'soho-light': {
+        'item.activeColor': 'rgb(4, 61, 117)',
+        'item.activeBackground': 'rgb(246, 249, 252)',
+        'icon.activeColor': 'rgb(112, 141, 169)'
+    },
+    'vela-purple': {
+        'item.activeColor': 'rgba(255, 255, 255, 0.87)',
+        'item.activeBackground': 'rgb(38, 51, 70)',
+        'icon.activeColor': 'rgba(255, 255, 255, 0.87)'
+    },
+    'viva-light': {
+        'item.activeColor': 'rgb(108, 108, 108)',
+        'item.activeBackground': 'rgb(237, 240, 250)',
+        'icon.activeColor': 'rgb(137, 137, 137)'
+    }
+};
+
+function migrateMenuPressedPaint(tokens, name) {
+    for (const [part, value] of Object.entries(menuLegacyPressedPaint[name] ?? {})) {
+        set(tokens, 'components.menu.' + part, value);
+    }
+}
+
 function readFlexPalette(theme, aliases) {
     return Object.fromEntries(aliases.map(([name]) => [name, theme.variable('--' + name)]));
 }
@@ -2344,6 +2518,144 @@ const legacyScrollTopHoverContrastRegressions = new Set([
     'viva-dark'
 ]);
 
+const legacyTreeSelectSelectedPalettes = new Set([
+    'bootstrap4-dark-blue',
+    'bootstrap4-dark-purple',
+    'bootstrap4-light-blue',
+    'bootstrap4-light-purple',
+    'lara-light-amber',
+    'lara-light-cyan',
+    'lara-light-green',
+    'lara-light-pink',
+    'luna-amber',
+    'luna-blue',
+    'luna-green',
+    'luna-pink',
+    'md-dark-deeppurple',
+    'md-dark-indigo',
+    'mdc-dark-deeppurple',
+    'mdc-dark-indigo',
+    'nano',
+    'nova',
+    'nova-accent',
+    'nova-alt',
+    'soho-dark',
+    'soho-light'
+]);
+const legacyTreeSelectSelectedRestPalettes = new Set([
+    'bootstrap4-dark-blue',
+    'bootstrap4-dark-purple',
+    'bootstrap4-light-blue',
+    'bootstrap4-light-purple',
+    'lara-light-amber',
+    'luna-amber',
+    'luna-blue',
+    'luna-green',
+    'luna-pink',
+    'nano',
+    'nova',
+    'nova-accent',
+    'nova-alt'
+]);
+const legacyTreeSelectFocusShadowPalettes = new Set([
+    'bootstrap4-dark-blue',
+    'bootstrap4-dark-purple',
+    'bootstrap4-light-blue',
+    'bootstrap4-light-purple',
+    'lara-light-amber',
+    'lara-light-cyan',
+    'lara-light-green',
+    'lara-light-pink',
+    'luna-amber',
+    'luna-blue',
+    'luna-green',
+    'luna-pink',
+    'nano',
+    'nova',
+    'nova-accent',
+    'nova-alt',
+    'soho-dark',
+    'soho-light'
+]);
+const legacyTreeSelectEmptyPalettes = new Set(['luna-amber', 'luna-blue', 'luna-green', 'luna-pink', 'mira', 'nova', 'nova-accent', 'nova-alt', 'soho-light', 'viva-light']);
+const legacyTreeSelectFilledFocusPalettes = new Set([
+    'lara-light-amber',
+    'lara-light-blue',
+    'lara-light-cyan',
+    'lara-light-green',
+    'lara-light-indigo',
+    'lara-light-pink',
+    'lara-light-purple',
+    'lara-light-teal',
+    'mira',
+    'saga-blue',
+    'saga-green',
+    'saga-orange',
+    'saga-purple',
+    'soho-light'
+]);
+const legacyTreeSelectReadableSelection = {
+    'bootstrap4-light-blue': '#141414',
+    'md-dark-deeppurple': '#cf96d9',
+    'mdc-dark-deeppurple': '#cf96d9',
+    nano: '#303030',
+    nova: '#080808',
+    'nova-alt': '#080808',
+    'soho-light': '#644ad6'
+};
+
+function migrateLegacyTreeSelectAppearance(tokens, name, theme) {
+    if (legacyTreeSelectSelectedPalettes.has(name)) {
+        const selector = '.p-tree .p-tree-container .p-treenode .p-treenode-content.p-highlight';
+        const background = theme.get(selector, 'background-color', 'background');
+
+        assert.ok(background, 'Missing legacy TreeSelect selection background for ' + name);
+
+        // The published Tree selection was used inside TreeSelect before its appearance became component-owned.
+        const node = 'components.treeselect.node.';
+        const restoreRest = legacyTreeSelectSelectedRestPalettes.has(name);
+
+        if (restoreRest) {
+            set(tokens, node + 'selectedBackground', background);
+        }
+
+        set(tokens, node + 'selectedHoverBackground', background);
+        set(tokens, node + 'selectedFocusBackground', background);
+
+        const foreground = legacyTreeSelectReadableSelection[name];
+
+        if (foreground && restoreRest) {
+            set(tokens, node + 'selectedColor', foreground);
+        } else if (foreground) {
+            set(tokens, node + 'selectedHoverColor', foreground);
+            set(tokens, node + 'selectedFocusColor', foreground);
+        }
+
+        if (legacyTreeSelectFocusShadowPalettes.has(name)) {
+            const shadow = theme.get('.p-tree .p-tree-container .p-treenode:focus > .p-treenode-content', 'box-shadow');
+
+            assert.ok(shadow && shadow !== 'none', 'Missing legacy TreeSelect row focus shadow for ' + name);
+            set(tokens, node + 'legacyFocusShadow', shadow);
+        }
+    }
+
+    if (legacyTreeSelectEmptyPalettes.has(name)) {
+        // Empty markup is rendered by Tree; the old message inherited the tree's regular foreground.
+        const color = theme.get('.p-tree', 'color');
+
+        assert.ok(color, 'Missing legacy TreeSelect empty label color for ' + name);
+        set(tokens, 'components.treeselect.emptyMessage.color', color);
+    }
+
+    if (legacyTreeSelectFilledFocusPalettes.has(name)) {
+        const byVariant = theme.get('.p-treeselect.p-variant-filled:not(.p-disabled).p-focus', 'background-color', 'background');
+        const byWrapper = theme.get('.p-input-filled .p-treeselect:not(.p-disabled).p-focus', 'background-color', 'background');
+
+        assert.ok(byVariant && byVariant === byWrapper, 'Missing legacy TreeSelect filled focus background for ' + name);
+        set(tokens, 'components.treeselect.root.filledFocusBackground', byVariant);
+    }
+}
+
 function migrateLegacyScrollTopActionFills(tokens, name, theme) {
     if (!legacyScrollTopHoverContrastRegressions.has(name)) {
         return;
@@ -2440,11 +2752,15 @@ export async function generateLegacyPresets({ check = false } = {}) {
         migrateLegacyPasswordInfoContrast(tokens, name);
         migrateLegacyBreadcrumbStates(tokens, name, theme);
         if (name === 'mira') {
+            // The published ConfirmPopup icon inherited the popup text color.
+            set(tokens, 'components.confirmpopup.icon.color', '{confirmpopup.content.color}');
+
             const ratingIconColor = theme.get('.p-rating .p-rating-item .p-rating-icon', 'color');
 
             assert.ok(ratingIconColor, 'Mira needs its original unselected Rating icon color');
             set(tokens, 'components.rating.icon.color', ratingIconColor);
         }
+        migrateLegacyTreeSelectAppearance(tokens, name, theme);
         migrateLegacyScrollTopActionFills(tokens, name, theme);
         migrateLegacyRadioCheckedIcon(tokens, name, theme);
         migrateLegacyInputSwitchContrast(tokens, name, theme);
@@ -2565,6 +2881,7 @@ export async function generateLegacyPresets({ check = false } = {}) {
         migrateToggleButtonSelection(tokens, name, theme);
         migrateSelectButtonSelection(tokens, name, theme);
         migrateMegaMenuLegacyActivePaint(tokens, name);
+        migrateMenuPressedPaint(tokens, name);
         migrateTabMenuTextPaint(tokens, name);
         migrateProgressBarCaption(tokens, name);
         migrateAccordionFocus(tokens, name, theme.colorScheme);

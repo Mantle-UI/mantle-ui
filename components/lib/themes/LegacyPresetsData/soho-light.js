@@ -129,9 +129,10 @@ const legacyPresetOverrides = {
             },
             menu: {
                 root: { background: '#eff3f8', borderRadius: '6px', color: '#043d75', padding: '0.25rem 0' },
-                item: { color: '#043d75', borderRadius: '0' },
+                item: { color: '#043d75', borderRadius: '0', activeColor: 'rgb(4, 61, 117)', activeBackground: 'rgb(246, 249, 252)' },
                 separator: { margin: '0.25rem 0' },
-                submenuHeader: { background: '#eff3f8', color: '#708da9', padding: '0.75rem 1.25rem', fontWeight: '700' }
+                submenuHeader: { background: '#eff3f8', color: '#708da9', padding: '0.75rem 1.25rem', fontWeight: '700' },
+                icon: { activeColor: 'rgb(112, 141, 169)' }
             },
             tieredmenu: {
                 root: { background: '#eff3f8', borderRadius: '6px', color: '#043d75', padding: '0.25rem 0', width: '12.5rem' },
@@ -215,11 +216,13 @@ const legacyPresetOverrides = {
                 option: { background: 'transparent', borderRadius: '0', color: '#043d75', selectedBackground: '#e2dcfc', selectedColor: '#7254f3' }
             },
             treeselect: {
-                root: { background: '#ffffff', borderRadius: '6px', filledBackground: '#f6f9fc' },
+                root: { background: '#ffffff', borderRadius: '6px', filledBackground: '#f6f9fc', filledFocusBackground: '#ffffff' },
                 label: { placeholderColor: '#708da9' },
                 trigger: { color: '#708da9', width: '3rem' },
                 panel: { background: '#ffffff', borderRadius: '6px', color: '#043d75', shadow: '0 2px 12px 0 rgba(0, 0, 0, 0.1)' },
-                header: { background: '#eff3f8', color: '#708da9', padding: '0.75rem 1.25rem' }
+                header: { background: '#eff3f8', color: '#708da9', padding: '0.75rem 1.25rem' },
+                node: { selectedHoverBackground: '#e2dcfc', selectedFocusBackground: '#e2dcfc', selectedHoverColor: '#644ad6', selectedFocusColor: '#644ad6', legacyFocusShadow: 'inset 0 0 0 0.15rem #c7bbfa' },
+                emptyMessage: { color: '#043d75' }
             },
             cascadeselect: { root: { background: '#ffffff', borderRadius: '6px', filledBackground: '#f6f9fc' }, label: { placeholderColor: '#708da9' }, trigger: { color: '#708da9', width: '3rem' } },
             slider: {

@@ -184,6 +184,7 @@ export const SelectionsCss = ({ prefix = 'mantle' } = {}) => {
         rule('.p-multiselect .p-multiselect-token-icon', `color: ${variable('multiselect.token.removeIconColor')};`),
         rule('.p-multiselect:not(.p-disabled) .p-multiselect-token-icon:hover', `color: ${variable('multiselect.token.removeIconHoverColor')};`),
         rule('.p-multiselect-panel.p-multiselect-inline', 'border: 0; box-shadow: none;'),
+        rule('.p-treeselect.p-variant-filled:not(.p-disabled):not(:disabled).p-focus', `background: var(${property('treeselect.root.filledFocusBackground')}, ${variable('treeselect.root.filledBackground')});`),
         rule('.p-treeselect-panel .p-tree', `background: transparent; border: 0; padding: ${variable('treeselect.tree.padding')};`),
         rule('.p-treeselect-panel .p-treenode-children', `padding-inline-start: ${variable('treeselect.tree.indent')};`),
         optionsCss({
@@ -193,6 +194,16 @@ export const SelectionsCss = ({ prefix = 'mantle' } = {}) => {
             focusSelectors: ['.p-treeselect-panel .p-treenode:focus-visible > .p-treenode-content', '.p-treeselect-panel .p-treenode-content:focus-visible'],
             selectedFocusSelectors: ['.p-treeselect-panel .p-treenode:focus-visible > .p-treenode-content.p-highlight', '.p-treeselect-panel .p-treenode-content.p-highlight:focus-visible']
         }),
+        rule('.p-treeselect-panel .p-treenode-content.p-highlight:not(.p-disabled):hover', `color: var(${property('treeselect.node.selectedHoverColor')}, ${variable('treeselect.node.selectedColor')});`),
+        rule('.p-treeselect-panel .p-treenode:focus-visible > .p-treenode-content.p-highlight:not(.p-disabled)', `color: var(${property('treeselect.node.selectedFocusColor')}, ${variable('treeselect.node.selectedColor')});`),
+        rule(
+            [
+                '.p-treeselect-panel .p-treenode:focus > .p-treenode-content',
+                '.p-treeselect-panel .p-treenode:focus-visible > .p-treenode-content.p-highlight:not(.p-disabled)',
+                '.p-treeselect-panel .p-treenode:focus-visible > .p-treenode-content:not(.p-highlight):not(.p-disabled)'
+            ],
+            `box-shadow: ${variable('treeselect.node.legacyFocusShadow')};`
+        ),
         rule('.p-treeselect-panel .p-treenode-content', `gap: ${variable('treeselect.node.gap')};`),
         rule(
             '.p-treeselect-panel .p-tree-toggler',
@@ -206,6 +217,7 @@ export const SelectionsCss = ({ prefix = 'mantle' } = {}) => {
             ['.p-treeselect-panel .p-treeselect-empty-message', '.p-treeselect-panel .p-tree-empty-message'],
             `color: ${variable('treeselect.emptyMessage.color')}; padding: ${variable('treeselect.emptyMessage.paddingY')} ${variable('treeselect.emptyMessage.paddingX')};`
         ),
+        rule('.p-treeselect-panel .p-tree-empty-message > .p-treenode-content', `color: ${variable('treeselect.emptyMessage.color')};`),
         optionsCss({
             name: 'cascadeselect',
             selector: '.p-cascadeselect-panel .p-cascadeselect-item > .p-cascadeselect-item-content',

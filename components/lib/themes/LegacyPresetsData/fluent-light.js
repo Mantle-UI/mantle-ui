@@ -154,9 +154,10 @@ const legacyPresetOverrides = {
             },
             menu: {
                 root: { background: '#ffffff', borderRadius: '2px', color: '#323130', padding: '0' },
-                item: { color: '#323130', borderRadius: '0' },
+                item: { color: '#323130', borderRadius: '0', activeColor: 'rgb(50, 49, 48)', activeBackground: 'rgb(243, 242, 241)' },
                 separator: { margin: '0.25rem 0' },
-                submenuHeader: { background: '#ffffff', color: '#0078d4', padding: '0.75rem 0.5rem', fontWeight: '600' }
+                submenuHeader: { background: '#ffffff', color: '#0078d4', padding: '0.75rem 0.5rem', fontWeight: '600' },
+                icon: { activeColor: 'rgb(0, 120, 212)' }
             },
             tieredmenu: {
                 root: { background: '#ffffff', borderRadius: '2px', color: '#323130', padding: '0', width: '12.5rem' },

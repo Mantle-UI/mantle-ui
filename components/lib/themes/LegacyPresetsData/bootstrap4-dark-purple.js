@@ -121,9 +121,10 @@ const legacyPresetOverrides = {
             },
             menu: {
                 root: { background: '#2a323d', borderRadius: '4px', color: 'rgba(255, 255, 255, 0.87)', padding: '0.5rem 0' },
-                item: { color: 'rgba(255, 255, 255, 0.87)', borderRadius: '0' },
+                item: { color: 'rgba(255, 255, 255, 0.87)', borderRadius: '0', activeColor: 'rgba(255, 255, 255, 0.87)', activeBackground: 'rgb(51, 58, 69)' },
                 separator: { margin: '0.5rem 0' },
-                submenuHeader: { background: '#2a323d', color: 'rgba(255, 255, 255, 0.87)', padding: '0.75rem 1rem', fontWeight: '600' }
+                submenuHeader: { background: '#2a323d', color: 'rgba(255, 255, 255, 0.87)', padding: '0.75rem 1rem', fontWeight: '600' },
+                icon: { activeColor: 'rgba(255, 255, 255, 0.87)' }
             },
             tieredmenu: {
                 root: { background: '#2a323d', borderRadius: '4px', color: 'rgba(255, 255, 255, 0.87)', padding: '0.5rem 0', width: '12.5rem' },
@@ -209,7 +210,8 @@ const legacyPresetOverrides = {
                 label: { placeholderColor: 'rgba(255, 255, 255, 0.6)' },
                 trigger: { color: 'rgba(255, 255, 255, 0.6)', width: '2.357rem' },
                 panel: { background: '#2a323d', borderRadius: '4px', color: 'rgba(255, 255, 255, 0.87)', shadow: 'none' },
-                header: { background: '#2a323d', color: 'rgba(255, 255, 255, 0.87)', padding: '0.75rem 1.5rem' }
+                header: { background: '#2a323d', color: 'rgba(255, 255, 255, 0.87)', padding: '0.75rem 1.5rem' },
+                node: { selectedBackground: '#c298d8', selectedHoverBackground: '#c298d8', selectedFocusBackground: '#c298d8', legacyFocusShadow: 'inset 0 0 0 0.15rem #f0e6f5' }
             },
             cascadeselect: {
                 root: { background: '#20262e', borderRadius: '4px', filledBackground: '#3f4b5b' },

@@ -141,9 +141,10 @@ const legacyPresetOverrides = {
             },
             menu: {
                 root: { background: '#ffffff', borderRadius: '6px', color: '#6c6c6c', padding: '0.5rem 0.5rem' },
-                item: { color: '#6c6c6c', borderRadius: '6px' },
+                item: { color: '#6c6c6c', borderRadius: '6px', activeColor: 'rgb(108, 108, 108)', activeBackground: 'rgb(237, 240, 250)' },
                 separator: { margin: '4px 0' },
-                submenuHeader: { background: '#ffffff', color: '#6c6c6c', padding: '0.75rem 1rem', fontWeight: '600' }
+                submenuHeader: { background: '#ffffff', color: '#6c6c6c', padding: '0.75rem 1rem', fontWeight: '600' },
+                icon: { activeColor: 'rgb(137, 137, 137)' }
             },
             tieredmenu: {
                 root: { background: '#ffffff', borderRadius: '6px', color: '#6c6c6c', padding: '0.5rem 0.5rem', width: '12.5rem' },
@@ -231,7 +232,8 @@ const legacyPresetOverrides = {
                 label: { placeholderColor: '#898989' },
                 trigger: { color: '#898989', width: '2.857rem' },
                 panel: { background: '#ffffff', borderRadius: '6px', color: '#6c6c6c', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)' },
-                header: { background: '#ffffff', color: '#6c6c6c', padding: '0.5rem 1.5rem' }
+                header: { background: '#ffffff', color: '#6c6c6c', padding: '0.5rem 1.5rem' },
+                emptyMessage: { color: '#6c6c6c' }
             },
             cascadeselect: { root: { background: '#ffffff', borderRadius: '6px', filledBackground: '#f2f2f2' }, label: { placeholderColor: '#898989' }, trigger: { color: '#898989', width: '2.857rem' } },
             slider: {

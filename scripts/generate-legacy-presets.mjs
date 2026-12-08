@@ -292,6 +292,29 @@ const inputMaskPlaceholderContrastRegressions = new Set([
     'viva-dark'
 ]);
 
+// These fixed InputMask themes lost a legacy filled-focus backdrop, while rest and hover still match.
+const inputMaskFilledFocusBackgroundRegressions = new Set([
+    'lara-light-amber',
+    'lara-light-blue',
+    'lara-light-cyan',
+    'lara-light-green',
+    'lara-light-indigo',
+    'lara-light-pink',
+    'lara-light-purple',
+    'lara-light-teal',
+    'mira',
+    'nano',
+    'saga-blue',
+    'saga-green',
+    'saga-orange',
+    'saga-purple',
+    'soho-light',
+    'tailwind-light'
+]);
+
+// Standalone InputText palettes with an independently verified legacy filled-focus backdrop.
+const standaloneInputTextFilledFocusRegressions = new Set(['lara-light-indigo', 'mira', 'nano', 'saga-blue', 'soho-light', 'tailwind-light']);
+
 // These fixed themes lost placeholder contrast when the old prefixed declaration was not migrated.
 const inputTextPlaceholderContrastRegressions = new Set([
     'arya-blue',
@@ -453,6 +476,12 @@ function migrateControls(tokens, theme, presetName) {
 
     set(tokens, 'components.inputtext.root.focusShadow', getState(theme, inputSelector, 'focus', 'box-shadow'));
 
+    if (standaloneInputTextFilledFocusRegressions.has(presetName)) {
+        const background = theme.get('.p-input-filled .p-inputtext:enabled:focus', 'background-color', 'background');
+        assert.ok(background, 'Missing legacy standalone InputText filled-focus background for ' + presetName);
+        set(tokens, 'components.inputtext.root.filledFocusBackground', background);
+    }
+
     if (inputTextPlaceholderContrastRegressions.has(presetName)) {
         const color = theme.get('::-webkit-input-placeholder', 'color');
         assert.ok(color, 'Missing legacy InputText placeholder color for ' + presetName);
@@ -463,6 +492,12 @@ function migrateControls(tokens, theme, presetName) {
         const color = theme.get('::-webkit-input-placeholder', 'color');
         assert.ok(color, 'Missing legacy InputMask placeholder color for ' + presetName);
         set(tokens, 'components.inputmask.root.placeholderColor', color);
+    }
+
+    if (inputMaskFilledFocusBackgroundRegressions.has(presetName)) {
+        const background = theme.get('.p-input-filled .p-inputtext:enabled:focus', 'background-color', 'background');
+        assert.ok(background, 'Missing legacy InputMask filled focus background for ' + presetName);
+        set(tokens, 'components.inputmask.root.filledFocusBackground', background);
     }
 
     // The named Aura styles did not apply their authored sizes. Keep their rendered defaults.
@@ -1358,6 +1393,70 @@ function migrateLegacyTieredMenuActiveContrast(tokens, name, theme) {
     }
 }
 
+function migrateLegacyPanelMenuActiveContrast(tokens, name) {
+    // Preserve readable authored foregrounds on legacy variants where a generic active default fails.
+    // Active header and nested item backgrounds remain independently overridable.
+    const readableActiveColors = {
+        header: {
+            '{surface.0}': [
+                'arya-blue',
+                'arya-green',
+                'arya-orange',
+                'arya-purple',
+                'bootstrap4-dark-blue',
+                'bootstrap4-dark-purple',
+                'lara-dark-amber',
+                'lara-dark-blue',
+                'lara-dark-cyan',
+                'lara-dark-green',
+                'lara-dark-indigo',
+                'lara-dark-pink',
+                'lara-dark-purple',
+                'lara-dark-teal',
+                'md-dark-deeppurple',
+                'md-dark-indigo',
+                'mdc-dark-deeppurple',
+                'mdc-dark-indigo',
+                'soho-dark',
+                'vela-blue',
+                'vela-green',
+                'vela-orange',
+                'vela-purple',
+                'viva-dark'
+            ],
+            '#212529': ['bootstrap4-light-blue'],
+            '#323130': ['fluent-light'],
+            '{panelmenu.header.color}': ['lara-light-amber', 'lara-light-blue', 'lara-light-cyan', 'lara-light-green', 'lara-light-indigo', 'lara-light-pink', 'lara-light-purple', 'lara-light-teal', 'nova-accent', 'nova-alt'],
+            '#4c566a': ['mira'],
+            '#343a3f': ['nano'],
+            '#495057': ['saga-blue', 'saga-green', 'saga-orange'],
+            '{surface.900}': ['viva-light']
+        },
+        item: {
+            'rgba(255, 255, 255, 0.87)': ['arya-purple', 'bootstrap4-dark-purple', 'lara-dark-blue', 'lara-dark-indigo', 'lara-dark-pink', 'lara-dark-purple', 'vela-purple'],
+            '#212529': ['bootstrap4-light-blue'],
+            '#323130': ['fluent-light'],
+            '#4b5563': ['lara-light-amber', 'lara-light-blue', 'lara-light-cyan', 'lara-light-green', 'lara-light-indigo', 'lara-light-pink', 'lara-light-purple', 'lara-light-teal'],
+            '#dedede': ['luna-pink'],
+            '#4c566a': ['mira'],
+            '#343a3f': ['nano'],
+            '#333333': ['nova', 'nova-accent', 'nova-alt'],
+            '#666666': ['rhea'],
+            '#495057': ['saga-blue', 'saga-green', 'saga-orange'],
+            '#043d75': ['soho-light'],
+            '{surface.900}': ['viva-light']
+        }
+    };
+
+    for (const [part, foregrounds] of Object.entries(readableActiveColors)) {
+        const match = Object.entries(foregrounds).find(([, presets]) => presets.includes(name));
+
+        if (match) {
+            set(tokens, 'components.panelmenu.' + part + '.activeColor', match[0]);
+        }
+    }
+}
+
 function migrateLegacyMenubarActiveContrast(tokens, name) {
     const readableActiveText = [
         'arya-purple',
@@ -1453,6 +1552,29 @@ function migrateLegacyChipsPlaceholderContrast(tokens, name, theme) {
 
         assert.ok(color, 'Missing legacy Chips placeholder color for ' + name);
         set(tokens, 'components.chips.input.placeholderColor', color);
+    }
+}
+
+function migrateLegacyToastClosePaint(tokens, name, theme) {
+    // Restore only the legacy-qualified hover/pressed regressions, without changing the other severities.
+    const states = /^lara-light-(?:amber|blue|cyan|green|indigo|pink|purple|teal)$/.test(name)
+        ? { info: ['hover', 'active'] }
+        : name === 'tailwind-light'
+          ? { warn: ['hover', 'active'], success: ['active'] }
+          : name === 'soho-light' || name === 'soho-dark'
+            ? { info: ['active'] }
+            : {};
+    const button = '.p-toast .p-toast-message .p-toast-icon-close';
+
+    for (const [severity, slots] of Object.entries(states)) {
+        for (const state of slots) {
+            const background = theme.get(button + ':' + state, 'background', 'background-color') ?? theme.get(button + ':hover', 'background', 'background-color');
+
+            assert.ok(background, 'Missing legacy Toast close background for ' + name + ' / ' + severity + ' / ' + state);
+            // The CSS-wide initial value lets the severity/default fallback apply; explicit app CSS/DT still wins.
+            set(tokens, 'components.toast.closeButton.' + state + 'Background', 'initial');
+            set(tokens, 'components.toast.' + severity + '.closeButton.' + state + 'Background', background);
+        }
     }
 }
 
@@ -1605,8 +1727,21 @@ export async function generateLegacyPresets({ check = false } = {}) {
         migrateLegacyTerminalContrast(tokens, name, theme);
         migrateLegacyTimelineContrast(tokens, name);
         migrateLegacyChipsPlaceholderContrast(tokens, name, theme);
+        migrateLegacyToastClosePaint(tokens, name, theme);
         migrateLegacyCascadeSelectContrast(tokens, name);
+
+        if (name === 'fluent-light' || name === 'viva-light') {
+            // The selected layout control retains the old SelectButton ink on hover; restore its matching fill.
+            const hover = '.p-selectbutton .p-button.p-highlight:hover';
+            const background = theme.get(hover, 'background-color', 'background');
+            const borderColor = theme.get(hover, 'border-color');
+
+            assert.ok(background && borderColor, 'Missing legacy DataView layout hover palette for ' + name);
+            set(tokens, 'components.dataview.layoutButton.selectedHoverBackground', background);
+            set(tokens, 'components.dataview.layoutButton.selectedHoverBorderColor', borderColor);
+        }
         migrateLegacyMenubarActiveContrast(tokens, name);
+        migrateLegacyPanelMenuActiveContrast(tokens, name);
         migrateLegacyTieredMenuActiveContrast(tokens, name, theme);
 
         if (theme.colorScheme === 'dark') {

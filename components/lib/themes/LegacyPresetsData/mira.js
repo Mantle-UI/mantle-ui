@@ -42,7 +42,7 @@ const legacyPresetOverrides = {
             selectButton: { button: { invalidBorderColor: '#bf616a' } },
             toggleButton: { root: { invalidBorderColor: '#bf616a' } },
             inputtext: {
-                root: { background: '#ffffff', borderRadius: '4px', color: '#4c566a', hoverBorderColor: '#81a1c1', focusBorderColor: '#81a1c1', focusShadow: '0 0 0 0.2rem #c0d0e0', filledBackground: '#eceff4' },
+                root: { background: '#ffffff', borderRadius: '4px', color: '#4c566a', hoverBorderColor: '#81a1c1', focusBorderColor: '#81a1c1', focusShadow: '0 0 0 0.2rem #c0d0e0', filledBackground: '#eceff4', filledFocusBackground: '#ffffff' },
                 small: { paddingX: '0.4375rem', paddingY: '0.4375rem', fontSize: '0.875rem' },
                 large: { paddingX: '0.625rem', paddingY: '0.625rem', fontSize: '1.25rem' }
             },
@@ -272,7 +272,7 @@ const legacyPresetOverrides = {
                 item: { color: '#4c566a', borderRadius: '0', activeColor: '{menubar.item.color}' },
                 submenu: { background: '#ffffff', padding: '0.25rem 0', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)' }
             },
-            panelmenu: { content: { background: '#ffffff', color: '#4c566a', padding: '0.25rem 0' } },
+            panelmenu: { content: { background: '#ffffff', color: '#4c566a', padding: '0.25rem 0' }, header: { activeColor: '#4c566a' }, item: { activeColor: '#4c566a' } },
             steps: { connector: { offset: '50%' } },
             badge: {
                 root: { background: '#5e81ac', color: '#141414', fontSize: '0.75rem', fontWeight: '700', size: '1.5rem' },
@@ -364,6 +364,7 @@ const legacyPresetOverrides = {
             iconfield: { root: { iconOffset: '0.5rem', inputPadding: '2rem' } },
             colorpicker: { panel: { background: '#323232' }, handle: { borderColor: '#ffffff' } },
             fileupload: { buttonbar: { background: '#ffffff', color: '#4c566a', padding: '1rem', gap: '0.5rem' }, content: { background: '#ffffff', color: '#4c566a', padding: '2rem 1rem' } },
+            inputmask: { root: { filledFocusBackground: '#ffffff' } },
             inputgroup: { addon: { minWidth: '2.357rem', paddingX: '0.5rem', paddingY: '0.5rem' } },
             tabmenu: {
                 item: {

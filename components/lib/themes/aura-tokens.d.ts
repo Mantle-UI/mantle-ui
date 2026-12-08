@@ -411,6 +411,7 @@ export type AuraComponentShapes = {
             disabledBackground: true;
             disabledBorderColor: true;
             disabledColor: true;
+            filledFocusBackground: true;
         };
         small: { fontSize: true; paddingX: true; paddingY: true };
         large: { fontSize: true; paddingX: true; paddingY: true };
@@ -738,6 +739,7 @@ export type AuraComponentShapes = {
             disabledOpacity: true;
             focusShadow: true;
             transitionDuration: true;
+            filledFocusBackground: true;
         };
     };
     inputnumber: {
@@ -2086,12 +2088,12 @@ export type AuraComponentShapes = {
             focusRing: { width: true; style: true; color: true; offset: true };
         };
         closeIcon: { color: true; size: true };
-        success: { background: true; borderColor: true; color: true; colorScheme: { dark: { color: true } } };
-        info: { background: true; borderColor: true; color: true; colorScheme: { dark: { color: true } } };
-        warn: { background: true; borderColor: true; color: true; colorScheme: { dark: { color: true } } };
-        error: { background: true; borderColor: true; color: true; colorScheme: { dark: { color: true } } };
-        secondary: { background: true; borderColor: true; color: true };
-        contrast: { background: true; borderColor: true; color: true };
+        success: { background: true; borderColor: true; color: true; colorScheme: { dark: { color: true } }; closeButton: { hoverBackground: true; activeBackground: true } };
+        info: { background: true; borderColor: true; color: true; colorScheme: { dark: { color: true } }; closeButton: { hoverBackground: true; activeBackground: true } };
+        warn: { background: true; borderColor: true; color: true; colorScheme: { dark: { color: true } }; closeButton: { hoverBackground: true; activeBackground: true } };
+        error: { background: true; borderColor: true; color: true; colorScheme: { dark: { color: true } }; closeButton: { hoverBackground: true; activeBackground: true } };
+        secondary: { background: true; borderColor: true; color: true; closeButton: { hoverBackground: true; activeBackground: true } };
+        contrast: { background: true; borderColor: true; color: true; closeButton: { hoverBackground: true; activeBackground: true } };
     };
     progressbar: { root: { background: true; borderRadius: true; height: true }; value: { background: true; borderRadius: true; indeterminateBackground: true }; label: { color: true; fontSize: true; fontWeight: true } };
     progressspinner: { root: { size: true; margin: true }; circle: { color: true } };
@@ -3911,6 +3913,7 @@ export type AuraTokenPath =
     | 'inputmask.root.color'
     | 'inputmask.root.disabledOpacity'
     | 'inputmask.root.filledBackground'
+    | 'inputmask.root.filledFocusBackground'
     | 'inputmask.root.focusBorderColor'
     | 'inputmask.root.focusShadow'
     | 'inputmask.root.hoverBorderColor'
@@ -4009,6 +4012,7 @@ export type AuraTokenPath =
     | 'inputtext.root.disabledColor'
     | 'inputtext.root.disabledOpacity'
     | 'inputtext.root.filledBackground'
+    | 'inputtext.root.filledFocusBackground'
     | 'inputtext.root.focusBorderColor'
     | 'inputtext.root.focusShadow'
     | 'inputtext.root.hoverBorderColor'
@@ -5826,17 +5830,23 @@ export type AuraTokenPath =
     | 'toast.content.padding'
     | 'toast.contrast.background'
     | 'toast.contrast.borderColor'
+    | 'toast.contrast.closeButton.activeBackground'
+    | 'toast.contrast.closeButton.hoverBackground'
     | 'toast.contrast.color'
     | 'toast.detail.color'
     | 'toast.detail.fontSize'
     | 'toast.detail.margin'
     | 'toast.error.background'
     | 'toast.error.borderColor'
+    | 'toast.error.closeButton.activeBackground'
+    | 'toast.error.closeButton.hoverBackground'
     | 'toast.error.color'
     | 'toast.icon.color'
     | 'toast.icon.size'
     | 'toast.info.background'
     | 'toast.info.borderColor'
+    | 'toast.info.closeButton.activeBackground'
+    | 'toast.info.closeButton.hoverBackground'
     | 'toast.info.color'
     | 'toast.message.borderRadius'
     | 'toast.message.borderWidth'
@@ -5845,15 +5855,21 @@ export type AuraTokenPath =
     | 'toast.root.maxWidth'
     | 'toast.secondary.background'
     | 'toast.secondary.borderColor'
+    | 'toast.secondary.closeButton.activeBackground'
+    | 'toast.secondary.closeButton.hoverBackground'
     | 'toast.secondary.color'
     | 'toast.success.background'
     | 'toast.success.borderColor'
+    | 'toast.success.closeButton.activeBackground'
+    | 'toast.success.closeButton.hoverBackground'
     | 'toast.success.color'
     | 'toast.summary.color'
     | 'toast.summary.fontSize'
     | 'toast.summary.fontWeight'
     | 'toast.warn.background'
     | 'toast.warn.borderColor'
+    | 'toast.warn.closeButton.activeBackground'
+    | 'toast.warn.closeButton.hoverBackground'
     | 'toast.warn.color'
     | 'toggleButton.icon.color'
     | 'toggleButton.icon.gap'

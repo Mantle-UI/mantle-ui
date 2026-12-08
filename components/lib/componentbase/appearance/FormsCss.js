@@ -2,6 +2,10 @@ const fieldCss = ({ prefix, token, invalidToken = token, selector, hoverSelector
     const fieldValue = (property, defaultProperty = property, styleToken = token) => {
         const value = `var(--${prefix}-${styleToken}-${defaultProperty})`;
 
+        if (token === 'inputmask-root' && defaultProperty === 'filled-background') {
+            return `var(--${prefix}-inputmask-state-filled-background, ${value})`;
+        }
+
         return token === 'inputtext-root' ? `var(--${prefix}-inputtext-state-${property}, ${value})` : value;
     };
 
@@ -205,6 +209,11 @@ ${nativeFields.map(({ selector }) => selector).join(',\n')} {
     font-size: var(--${prefix}-inputtext-size-font, var(--${prefix}-typography-font-size));
 }
 ${nativeFields.map((field) => nativeFieldCss({ prefix, ...field })).join('\n')}
+.p-inputmask.p-inputtext.p-variant-filled:enabled:focus,
+.p-input-filled .p-inputmask.p-inputtext:enabled:focus {
+    --${prefix}-inputmask-state-filled-background: var(--${prefix}-inputmask-root-filled-focus-background);
+}
+
 ${fieldCss({
     prefix,
     token: 'autocomplete-multiple-container',

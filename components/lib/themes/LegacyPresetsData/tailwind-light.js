@@ -59,7 +59,7 @@ const legacyPresetOverrides = {
                 icon: { selectedHoverColor: '#ffffff' }
             },
             inputtext: {
-                root: { background: '#ffffff', borderRadius: '0.375rem', color: '#3f3f46', hoverBorderColor: '#d4d4d8', focusBorderColor: '#4f46e5', focusShadow: '0 0 0 1px #6366f1', filledBackground: '#fafafa' },
+                root: { background: '#ffffff', borderRadius: '0.375rem', color: '#3f3f46', hoverBorderColor: '#d4d4d8', focusBorderColor: '#4f46e5', focusShadow: '0 0 0 1px #6366f1', filledBackground: '#fafafa', filledFocusBackground: '#ffffff' },
                 small: { paddingX: '0.65625rem', paddingY: '0.65625rem', fontSize: '0.875rem' },
                 large: { paddingX: '0.9375rem', paddingY: '0.9375rem', fontSize: '1.25rem' }
             },
@@ -302,10 +302,11 @@ const legacyPresetOverrides = {
             },
             toast: {
                 message: { borderRadius: '0.375rem', margin: '0 0 1rem 0', shadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)' },
-                success: { background: '#ecfdf5', color: '#059669' },
+                success: { background: '#ecfdf5', color: '#059669', closeButton: { activeBackground: 'rgba(255, 255, 255, 0.5)' } },
                 info: { background: '#eff6ff', color: '#2563eb' },
-                warn: { background: '#fef3c7', color: '#d97706' },
-                error: { background: '#fef3c7', color: '#dc2626' }
+                warn: { background: '#fef3c7', color: '#d97706', closeButton: { hoverBackground: 'rgba(255, 255, 255, 0.5)', activeBackground: 'rgba(255, 255, 255, 0.5)' } },
+                error: { background: '#fef3c7', color: '#dc2626' },
+                closeButton: { hoverBackground: 'initial', activeBackground: 'initial' }
             },
             progressbar: { root: { background: '#e5e7eb', borderRadius: '0.375rem', height: '1.5rem' }, value: { background: '#4f46e5' }, label: { color: '#ffffff' } },
             skeleton: { root: { background: '#f4f4f5', borderRadius: '0.375rem' }, wave: { background: 'linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0))' } },
@@ -351,6 +352,7 @@ const legacyPresetOverrides = {
             iconfield: { root: { iconOffset: '0.75rem', inputPadding: '2.5rem' } },
             colorpicker: { panel: { background: '#27272a' }, handle: { borderColor: '#ffffff' } },
             fileupload: { buttonbar: { background: '#fafafa', color: '#3f3f46', padding: '1.25rem', gap: '0.5rem' }, content: { background: '#ffffff', color: '#3f3f46', padding: '2rem 1rem' } },
+            inputmask: { root: { filledFocusBackground: '#ffffff' } },
             inputgroup: { addon: { minWidth: '3rem', paddingX: '0.75rem', paddingY: '0.75rem' } },
             tabmenu: { item: { hoverColor: 'rgb(113, 113, 122)', hoverBackground: 'rgb(255, 255, 255)', focusColor: 'rgb(113, 113, 122)', focusBackground: 'rgb(255, 255, 255)' } },
             accordion: { header: { focusColor: '{focusRing.color}' } }

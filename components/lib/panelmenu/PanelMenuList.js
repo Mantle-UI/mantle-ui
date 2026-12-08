@@ -2,8 +2,9 @@ import * as React from 'react';
 import { DomHandler, ObjectUtils } from '../utils/Utils';
 import { PanelMenuSub } from './PanelMenuSub';
 
-const createProcessedItems = (items, level = 0, parent = {}, parentKey = '') => {
+const createProcessedItems = (items, level = 0, parent = {}, parentKey = '', rootItems) => {
     const processedItems = [];
+    const normalizedRoot = rootItems ?? processedItems;
 
     items &&
         items.forEach((item, index) => {
@@ -14,10 +15,12 @@ const createProcessedItems = (items, level = 0, parent = {}, parentKey = '') => 
                 level,
                 key,
                 parent,
-                parentKey
+                parentKey,
+                siblings: processedItems,
+                rootItems: normalizedRoot
             };
 
-            newItem.items = createProcessedItems(item.items, level + 1, newItem, key);
+            newItem.items = createProcessedItems(item.items, level + 1, newItem, key, normalizedRoot);
             processedItems.push(newItem);
         });
 
@@ -28,10 +31,9 @@ export const PanelMenuList = React.memo((props) => {
     const { ptm, cx } = props;
 
     const [focused, setFocused] = React.useState(false);
-    const [focusedItem, setFocusedItem] = React.useState(null);
+    const [storedFocusedItem, setFocusedItem] = React.useState(null);
     const [expandedItems, setExpandedItems] = React.useState(null);
     const processedItems = React.useMemo(() => createProcessedItems(props.model), [props.model]);
-    const focusedItemId = focusedItem ? `${props.panelId}_${focusedItem.key}` : null;
 
     const getExpandedItems = (items) =>
         items.flatMap((item) => {
@@ -357,10 +359,122 @@ export const PanelMenuList = React.memo((props) => {
 
     const visibleItems = flatItems(processedItems);
 
+    // Explicit keys identify the item across replacements; generated keys only describe its path.
+    const hasSameFocusIdentity = (item, previous) => {
+        if (item.item === previous.item) {
+            return true;
+        }
+
+        if (item.item.key || previous.item.key) {
+            return Boolean(item.item.key && item.item.key === previous.item.key);
+        }
+
+        const label = getItemLabel(previous);
+
+        return typeof label === 'string' && label === getItemLabel(item) && item.item.url === previous.item.url && item.item.id === previous.item.id;
+    };
+    const hasSameFocusParent = (item, previous) => {
+        let next = item.parent;
+        let prior = previous.parent;
+
+        while (next?.item && prior?.item) {
+            if (!hasSameFocusIdentity(next, prior)) {
+                return false;
+            }
+
+            next = next.parent;
+            prior = prior.parent;
+        }
+
+        return !next?.item && !prior?.item;
+    };
+    const isCurrentVisibleItem = (item) => {
+        if (!isValidItem(item)) {
+            return false;
+        }
+
+        let candidate = item;
+
+        while (candidate?.item) {
+            if (!isVisibleItem(candidate)) {
+                return false;
+            }
+
+            candidate = candidate.parent;
+        }
+
+        return true;
+    };
+    const findUniqueFocusItem = (items, matches) => {
+        let match = null;
+
+        for (const item of items) {
+            if (!matches(item)) {
+                continue;
+            }
+
+            if (match) {
+                return null;
+            }
+
+            match = item;
+        }
+
+        return match;
+    };
+    const findContinuingItem = (previous) => {
+        // Ordinary key navigation reuses the already normalized item.
+        if (previous.rootItems === processedItems) {
+            return isCurrentVisibleItem(previous) ? previous : null;
+        }
+
+        if (previous.item.key) {
+            return visibleItems.find((item) => item.key === previous.key && item.item.key && isValidItem(item));
+        }
+
+        const existing = findUniqueFocusItem(visibleItems, (item) => item.item === previous.item && hasSameFocusParent(item, previous) && isValidItem(item));
+
+        if (existing) {
+            return existing;
+        }
+
+        const sameSlot = findUniqueFocusItem(visibleItems, (item) => !item.item.key && hasSameFocusIdentity(item, previous) && hasSameFocusParent(item, previous));
+        const oldMatch = sameSlot && findUniqueFocusItem(previous.siblings, (item) => !item.item.key && hasSameFocusIdentity(item, previous));
+
+        return oldMatch && sameSlot.key === previous.key && isValidItem(sameSlot) ? sameSlot : null;
+    };
+    const resolveFocusedItem = () => {
+        let candidate = storedFocusedItem;
+
+        while (candidate?.item) {
+            const match = findContinuingItem(candidate);
+
+            if (match) {
+                return match;
+            }
+
+            candidate = candidate.parent;
+        }
+
+        if (!storedFocusedItem) {
+            return null;
+        }
+
+        // Do not move focus to an unrelated item that now occupies the removed positional slot.
+        return visibleItems.find((item) => item.key !== storedFocusedItem.key && isValidItem(item)) ?? null;
+    };
+    const focusedItem = resolveFocusedItem();
+    const focusedItemId = focusedItem ? `${props.panelId}_${focusedItem.key}` : null;
+
     React.useEffect(() => {
         setExpandedItems(null);
-        setFocusedItem(null);
     }, [props.model]);
+
+    React.useEffect(() => {
+        if (storedFocusedItem !== focusedItem) {
+            setFocusedItem(focusedItem);
+        }
+    }, [focusedItem, storedFocusedItem]);
 
     React.useEffect(() => () => clearTimeout(searchTimeout.current), []);
 

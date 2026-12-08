@@ -48,6 +48,11 @@ export const InputTextAppearanceCss = ({ prefix }) => `.p-inputtext {
     background: var(--${prefix}-inputtext-state-background, var(--${prefix}-inputtext-root-filled-background));
 }
 
+.p-inputtext[data-mantle-standalone-inputtext]:where(:not(.p-inputotp-input)).p-variant-filled:enabled:focus,
+.p-input-filled .p-inputtext[data-mantle-standalone-inputtext]:where(:not(.p-inputotp-input)):enabled:focus {
+    --${prefix}-inputtext-state-background: var(--${prefix}-inputtext-root-filled-focus-background);
+}
+
 .p-inputtext:disabled,
 .p-inputtext.p-disabled {
     --${prefix}-inputtext-state-background: var(--${prefix}-inputtext-root-disabled-background);

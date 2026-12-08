@@ -272,7 +272,8 @@ const legacyPresetOverrides = {
                 header: { background: '#ffffff', color: '#323130', fontWeight: '600' },
                 footer: { background: '#ffffff', color: '#323130', fontWeight: '600' },
                 content: { background: '#ffffff', color: '#323130' },
-                loading: { iconSize: '2rem' }
+                loading: { iconSize: '2rem' },
+                layoutButton: { selectedHoverBackground: '#edebe9', selectedHoverBorderColor: '#605e5c' }
             },
             datascroller: { header: { background: '#ffffff', color: '#323130', fontWeight: '600' }, footer: { background: '#ffffff', color: '#323130', fontWeight: '600' }, content: { background: '#ffffff', color: '#323130' } },
             tree: { root: { background: '#ffffff', color: '#323130', borderRadius: '2px', padding: '1rem' }, loading: { iconSize: '2rem' } },
@@ -285,7 +286,7 @@ const legacyPresetOverrides = {
                 item: { color: '#323130', borderRadius: '0', activeColor: '{menubar.item.color}' },
                 submenu: { background: '#ffffff', padding: '0', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)' }
             },
-            panelmenu: { content: { background: '#ffffff', color: '#323130', padding: '0' } },
+            panelmenu: { content: { background: '#ffffff', color: '#323130', padding: '0' }, header: { activeColor: '#323130' }, item: { activeColor: '#323130' } },
             steps: { connector: { offset: '50%' } },
             badge: {
                 root: { background: '#0078d4', color: '#ffffff', fontSize: '0.75rem', fontWeight: '700', size: '1.5rem' },

@@ -244,7 +244,7 @@ const legacyPresetOverrides = {
                 item: { color: '#dedede', borderRadius: '0' },
                 submenu: { background: '#252525', padding: '0', shadow: '0 0px 6px 0 rgba(0, 0, 0, 0.16)' }
             },
-            panelmenu: { content: { background: '#323232', color: '#dedede', padding: '0' } },
+            panelmenu: { content: { background: '#323232', color: '#dedede', padding: '0' }, item: { activeColor: '#dedede' } },
             steps: { connector: { offset: '50%' } },
             badge: {
                 root: { background: '#f48fb1', color: '#212529', fontSize: '0.75rem', fontWeight: '700', size: '1.5rem' },

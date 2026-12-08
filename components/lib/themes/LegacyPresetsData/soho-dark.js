@@ -298,7 +298,7 @@ const legacyPresetOverrides = {
                 item: { color: 'rgba(255, 255, 255, 0.87)', borderRadius: '0' },
                 submenu: { background: '#333544', padding: '0.25rem 0', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)' }
             },
-            panelmenu: { content: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', padding: '0.25rem 0' } },
+            panelmenu: { content: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', padding: '0.25rem 0' }, header: { activeColor: '{surface.0}' } },
             steps: { connector: { offset: '50%' } },
             badge: {
                 root: { background: '#b19df7', color: 'hsl(234, 15%, 13%)', fontSize: '0.75rem', fontWeight: '700', size: '1.5rem' },
@@ -334,9 +334,10 @@ const legacyPresetOverrides = {
             toast: {
                 message: { borderRadius: '6px', margin: '0 0 1rem 0', shadow: 'none' },
                 success: { background: '#e4f8f0', color: '#1ea97c' },
-                info: { background: '#e9e9ff', color: '#696cff' },
+                info: { background: '#e9e9ff', color: '#696cff', closeButton: { activeBackground: 'rgba(255, 255, 255, 0.5)' } },
                 warn: { background: '#fff2e2', color: '#cc8925' },
-                error: { background: '#ffe7e6', color: '#ff5757' }
+                error: { background: '#ffe7e6', color: '#ff5757' },
+                closeButton: { activeBackground: 'initial' }
             },
             progressbar: { root: { background: '#3e4053', borderRadius: '6px', height: '1.5rem' }, value: { background: '#b19df7' }, label: { color: 'hsl(234, 15%, 13%)' } },
             skeleton: { root: { background: 'rgba(255, 255, 255, 0.06)', borderRadius: '6px' }, wave: { background: 'linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0))' } },

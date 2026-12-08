@@ -248,7 +248,7 @@ const legacyPresetOverrides = {
                 item: { color: '#4b5563', borderRadius: '0', activeColor: '{menubar.item.color}' },
                 submenu: { background: '#ffffff', padding: '0.5rem 0', shadow: '0 2px 12px 0 rgba(0, 0, 0, 0.1)' }
             },
-            panelmenu: { content: { background: '#ffffff', color: '#4b5563', padding: '0.5rem 0' } },
+            panelmenu: { content: { background: '#ffffff', color: '#4b5563', padding: '0.5rem 0' }, header: { activeColor: '{panelmenu.header.color}' }, item: { activeColor: '#4b5563' } },
             steps: { connector: { offset: '50%' } },
             badge: {
                 root: { background: '#10b981', color: '#383838', fontSize: '0.75rem', fontWeight: '700', size: '1.5rem' },
@@ -284,9 +284,10 @@ const legacyPresetOverrides = {
             toast: {
                 message: { borderRadius: '6px', margin: '0 0 1rem 0', shadow: '0 2px 12px 0 rgba(0, 0, 0, 0.1)' },
                 success: { background: 'rgba(228, 248, 240, 0.7)', color: '#1ea97c' },
-                info: { background: 'rgba(219, 234, 254, 0.7)', color: '#3b82f6' },
+                info: { background: 'rgba(219, 234, 254, 0.7)', color: '#3b82f6', closeButton: { hoverBackground: 'rgba(255, 255, 255, 0.5)', activeBackground: 'rgba(255, 255, 255, 0.5)' } },
                 warn: { background: 'rgba(255, 242, 226, 0.7)', color: '#cc8925' },
-                error: { background: 'rgba(255, 231, 230, 0.7)', color: '#ff5757' }
+                error: { background: 'rgba(255, 231, 230, 0.7)', color: '#ff5757' },
+                closeButton: { hoverBackground: 'initial', activeBackground: 'initial' }
             },
             progressbar: { root: { background: '#e5e7eb', borderRadius: '6px', height: '1.5rem' }, value: { background: '#10b981' }, label: { color: '#000000' } },
             skeleton: { root: { background: '#e5e7eb', borderRadius: '6px' }, wave: { background: 'linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0))' } },
@@ -332,6 +333,7 @@ const legacyPresetOverrides = {
             iconfield: { root: { iconOffset: '0.75rem', inputPadding: '2.5rem' } },
             colorpicker: { panel: { background: '#323232' }, handle: { borderColor: '#ffffff' } },
             fileupload: { buttonbar: { background: '#f9fafb', color: '#374151', padding: '1.25rem', gap: '0.5rem' }, content: { background: '#ffffff', color: '#4b5563', padding: '2rem 1rem' } },
+            inputmask: { root: { filledFocusBackground: '#ffffff' } },
             inputgroup: { addon: { minWidth: '3rem', paddingX: '0.75rem', paddingY: '0.75rem' } },
             tabmenu: {
                 item: { hoverColor: 'rgb(107, 114, 128)', hoverBackground: 'rgb(255, 255, 255)', focusColor: 'rgb(107, 114, 128)', focusBackground: 'rgb(255, 255, 255)', pressedColor: 'rgb(107, 114, 128)', pressedBackground: 'rgb(255, 255, 255)' }

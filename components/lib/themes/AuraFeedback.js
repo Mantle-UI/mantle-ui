@@ -111,7 +111,7 @@ export const auraFeedbackComponents = {
         detail: { color: 'inherit', fontSize: '1rem', margin: '0.5rem 0 0' },
         closeButton: closeButtonTokens(),
         closeIcon: { color: 'inherit', size: '1rem' },
-        ...noticeSeverityTokens()
+        ...Object.fromEntries(Object.entries(noticeSeverityTokens()).map(([severity, colors]) => [severity, { ...colors, closeButton: { hoverBackground: 'initial', activeBackground: 'initial' } }]))
     },
     progressbar: {
         root: { background: '{surface.200}', borderRadius: '{borderRadius.md}', height: '1.5rem' },

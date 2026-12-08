@@ -27,7 +27,7 @@ function Scene() {
         if (event.key === 'x') setItems(entries);
     };
     return h('section', {id:'stage', 'data-row-count':items.length, onKeyDown:keydown},
-        h('style', null, \`#stage{box-sizing:border-box;width:460px;margin:20px;padding:14px;background:var(--mantle-surface-card,#3c4556);color:var(--mantle-text-color,#fff);font:16px Arial} #scroller{border:1px solid var(--mantle-content-border-color,#888)} #stage>*+*{margin-top:5px}.audit-option{box-sizing:border-box;display:flex;align-items:center;padding:2px 6px}.audit-option>button{padding:.15rem .65rem}.audit-option>button:focus{outline:2px solid currentColor}.audit-vertical{height:42px;width:100%}.audit-horizontal{flex:0 0 110px;height:110px;width:110px}\`),
+        h('style', null, \`#stage{box-sizing:border-box;width:460px;margin:20px;padding:14px;background:#e8edf5;color:#182138;font:16px Arial} #scroller{border:1px solid #777} #stage>*+*{margin-top:5px}.audit-option{box-sizing:border-box;display:flex;align-items:center;padding:2px 6px}.audit-option>button{padding:.15rem .65rem}.audit-option>button:focus{outline:2px solid currentColor}.audit-vertical{height:42px;width:100%}.audit-horizontal{flex:0 0 110px;height:110px;width:110px}\`),
         h('h2', null, 'Interactive virtual rows'),
         h(Button, {id:'before', label:'Before viewport'}),
         h(VirtualScroller, {id:'scroller', ref, tabIndex:0, orientation, items, itemSize:orientation === 'vertical' ? 42 : 110, style:{width:'385px',height:'136px'}, itemTemplate:item => h('div', {key:keyed ? item.id : undefined, className:'audit-option audit-'+orientation},

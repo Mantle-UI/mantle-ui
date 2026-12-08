@@ -5,13 +5,19 @@ const fieldCss = ({ prefix, token, invalidToken = token, selector, hoverSelector
         return token === 'inputtext-root' ? `var(--${prefix}-inputtext-state-${property}, ${value})` : value;
     };
 
+    const paddingValue = (axis) => {
+        const value = `var(--${prefix}-${token}-padding-${axis})`;
+
+        return token === 'inputtext-root' ? `var(--${prefix}-inputtext-size-padding-${axis}, ${value})` : value;
+    };
+
     return `
 ${selector} {
     background: ${fieldValue('background')};
     border: var(--${prefix}-${token}-border-width) var(--${prefix}-${token}-border-style) ${fieldValue('border-color')};
     border-radius: var(--${prefix}-${token}-border-radius);
     color: ${fieldValue('color')};
-    padding: var(--${prefix}-${token}-padding-y) var(--${prefix}-${token}-padding-x);
+    padding: ${paddingValue('y')} ${paddingValue('x')};
     transition: background var(--${prefix}-${token}-transition-duration), border-color var(--${prefix}-${token}-transition-duration), box-shadow var(--${prefix}-${token}-transition-duration);
 }
 
@@ -196,7 +202,7 @@ export const FormsCss = ({ prefix = 'mantle' } = {}) => {
     return `
 ${nativeFields.map(({ selector }) => selector).join(',\n')} {
     font-family: var(--${prefix}-typography-font-family);
-    font-size: var(--${prefix}-typography-font-size);
+    font-size: var(--${prefix}-inputtext-size-font, var(--${prefix}-typography-font-size));
 }
 ${nativeFields.map((field) => nativeFieldCss({ prefix, ...field })).join('\n')}
 ${fieldCss({

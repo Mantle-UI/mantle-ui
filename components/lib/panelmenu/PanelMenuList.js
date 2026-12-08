@@ -373,6 +373,7 @@ export const PanelMenuList = React.memo((props) => {
 
         return typeof label === 'string' && label === getItemLabel(item) && item.item.url === previous.item.url && item.item.id === previous.item.id;
     };
+
     const hasSameFocusParent = (item, previous) => {
         let next = item.parent;
         let prior = previous.parent;
@@ -388,6 +389,7 @@ export const PanelMenuList = React.memo((props) => {
 
         return !next?.item && !prior?.item;
     };
+
     const isCurrentVisibleItem = (item) => {
         if (!isValidItem(item)) {
             return false;
@@ -405,6 +407,7 @@ export const PanelMenuList = React.memo((props) => {
 
         return true;
     };
+
     const findUniqueFocusItem = (items, matches) => {
         let match = null;
 
@@ -422,6 +425,7 @@ export const PanelMenuList = React.memo((props) => {
 
         return match;
     };
+
     const findContinuingItem = (previous) => {
         // Ordinary key navigation reuses the already normalized item.
         if (previous.rootItems === processedItems) {
@@ -443,6 +447,7 @@ export const PanelMenuList = React.memo((props) => {
 
         return oldMatch && sameSlot.key === previous.key && isValidItem(sameSlot) ? sameSlot : null;
     };
+
     const resolveFocusedItem = () => {
         let candidate = storedFocusedItem;
 
@@ -463,6 +468,7 @@ export const PanelMenuList = React.memo((props) => {
         // Do not move focus to an unrelated item that now occupies the removed positional slot.
         return visibleItems.find((item) => item.key !== storedFocusedItem.key && isValidItem(item)) ?? null;
     };
+
     const focusedItem = resolveFocusedItem();
     const focusedItemId = focusedItem ? `${props.panelId}_${focusedItem.key}` : null;
 

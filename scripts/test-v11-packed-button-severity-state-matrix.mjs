@@ -263,11 +263,15 @@ async function verify(page, url, mode, scheme, theme) {
         hover: ['rgb(35, 69, 103)', 'rgb(218, 227, 236)'],
         pressed: ['rgb(52, 86, 120)', 'rgb(204, 218, 232)']
     };
-    await frameDut.evaluate((element, values) => {
-        for (const [phase, [color, background]] of Object.entries(values)) {
-            const suffix = phase === 'rest' ? '' : phase === 'hover' ? 'hover-' : 'active-';
-            element.style.setProperty('--mantle-button-link-' + suffix + 'color', color);
-            element.style.setProperty('--mantle-button-link-' + suffix + 'background', background);
+    // Provider scope can declare component tokens on the button, so test inline
+    // consumer overrides beneath that scope on Link and the non-Link controls.
+    await page.locator('#grid button[id^="warning-"]').evaluateAll((buttons, values) => {
+        for (const button of buttons) {
+            for (const [phase, [color, background]] of Object.entries(values)) {
+                const suffix = phase === 'rest' ? '' : phase === 'hover' ? 'hover-' : 'active-';
+                button.style.setProperty('--mantle-button-link-' + suffix + 'color', color);
+                button.style.setProperty('--mantle-button-link-' + suffix + 'background', background);
+            }
         }
     }, linkOverride);
     const checkLinkOverride = async (state) => {
@@ -373,6 +377,38 @@ const quietContrast = report.flatMap((row) =>
             })
     )
 );
+const materialLinkKeyboardFocus = report
+    .filter(({ theme }) => /^mdc?-light-(?:deeppurple|indigo)$/.test(theme))
+    .flatMap((row) =>
+        ['focus', 'space-pressed'].flatMap((state) =>
+            row.paint[state]
+                .filter(({ id }) => id.endsWith('-link'))
+                .map(({ id, computed }) => {
+                    const [background, foreground, , , , , , ringColor, ringStyle, ringWidth] = computed;
+                    const transparent = readColor(background)[3] === 0;
+                    const ratioOn = (surface) => {
+                        const canvas = readColor(surface);
+                        const ring = composite(readColor(ringColor), canvas);
+                        const [low, high] = [luminance(canvas), luminance(ring)].sort((first, second) => first - second);
+                        return (high + 0.05) / (low + 0.05);
+                    };
+                    const ratio = Math.min(ratioOn(row.comparisonCanvas), ratioOn(row.comparisonCardCanvas));
+                    return {
+                        theme: row.theme,
+                        mode: row.mode,
+                        scheme: row.scheme,
+                        id,
+                        state,
+                        ringColor,
+                        ringStyle,
+                        ringWidth,
+                        ratio,
+                        passed: transparent && foreground === ringColor && ringStyle === 'solid' && Number.parseFloat(ringWidth) >= 2 && ratio >= 3
+                    };
+                })
+        )
+    );
+findings.push(...materialLinkKeyboardFocus.filter(({ passed }) => !passed));
 const nearInvisibleQuietContrast = quietContrast.filter(({ ratio }) => ratio < 2);
 const quietContrastWarnings = quietContrast.filter(({ ratio }) => ratio < 4.5);
 const summary = {
@@ -382,6 +418,7 @@ const summary = {
     quietContrastMinimum: Math.min(...quietContrast.map(({ ratio }) => ratio)),
     nearInvisibleQuietContrast,
     quietContrastWarnings,
+    materialLinkKeyboardFocus,
     severityVariantScenarios: report.reduce((total, row) => total + ids.length * Object.keys(row.frames).length, 0),
     screenshots: report.reduce((total, row) => total + Object.keys(row.frames).length, 0),
     pairs,

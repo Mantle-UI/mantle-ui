@@ -1,5 +1,6 @@
 /* Real-browser Badge contrast and layout checks for the exact packed consumer build. */
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
@@ -64,6 +65,8 @@ const allPresets = ['aura', ...manifest.map(({ name }) => name).filter((name) =>
 
 assert.equal(allPresets.length, 59, 'Expected 58 named variants plus adaptive Aura');
 const smoke = process.env.MANTLE_TEST_BADGE_SMOKE === '1';
+
+assert.ok(smoke || process.env.MANTLE_TEST_FIXED_SCHEME_ONCE === '1', 'Set MANTLE_TEST_FIXED_SCHEME_ONCE=1 for the 120-context matrix');
 
 function paintInBrowser(elements) {
     const canvas = document.createElement('canvas');
@@ -149,10 +152,17 @@ async function verify(page, url, mode, scheme, theme) {
 
     await matrix.waitFor();
     await page.evaluate(() => document.fonts.ready);
-    const naturalCanvas = await matrix.evaluate((element) => getComputedStyle(element).backgroundColor);
+    const naturalCanvas = await matrix.evaluate((element) => {
+        const style = getComputedStyle(element);
+
+        return { background: style.backgroundColor, color: style.color };
+    });
     // MantleProvider scopes tokens to components; a classic stylesheet can also theme the host. Compare control paint on the same host canvas.
     if (process.env.MANTLE_TEST_BADGE_NATURAL_CANVAS !== '1') {
-        await matrix.evaluate((element) => { element.style.backgroundColor = '#e8ebee'; });
+        await matrix.evaluate((element) => {
+            element.style.backgroundColor = '#e8ebee';
+            element.style.color = '#182230';
+        });
     }
     const individual = await page.locator('.badge-cell .p-badge').evaluateAll(paintInBrowser);
 
@@ -251,7 +261,20 @@ const parity = staticReports.map(({ theme, scheme, individual, overlay, embedded
 
     return { theme, scheme, differing };
 });
-const summarize = { contexts: report.length, screenshots: report.length * states.length, findings, parity };
+const digest = async (file) => createHash('sha256').update(await readFile(file)).digest('hex');
+const screenshotDifferences = [];
+for (const { theme, scheme } of staticReports) {
+    const classic = report.find((row) => row.theme === theme && row.scheme === scheme && row.mode === 'static');
+    const runtime = report.find((row) => row.theme === theme && row.scheme === scheme && row.mode === 'runtime');
+
+    for (const state of states) {
+        if ((await digest(classic.screenshots[state])) !== (await digest(runtime.screenshots[state]))) {
+            screenshotDifferences.push({ theme, scheme, state, classic: classic.screenshots[state], runtime: runtime.screenshots[state] });
+        }
+    }
+}
+
+const summarize = { contexts: report.length, screenshots: report.length * states.length, findings, parity, screenshotDifferences };
 await writeFile(join(folder, 'badge-summary.json'), JSON.stringify(summarize, null, 2));
 console.log(JSON.stringify({ contexts: report.length, screenshots: summarize.screenshots, findingCount: findings.length }));
 if (process.env.MANTLE_TEST_BADGE_OBSERVE !== '1') {

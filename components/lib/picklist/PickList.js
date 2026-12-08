@@ -51,13 +51,13 @@ export const PickList = React.memo(
         const showTargetFilter = hasFilterBy && props.showTargetFilter;
 
         const onSourceReorder = (event) => {
-            handleChange(event, event.value, props.target);
+            handleChange(event, mergeReorderedValues(props.source, sourceList, event.value), props.target);
             reorderedListElementRef.current = getListElement('source');
             reorderDirection.current = event.direction;
         };
 
         const onTargetReorder = (event) => {
-            handleChange(event, props.source, event.value);
+            handleChange(event, props.source, mergeReorderedValues(props.target, targetList, event.value));
             reorderedListElementRef.current = getListElement('target');
             reorderDirection.current = event.direction;
         };
@@ -99,65 +99,17 @@ export const PickList = React.memo(
         };
 
         const onTransfer = (event) => {
-            const { originalEvent, source, target, direction } = event;
+            const { originalEvent, source, target, direction, value } = event;
+            const onMove = {
+                toTarget: props.onMoveToTarget,
+                allToTarget: props.onMoveAllToTarget,
+                toSource: props.onMoveToSource,
+                allToSource: props.onMoveAllToSource
+            }[direction];
 
-            let selectedValue = [];
+            onMove?.({ originalEvent, value });
 
-            switch (direction) {
-                case 'toTarget':
-                    selectedValue = sourceSelection;
-
-                    if (props.onMoveToTarget) {
-                        props.onMoveToTarget({
-                            originalEvent,
-                            value: selectedValue
-                        });
-                    }
-
-                    break;
-
-                case 'allToTarget':
-                    selectedValue = props.source;
-
-                    if (props.onMoveAllToTarget) {
-                        props.onMoveAllToTarget({
-                            originalEvent,
-                            value: selectedValue
-                        });
-                    }
-
-                    selectedValue = [];
-
-                    break;
-
-                case 'toSource':
-                    selectedValue = targetSelection;
-
-                    if (props.onMoveToSource) {
-                        props.onMoveToSource({
-                            originalEvent,
-                            value: selectedValue
-                        });
-                    }
-
-                    break;
-
-                case 'allToSource':
-                    selectedValue = props.target;
-
-                    if (props.onMoveAllToSource) {
-                        props.onMoveAllToSource({
-                            originalEvent,
-                            value: selectedValue
-                        });
-                    }
-
-                    selectedValue = [];
-                    break;
-
-                default:
-                    break;
-            }
+            const selectedValue = direction === 'toTarget' || direction === 'toSource' ? value : [];
 
             onSelectionChange({ originalEvent, value: selectedValue }, 'sourceSelection', props.onSourceSelectionChange);
             onSelectionChange({ originalEvent, value: selectedValue }, 'targetSelection', props.onTargetSelectionChange);
@@ -223,8 +175,37 @@ export const PickList = React.memo(
             return hasFilterBy && ObjectUtils.isNotEmpty(filteredValue) ? filterCallback(filteredValue) : list;
         };
 
-        const sourceList = getVisibleList(props.source, 'source');
-        const targetList = getVisibleList(props.target, 'target');
+        const sourceList = getVisibleList(props.source, 'source') ?? [];
+        const targetList = getVisibleList(props.target, 'target') ?? [];
+
+        const getVisibleSelection = (list, selection) => {
+            if (!selection.length) {
+                return [];
+            }
+
+            const itemKey = (item) => (props.dataKey ? ObjectUtils.resolveFieldData(item, props.dataKey) : item);
+            const selectionKeys = new Set(selection.map(itemKey));
+
+            return list.filter((item) => {
+                const key = itemKey(item);
+
+                return selectionKeys.has(key) || (key !== null && typeof key === 'object' && ObjectUtils.findIndexInList(item, selection, props.dataKey) >= 0);
+            });
+        };
+
+        const sourceVisibleSelection = getVisibleSelection(sourceList, sourceSelection);
+        const targetVisibleSelection = getVisibleSelection(targetList, targetSelection);
+
+        const mergeReorderedValues = (fullList, visibleList, reordered) => {
+            if (fullList === visibleList) {
+                return reordered;
+            }
+
+            const visible = new Set(visibleList);
+            let visibleIndex = 0;
+
+            return fullList.map((item) => (visible.has(item) ? reordered[visibleIndex++] : item));
+        };
 
         const findCurrentFocusedIndex = (listElement) => {
             if (focusedOptionIndex === -1) {
@@ -242,13 +223,9 @@ export const PickList = React.memo(
         };
 
         const findFirstSelectedOptionIndex = (listElement, itemList) => {
-            if (sourceSelectionState.length || targetSelectionState.length) {
-                const selectedFirstItem = DomHandler.findSingle(listElement, '[data-p-highlight="true"]');
+            const selectedFirstItem = DomHandler.findSingle(listElement, '[data-p-highlight="true"]');
 
-                return ObjectUtils.findIndexInList(selectedFirstItem, itemList);
-            }
-
-            return -1;
+            return itemList.indexOf(selectedFirstItem);
         };
 
         const findFirstFocusedOptionIndex = (listElement, itemList) => {
@@ -258,7 +235,7 @@ export const PickList = React.memo(
         };
 
         const onListFocus = (event, type) => {
-            setFocused({ ...focused, [type]: true });
+            setFocused({ source: type === 'source', target: type === 'target' });
 
             const listElement = getListElement(type);
             const currentFocusedIndex = findCurrentFocusedIndex(listElement);
@@ -268,7 +245,7 @@ export const PickList = React.memo(
         };
 
         const onListBlur = (event, type) => {
-            setFocused({ ...focused, [type]: false });
+            setFocused((previous) => ({ ...previous, [type]: false }));
             setFocusedOptionIndex(-1);
             props.onBlur && props.onBlur(event);
         };
@@ -313,12 +290,12 @@ export const PickList = React.memo(
         };
 
         const onOptionMouseDown = ({ index, type }) => {
-            setFocused({ ...focused, [type]: true });
-            setFocusedOptionIndex(index);
+            setFocused({ source: type === 'source', target: type === 'target' });
+            changeFocusedOptionIndex(index, type);
         };
 
         const onListKeyDown = (event, type) => {
-            switch (event.code) {
+            switch (event.code || (event.key === ' ' ? 'Space' : event.key)) {
                 case 'ArrowDown':
                     onArrowDownKey(event, type);
                     break;
@@ -345,7 +322,7 @@ export const PickList = React.memo(
                     break;
 
                 case 'KeyA':
-                    if (event.ctrlKey) {
+                    if (event.ctrlKey || event.metaKey) {
                         const isSource = type === 'source';
 
                         if (isSource) {
@@ -360,7 +337,7 @@ export const PickList = React.memo(
 
                     break;
                 case 'KeyD':
-                    if (event.ctrlKey) {
+                    if (event.ctrlKey || event.metaKey) {
                         const isSource = type === 'source';
 
                         if (isSource) {
@@ -385,7 +362,7 @@ export const PickList = React.memo(
 
             changeFocusedOptionIndex(optionIndex, type);
 
-            if (visibleList && visibleList.length > 0 && event.shiftKey) {
+            if (visibleList?.[optionIndex] !== undefined && event.shiftKey) {
                 onItemClick({ originalEvent: event, value: visibleList[optionIndex] }, type, true);
             }
 
@@ -398,7 +375,7 @@ export const PickList = React.memo(
 
             changeFocusedOptionIndex(optionIndex, type);
 
-            if (visibleList && visibleList.length > 0 && event.shiftKey) {
+            if (visibleList?.[optionIndex] !== undefined && event.shiftKey) {
                 onItemClick({ originalEvent: event, value: visibleList[optionIndex] }, type, true);
             }
 
@@ -409,12 +386,10 @@ export const PickList = React.memo(
             const listElement = getListElement(type);
             const visibleList = getVisibleList(type === 'source' ? props.source : props.target, type);
             const items = DomHandler.find(listElement, '[data-pc-section="item"]');
-            const focusedItem = DomHandler.findSingle(listElement, `[data-pc-section="item"][id=${focusedOptionIndex}]`);
-            const id = focusedItem && focusedItem.getAttribute('id');
-            const matchedOptionIndex = [...items].findIndex((item) => item === focusedItem);
+            const matchedOptionIndex = [...items].findIndex((item) => item.id === focusedOptionIndex);
 
-            if (visibleList && visibleList.length > 0) {
-                onItemClick({ originalEvent: event, value: visibleList[matchedOptionIndex], id }, type);
+            if (matchedOptionIndex >= 0 && visibleList?.length > matchedOptionIndex) {
+                onItemClick({ originalEvent: event, value: visibleList[matchedOptionIndex], id: focusedOptionIndex }, type);
             }
 
             event.preventDefault();
@@ -424,17 +399,21 @@ export const PickList = React.memo(
             event.preventDefault();
 
             const isSource = type === 'source';
-            const selection = isSource ? sourceSelectionState : targetSelectionState;
+            const selection = isSource ? sourceSelection : targetSelection;
 
             if (event.shiftKey && selection && selection.length > 0) {
                 const listItems = isSource ? sourceList : targetList;
                 const listElement = getListElement(type);
                 const items = DomHandler.find(listElement, '[data-pc-section="item"]');
-                const selectedItemIndex = ObjectUtils.findIndexInList(selection[0], [...listItems]);
-                const focusedItem = DomHandler.findSingle(listElement, `[data-pc-section="item"][id=${focusedOptionIndex}]`);
-                const matchedOptionIndex = [...items].findIndex((item) => item === focusedItem);
+                const selectedItemIndex = ObjectUtils.findIndexInList(selection[0], listItems, props.dataKey);
+                const matchedOptionIndex = [...items].findIndex((item) => item.id === focusedOptionIndex);
 
-                const rangeSelection = [...listItems].slice(Math.min(selectedItemIndex, matchedOptionIndex), Math.max(selectedItemIndex, matchedOptionIndex) + 1);
+                if (matchedOptionIndex < 0) {
+                    return;
+                }
+
+                const anchor = selectedItemIndex < 0 ? matchedOptionIndex : selectedItemIndex;
+                const rangeSelection = listItems.slice(Math.min(anchor, matchedOptionIndex), Math.max(anchor, matchedOptionIndex) + 1);
 
                 if (isSource) {
                     onSelectionChange({ originalEvent: event, value: rangeSelection }, 'sourceSelection', props.onSourceSelectionChange);
@@ -447,13 +426,17 @@ export const PickList = React.memo(
         };
 
         const onHomeKey = (event, type) => {
-            if (event.ctrlKey && event.shiftKey) {
+            if ((event.ctrlKey || event.metaKey) && event.shiftKey) {
                 const isSource = type === 'source';
                 const listItems = isSource ? sourceList : targetList;
                 const listElement = getListElement(type);
                 const items = DomHandler.find(listElement, '[data-pc-section="item"]');
-                const focusedItem = DomHandler.findSingle(listElement, `[data-pc-section="item"][id=${focusedOptionIndex}]`);
-                const matchedOptionIndex = [...items].findIndex((item) => item === focusedItem);
+                const matchedOptionIndex = [...items].findIndex((item) => item.id === focusedOptionIndex);
+
+                if (matchedOptionIndex < 0) {
+                    return;
+                }
+
                 const selection = [...listItems].slice(0, matchedOptionIndex + 1);
 
                 if (isSource) {
@@ -472,11 +455,15 @@ export const PickList = React.memo(
             const listElement = getListElement(type);
             const items = DomHandler.find(listElement, '[data-pc-section="item"]');
 
-            if (event.ctrlKey && event.shiftKey) {
+            if ((event.ctrlKey || event.metaKey) && event.shiftKey) {
                 const isSource = type === 'source';
                 const listItems = isSource ? sourceList : targetList;
-                const focusedItem = DomHandler.findSingle(listElement, `[data-pc-section="item"][id=${focusedOptionIndex}]`);
-                const matchedOptionIndex = [...items].findIndex((item) => item === focusedItem);
+                const matchedOptionIndex = [...items].findIndex((item) => item.id === focusedOptionIndex);
+
+                if (matchedOptionIndex < 0) {
+                    return;
+                }
+
                 const selection = [...listItems].slice(matchedOptionIndex, items.length);
 
                 if (isSource) {
@@ -497,7 +484,7 @@ export const PickList = React.memo(
 
             const matchedOptionIndex = [...items].findIndex((link) => link.id === index);
 
-            return matchedOptionIndex > -1 ? matchedOptionIndex + 1 : 0;
+            return matchedOptionIndex < items.length - 1 ? matchedOptionIndex + 1 : -1;
         };
 
         const findPrevOptionIndex = (index, type) => {
@@ -515,6 +502,12 @@ export const PickList = React.memo(
 
             let order;
 
+            if (!items.length) {
+                setFocusedOptionIndex(-1);
+
+                return;
+            }
+
             if (index >= items.length) {
                 order = items.length - 1;
             } else if (index < 0) {
@@ -529,7 +522,7 @@ export const PickList = React.memo(
 
         const scrollInViewWithFocus = (id, type) => {
             const listElement = getListElement(type);
-            const element = DomHandler.findSingle(listElement, `[data-pc-section="item"][id="${id}"]`);
+            const element = DomHandler.find(listElement, '[data-pc-section="item"]').find((item) => item.id === id);
 
             if (element) {
                 element.scrollIntoView && element.scrollIntoView({ block: 'nearest', inline: 'start' });
@@ -627,8 +620,8 @@ export const PickList = React.memo(
                 {props.showSourceControls && (
                     <PickListControls
                         hostName="PickList"
-                        list={props.source}
-                        selection={sourceSelection}
+                        list={sourceList}
+                        selection={sourceVisibleSelection}
                         onReorder={onSourceReorder}
                         className={cx('sourceControls')}
                         dataKey={props.dataKey}
@@ -688,8 +681,8 @@ export const PickList = React.memo(
                     target={props.target}
                     breakpoint={props.breakpoint}
                     visibleTargetList={targetList}
-                    sourceSelection={sourceSelection}
-                    targetSelection={targetSelection}
+                    sourceSelection={sourceVisibleSelection}
+                    targetSelection={targetVisibleSelection}
                     dataKey={props.dataKey}
                     moveToTargetIcon={props.moveToTargetIcon}
                     moveAllToTargetIcon={props.moveAllToTargetIcon}
@@ -741,8 +734,8 @@ export const PickList = React.memo(
                 {props.showTargetControls && (
                     <PickListControls
                         hostName="PickList"
-                        list={props.target}
-                        selection={targetSelection}
+                        list={targetList}
+                        selection={targetVisibleSelection}
                         onReorder={onTargetReorder}
                         className={cx('targetControls')}
                         dataKey={props.dataKey}

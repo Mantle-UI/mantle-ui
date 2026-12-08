@@ -44,3 +44,41 @@ describe('PickList listbox attributes', () => {
         expect(onChange.mock.calls[0][0].target).toEqual([...target, ...source]);
     });
 });
+
+describe('PickList filtered transfers', () => {
+    const choices = [
+        { id: 'alpha', label: 'Alpha' },
+        { id: 'bravo', label: 'Bravo' },
+        { id: 'alpine', label: 'Alpine' }
+    ];
+
+    function renderFiltered(props) {
+        const view = render(<PickList source={choices} target={target} dataKey="id" filter filterBy="label" sourceFilterPlaceholder="Filter source" itemTemplate={(item) => item.label} {...props} />);
+
+        fireEvent.change(screen.getByPlaceholderText('Filter source'), { target: { value: 'Al' } });
+
+        return view;
+    }
+
+    it('transfers exactly the visible controlled selection, ignoring hidden and stale keys', () => {
+        const onChange = jest.fn();
+        const onMoveToTarget = jest.fn();
+
+        renderFiltered({ sourceSelection: [{ id: 'alpha' }, { id: 'bravo' }, { id: 'stale' }], onSourceSelectionChange: jest.fn(), onChange, onMoveToTarget });
+        fireEvent.click(screen.getByRole('button', { name: /^move to target$/i }));
+
+        expect(onMoveToTarget).toHaveBeenCalledWith(expect.objectContaining({ value: [choices[0]] }));
+        expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ source: [choices[1], choices[2]], target: [...target, choices[0]] }));
+    });
+
+    it('reports the filtered subset for a move-all without removing hidden items', () => {
+        const onChange = jest.fn();
+        const onMoveAllToTarget = jest.fn();
+
+        renderFiltered({ onChange, onMoveAllToTarget });
+        fireEvent.click(screen.getByRole('button', { name: /^move all to target$/i }));
+
+        expect(onMoveAllToTarget).toHaveBeenCalledWith(expect.objectContaining({ value: [choices[0], choices[2]] }));
+        expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ source: [choices[1]], target: [...target, choices[0], choices[2]] }));
+    });
+});

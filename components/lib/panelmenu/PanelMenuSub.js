@@ -44,7 +44,7 @@ export const PanelMenuSub = React.memo(
         };
 
         const isItemActive = (processedItem) => {
-            return (props.activeItemPath && props.activeItemPath.some((path) => path.key === processedItem.key)) || !!processedItem.item?.expanded;
+            return props.activeItemPath?.some((path) => path.key === processedItem.key) ?? false;
         };
 
         const isItemVisible = (processedItem) => {
@@ -75,7 +75,10 @@ export const PanelMenuSub = React.memo(
             }
 
             getItemProp(processedItem, 'command', { originalEvent: event, item: processedItem.item });
-            onItemToggle({ processedItem, expanded: !isItemActive(processedItem) });
+
+            if (isItemGroup(processedItem)) {
+                onItemToggle({ processedItem, expanded: !isItemActive(processedItem) });
+            }
         };
 
         const onItemToggle = (event) => {
@@ -87,7 +90,7 @@ export const PanelMenuSub = React.memo(
         };
 
         const getAriaPosInset = (index) => {
-            return index - props.model.slice(0, index).filter((processedItem) => isItemVisible(processedItem) && getItemProp(processedItem, 'separator')).length + 1;
+            return 1 + props.model.slice(0, index).filter((processedItem) => isItemVisible(processedItem) && !getItemProp(processedItem, 'separator')).length;
         };
 
         React.useImperativeHandle(ref, () => ({
@@ -245,7 +248,7 @@ export const PanelMenuSub = React.memo(
                     role: 'treeitem',
                     'aria-label': item.label,
                     'aria-disabled': disabled,
-                    'aria-expanded': isItemGroup(item) ? active : undefined,
+                    'aria-expanded': isItemGroup(processedItem) ? active : undefined,
                     'aria-level': props.level + 1,
                     'aria-setsize': getAriaSetSize(),
                     'aria-posinset': getAriaPosInset(index),
@@ -264,7 +267,7 @@ export const PanelMenuSub = React.memo(
         };
 
         const createItem = (item, index) => {
-            if (item.visible === false) {
+            if (!isItemVisible(item)) {
                 return null;
             }
 

@@ -34,6 +34,8 @@ export const SlideMenu = React.memo(
         const targetRef = React.useRef(null);
         const backward = React.useRef(null);
         const slideMenuContent = React.useRef(null);
+        const focusIntent = React.useRef(null);
+        const parentActions = React.useRef([]);
         const isCloseOnEscape = visibleState && props.popup && props.closeOnEscape;
         const slideMenuDisplayOrder = useDisplayOrder('slide-menu', isCloseOnEscape);
 
@@ -69,13 +71,35 @@ export const SlideMenu = React.memo(
             }
         };
 
-        const navigateForward = () => {
+        const focusPage = React.useCallback((id) => {
+            const page = slideMenuContent.current?.querySelector('[data-p-slidemenu-page-active="true"]');
+            const actions = page && Array.from(page.querySelectorAll(':scope > li [data-p-slidemenu-action]')).filter((action) => action.closest('[data-p-slidemenu-page]') === page && action.tabIndex >= 0);
+            const action = actions?.find((item) => item.id === id) || actions?.[0];
+
+            (action || backward.current)?.focus();
+        }, []);
+
+        const navigateForward = (id) => {
+            parentActions.current[levelState] = id;
+            focusIntent.current = { id: null };
             setLevelState((prevLevel) => prevLevel + 1);
         };
 
         const navigateBack = () => {
-            setLevelState((prevLevel) => prevLevel - 1);
+            if (levelState > 0) {
+                focusIntent.current = { id: parentActions.current[levelState - 1] };
+                setLevelState((prevLevel) => Math.max(0, prevLevel - 1));
+            }
         };
+
+        React.useLayoutEffect(() => {
+            const intent = focusIntent.current;
+
+            if (intent) {
+                focusIntent.current = null;
+                focusPage(intent.id);
+            }
+        }, [focusPage, levelState]);
 
         const toggle = (event) => {
             if (props.popup) {
@@ -84,13 +108,16 @@ export const SlideMenu = React.memo(
         };
 
         const show = (event) => {
-            targetRef.current = event.currentTarget;
+            targetRef.current = event?.currentTarget || event?.target;
             setVisibleState(true);
             props.onShow && props.onShow(event);
         };
 
         const hide = (event) => {
-            targetRef.current = event.currentTarget;
+            if (event?.key === 'Escape') {
+                targetRef.current?.focus();
+            }
+
             setVisibleState(false);
             props.onHide && props.onHide(event);
         };
@@ -106,6 +133,7 @@ export const SlideMenu = React.memo(
 
         const onEntered = () => {
             bindOverlayListener();
+            focusPage();
         };
 
         const onExit = () => {
@@ -125,6 +153,8 @@ export const SlideMenu = React.memo(
         });
 
         useUpdateEffect(() => {
+            focusIntent.current = null;
+            parentActions.current = [];
             setLevelState(0);
         }, [props.model]);
 
@@ -150,7 +180,7 @@ export const SlideMenu = React.memo(
         const createBackward = () => {
             const previousIconProps = mergeProps(
                 {
-                    className: cx('previousIcon')
+                    className: classNames(cx('previousIcon'), !props.backIcon && !isUnstyled() && 'p-slidemenu-direction-icon')
                 },
                 ptm('previousIcon')
             );
@@ -163,11 +193,12 @@ export const SlideMenu = React.memo(
                     className: cx('previous', { levelState }),
                     role: 'button',
                     tabIndex: levelState > 0 ? 0 : -1,
-                    onClick: (e) => navigateBack(e),
+                    'aria-hidden': levelState === 0 || undefined,
+                    onClick: navigateBack,
                     onKeyDown: (event) => {
                         if (event.key === 'Enter' || event.key === ' ') {
                             event.preventDefault();
-                            navigateBack(event);
+                            navigateBack();
                         }
                     }
                 },
@@ -243,8 +274,11 @@ export const SlideMenu = React.memo(
                                     menuWidth={props.menuWidth}
                                     effectDuration={props.effectDuration}
                                     level={levelState}
-                                    parentActive={levelState === 0}
+                                    parentActive
                                     onForward={navigateForward}
+                                    onBack={navigateBack}
+                                    easing={props.easing}
+                                    isUnstyled={isUnstyled()}
                                     submenuIcon={props.submenuIcon}
                                     ptm={ptm}
                                     cx={cx}

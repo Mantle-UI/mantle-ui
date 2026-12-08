@@ -50,6 +50,14 @@ const styles = `
         pointer-events: auto;
     }
 
+    @media (forced-colors: active) {
+        .p-dock-list:focus-visible,
+        .p-dock-list:focus-visible .p-dock-item.p-focus .p-dock-action {
+            outline: 2px solid Highlight;
+            outline-offset: -2px;
+        }
+    }
+
     .p-dock-magnification .p-dock-item {
         transition: all .2s cubic-bezier(0.4, 0, 0.2, 1);
         will-change: transform;

@@ -8,6 +8,56 @@ export const SlideMenuSub = React.memo((props) => {
     const [renderSubMenu, setRenderSubMenu] = React.useState({});
     const mergeProps = useMergeProps();
     const { ptm, cx, sx } = props;
+    const pageActive = props.parentActive && props.level === props.index;
+
+    const getPageActions = (page) => Array.from(page.querySelectorAll('[data-p-slidemenu-action]')).filter((action) => action.closest('[data-p-slidemenu-page]') === page && action.tabIndex >= 0);
+
+    const onPageKeyDown = (event) => {
+        const { currentTarget, target, key } = event;
+
+        if (!pageActive || target.closest('[data-p-slidemenu-page]') !== currentTarget || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) {
+            return;
+        }
+
+        const rtl = currentTarget.ownerDocument.defaultView?.getComputedStyle(currentTarget).direction === 'rtl';
+        const actions = getPageActions(currentTarget);
+        const index = actions.indexOf(target.closest('[data-p-slidemenu-action]'));
+
+        if (index < 0) {
+            return;
+        }
+
+        if (key === (rtl ? 'ArrowRight' : 'ArrowLeft') && props.index > 0) {
+            event.preventDefault();
+            props.onBack();
+
+            return;
+        }
+
+        if (key === ' ' || (key === (rtl ? 'ArrowLeft' : 'ArrowRight') && target.closest('[data-p-slidemenu-action]').getAttribute('aria-haspopup') === 'true')) {
+            event.preventDefault();
+            actions[index].click();
+
+            return;
+        }
+
+        let next;
+
+        if (key === 'ArrowDown') {
+            next = (index + 1) % actions.length;
+        } else if (key === 'ArrowUp') {
+            next = (index + actions.length - 1) % actions.length;
+        } else if (key === 'Home') {
+            next = 0;
+        } else if (key === 'End') {
+            next = actions.length - 1;
+        } else {
+            return;
+        }
+
+        event.preventDefault();
+        actions[next].focus();
+    };
 
     const getPTOptions = (item, key) => {
         return ptm(key, {
@@ -19,7 +69,7 @@ export const SlideMenuSub = React.memo((props) => {
     };
 
     const onItemClick = (event, item, index) => {
-        if (item.disabled) {
+        if (item.disabled || !pageActive) {
             event.preventDefault();
 
             return;
@@ -32,15 +82,15 @@ export const SlideMenuSub = React.memo((props) => {
             });
         }
 
-        if (item.items) {
+        if (item.items?.length) {
             const key = createKey(item, index);
 
-            setRenderSubMenu({ ...renderSubMenu, [key]: true });
+            setRenderSubMenu((previous) => ({ ...previous, [key]: true }));
             setActiveItemState(item);
-            props.onForward();
+            props.onForward(`${key}_action`);
         }
 
-        if (!item.url) {
+        if (!item.url || item.items?.length) {
             event.preventDefault();
             event.stopPropagation();
         }
@@ -74,7 +124,11 @@ export const SlideMenuSub = React.memo((props) => {
                     menuWidth={props.menuWidth}
                     effectDuration={props.effectDuration}
                     onForward={props.onForward}
-                    parentActive={item === activeItemState}
+                    onBack={props.onBack}
+                    level={props.level}
+                    easing={props.easing}
+                    isUnstyled={props.isUnstyled}
+                    parentActive={props.parentActive && item === activeItemState}
                     submenuIcon={props.submenuIcon}
                     ptm={ptm}
                     cx={cx}
@@ -107,7 +161,7 @@ export const SlideMenuSub = React.memo((props) => {
         const icon = IconUtils.getJSXIcon(item.icon, { ...iconProps }, { props: props.menuProps });
         const submenuIconProps = mergeProps(
             {
-                className: cx('submenuIcon')
+                className: classNames(cx('submenuIcon'), !props.submenuIcon && !props.isUnstyled && 'p-slidemenu-direction-icon')
             },
             getPTOptions(item, 'submenuIcon')
         );
@@ -125,6 +179,12 @@ export const SlideMenuSub = React.memo((props) => {
                 href: item.url || '#',
                 className: cx('action'),
                 target: item.target,
+                id: `${key}_action`,
+                'data-p-slidemenu-action': '',
+                tabIndex: pageActive && !item.disabled ? 0 : -1,
+                'aria-hidden': !pageActive || undefined,
+                'aria-haspopup': item.items?.length ? 'true' : undefined,
+                'aria-expanded': item.items?.length ? active && props.level > props.index : undefined,
                 onClick: (event) => onItemClick(event, item, index),
                 'aria-disabled': item.disabled
             },
@@ -187,7 +247,10 @@ export const SlideMenuSub = React.memo((props) => {
     const menuProps = mergeProps(
         {
             className: cx('menu', { subProps: props }),
-            style: sx('menu', { subProps: props })
+            style: sx('menu', { subProps: props }),
+            'data-p-slidemenu-page': '',
+            'data-p-slidemenu-page-active': pageActive,
+            onKeyDown: onPageKeyDown
         },
         ptm('menu', { hostName: props.hostName })
     );

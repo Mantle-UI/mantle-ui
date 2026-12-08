@@ -209,128 +209,86 @@ export const Carousel = React.memo(
             }
         };
 
-        const onTouchStart = (e) => {
-            const touchobj = e.changedTouches[0];
+        const isRtl = () => elementRef.current?.ownerDocument.defaultView?.getComputedStyle(elementRef.current).direction === 'rtl';
 
-            startPos.current = {
-                x: touchobj.pageX,
-                y: touchobj.pageY
-            };
+        const onTouchStart = (event) => {
+            const touch = event.changedTouches[0];
+
+            startPos.current = event.touches.length === 1 && touch ? { x: touch.pageX, y: touch.pageY, id: touch.identifier } : null;
         };
 
-        const onTouchMove = (e) => {
-            if (e.cancelable) {
-                e.preventDefault();
+        const clearTouch = () => {
+            startPos.current = null;
+        };
+
+        const onTouchEnd = (event) => {
+            const origin = startPos.current;
+            const touch = origin && Array.from(event.changedTouches).find(({ identifier }) => identifier === origin.id);
+
+            if (!touch) {
+                return;
             }
-        };
 
-        const onTouchEnd = (e) => {
-            const touchobj = e.changedTouches[0];
+            clearTouch();
 
-            if (isVertical) {
-                changePageOnTouch(e, touchobj.pageY - startPos.current.y);
+            const deltaX = touch.pageX - origin.x;
+            const deltaY = touch.pageY - origin.y;
+            const primary = isVertical ? deltaY : deltaX;
+            const secondary = isVertical ? deltaX : deltaY;
+
+            if (Math.abs(primary) <= swipeThreshold.current || Math.abs(primary) <= Math.abs(secondary)) {
+                return;
+            }
+
+            if ((!isVertical && isRtl() ? -primary : primary) < 0) {
+                navForward(event);
             } else {
-                changePageOnTouch(e, touchobj.pageX - startPos.current.x);
+                navBackward(event);
             }
         };
 
-        const changePageOnTouch = (e, diff) => {
-            if (Math.abs(diff) > swipeThreshold.current) {
-                if (diff < 0) {
-                    // left
-                    navForward(e);
-                } else {
-                    // right
-                    navBackward(e);
-                }
-            }
-        };
+        const getIndicatorButtons = () => Array.from(indicatorContent.current?.querySelectorAll('[data-p-carousel-indicator]') || []);
 
         const onIndicatorKeydown = (event) => {
-            switch (event.code) {
-                case 'ArrowRight':
-                    onRightKey();
-                    break;
+            const buttons = getIndicatorButtons();
+            const activeIndex = buttons.indexOf(event.target.closest('button'));
 
-                case 'ArrowLeft':
-                    onLeftKey();
-                    break;
-
-                case 'Home':
-                    onHomeKey();
-                    event.preventDefault();
-                    break;
-
-                case 'End':
-                    onEndKey();
-                    event.preventDefault();
-                    break;
-
-                case 'ArrowUp':
-                case 'ArrowDown':
-                    event.preventDefault();
-                    break;
-
-                case 'Tab':
-                    onTabKey();
-                    break;
-
-                default:
-                    break;
+            if (activeIndex < 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+                return;
             }
+
+            let nextIndex;
+
+            switch (event.key) {
+                case 'ArrowRight':
+                case 'ArrowLeft':
+                    nextIndex = activeIndex + ((event.key === 'ArrowRight') !== isRtl() ? 1 : -1);
+                    break;
+                case 'Home':
+                    nextIndex = 0;
+                    break;
+                case 'End':
+                    nextIndex = buttons.length - 1;
+                    break;
+                default:
+                    return;
+            }
+
+            event.preventDefault();
+
+            const nextButton = buttons[Math.min(Math.max(0, nextIndex), buttons.length - 1)];
+
+            buttons[activeIndex].tabIndex = -1;
+            nextButton.tabIndex = 0;
+            nextButton.focus();
         };
 
-        const onRightKey = () => {
-            const indicators = [...DomHandler.find(indicatorContent.current, '[data-pc-section="indicator"]')];
-            const activeIndex = findFocusedIndicatorIndex();
-
-            changedFocusedIndicator(activeIndex, activeIndex + 1 === indicators.length ? indicators.length - 1 : activeIndex + 1);
-        };
-
-        const onLeftKey = () => {
-            const activeIndex = findFocusedIndicatorIndex();
-
-            changedFocusedIndicator(activeIndex, activeIndex - 1 <= 0 ? 0 : activeIndex - 1);
-        };
-
-        const onHomeKey = () => {
-            const activeIndex = findFocusedIndicatorIndex();
-
-            changedFocusedIndicator(activeIndex, 0);
-        };
-
-        const onEndKey = () => {
-            const indicators = [...DomHandler.find(indicatorContent.current, '[data-pc-section="indicator"]r')];
-            const activeIndex = findFocusedIndicatorIndex();
-
-            changedFocusedIndicator(activeIndex, indicators.length - 1);
-        };
-
-        const onTabKey = () => {
-            const indicators = [...DomHandler.find(indicatorContent.current, '[data-pc-section="indicator"]')];
-            const highlightedIndex = indicators.findIndex((ind) => DomHandler.getAttribute(ind, 'data-p-highlight') === true);
-
-            const activeIndicator = DomHandler.findSingle(indicatorContent.current, '[data-pc-section="indicator"] > button[tabindex="0"]');
-
-            const activeIndex = indicators.findIndex((ind) => ind === activeIndicator.parentElement);
-
-            indicators[activeIndex].children[0].tabIndex = '-1';
-            indicators[highlightedIndex].children[0].tabIndex = '0';
-        };
-
-        const findFocusedIndicatorIndex = () => {
-            const indicators = [...DomHandler.find(indicatorContent.current, '[data-pc-section="indicator"]')];
-            const activeIndicator = DomHandler.findSingle(indicatorContent.current, '[data-pc-section="indicator"] > button[tabindex="0"]');
-
-            return indicators.findIndex((ind) => ind === activeIndicator.parentElement);
-        };
-
-        const changedFocusedIndicator = (prevInd, nextInd) => {
-            const indicators = [...DomHandler.find(indicatorContent.current, '[data-pc-section="indicator"]')];
-
-            indicators[prevInd].children[0].tabIndex = '-1';
-            indicators[nextInd].children[0].tabIndex = '0';
-            indicators[nextInd].children[0].focus();
+        const onIndicatorBlur = (event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) {
+                getIndicatorButtons().forEach((button, index) => {
+                    button.tabIndex = currentPage === index ? 0 : -1;
+                });
+            }
         };
 
         const startAutoplay = () => {
@@ -399,7 +357,9 @@ export const Carousel = React.memo(
 
         const changePosition = (totalShiftedItems) => {
             if (itemsContainerRef.current) {
-                itemsContainerRef.current.style.transform = isVertical ? `translate3d(0, ${totalShiftedItems * (100 / numVisibleState)}%, 0)` : `translate3d(${totalShiftedItems * (100 / numVisibleState)}%, 0, 0)`;
+                const shift = totalShiftedItems * (100 / numVisibleState);
+
+                itemsContainerRef.current.style.transform = isVertical ? `translate3d(0, ${shift}%, 0)` : `translate3d(${isRtl() ? -shift : shift}%, 0, 0)`;
             }
         };
 
@@ -639,9 +599,9 @@ export const Carousel = React.memo(
                 {
                     className: cx('itemsContent'),
                     style: sx('itemsContent', { height }),
-                    onTouchStart: (e) => onTouchStart(e),
-                    onTouchMove: (e) => onTouchMove(e),
-                    onTouchEnd: (e) => onTouchEnd(e)
+                    onTouchStart,
+                    onTouchEnd,
+                    onTouchCancel: clearTouch
                 },
                 ptm('itemsContent')
             );
@@ -680,7 +640,7 @@ export const Carousel = React.memo(
                 const isDisabled = (!circular || (props.value && props.value.length < numVisibleState)) && currentPage === 0;
                 const previousButtonIconProps = mergeProps(
                     {
-                        className: cx('previousButtonIcon')
+                        className: classNames(cx('previousButtonIcon'), !props.prevIcon && !isVertical && !isUnstyled() && 'p-carousel-navigator-icon-default')
                     },
                     ptm('previousButtonIcon')
                 );
@@ -714,7 +674,7 @@ export const Carousel = React.memo(
                 const isDisabled = (!circular || (props.value && props.value.length < numVisibleState)) && (currentPage === totalIndicators - 1 || totalIndicators === 0);
                 const nextButtonIconProps = mergeProps(
                     {
-                        className: cx('nextButtonIcon')
+                        className: classNames(cx('nextButtonIcon'), !props.nextIcon && !isVertical && !isUnstyled() && 'p-carousel-navigator-icon-default')
                     },
                     ptm('nextButtonIcon')
                 );
@@ -773,7 +733,8 @@ export const Carousel = React.memo(
                     tabIndex: currentPage === index ? '0' : '-1',
                     onClick: (e) => onIndicatorClick(e, index),
                     'aria-label': ariaPageLabel(index + 1),
-                    'aria-current': currentPage === index ? 'page' : undefined
+                    'aria-current': currentPage === index ? 'page' : undefined,
+                    'data-p-carousel-indicator': ''
                 },
                 getPTOptions('indicatorButton')
             );
@@ -799,7 +760,8 @@ export const Carousel = React.memo(
                     {
                         ref: indicatorContent,
                         className: classNames(props.indicatorsContentClassName, cx('indicators')),
-                        onKeyDown: onIndicatorKeydown
+                        onKeyDown: onIndicatorKeydown,
+                        onBlur: onIndicatorBlur
                     },
                     ptm('indicators')
                 );

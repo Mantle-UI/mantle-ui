@@ -120,7 +120,7 @@ const legacyPresetOverrides = {
                 closeButton: { background: 'transparent', color: '#708da9', borderRadius: '50%', size: '2rem', hoverBackground: '#f6f9fc', hoverColor: '#043d75' },
                 mask: { background: 'rgba(0, 0, 0, 0.4)' }
             },
-            sidebar: { root: { background: '#ffffff', shadow: '0 1px 3px rgba(0, 0, 0, 0.3)', color: '#043d75' }, header: { padding: '1.25rem' }, content: { padding: '0 1.25rem 1.25rem' } },
+            sidebar: { root: { background: '#ffffff', shadow: '0 1px 3px rgba(0, 0, 0, 0.3)', color: '#043d75', borderRadius: '0' }, header: { padding: '1.25rem' }, content: { padding: '0 1.25rem 1.25rem' } },
             overlaypanel: {
                 root: { background: '#ffffff', borderRadius: '6px', shadow: '0 1px 3px rgba(0, 0, 0, 0.3)', color: '#043d75' },
                 content: { padding: '1.25rem' },
@@ -378,6 +378,7 @@ const legacyPresetOverrides = {
             inputnumber: { input: { filledFocusBackground: '#ffffff' } },
             inputmask: { root: { filledFocusBackground: '#ffffff' } },
             inputgroup: { addon: { minWidth: '3rem', paddingX: '0.75rem', paddingY: '0.75rem' } },
+            mobilenav: { item: { activeBackground: 'transparent', hoverBackground: 'transparent' } },
             accordion: { header: { focusShadow: 'inset 0 0 0 2px {accordion.header.color}' } }
         },
         semantic: {

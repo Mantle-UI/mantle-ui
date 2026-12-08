@@ -138,7 +138,7 @@ const legacyPresetOverrides = {
                 mask: { background: 'rgba(0, 0, 0, 0.4)' }
             },
             sidebar: {
-                root: { background: '#1e1e1e', shadow: '0px 11px 15px -7px rgba(0, 0, 0, 0.2), 0px 24px 38px 3px rgba(0, 0, 0, 0.14), 0px 9px 46px 8px rgba(0, 0, 0, 0.12)', color: 'rgba(255, 255, 255, 0.87)' },
+                root: { background: '#1e1e1e', shadow: '0px 11px 15px -7px rgba(0, 0, 0, 0.2), 0px 24px 38px 3px rgba(0, 0, 0, 0.14), 0px 9px 46px 8px rgba(0, 0, 0, 0.12)', color: 'rgba(255, 255, 255, 0.87)', borderRadius: '0' },
                 header: { padding: '1rem' },
                 content: { padding: '0 1rem 1rem' }
             },
@@ -402,7 +402,8 @@ const legacyPresetOverrides = {
             inputnumber: { input: { placeholderColor: 'rgba(255, 255, 255, 0.6)' } },
             inputmask: { root: { placeholderColor: 'rgba(255, 255, 255, 0.6)' } },
             inputgroup: { addon: { minWidth: '2.357rem', paddingX: '0.5rem', paddingY: '0.5rem' } },
-            image: { indicator: { color: '#f8f9fa' }, action: { color: '#f8f9fa', hoverColor: '#f8f9fa', activeColor: '#f8f9fa' }, mask: { color: '#fff' } }
+            image: { indicator: { color: '#f8f9fa' }, action: { color: '#f8f9fa', hoverColor: '#f8f9fa', activeColor: '#f8f9fa' }, mask: { color: '#fff' } },
+            mobilenav: { mask: { background: 'rgba(0, 0, 0, 0.4)' }, item: { activeBackground: 'transparent' } }
         },
         semantic: {
             colorSchemeValue: 'dark',

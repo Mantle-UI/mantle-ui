@@ -113,7 +113,7 @@ const legacyPresetOverrides = {
                 closeButton: { background: 'transparent', color: '#ffffff', borderRadius: '50%', size: '2rem', hoverBackground: 'transparent', hoverColor: '#ffffff' },
                 mask: { background: 'rgba(0, 0, 0, 0.4)' }
             },
-            sidebar: { root: { background: '#ffffff', shadow: '0 0 6px 0 rgba(0, 0, 0, 0.16)', color: '#666666' }, header: { padding: '0.857rem 1rem' }, content: { padding: '0 1rem 0.571rem' } },
+            sidebar: { root: { background: '#ffffff', shadow: '0 0 6px 0 rgba(0, 0, 0, 0.16)', color: '#666666', borderRadius: '0' }, header: { padding: '0.857rem 1rem' }, content: { padding: '0 1rem 0.571rem' } },
             overlaypanel: {
                 root: { background: '#ffffff', borderRadius: '2px', shadow: '0 0 6px 0 rgba(0, 0, 0, 0.16)', color: '#666666' },
                 content: { padding: '0.571rem 1rem' },

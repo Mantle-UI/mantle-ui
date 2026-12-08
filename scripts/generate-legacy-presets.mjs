@@ -1096,6 +1096,101 @@ function migrateLegacyDockIconContrast(tokens, name) {
     }
 }
 
+// Restore the MobileNav backdrop or state tint only where the legacy paint lost readable text.
+const mobileNavLegacyContrastPaint = {
+    'arya-blue': {
+        'mask.background': 'rgba(0, 0, 0, 0.4)'
+    },
+    'arya-green': {
+        'mask.background': 'rgba(0, 0, 0, 0.4)'
+    },
+    'arya-orange': {
+        'mask.background': 'rgba(0, 0, 0, 0.4)'
+    },
+    'arya-purple': {
+        'mask.background': 'rgba(0, 0, 0, 0.4)',
+        'item.activeBackground': 'transparent'
+    },
+    'bootstrap4-dark-blue': {
+        'mask.background': 'rgba(0, 0, 0, 0.4)'
+    },
+    'bootstrap4-dark-purple': {
+        'mask.background': 'rgba(0, 0, 0, 0.4)'
+    },
+    'fluent-light': {
+        'item.activeBackground': 'transparent',
+        'item.hoverBackground': 'transparent'
+    },
+    'lara-dark-amber': {
+        'mask.background': 'rgba(0, 0, 0, 0.4)'
+    },
+    'lara-dark-blue': {
+        'mask.background': 'rgba(0, 0, 0, 0.4)'
+    },
+    'lara-dark-cyan': {
+        'mask.background': 'rgba(0, 0, 0, 0.4)'
+    },
+    'lara-dark-green': {
+        'mask.background': 'rgba(0, 0, 0, 0.4)'
+    },
+    'lara-dark-indigo': {
+        'mask.background': 'rgba(0, 0, 0, 0.4)'
+    },
+    'lara-dark-pink': {
+        'mask.background': 'rgba(0, 0, 0, 0.4)'
+    },
+    'lara-dark-purple': {
+        'mask.background': 'rgba(0, 0, 0, 0.4)'
+    },
+    'lara-dark-teal': {
+        'mask.background': 'rgba(0, 0, 0, 0.4)'
+    },
+    'luna-amber': {
+        'mask.background': 'rgba(0, 0, 0, 0.4)'
+    },
+    'luna-blue': {
+        'mask.background': 'rgba(0, 0, 0, 0.4)'
+    },
+    'luna-green': {
+        'mask.background': 'rgba(0, 0, 0, 0.4)'
+    },
+    'luna-pink': {
+        'mask.background': 'rgba(0, 0, 0, 0.4)'
+    },
+    'md-dark-deeppurple': {
+        'mask.background': 'rgba(0, 0, 0, 0.4)'
+    },
+    'md-dark-indigo': {
+        'mask.background': 'rgba(0, 0, 0, 0.4)'
+    },
+    'mdc-dark-deeppurple': {
+        'mask.background': 'rgba(0, 0, 0, 0.4)'
+    },
+    'mdc-dark-indigo': {
+        'mask.background': 'rgba(0, 0, 0, 0.4)'
+    },
+    nano: {
+        'item.activeBackground': 'transparent',
+        'item.hoverBackground': 'transparent'
+    },
+    'soho-dark': {
+        'mask.background': 'rgba(0, 0, 0, 0.4)'
+    },
+    'soho-light': {
+        'item.activeBackground': 'transparent',
+        'item.hoverBackground': 'transparent'
+    },
+    'viva-dark': {
+        'mask.background': 'rgba(0, 0, 0, 0.4)'
+    }
+};
+
+function migrateLegacyMobileNavContrast(tokens, name) {
+    for (const [part, value] of Object.entries(mobileNavLegacyContrastPaint[name] ?? {})) {
+        set(tokens, 'components.mobilenav.' + part, value);
+    }
+}
+
 function readFlexPalette(theme, aliases) {
     return Object.fromEntries(aliases.map(([name]) => [name, theme.variable('--' + name)]));
 }
@@ -2985,6 +3080,8 @@ export async function generateLegacyPresets({ check = false } = {}) {
         const tokens = {};
 
         mapExistingDeclarations(tokens, theme, mapping);
+        // Legacy Sidebars were square unless their own authored rule specified a radius.
+        set(tokens, 'components.sidebar.root.borderRadius', theme.get('.p-sidebar', 'border-radius') ?? '0');
         migrateSemantics(tokens, name, theme);
         migrateControls(tokens, theme, name);
         migrateInputGroupSpacing(tokens, theme, name);
@@ -3134,6 +3231,7 @@ export async function generateLegacyPresets({ check = false } = {}) {
         migrateMegaMenuLegacyActivePaint(tokens, name);
         migrateMenuPressedPaint(tokens, name);
         migrateLegacyDockIconContrast(tokens, name);
+        migrateLegacyMobileNavContrast(tokens, name);
         migrateTabMenuTextPaint(tokens, name);
         migrateProgressBarCaption(tokens, name);
         migrateAccordionFocus(tokens, name, theme.colorScheme);

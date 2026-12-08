@@ -128,7 +128,7 @@ const legacyPresetOverrides = {
                 mask: { background: 'rgba(0, 0, 0, 0.4)' }
             },
             sidebar: {
-                root: { background: '#ffffff', shadow: '0px 11px 15px -7px rgba(0, 0, 0, 0.2), 0px 24px 38px 3px rgba(0, 0, 0, 0.14), 0px 9px 46px 8px rgba(0, 0, 0, 0.12)', color: '#343a3f' },
+                root: { background: '#ffffff', shadow: '0px 11px 15px -7px rgba(0, 0, 0, 0.2), 0px 24px 38px 3px rgba(0, 0, 0, 0.14), 0px 9px 46px 8px rgba(0, 0, 0, 0.12)', color: '#343a3f', borderRadius: '0' },
                 header: { padding: '0.75rem' },
                 content: { padding: '0 0.5rem 0.5rem' },
                 closeButton: { size: '1rem' }
@@ -386,6 +386,7 @@ const legacyPresetOverrides = {
             inputnumber: { input: { filledFocusBackground: '#ffffff' } },
             inputmask: { root: { filledFocusBackground: '#ffffff' } },
             inputgroup: { addon: { minWidth: '2.357rem', paddingX: '0.25rem', paddingY: '0.25rem' } },
+            mobilenav: { item: { activeBackground: 'transparent', hoverBackground: 'transparent' } },
             accordion: { header: { focusShadow: 'inset 0 0 0 2px {accordion.header.color}' } }
         },
         semantic: {

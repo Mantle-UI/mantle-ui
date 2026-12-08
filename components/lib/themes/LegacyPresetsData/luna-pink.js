@@ -103,7 +103,7 @@ const legacyPresetOverrides = {
                 closeButton: { background: 'transparent', color: 'rgba(136, 136, 136, 0.5333333333)', borderRadius: '50%', size: '2rem', hoverBackground: 'transparent', hoverColor: '#dedede' },
                 mask: { background: 'rgba(0, 0, 0, 0.4)' }
             },
-            sidebar: { root: { background: '#323232', shadow: '0 0 6px 0 rgba(0, 0, 0, 0.16)', color: '#dedede' }, header: { padding: '0.857rem 1rem' }, content: { padding: '0 1rem 0.571rem' } },
+            sidebar: { root: { background: '#323232', shadow: '0 0 6px 0 rgba(0, 0, 0, 0.16)', color: '#dedede', borderRadius: '0' }, header: { padding: '0.857rem 1rem' }, content: { padding: '0 1rem 0.571rem' } },
             overlaypanel: {
                 root: { background: '#323232', borderRadius: '3px', shadow: '0 0 6px 0 rgba(0, 0, 0, 0.16)', color: '#dedede' },
                 content: { padding: '0.571rem 1rem' },
@@ -351,6 +351,7 @@ const legacyPresetOverrides = {
             inputmask: { root: { placeholderColor: '#9b9b9b' } },
             inputgroup: { addon: { minWidth: '2.357rem', paddingX: '0.429rem', paddingY: '0.429rem' } },
             image: { indicator: { color: '#f8f9fa' }, action: { color: '#f8f9fa', hoverColor: '#f8f9fa', activeColor: '#f8f9fa' }, mask: { color: '#fff' } },
+            mobilenav: { mask: { background: 'rgba(0, 0, 0, 0.4)' } },
             tabmenu: { item: { color: 'rgb(222, 222, 222)', background: 'rgb(25, 25, 25)', hoverColor: 'rgb(244, 143, 177)', hoverBackground: 'rgb(25, 25, 25)', focusColor: 'rgb(222, 222, 222)', focusBackground: 'rgb(25, 25, 25)' } }
         },
         semantic: {

@@ -145,7 +145,11 @@ const legacyPresetOverrides = {
                 closeButton: { background: 'transparent', color: '#605e5c', borderRadius: '2px', size: '2rem', hoverBackground: '#f3f2f1', hoverColor: '#605e5c' },
                 mask: { background: 'rgba(0, 0, 0, 0.4)' }
             },
-            sidebar: { root: { background: '#ffffff', shadow: 'rgba(0, 0, 0, 0.133) 0px 6.4px 14.4px 0px, rgba(0, 0, 0, 0.11) 0px 1.2px 3.6px 0px', color: '#323130' }, header: { padding: '1rem' }, content: { padding: '0 1rem 1rem' } },
+            sidebar: {
+                root: { background: '#ffffff', shadow: 'rgba(0, 0, 0, 0.133) 0px 6.4px 14.4px 0px, rgba(0, 0, 0, 0.11) 0px 1.2px 3.6px 0px', color: '#323130', borderRadius: '0' },
+                header: { padding: '1rem' },
+                content: { padding: '0 1rem 1rem' }
+            },
             overlaypanel: {
                 root: { background: '#ffffff', borderRadius: '2px', shadow: 'rgba(0, 0, 0, 0.133) 0px 6.4px 14.4px 0px, rgba(0, 0, 0, 0.11) 0px 1.2px 3.6px 0px', color: '#323130' },
                 content: { padding: '1rem' },
@@ -383,6 +387,7 @@ const legacyPresetOverrides = {
             colorpicker: { panel: { background: '#323232' }, handle: { borderColor: '#ffffff' }, alpha: { color: '#fff' } },
             fileupload: { buttonbar: { background: '#faf9f8', color: '#323130', padding: '1rem', gap: '0.5rem' }, content: { background: '#ffffff', color: '#323130', padding: '2rem 1rem' } },
             inputgroup: { addon: { minWidth: '2.357rem', paddingX: '0.5rem', paddingY: '0.5rem' } },
+            mobilenav: { item: { activeBackground: 'transparent', hoverBackground: 'transparent' } },
             accordion: { header: { focusColor: '{focusRing.color}' } }
         },
         semantic: {

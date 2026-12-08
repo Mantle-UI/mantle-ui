@@ -241,6 +241,19 @@ const getRendererDefaults = (props, theme) => {
     const mutedColor = props.options?.color ?? (theme.mutedColor || theme.textColor);
     const borderColor = props.options?.borderColor ?? theme.borderColor;
     const gridColor = props.options?.borderColor ?? theme.gridColor;
+    const hasPolarArea = props.type === 'polarArea' || props.data?.datasets?.some((dataset) => dataset.type === 'polarArea');
+
+    const getTickDefaults = (id) => {
+        const axis = props.options?.scales?.[id]?.axis || id[0];
+
+        return {
+            color: mutedColor,
+            backdropColor: theme.backgroundColor,
+            // Polar area datasets cover the radial scale. Keep labels above
+            // the arcs without changing an explicitly configured z index.
+            ...(hasPolarArea && axis === 'r' && { z: 1 })
+        };
+    };
 
     return {
         color: textColor,
@@ -265,7 +278,7 @@ const getRendererDefaults = (props, theme) => {
                 {
                     grid: { color: gridColor, tickColor: gridColor },
                     border: { color: borderColor },
-                    ticks: { color: mutedColor, backdropColor: theme.backgroundColor },
+                    ticks: getTickDefaults(id),
                     title: { color: textColor },
                     angleLines: { color: gridColor },
                     pointLabels: { color: mutedColor }
@@ -595,7 +608,7 @@ const MantleUIChart = React.memo(
                 ref: canvasRef,
                 width: props.width,
                 height: props.height,
-                role: 'img',
+                role: props.children == null ? 'img' : undefined,
                 'aria-label': ariaLabel
             },
             ptm('canvas')
@@ -603,7 +616,7 @@ const MantleUIChart = React.memo(
 
         return (
             <div {...rootProps}>
-                <canvas {...canvasProps} />
+                <canvas {...canvasProps}>{props.children}</canvas>
             </div>
         );
     })

@@ -5,6 +5,38 @@ import * as React from 'react';
 import { InputText } from './InputText';
 
 describe('InputText', () => {
+    test('separates style size from the native input width and reflects invalid state', () => {
+        const { getByRole, rerender } = render(<InputText size="small" invalid />);
+        const input = getByRole('textbox');
+
+        expect(input).toHaveClass('p-inputtext-sm');
+        expect(input).not.toHaveAttribute('size');
+        expect(input).toHaveAttribute('aria-invalid', 'true');
+
+        rerender(<InputText size={14} aria-invalid="false" invalid />);
+        expect(input).toHaveAttribute('size', '14');
+        expect(input).not.toHaveClass('p-inputtext-sm');
+        expect(input).toHaveAttribute('aria-invalid', 'false');
+    });
+
+    test('owns the tooltip wrapper and keeps the forwarded and PT refs on the native input', () => {
+        const ref = React.createRef();
+        const ptRef = React.createRef();
+        const { getByRole, rerender, unmount } = render(<InputText ref={ref} pt={{ root: { ref: ptRef } }} tooltip="Unavailable" tooltipOptions={{ showOnDisabled: true }} disabled />);
+        const input = getByRole('textbox');
+
+        expect(input.parentElement).toHaveClass('p-tooltip-target-wrapper');
+        expect(ref.current).toBe(input);
+        expect(ptRef.current).toBe(input);
+
+        rerender(<InputText ref={ref} pt={{ root: { ref: ptRef } }} tooltip="Available" />);
+        expect(ref.current).toBe(getByRole('textbox'));
+        expect(ptRef.current).toBe(ref.current);
+        unmount();
+        expect(ref.current).toBeNull();
+        expect(ptRef.current).toBeNull();
+    });
+
     test('when input is enabled then input accepts data entry and have filled state', () => {
         // Arrange
         const { container } = render(<InputText />);

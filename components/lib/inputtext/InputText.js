@@ -23,7 +23,14 @@ export const InputText = React.memo(
         });
 
         useHandleStyle(InputTextBase.css.styles, isUnstyled, { name: 'inputtext', styled: true });
-        const elementRef = React.useRef(ref);
+        const elementRef = React.useRef(null);
+        const tooltipTargetRef = React.useRef(null);
+        const hasTooltip = ObjectUtils.isNotEmpty(props.tooltip);
+        const useTooltipWrapper = hasTooltip && !!props.tooltipOptions?.showOnDisabled;
+        const rootPassThrough = ptm('root');
+
+        React.useImperativeHandle(ref, () => elementRef.current, [useTooltipWrapper]);
+        React.useImperativeHandle(rootPassThrough?.ref, () => elementRef.current, [useTooltipWrapper]);
 
         const onKeyDown = (event) => {
             props.onKeyDown && props.onKeyDown(event);
@@ -63,12 +70,7 @@ export const InputText = React.memo(
             }
         };
 
-        React.useEffect(() => {
-            ObjectUtils.combinedRefs(elementRef, ref);
-        }, [elementRef, ref]);
-
         const isFilled = React.useMemo(() => ObjectUtils.isNotEmpty(props.value) || ObjectUtils.isNotEmpty(props.defaultValue), [props.value, props.defaultValue]);
-        const hasTooltip = ObjectUtils.isNotEmpty(props.tooltip);
 
         React.useEffect(() => {
             if (isFilled || elementRef.current?.value) {
@@ -79,10 +81,12 @@ export const InputText = React.memo(
         }, [props.disabled, isFilled]);
 
         const rootProps = mergeProps(
-            ptm('root'),
+            rootPassThrough,
             {
                 className: classNames(props.className, cx('root', { context, isFilled })),
                 autoComplete: props.autoComplete,
+                size: props.size === 'small' || props.size === 'large' ? undefined : (props.size ?? undefined),
+                'aria-invalid': props.invalid || undefined,
                 onBeforeInput: onBeforeInput,
                 onInput: onInput,
                 onKeyDown: onKeyDown,
@@ -91,10 +95,18 @@ export const InputText = React.memo(
             InputTextBase.getOtherProps(props)
         );
 
+        const input = <input {...rootProps} ref={elementRef} />;
+
         return (
             <>
-                <input ref={elementRef} {...rootProps} />
-                {hasTooltip && <Tooltip target={elementRef} content={props.tooltip} pt={ptm('tooltip')} {...props.tooltipOptions} />}
+                {useTooltipWrapper ? (
+                    <div className="p-tooltip-target-wrapper p-inputwrapper" ref={tooltipTargetRef}>
+                        {input}
+                    </div>
+                ) : (
+                    input
+                )}
+                {hasTooltip && <Tooltip target={useTooltipWrapper && props.disabled ? tooltipTargetRef : elementRef} content={props.tooltip} pt={ptm('tooltip')} {...props.tooltipOptions} showOnDisabled={false} />}
             </>
         );
     })

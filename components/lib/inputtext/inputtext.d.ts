@@ -35,7 +35,7 @@ export interface InputTextPassThroughOptions {
     /**
      * Uses to pass attributes to the root's DOM element.
      */
-    root?: InputTextPassThroughType<React.HTMLAttributes<HTMLInputElement>>;
+    root?: InputTextPassThroughType<React.InputHTMLAttributes<HTMLInputElement> & React.RefAttributes<HTMLInputElement>>;
     /**
      * Uses to pass attributes to the Tooltip component.
      * @see {@link TooltipPassThroughOptions}

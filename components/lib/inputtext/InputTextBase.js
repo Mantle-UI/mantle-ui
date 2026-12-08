@@ -7,6 +7,8 @@ const classes = {
             'p-disabled': props.disabled,
             'p-filled': isFilled,
             'p-invalid': props.invalid,
+            'p-inputtext-sm': props.size === 'small',
+            'p-inputtext-lg': props.size === 'large',
             'p-variant-filled': props.variant ? props.variant === 'filled' : context && context.inputStyle === 'filled'
         })
 };
@@ -18,6 +20,7 @@ export const InputTextBase = ComponentBase.extend({
         children: undefined,
         className: null,
         invalid: false,
+        size: null,
         variant: null,
         keyfilter: null,
         onBeforeInput: null,

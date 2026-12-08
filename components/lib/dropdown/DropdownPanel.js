@@ -127,6 +127,7 @@ export const DropdownPanel = React.memo(
                 <DropdownItem
                     key={optionKey}
                     label={optionLabel}
+                    id={props.listId ? `${props.listId}-option-${index}` : undefined}
                     index={index}
                     focusedOptionIndex={props.focusedOptionIndex}
                     option={option}
@@ -263,6 +264,7 @@ export const DropdownPanel = React.memo(
                                     style: options.style,
                                     className: classNames(options.className, cx('list', { virtualScrollerProps: props.virtualScrollerOptions })),
                                     role: 'listbox',
+                                    id: props.listId,
                                     'aria-label': ariaLabel('listLabel')
                                 },
                                 getPTOptions('list')
@@ -289,6 +291,7 @@ export const DropdownPanel = React.memo(
                 {
                     className: cx('list'),
                     role: 'listbox',
+                    id: props.listId,
                     'aria-label': ariaLabel('listLabel')
                 },
                 getPTOptions('list')

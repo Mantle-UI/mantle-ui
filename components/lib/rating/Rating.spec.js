@@ -65,4 +65,38 @@ describe('Rating selection navigation', () => {
         expect(within(group).getByRole('radio', { name: '1 star' })).toHaveFocus();
         expect(onChange.mock.calls.map(([event]) => event.value)).toEqual([null]);
     });
+
+    it('does not replace a class-name icon between pointer down and click and respects its props', () => {
+        const onChange = jest.fn();
+
+        render(
+            <ControlledRating
+                aria-label="Score"
+                onIcon="chosen"
+                offIcon="unchosen"
+                cancelIcon="cancel"
+                onIconProps={{ 'data-icon': 'on' }}
+                offIconProps={{ 'data-icon': 'off' }}
+                cancelIconProps={{ 'data-icon': 'clear' }}
+                pt={{ item: ({ context }) => ({ 'data-active': context.active }) }}
+                onChange={onChange}
+            />
+        );
+
+        const first = screen.getByRole('radio', { name: '1 star' });
+        const third = screen.getByRole('radio', { name: '3 stars' });
+        const icon = third.querySelector('.unchosen');
+
+        expect(first).toHaveAttribute('data-active', 'true');
+        expect(third).toHaveAttribute('data-active', 'false');
+        expect(first.querySelector('.chosen')).toHaveAttribute('data-icon', 'on');
+        expect(icon).toHaveAttribute('data-icon', 'off');
+        expect(screen.getByRole('button', { name: 'Clear' }).querySelector('.cancel')).toHaveAttribute('data-icon', 'clear');
+
+        fireEvent.pointerDown(icon);
+        act(() => third.focus());
+        expect(third.querySelector('.unchosen')).toBe(icon);
+        fireEvent.click(icon);
+        expect(onChange.mock.calls.map(([event]) => event.value)).toEqual([3]);
+    });
 });

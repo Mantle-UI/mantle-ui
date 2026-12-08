@@ -52,7 +52,10 @@ const legacyPresetOverrides = {
                 }
             },
             selectButton: { button: { invalidBorderColor: '#dc3545' } },
-            toggleButton: { root: { invalidBorderColor: '#dc3545' } },
+            toggleButton: {
+                root: { invalidBorderColor: '#dc3545', selectedBackground: '#545b62', selectedBorderColor: '#4e555b', selectedColor: '#ffffff', selectedHoverBackground: '#545b62', selectedHoverBorderColor: '#4e555b', selectedHoverColor: '#ffffff' },
+                icon: { selectedHoverColor: '#ffffff' }
+            },
             inputtext: {
                 root: {
                     background: '#ffffff',

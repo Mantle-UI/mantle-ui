@@ -142,6 +142,7 @@ export const SelectionsCss = ({ prefix = 'mantle' } = {}) => {
         ].join('\n');
     };
 
+    const toggleButtonSelectedHover = '.p-togglebutton.p-highlight:not(.p-disabled):has(> .p-togglebutton-input:hover) > .p-button.p-button.p-button.p-button';
     const buttonCss = ({ name, path, button, checkedButton, checkedHoverButton, enabledButton, focusSelector, invalidButton, disabledButton }) =>
         [
             // Repeat .p-button to outrank the base Button state selectors, whose
@@ -349,6 +350,9 @@ export const SelectionsCss = ({ prefix = 'mantle' } = {}) => {
             `color: ${variable('toggleButton.icon.color')}; width: ${variable('toggleButton.icon.size')}; height: ${variable('toggleButton.icon.size')}; font-size: ${variable('toggleButton.icon.size')};`
         ),
         rule('.p-togglebutton.p-highlight > .p-button .p-button-icon', `color: ${variable('toggleButton.icon.selectedColor')};`),
+        rule(toggleButtonSelectedHover, `color: ${variable('toggleButton.root.selectedHoverColor')};`),
+        rule(`${toggleButtonSelectedHover} .p-button-label`, `color: ${variable('toggleButton.label.selectedHoverColor')};`),
+        rule(`${toggleButtonSelectedHover} .p-button-icon`, `color: ${variable('toggleButton.icon.selectedHoverColor')};`),
         rule('.p-togglebutton > .p-button .p-button-icon-left', `margin-right: ${variable('toggleButton.icon.gap')};`),
         rule('.p-togglebutton > .p-button .p-button-icon-right', `margin-left: ${variable('toggleButton.icon.gap')};`)
     ].join('\n');

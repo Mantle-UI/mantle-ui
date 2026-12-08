@@ -558,6 +558,7 @@ const basePreset = {
                 selectedBackground: '{primary.color}',
                 selectedBorderColor: '{primary.color}',
                 selectedColor: '{selectionSurface.onAccent}',
+                selectedHoverColor: '{toggleButton.root.selectedColor}',
                 selectedHoverBackground: '{primary.hoverColor}',
                 selectedHoverBorderColor: '{primary.hoverColor}',
                 focusBorderColor: '{formField.focusBorderColor}',

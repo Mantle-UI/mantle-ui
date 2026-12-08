@@ -334,7 +334,7 @@ const legacyPresetOverrides = {
             },
             timeline: { marker: { background: '#ffffff', borderRadius: '50%', size: '1rem' }, connector: { color: '#dee2e6', size: '2px' }, content: { horizontalPadding: '1rem 0' }, opposite: { horizontalPadding: '1rem 0' } },
             inplace: { display: { borderRadius: '3px', padding: '0.5rem 0.5rem', hoverBackground: '#e9ecef', hoverColor: '#495057' } },
-            terminal: { root: { background: '#ffffff', color: '#495057', padding: '1rem' } },
+            terminal: { root: { background: '#ffffff', color: '#495057', padding: '1rem' }, prompt: { color: '{terminal.root.color}' } },
             metergroup: { meterContainer: { background: '#dee2e6', borderRadius: '3px', size: '0.5rem' }, meter: { background: '#2196f3' }, root: { gap: '1rem' } },
             organizationchart: {
                 node: { background: '#ffffff', color: '#495057', padding: '1rem', selectedBackground: '#e3f2fd', selectedColor: '#495057' },

@@ -164,6 +164,13 @@ export const auraSelectionComponents = {
     toggleButton: {
         root: { borderRadius: '{formField.borderRadius}', paddingX: '{formField.paddingX}', paddingY: '{formField.paddingY}', disabledOpacity: '{disabledOpacity}', focusRing: focusRing() },
         ...buttonParts('toggleButton', 'root'),
-        icon: { color: '{toggleButton.root.color}', selectedColor: '{toggleButton.root.selectedColor}', size: '1rem', gap: '0.5rem' }
+        label: { ...buttonParts('toggleButton', 'root').label, selectedHoverColor: '{toggleButton.root.selectedHoverColor}' },
+        icon: {
+            color: '{toggleButton.root.color}',
+            selectedColor: '{toggleButton.root.selectedColor}',
+            selectedHoverColor: '{toggleButton.icon.selectedColor}',
+            size: '1rem',
+            gap: '0.5rem'
+        }
     }
 };

@@ -52,7 +52,10 @@ const legacyPresetOverrides = {
                 }
             },
             selectButton: { button: { invalidBorderColor: '#f88c79' } },
-            toggleButton: { root: { invalidBorderColor: '#f88c79' } },
+            toggleButton: {
+                root: { invalidBorderColor: '#f88c79', selectedBackground: '#ced6f1', selectedBorderColor: '#ced6f1', selectedColor: '#585858', selectedHoverBackground: '#bdc7ec', selectedHoverBorderColor: '#bdc7ec', selectedHoverColor: '#585858' },
+                icon: { selectedHoverColor: '#585858' }
+            },
             inputtext: {
                 root: { background: '#ffffff', borderRadius: '6px', color: '#6c6c6c', hoverBorderColor: '#cecece', focusBorderColor: '#91a4e3', focusShadow: 'none', filledBackground: '#f2f2f2' },
                 small: { paddingX: '0.65625rem', paddingY: '0.4375rem', fontSize: '0.875rem' },
@@ -337,7 +340,7 @@ const legacyPresetOverrides = {
             },
             timeline: { marker: { background: '#ffffff', borderRadius: '50%', size: '1rem' }, connector: { color: '#ebebeb', size: '2px' }, content: { horizontalPadding: '1rem 0' }, opposite: { horizontalPadding: '1rem 0' } },
             inplace: { display: { borderRadius: '6px', padding: '0.5rem 0.75rem', hoverBackground: '#edf0fa', hoverColor: '#6c6c6c' } },
-            terminal: { root: { background: '#ffffff', color: '#6c6c6c', padding: '1rem' } },
+            terminal: { root: { background: '#ffffff', color: '#6c6c6c', padding: '1rem' }, prompt: { color: '{terminal.root.color}' }, response: { color: '{terminal.root.color}' } },
             metergroup: { meterContainer: { background: '#ebebeb', borderRadius: '6px', size: '0.5rem' }, meter: { background: '#5472d4' }, root: { gap: '1rem' } },
             organizationchart: {
                 node: { background: '#ffffff', color: '#6c6c6c', padding: '1rem', selectedBackground: '#ced6f1', selectedColor: '#585858' },

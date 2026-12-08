@@ -160,11 +160,11 @@ const legacyPresetOverrides = {
             calendar: {
                 panel: { background: 'linear-gradient(90deg, #7254f3 0%, #9554f3 100%)', borderRadius: '6px', color: '#ffffff', padding: '0.5rem' },
                 header: { background: 'linear-gradient(90deg, #7254f3 0%, #9554f3 100%)', color: '#ffffff', padding: '0.5rem', fontWeight: '700' },
-                navigationButton: { color: '#708da9', size: '2rem', borderRadius: '50%', hoverColor: '#043d75', hoverBackground: '#f6f9fc' },
+                navigationButton: { color: '#ffffff', size: '2rem', borderRadius: '50%', hoverColor: '#ffffff', hoverBackground: 'rgba(255, 255, 255, 0.2)' },
                 grid: { headerPadding: '0.5rem', cellPadding: '0.5rem', compactHeaderPadding: '0', compactCellPadding: '0' },
                 day: { size: '2.5rem', borderRadius: '50%', selectedBackground: 'rgba(255, 255, 255, 0.3)', selectedColor: '#ffffff', todayBackground: 'rgba(255, 255, 255, 0.1)', todayColor: '#ffffff', color: '#ffffff', otherMonthColor: '#ffffff' },
                 timePicker: { padding: '0.5rem', color: '#ffffff' },
-                buttonbar: { padding: '1rem 0', button: { color: '#ffffff' } },
+                buttonbar: { padding: '1rem 0', button: { color: '#ffffff', hoverColor: '#ffffff', hoverBackground: 'rgba(255, 255, 255, 0.2)' } },
                 month: { color: '#ffffff' },
                 year: { color: '#ffffff' }
             },

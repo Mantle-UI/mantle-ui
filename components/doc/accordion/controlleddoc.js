@@ -5,16 +5,16 @@ import { Button } from '@/components/lib/button/Button';
 import { useState } from 'react';
 
 export function ControlledDoc(props) {
-    const [activeIndex, setActiveIndex] = useState(null);
+    const [activeIndex, setActiveIndex] = useState([]);
 
     const code = {
         basic: `
 <div className="flex flex-wrap justify-content-end gap-2 mb-3">
-    <Button outlined={activeIndex !== 0} rounded label="1" onClick={() => setActiveIndex(0)} className="w-2rem h-2rem p-0" />
-    <Button outlined={activeIndex !== 1} rounded label="2" onClick={() => setActiveIndex(1)} className="w-2rem h-2rem p-0" />
-    <Button outlined={activeIndex !== 2} rounded label="3" onClick={() => setActiveIndex(2)} className="w-2rem h-2rem p-0" />
+    <Button outlined={!activeIndex.includes(0)} rounded label="1" onClick={() => setActiveIndex([0])} className="w-2rem h-2rem p-0" />
+    <Button outlined={!activeIndex.includes(1)} rounded label="2" onClick={() => setActiveIndex([1])} className="w-2rem h-2rem p-0" />
+    <Button outlined={!activeIndex.includes(2)} rounded label="3" onClick={() => setActiveIndex([2])} className="w-2rem h-2rem p-0" />
 </div>
-<Accordion multiple activeIndex={activeIndex} onTabChange={(e) => setActiveIndex(e.index)}>
+<Accordion multiple activeIndex={activeIndex} onTabChange={(e) => setActiveIndex(Array.isArray(e.index) ? e.index : [])}>
     <AccordionTab header="Header I">
         <p className="m-0">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 
@@ -47,16 +47,16 @@ import { Accordion, AccordionTab } from '@mantle-ui/react/accordion';
 import { Button } from '@mantle-ui/react/button';
 
 export default function ControlledDoc() {
-    const [activeIndex, setActiveIndex] = useState();
+    const [activeIndex, setActiveIndex] = useState([]);
 
     return (
         <div className="card">
             <div className="flex flex-wrap justify-content-end gap-2 mb-3">
-                <Button outlined={activeIndex !== 0} rounded label="1" onClick={() => setActiveIndex(0)} className="w-2rem h-2rem p-0" />
-                <Button outlined={activeIndex !== 1} rounded label="2" onClick={() => setActiveIndex(1)} className="w-2rem h-2rem p-0" />
-                <Button outlined={activeIndex !== 2} rounded label="3" onClick={() => setActiveIndex(2)} className="w-2rem h-2rem p-0" />
+                <Button outlined={!activeIndex.includes(0)} rounded label="1" onClick={() => setActiveIndex([0])} className="w-2rem h-2rem p-0" />
+                <Button outlined={!activeIndex.includes(1)} rounded label="2" onClick={() => setActiveIndex([1])} className="w-2rem h-2rem p-0" />
+                <Button outlined={!activeIndex.includes(2)} rounded label="3" onClick={() => setActiveIndex([2])} className="w-2rem h-2rem p-0" />
             </div>
-            <Accordion multiple activeIndex={activeIndex} onTabChange={(e) => setActiveIndex(e.index)}>
+            <Accordion multiple activeIndex={activeIndex} onTabChange={(e) => setActiveIndex(Array.isArray(e.index) ? e.index : [])}>
                 <AccordionTab header="Header I">
                     <p className="m-0">
                         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 
@@ -92,16 +92,16 @@ import { Accordion, AccordionTab } from '@mantle-ui/react/accordion';
 import { Button } from '@mantle-ui/react/button';
 
 export default function ControlledDoc() {
-    const [activeIndex, setActiveIndex] = useState<number | number[]>();
+    const [activeIndex, setActiveIndex] = useState<number[]>([]);
 
     return (
         <div className="card">
             <div className="flex flex-wrap justify-content-end gap-2 mb-3">
-                <Button outlined={activeIndex !== 0} rounded label="1" onClick={() => setActiveIndex(0)} className="w-2rem h-2rem p-0" />
-                <Button outlined={activeIndex !== 1} rounded label="2" onClick={() => setActiveIndex(1)} className="w-2rem h-2rem p-0" />
-                <Button outlined={activeIndex !== 2} rounded label="3" onClick={() => setActiveIndex(2)} className="w-2rem h-2rem p-0" />
+                <Button outlined={!activeIndex.includes(0)} rounded label="1" onClick={() => setActiveIndex([0])} className="w-2rem h-2rem p-0" />
+                <Button outlined={!activeIndex.includes(1)} rounded label="2" onClick={() => setActiveIndex([1])} className="w-2rem h-2rem p-0" />
+                <Button outlined={!activeIndex.includes(2)} rounded label="3" onClick={() => setActiveIndex([2])} className="w-2rem h-2rem p-0" />
             </div>
-            <Accordion multiple activeIndex={activeIndex} onTabChange={(e) => setActiveIndex(e.index)}>
+            <Accordion multiple activeIndex={activeIndex} onTabChange={(e) => setActiveIndex(Array.isArray(e.index) ? e.index : [])}>
                 <AccordionTab header="Header I">
                     <p className="m-0">
                         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 
@@ -137,17 +137,17 @@ export default function ControlledDoc() {
         <>
             <DocSectionText {...props}>
                 <p>
-                    Accordion can be controlled programmatically using a binding to <i>activeIndex</i> along with <i>onTabChange</i> event to update the active index.
+                    Use <i>activeIndex</i> and <i>onTabChange</i> to control which panels are open. With <i>multiple</i> enabled, pass an array of indexes, even when only one panel is open.
                 </p>
             </DocSectionText>
             <div className="accordion-demo">
                 <div className="card">
                     <div className="flex flex-wrap justify-content-end gap-2 mb-3">
-                        <Button outlined={activeIndex !== 0} rounded label="1" onClick={() => setActiveIndex(0)} className="w-2rem h-2rem p-0" />
-                        <Button outlined={activeIndex !== 1} rounded label="2" onClick={() => setActiveIndex(1)} className="w-2rem h-2rem p-0" />
-                        <Button outlined={activeIndex !== 2} rounded label="3" onClick={() => setActiveIndex(2)} className="w-2rem h-2rem p-0" />
+                        <Button outlined={!activeIndex.includes(0)} rounded label="1" onClick={() => setActiveIndex([0])} className="w-2rem h-2rem p-0" />
+                        <Button outlined={!activeIndex.includes(1)} rounded label="2" onClick={() => setActiveIndex([1])} className="w-2rem h-2rem p-0" />
+                        <Button outlined={!activeIndex.includes(2)} rounded label="3" onClick={() => setActiveIndex([2])} className="w-2rem h-2rem p-0" />
                     </div>
-                    <Accordion multiple activeIndex={activeIndex} onTabChange={(e) => setActiveIndex(e.index)}>
+                    <Accordion multiple activeIndex={activeIndex} onTabChange={(e) => setActiveIndex(Array.isArray(e.index) ? e.index : [])}>
                         <AccordionTab header="Header I">
                             <p className="m-0">
                                 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea

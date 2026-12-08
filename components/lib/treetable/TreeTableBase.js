@@ -29,11 +29,13 @@ const styles = `
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
+        margin-inline-end: 0.5rem;
         vertical-align: middle;
         overflow: hidden;
         position: relative;
     }
     .p-treetable-toggler + .p-checkbox {
+        margin-inline-end: 0.5rem;
         vertical-align: middle;
     }
     .p-treetable-toggler + .p-checkbox + span {

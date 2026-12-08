@@ -61,7 +61,7 @@ export const Tree = React.memo(
                 props.onToggle({ originalEvent, value });
             } else {
                 if (navigateFocusToChild) {
-                    childFocusEvent.current = originalEvent;
+                    childFocusEvent.current = originalEvent.currentTarget;
                 }
 
                 setExpandedKeysState(value);
@@ -70,8 +70,7 @@ export const Tree = React.memo(
 
         useUpdateEffect(() => {
             if (childFocusEvent.current) {
-                const event = childFocusEvent.current;
-                const nodeElement = event.target.getAttribute('data-pc-section') === 'toggler' ? event.target.closest('[role="treeitem"]') : event.target;
+                const nodeElement = childFocusEvent.current;
                 const listElement = nodeElement.children[1];
 
                 if (listElement) {

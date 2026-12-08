@@ -254,6 +254,10 @@ export const DataCss = ({ prefix = 'mantle' } = {}) => {
         rule('.p-datatable-drag-selection-helper', `background: ${variable('datatable.dragSelection.background')}; border: ${variable('border.width')} ${variable('border.style')} ${variable('datatable.dragSelection.borderColor')};`),
         filterCss({ name: 'treetable', selector: '.p-treetable .p-treetable-thead .p-inputtext' }),
         rule(
+            ['.p-treetable .p-treetable-tbody > tr.p-highlight .p-treetable-toggler', '.p-treetable .p-treetable-tbody > tr.p-highlight .p-treetable-toggler:not(:disabled):hover'],
+            `color: ${variable('treetable.row.selectedColor')};`
+        ),
+        rule(
             '.p-treetable .p-treetable-checkbox.p-indeterminate > .p-checkbox-box',
             `background: ${variable('treetable.partialCheckbox.background')}; color: ${variable('treetable.partialCheckbox.color')}; border-color: ${variable('treetable.partialCheckbox.borderColor')};`
         ),
@@ -297,10 +301,11 @@ export const DataCss = ({ prefix = 'mantle' } = {}) => {
             focusSelectors: [':where(.p-tree) .p-treenode:focus-visible > .p-treenode-content'],
             selectedFocusSelectors: [':where(.p-tree) .p-treenode:focus-visible > .p-treenode-content.p-highlight']
         }),
+        rule(':where(.p-tree) .p-treenode:focus-visible', 'outline: none;'),
         rule(':where(.p-tree) .p-treenode-content', `gap: ${variable('tree.node.gap')};`),
         rule(':where(.p-tree) .p-treenode-content.p-disabled', `color: ${variable('tree.node.disabledColor')};`),
         rule(':where(.p-tree) .p-treenode-content.p-treenode-dragover', `background: ${variable('tree.node.dragoverBackground')}; color: ${variable('tree.node.dragoverColor')};`),
-        rule(':where(.p-tree) .p-treenode-children', `padding-left: ${variable('tree.children.indent')};`),
+        rule(':where(.p-tree) .p-treenode-children', `padding-inline-start: ${variable('tree.children.indent')};`),
         rule(':where(.p-tree) .p-treenode-icon', `color: ${variable('tree.nodeIcon.color')}; height: ${variable('tree.nodeIcon.size')}; font-size: ${variable('tree.nodeIcon.size')};`),
         // Fixed-width icon classes scale their width in ems; keep that width independent of stylesheet order.
         rule(':where(.p-tree) .p-treenode-icon:not(:where(.mi-fw, .pi-fw))', `width: ${variable('tree.nodeIcon.size')};`),

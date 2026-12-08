@@ -29,7 +29,7 @@ export const PrevPageLink = React.memo((inProps) => {
         },
         getPTOptions('prevPageIcon')
     );
-    const icon = props.prevPageLinkIcon || <AngleLeftIcon {...prevPageIconProps} />;
+    const icon = props.prevPageLinkIcon || <AngleLeftIcon {...prevPageIconProps} data-p-paginator-directional-icon="true" />;
     const prevPageLinkIcon = IconUtils.getJSXIcon(icon, { ...prevPageIconProps }, { props });
 
     const prevPageButtonProps = mergeProps(

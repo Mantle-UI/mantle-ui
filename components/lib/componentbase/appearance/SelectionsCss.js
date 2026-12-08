@@ -184,7 +184,7 @@ export const SelectionsCss = ({ prefix = 'mantle' } = {}) => {
         rule('.p-multiselect:not(.p-disabled) .p-multiselect-token-icon:hover', `color: ${variable('multiselect.token.removeIconHoverColor')};`),
         rule('.p-multiselect-panel.p-multiselect-inline', 'border: 0; box-shadow: none;'),
         rule('.p-treeselect-panel .p-tree', `background: transparent; border: 0; padding: ${variable('treeselect.tree.padding')};`),
-        rule('.p-treeselect-panel .p-treenode-children', `padding-left: ${variable('treeselect.tree.indent')};`),
+        rule('.p-treeselect-panel .p-treenode-children', `padding-inline-start: ${variable('treeselect.tree.indent')};`),
         optionsCss({
             name: 'treeselect',
             part: 'node',

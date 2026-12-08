@@ -488,7 +488,7 @@ export const TreeTableRow = React.memo((props) => {
                 className: cx('rowToggler'),
                 onClick: (e) => onTogglerClick(e),
                 tabIndex: -1,
-                style: { marginLeft: props.level * 16 + 'px', visibility: hasChildren ? 'visible' : 'hidden' },
+                style: { marginInlineStart: props.level * 16 + 'px', visibility: hasChildren ? 'visible' : 'hidden' },
                 'aria-label': label,
                 'aria-expanded': hasChildren ? expanded : undefined
             },
@@ -510,7 +510,7 @@ export const TreeTableRow = React.memo((props) => {
                 element: content,
                 props,
                 expanded,
-                buttonStyle: { marginLeft: props.level * 16 + 'px', visibility: hasChildren ? 'visible' : 'hidden' }
+                buttonStyle: { marginInlineStart: props.level * 16 + 'px', visibility: hasChildren ? 'visible' : 'hidden' }
             };
 
             content = ObjectUtils.getJSXElement(props.togglerTemplate, props.node, defaultContentOptions);

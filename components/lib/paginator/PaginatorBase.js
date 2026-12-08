@@ -32,13 +32,17 @@ const styles = `
     }
     
     .p-paginator-left-content {
-        margin-right: auto;
+        margin-inline-end: auto;
     }
     
     .p-paginator-right-content {
-        margin-left: auto;
+        margin-inline-start: auto;
     }
     
+    .p-paginator [data-p-paginator-directional-icon]:dir(rtl) {
+        transform: scaleX(-1);
+    }
+
     .p-paginator-pages {
         display: flex;
         flex-wrap: wrap;

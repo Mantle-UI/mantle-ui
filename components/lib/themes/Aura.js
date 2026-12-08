@@ -313,7 +313,8 @@ const basePreset = {
                 hoverBorderColor: 'initial',
                 activeColor: 'initial',
                 activeBackground: 'initial',
-                activeBorderColor: 'initial'
+                activeBorderColor: 'initial',
+                focusOutline: 'initial'
             },
             quiet: { color: '{buttonPalette.primaryQuiet}', hoverBorderColor: '{buttonPalette.primaryQuiet}', hoverBackground: 'color-mix(in srgb, {primary.color}, transparent 90%)' },
             secondary: {

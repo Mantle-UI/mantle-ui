@@ -315,7 +315,9 @@ function migrateControls(tokens, theme, presetName) {
             hoverBorderColor: getState(theme, selector, 'hover', 'border-color') ?? borderColor,
             activeColor: getState(theme, selector, 'active', 'color'),
             activeBackground: getState(theme, selector, 'active', 'background-color', 'background'),
-            activeBorderColor: getState(theme, selector, 'active', 'border-color')
+            activeBorderColor: getState(theme, selector, 'active', 'border-color'),
+            // These fixed light Material presets lost the inherited focus fill when Link became transparent.
+            focusOutline: /^mdc?-light-(?:deeppurple|indigo)$/.test(presetName) ? '2px solid {button.link.color}' : undefined
         };
 
         for (const [token, value] of Object.entries(link)) {

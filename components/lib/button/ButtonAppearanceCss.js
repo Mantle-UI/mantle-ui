@@ -192,6 +192,11 @@ ${
     --_${prefix}-button-link-state-border-color: var(--${prefix}-button-link-hover-border-color, var(--_${prefix}-button-link-quiet-hover-border-color, var(--${prefix}-button-quiet-hover-border-color)));
 }
 
+.p-button.p-button-link:focus-visible,
+.p-button.p-button-link.p-focus {
+    outline: var(--${prefix}-button-link-focus-outline, var(--${prefix}-button-root-focus-outline, var(--${prefix}-button-root-focus-width) var(--${prefix}-button-root-focus-style) var(--${prefix}-button-root-focus-color)));
+}
+
 .p-button.p-button-link:not(:disabled):active {
     color: var(--${prefix}-button-link-active-color, var(--_${prefix}-button-link-state-color));
     background: var(--${prefix}-button-link-active-background, var(--_${prefix}-button-link-state-background));

@@ -407,7 +407,7 @@ const legacyPresetOverrides = {
                 danger: { background: '#ef9a9a', color: '#212121' }
             },
             avatar: {
-                root: { background: 'hsla(0, 0%, 100%, 0.12)', borderRadius: '4px' },
+                root: { background: 'hsla(0, 0%, 100%, 0.12)', borderRadius: '4px', focusRing: { width: '2px', style: 'solid', color: '{avatar.root.color}', offset: '2px' } },
                 large: { width: '3rem', height: '3rem', fontSize: '1.5rem', iconSize: '1.5rem' },
                 xlarge: { width: '4rem', height: '4rem', fontSize: '2rem', iconSize: '2rem' }
             },

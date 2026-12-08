@@ -242,14 +242,14 @@ const legacyPresetOverrides = {
             panelmenu: { content: { background: '#ffffff', color: '#666666', padding: '0' } },
             steps: { connector: { offset: '50%' } },
             badge: {
-                root: { background: '#7b95a3', color: '#ffffff', fontSize: '0.75rem', fontWeight: '700', size: '1.5rem' },
+                root: { background: '#7b95a3', color: '#292929', fontSize: '0.75rem', fontWeight: '700', size: '1.5rem' },
                 large: { fontSize: '1.125rem', size: '2.25rem' },
                 xlarge: { fontSize: '1.5rem', size: '3rem' },
                 success: { background: '#a3e2c6', color: '#323e39' },
                 info: { background: '#a3def8', color: '#3d4447' },
                 warning: { background: '#ffe38e', color: '#333333' },
                 danger: { background: '#f4b6b6', color: '#262222' },
-                secondary: { background: '#a3897b', color: '#ffffff' }
+                secondary: { background: '#a3897b', color: '#262626' }
             },
             chip: { root: { background: '#dadada', color: '#666666', borderRadius: '16px' }, label: { lineHeight: '1.5' }, image: { size: '1.929rem' }, removeIcon: { borderRadius: '2px', focusRing: { offset: '0' } } },
             message: {
@@ -279,7 +279,7 @@ const legacyPresetOverrides = {
                 warn: { background: '#ffe277', color: '#212121' },
                 error: { background: '#ff8b8b', color: '#212121' }
             },
-            progressbar: { root: { background: '#efefef', borderRadius: '2px', height: '24px' }, value: { background: '#7b95a3' }, label: { color: '#ffffff' } },
+            progressbar: { root: { background: '#efefef', borderRadius: '2px', height: '24px' }, value: { background: '#7b95a3' }, label: { color: '#000000' } },
             skeleton: { root: { background: '#dadada', borderRadius: '2px' }, wave: { background: 'linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0))' } },
             tag: {
                 root: { background: '#7b95a3', color: '#ffffff', borderRadius: '2px', fontSize: '0.75rem', fontWeight: '700', padding: '0.25rem 0.4rem' },

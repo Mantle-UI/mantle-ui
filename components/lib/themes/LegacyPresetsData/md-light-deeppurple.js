@@ -350,11 +350,11 @@ const legacyPresetOverrides = {
                 root: { background: '#673AB7', color: '#ffffff', fontSize: '0.75rem', fontWeight: '700', size: '1.5rem' },
                 large: { fontSize: '1.125rem', size: '2.25rem' },
                 xlarge: { fontSize: '1.5rem', size: '3rem' },
-                success: { background: '#689f38', color: '#ffffff' },
-                info: { background: '#2196f3', color: '#ffffff' },
+                success: { background: '#689f38', color: '#292929' },
+                info: { background: '#2196f3', color: '#292929' },
                 warning: { background: '#fbc02d', color: '#212529' },
                 danger: { background: '#d32f2f', color: '#ffffff' },
-                secondary: { background: '#4CAF50', color: '#ffffff' }
+                secondary: { background: '#4CAF50', color: '#303030' }
             },
             chip: { root: { background: 'rgba(0, 0, 0, 0.12)', color: 'rgba(0, 0, 0, 0.87)', borderRadius: '16px' }, label: { lineHeight: '1.5' }, image: { size: '2.5rem' }, removeIcon: { borderRadius: '4px', focusRing: { offset: '0' } } },
             message: {
@@ -394,7 +394,11 @@ const legacyPresetOverrides = {
                 warning: { background: '#fbc02d', color: '#212529' },
                 danger: { background: '#d32f2f', color: '#ffffff' }
             },
-            avatar: { root: { background: 'rgba(0, 0, 0, 0.12)', borderRadius: '4px' }, large: { width: '3rem', height: '3rem', fontSize: '1.5rem', iconSize: '1.5rem' }, xlarge: { width: '4rem', height: '4rem', fontSize: '2rem', iconSize: '2rem' } },
+            avatar: {
+                root: { background: 'rgba(0, 0, 0, 0.12)', borderRadius: '4px', focusRing: { width: '2px', style: 'solid', color: '{avatar.root.color}', offset: '2px' } },
+                large: { width: '3rem', height: '3rem', fontSize: '1.5rem', iconSize: '1.5rem' },
+                xlarge: { width: '4rem', height: '4rem', fontSize: '2rem', iconSize: '2rem' }
+            },
             carousel: { indicators: { padding: '1rem' } },
             galleria: {
                 closeButton: { background: 'transparent', color: 'rgba(255, 255, 255, 0.87)', borderRadius: '50%', size: '4rem' },

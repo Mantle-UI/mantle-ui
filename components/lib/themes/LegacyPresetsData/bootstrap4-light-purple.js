@@ -244,8 +244,8 @@ const legacyPresetOverrides = {
                 root: { background: '#883cae', color: '#ffffff', fontSize: '0.75rem', fontWeight: '700', size: '1.5rem' },
                 large: { fontSize: '1.125rem', size: '2.25rem' },
                 xlarge: { fontSize: '1.5rem', size: '3rem' },
-                success: { background: '#28a745', color: '#ffffff' },
-                info: { background: '#17a2b8', color: '#ffffff' },
+                success: { background: '#28a745', color: '#292929' },
+                info: { background: '#17a2b8', color: '#2b2b2b' },
                 warning: { background: '#ffc107', color: '#212529' },
                 danger: { background: '#dc3545', color: '#ffffff' },
                 secondary: { background: '#6c757d', color: '#ffffff' }

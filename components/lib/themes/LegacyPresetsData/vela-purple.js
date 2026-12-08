@@ -283,14 +283,14 @@ const legacyPresetOverrides = {
             panelmenu: { content: { background: '#1f2d40', color: 'rgba(255, 255, 255, 0.87)', padding: '0.25rem 0' } },
             steps: { connector: { offset: '50%' } },
             badge: {
-                root: { background: '#ba68c8', color: '#ffffff', fontSize: '0.75rem', fontWeight: '700', size: '1.5rem' },
+                root: { background: '#ba68c8', color: '#1f1f1f', fontSize: '0.75rem', fontWeight: '700', size: '1.5rem' },
                 large: { fontSize: '1.125rem', size: '2.25rem' },
                 xlarge: { fontSize: '1.5rem', size: '3rem' },
                 success: { background: '#c5e1a5', color: '#121212' },
                 info: { background: '#81d4fa', color: '#121212' },
                 warning: { background: '#ffe082', color: '#121212' },
                 danger: { background: '#f48fb1', color: '#121212' },
-                secondary: { background: '#78909c', color: '#ffffff' }
+                secondary: { background: '#78909c', color: '#242424' }
             },
             chip: { root: { background: '#304562', color: 'rgba(255, 255, 255, 0.87)', borderRadius: '16px' }, label: { lineHeight: '1.5' }, image: { size: '2rem' }, removeIcon: { borderRadius: '3px', focusRing: { offset: '0' } } },
             message: {
@@ -320,7 +320,7 @@ const legacyPresetOverrides = {
                 warn: { background: '#ffecb3', color: '#6d5100' },
                 error: { background: '#ffcdd2', color: '#73000c' }
             },
-            progressbar: { root: { background: '#304562', borderRadius: '3px', height: '1.5rem' }, value: { background: '#ba68c8' }, label: { color: '#ffffff' } },
+            progressbar: { root: { background: '#304562', borderRadius: '3px', height: '1.5rem' }, value: { background: '#ba68c8' }, label: { color: '#000000' } },
             skeleton: { root: { background: 'rgba(255, 255, 255, 0.06)', borderRadius: '3px' }, wave: { background: 'linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0))' } },
             tag: {
                 root: { background: '#ba68c8', color: '#ffffff', borderRadius: '3px', fontSize: '0.75rem', fontWeight: '700', padding: '0.25rem 0.4rem' },

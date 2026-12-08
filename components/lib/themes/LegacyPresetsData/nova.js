@@ -243,14 +243,14 @@ const legacyPresetOverrides = {
             panelmenu: { content: { background: '#ffffff', color: '#333333', padding: '0' } },
             steps: { connector: { offset: '50%' } },
             badge: {
-                root: { background: '#007ad9', color: '#ffffff', fontSize: '0.75rem', fontWeight: '700', size: '1.5rem' },
+                root: { background: '#007ad9', color: '#080808', fontSize: '0.75rem', fontWeight: '700', size: '1.5rem' },
                 large: { fontSize: '1.125rem', size: '2.25rem' },
                 xlarge: { fontSize: '1.5rem', size: '3rem' },
-                success: { background: '#34a835', color: '#ffffff' },
-                info: { background: '#007ad9', color: '#ffffff' },
+                success: { background: '#34a835', color: '#2b2b2b' },
+                info: { background: '#007ad9', color: '#080808' },
                 warning: { background: '#ffba01', color: '#333333' },
                 danger: { background: '#e91224', color: '#ffffff' },
-                secondary: { background: '#607d8b', color: '#ffffff' }
+                secondary: { background: '#607d8b', color: '#080808' }
             },
             chip: { root: { background: '#c8c8c8', color: '#333333', borderRadius: '16px' }, label: { lineHeight: '1.5' }, image: { size: '1.929rem' }, removeIcon: { borderRadius: '3px', focusRing: { offset: '0' } } },
             message: {
@@ -280,7 +280,7 @@ const legacyPresetOverrides = {
                 warn: { background: '#ffe399', color: '#212121' },
                 error: { background: '#f8b7bd', color: '#212121' }
             },
-            progressbar: { root: { background: '#eaeaea', borderRadius: '3px', height: '24px' }, value: { background: '#007ad9' }, label: { color: '#ffffff' } },
+            progressbar: { root: { background: '#eaeaea', borderRadius: '3px', height: '24px' }, value: { background: '#007ad9' }, label: { color: '#000000' } },
             skeleton: { root: { background: '#eaeaea', borderRadius: '3px' }, wave: { background: 'linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0))' } },
             tag: {
                 root: { background: '#007ad9', color: '#ffffff', borderRadius: '3px', fontSize: '0.75rem', fontWeight: '700', padding: '0.25rem 0.4rem' },

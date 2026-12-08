@@ -290,7 +290,7 @@ const legacyPresetOverrides = {
                 info: { background: '#81d4fa', color: '#121212' },
                 warning: { background: '#ffe082', color: '#121212' },
                 danger: { background: '#f48fb1', color: '#121212' },
-                secondary: { background: '#78909c', color: '#ffffff' }
+                secondary: { background: '#78909c', color: '#242424' }
             },
             chip: { root: { background: '#304562', color: 'rgba(255, 255, 255, 0.87)', borderRadius: '16px' }, label: { lineHeight: '1.5' }, image: { size: '2rem' }, removeIcon: { borderRadius: '3px', focusRing: { offset: '0' } } },
             message: {

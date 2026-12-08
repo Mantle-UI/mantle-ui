@@ -38,7 +38,8 @@ const legacyPresetOverrides = {
                 info: { quietHoverBackground: 'rgba(129, 212, 250, 0.04)', background: '#81d4fa', color: '#121212', hoverBackground: '#5dc8f9', hoverColor: '#121212', activeBackground: '#38bbf7', activeColor: '#121212', quietColor: '#81d4fa' },
                 warning: { quietHoverBackground: 'rgba(255, 224, 130, 0.04)', background: '#ffe082', color: '#121212', hoverBackground: '#ffd65c', hoverColor: '#121212', activeBackground: '#ffcd35', activeColor: '#121212', quietColor: '#ffe082' },
                 danger: { quietHoverBackground: 'rgba(244, 143, 177, 0.04)', background: '#f48fb1', color: '#121212', hoverBackground: '#f16c98', hoverColor: '#121212', activeBackground: '#ed4980', activeColor: '#121212', quietColor: '#f48fb1' },
-                help: { quietHoverBackground: 'rgba(206, 147, 216, 0.04)', background: '#ce93d8', color: '#121212', hoverBackground: '#c278ce', hoverColor: '#121212', activeBackground: '#b65ec5', activeColor: '#121212', quietColor: '#ce93d8' }
+                help: { quietHoverBackground: 'rgba(206, 147, 216, 0.04)', background: '#ce93d8', color: '#121212', hoverBackground: '#c278ce', hoverColor: '#121212', activeBackground: '#b65ec5', activeColor: '#121212', quietColor: '#ce93d8' },
+                contrast: { quietColor: '{text.color}' }
             },
             selectButton: { button: { invalidBorderColor: '#ef9a9a' } },
             toggleButton: { root: { invalidBorderColor: '#ef9a9a' } },
@@ -290,7 +291,7 @@ const legacyPresetOverrides = {
                 info: { background: '#81d4fa', color: '#121212' },
                 warning: { background: '#ffe082', color: '#121212' },
                 danger: { background: '#f48fb1', color: '#121212' },
-                secondary: { background: '#78909c', color: '#ffffff' }
+                secondary: { background: '#78909c', color: '#242424' }
             },
             chip: { root: { background: '#383838', color: 'rgba(255, 255, 255, 0.87)', borderRadius: '16px' }, label: { lineHeight: '1.5' }, image: { size: '2rem' }, removeIcon: { borderRadius: '3px', focusRing: { offset: '0' } } },
             message: {

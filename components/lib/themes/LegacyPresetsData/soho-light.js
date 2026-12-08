@@ -246,11 +246,11 @@ const legacyPresetOverrides = {
                 root: { background: '#7254f3', color: '#ffffff', fontSize: '0.75rem', fontWeight: '700', size: '1.5rem' },
                 large: { fontSize: '1.125rem', size: '2.25rem' },
                 xlarge: { fontSize: '1.5rem', size: '3rem' },
-                success: { background: '#29c76f', color: '#ffffff' },
-                info: { background: '#5486f3', color: '#ffffff' },
-                warning: { background: '#ff9f42', color: '#ffffff' },
-                danger: { background: '#ea5455', color: '#ffffff' },
-                secondary: { background: '#a1c30d', color: '#ffffff' }
+                success: { background: '#29c76f', color: '#404040' },
+                info: { background: '#5486f3', color: '#212121' },
+                warning: { background: '#ff9f42', color: '#474747' },
+                danger: { background: '#ea5455', color: '#1f1f1f' },
+                secondary: { background: '#a1c30d', color: '#474747' }
             },
             chip: { root: { background: '#dfe7ef', color: '#043d75', borderRadius: '16px' }, label: { lineHeight: '1.5' }, image: { size: '2.25rem' }, removeIcon: { borderRadius: '6px', focusRing: { offset: '0' } } },
             message: {

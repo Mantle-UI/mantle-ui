@@ -226,7 +226,7 @@ function migrateInlineMessageBorders(tokens, theme) {
     });
 }
 
-function migrateControls(tokens, theme) {
+function migrateControls(tokens, theme, presetName) {
     const buttonSelector = '.p-button';
     const inputSelector = '.p-inputtext';
     const root = {
@@ -267,6 +267,8 @@ function migrateControls(tokens, theme) {
         const selectors = ['.p-button.p-button-' + legacy, '.p-button-' + legacy + '.p-button'];
         const field = (state, ...properties) => selectors.map((selector) => (state ? getState(theme, selector, state, ...properties) : theme.get(selector, ...properties))).find((value) => value !== undefined);
         const quiet = selectors.map((selector) => theme.get(selector + '.p-button-text', 'color')).find((value) => value !== undefined);
+        // These fixed dark presets have no authored Contrast rules; the default quiet fallback is their dark Solid surface.
+        const needsReadableQuietContrast = name === 'contrast' && /^(?:arya-(?:blue|green|orange|purple)|luna-(?:amber|blue|green|pink))$/.test(presetName);
         const values = {
             background: field(undefined, 'background-color', 'background'),
             color: field(undefined, 'color'),
@@ -274,7 +276,7 @@ function migrateControls(tokens, theme) {
             hoverColor: field('hover', 'color'),
             activeBackground: field('active', 'background-color', 'background'),
             activeColor: field('active', 'color'),
-            quietColor: quiet,
+            quietColor: quiet ?? (needsReadableQuietContrast ? '{text.color}' : undefined),
             quietHoverBackground: selectors.map((selector) => getState(theme, selector + '.p-button-text', 'hover', 'background-color', 'background')).find((value) => value !== undefined)
         };
 
@@ -464,6 +466,113 @@ function migrateSemantics(tokens, name, theme) {
     }
 }
 
+// Legacy Badge styles can pair their authored foreground with a newer surface of a different tone.
+// Keep a readable original exactly. If correction is needed, change only the Badge foreground.
+const legacyBadgeParts = ['root', 'success', 'info', 'warning', 'danger', 'secondary', 'contrast'];
+
+function parseLegacyBadgeColor(value) {
+    const hex = /^#([\da-f]{3}|[\da-f]{6}|[\da-f]{8})$/i.exec(value ?? '');
+    if (hex) {
+        const digits = hex[1].length === 3 ? [...hex[1]].map((digit) => digit.repeat(2)).join('') : hex[1];
+        const channels = digits.match(/../g).map((channel) => Number.parseInt(channel, 16));
+
+        return [...channels.slice(0, 3), (channels[3] ?? 255) / 255];
+    }
+
+    const rgb = /^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*,\s*([\d.]+))?\s*\)$/i.exec(value ?? '');
+    if (rgb) {
+        return rgb.slice(1, 4).map(Number).concat(Number(rgb[4] ?? 1));
+    }
+
+    const hsl = /^hsl\(\s*([\d.]+)(?:deg)?\s*,\s*([\d.]+)%\s*,\s*([\d.]+)%\s*\)$/i.exec(value ?? '');
+    if (hsl) {
+        const [hue, saturation, lightness] = hsl.slice(1).map(Number);
+        const light = lightness / 100;
+        const peak = (saturation / 100) * Math.min(light, 1 - light);
+
+        return [0, 8, 4].map((offset) => {
+            const wave = (offset + hue / 30) % 12;
+
+            return 255 * (light - peak * Math.max(-1, Math.min(wave - 3, 9 - wave, 1)));
+        }).concat(1);
+    }
+}
+
+const compositeLegacyBadgeColor = (color, surface) => color.slice(0, 3).map((channel, index) => channel * color[3] + surface[index] * (1 - color[3]));
+const legacyBadgeLuminance = (color) => [0.2126, 0.7152, 0.0722].reduce((luminance, weight, index) => {
+    const srgb = color[index] / 255;
+
+    return luminance + weight * (srgb <= 0.04045 ? srgb / 12.92 : ((srgb + 0.055) / 1.055) ** 2.4);
+}, 0);
+const legacyBadgeContrast = (foreground, background) => {
+    const light = legacyBadgeLuminance(foreground);
+    const dark = legacyBadgeLuminance(background);
+
+    return (Math.max(light, dark) + 0.05) / (Math.min(light, dark) + 0.05);
+};
+
+function readableLegacyBadgeColor(foreground, background, surfaces, label) {
+    const swatches = surfaces.map((surface) => compositeLegacyBadgeColor(background, surface));
+    const contrast = (color) => Math.min(...swatches.map((swatch) => legacyBadgeContrast(compositeLegacyBadgeColor(color, swatch), swatch)));
+
+    if (contrast(foreground) >= 4.5) {
+        return;
+    }
+
+    // Prefer the nearest sRGB tint or shade of the original, with a small rounding margin.
+    const options = [0, 255].flatMap((target) => {
+        for (let percent = 0; percent <= 100; percent++) {
+            const channels = foreground.slice(0, 3).map((channel) => Math.round(channel + ((target - channel) * percent) / 100));
+
+            if (contrast([...channels, 1]) >= 4.55) {
+                const distance = channels.reduce((sum, channel, index) => sum + (channel - foreground[index]) ** 2, 0);
+
+                return [{ channels, distance }];
+            }
+        }
+
+        return [];
+    });
+    const correction = options.sort((first, second) => first.distance - second.distance)[0];
+
+    assert.ok(correction, 'No readable legacy Badge foreground for ' + label);
+
+    return '#' + correction.channels.map((channel) => channel.toString(16).padStart(2, '0')).join('');
+}
+
+let resolveLegacyBadgePreset;
+
+export function migrateLegacyBadgeContrast(tokens, name, colorScheme) {
+    if (!resolveLegacyBadgePreset) {
+        const { createLegacyPresetFromOverrides } = loadModule(path.join(modules, 'themes/LegacyPresetsCore.js'));
+        const { resolvePreset } = loadModule(path.join(modules, 'themeinternals/themeinternals.js'));
+
+        resolveLegacyBadgePreset = (data) => resolvePreset(createLegacyPresetFromOverrides(data), data.colorScheme);
+    }
+
+    // Named legacy presets keep their original roots, independently of the adaptive Aura Badge defaults.
+    const badge = ((tokens.components ??= {}).badge ??= {});
+
+    (badge.root ??= {}).color ??= '{primary.contrastColor}';
+    (badge.danger ??= {}).color ??= '{red.950}';
+
+    const resolved = resolveLegacyBadgePreset({ colorScheme, tokens });
+    const ground = parseLegacyBadgeColor(resolved['surface.ground']);
+
+    assert.ok(ground, 'Cannot measure legacy Badge canvas for ' + name);
+    const surfaces = [compositeLegacyBadgeColor(ground, [255, 255, 255]), [232, 235, 238]];
+
+    for (const part of legacyBadgeParts) {
+        const prefix = 'badge.' + part;
+        const foreground = parseLegacyBadgeColor(resolved[prefix + '.color']);
+        const background = parseLegacyBadgeColor(resolved[prefix + '.background']);
+        const label = name + '/' + part;
+
+        assert.ok(foreground && background, 'Cannot measure legacy Badge colors for ' + label);
+        set(tokens, 'components.' + prefix + '.color', readableLegacyBadgeColor(foreground, background, surfaces, label));
+    }
+}
+
 function readFlexPalette(theme, aliases) {
     return Object.fromEntries(aliases.map(([name]) => [name, theme.variable('--' + name)]));
 }
@@ -514,6 +623,36 @@ function mapExistingDeclarations(tokens, theme, mapping) {
         if (values.size === 1) {
             set(tokens, token, [...values][0]);
         }
+    }
+}
+
+const progressBarDarkInkPresets = new Set([
+    'arya-purple',
+    'bootstrap4-light-blue',
+    'lara-light-amber',
+    'lara-light-blue',
+    'lara-light-cyan',
+    'lara-light-green',
+    'lara-light-indigo',
+    'lara-light-pink',
+    'lara-light-purple',
+    'lara-light-teal',
+    'mira',
+    'nova',
+    'nova-accent',
+    'nova-alt',
+    'rhea',
+    'saga-blue',
+    'saga-green',
+    'vela-purple',
+    'viva-light'
+]);
+
+function migrateProgressBarCaption(tokens, name) {
+    // These opaque fills failed 4.5:1 with the inherited white caption.
+    // Change only the label on the fill; track captions use separate colors.
+    if (progressBarDarkInkPresets.has(name)) {
+        set(tokens, 'components.progressbar.label.color', '#000000');
     }
 }
 
@@ -589,9 +728,10 @@ export async function generateLegacyPresets({ check = false } = {}) {
 
         mapExistingDeclarations(tokens, theme, mapping);
         migrateSemantics(tokens, name, theme);
-        migrateControls(tokens, theme);
+        migrateControls(tokens, theme, name);
         migrateDialog(tokens, theme);
         migrateInlineMessageBorders(tokens, theme);
+        migrateLegacyBadgeContrast(tokens, name, theme.colorScheme);
 
         if (name === 'viva-light') {
             // Its lighter body text is readable on white, but not on the selected-row tint.
@@ -607,7 +747,14 @@ export async function generateLegacyPresets({ check = false } = {}) {
         if (/^mdc?-(?:light|dark)-/.test(name)) {
             // These legacy presets disable the global focus ring. Keep an inset indicator on keyboard-focused accordion headings.
             set(tokens, 'components.accordion.header.focusShadow', 'inset 0 0 0 2px {accordion.header.color}');
+            // Only focusable, actionable Avatars use this component-level ring.
+            set(tokens, 'components.avatar.root.focusRing.width', '2px');
+            set(tokens, 'components.avatar.root.focusRing.style', 'solid');
+            set(tokens, 'components.avatar.root.focusRing.color', '{avatar.root.color}');
+            set(tokens, 'components.avatar.root.focusRing.offset', '2px');
         }
+
+        migrateProgressBarCaption(tokens, name);
 
         const calendarCompact = parseStyles(css, 'screen and (max-width: 769px)');
         for (const [part, element] of [

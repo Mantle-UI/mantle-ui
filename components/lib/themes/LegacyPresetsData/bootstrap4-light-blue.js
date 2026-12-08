@@ -241,11 +241,11 @@ const legacyPresetOverrides = {
             panelmenu: { content: { background: '#ffffff', color: '#212529', padding: '0.5rem 0' } },
             steps: { connector: { offset: '50%' } },
             badge: {
-                root: { background: '#007bff', color: '#ffffff', fontSize: '0.75rem', fontWeight: '700', size: '1.5rem' },
+                root: { background: '#007bff', color: '#141414', fontSize: '0.75rem', fontWeight: '700', size: '1.5rem' },
                 large: { fontSize: '1.125rem', size: '2.25rem' },
                 xlarge: { fontSize: '1.5rem', size: '3rem' },
-                success: { background: '#28a745', color: '#ffffff' },
-                info: { background: '#17a2b8', color: '#ffffff' },
+                success: { background: '#28a745', color: '#292929' },
+                info: { background: '#17a2b8', color: '#2b2b2b' },
                 warning: { background: '#ffc107', color: '#212529' },
                 danger: { background: '#dc3545', color: '#ffffff' },
                 secondary: { background: '#6c757d', color: '#ffffff' }
@@ -278,7 +278,7 @@ const legacyPresetOverrides = {
                 warn: { background: '#fff3cd', color: '#856404' },
                 error: { background: '#f8d7da', color: '#721c24' }
             },
-            progressbar: { root: { background: '#e9ecef', borderRadius: '4px', height: '1.5rem' }, value: { background: '#007bff' }, label: { color: '#ffffff' } },
+            progressbar: { root: { background: '#e9ecef', borderRadius: '4px', height: '1.5rem' }, value: { background: '#007bff' }, label: { color: '#000000' } },
             skeleton: { root: { background: '#e9ecef', borderRadius: '4px' }, wave: { background: 'linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0))' } },
             tag: {
                 root: { background: '#007bff', color: '#ffffff', borderRadius: '4px', fontSize: '0.75rem', fontWeight: '700', padding: '0.25rem 0.4rem' },

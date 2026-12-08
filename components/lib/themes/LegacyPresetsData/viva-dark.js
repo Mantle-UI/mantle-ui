@@ -288,7 +288,7 @@ const legacyPresetOverrides = {
                 large: { fontSize: '1.125rem', size: '2.25rem' },
                 xlarge: { fontSize: '1.5rem', size: '3rem' },
                 success: { background: '#cede9c', color: '#0e1315' },
-                info: { background: '#35a4cc', color: '#ffffff' },
+                info: { background: '#35a4cc', color: '#303030' },
                 warning: { background: '#ffe08a', color: '#0e1315' },
                 danger: { background: '#e693a9', color: '#0e1315' },
                 secondary: { background: '#b4bfcd', color: '#0e1315' }

@@ -243,13 +243,13 @@ const legacyPresetOverrides = {
             panelmenu: { content: { background: '#ffffff', color: '#4b5563', padding: '0.5rem 0' } },
             steps: { connector: { offset: '50%' } },
             badge: {
-                root: { background: '#14b8a6', color: '#ffffff', fontSize: '0.75rem', fontWeight: '700', size: '1.5rem' },
+                root: { background: '#14b8a6', color: '#383838', fontSize: '0.75rem', fontWeight: '700', size: '1.5rem' },
                 large: { fontSize: '1.125rem', size: '2.25rem' },
                 xlarge: { fontSize: '1.5rem', size: '3rem' },
-                success: { background: '#22c55e', color: '#ffffff' },
-                info: { background: '#0ea5e9', color: '#ffffff' },
-                warning: { background: '#f97316', color: '#ffffff' },
-                danger: { background: '#ef4444', color: '#ffffff' },
+                success: { background: '#22c55e', color: '#404040' },
+                info: { background: '#0ea5e9', color: '#333333' },
+                warning: { background: '#f97316', color: '#303030' },
+                danger: { background: '#ef4444', color: '#1a1a1a' },
                 secondary: { background: '#64748b', color: '#ffffff' }
             },
             chip: { root: { background: '#e5e7eb', color: '#4b5563', borderRadius: '16px' }, label: { lineHeight: '1.5' }, image: { size: '2.25rem' }, removeIcon: { borderRadius: '6px', focusRing: { offset: '0' } } },
@@ -280,7 +280,7 @@ const legacyPresetOverrides = {
                 warn: { background: 'rgba(255, 242, 226, 0.7)', color: '#cc8925' },
                 error: { background: 'rgba(255, 231, 230, 0.7)', color: '#ff5757' }
             },
-            progressbar: { root: { background: '#e5e7eb', borderRadius: '6px', height: '1.5rem' }, value: { background: '#14b8a6' }, label: { color: '#ffffff' } },
+            progressbar: { root: { background: '#e5e7eb', borderRadius: '6px', height: '1.5rem' }, value: { background: '#14b8a6' }, label: { color: '#000000' } },
             skeleton: { root: { background: '#e5e7eb', borderRadius: '6px' }, wave: { background: 'linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0))' } },
             tag: {
                 root: { background: '#14b8a6', color: '#ffffff', borderRadius: '6px', fontSize: '0.75rem', fontWeight: '700', padding: '0.25rem 0.4rem' },

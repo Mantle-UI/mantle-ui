@@ -262,7 +262,7 @@ const legacyPresetOverrides = {
                 loading: { iconSize: '2rem' }
             },
             datascroller: { header: { background: '#f8f9fa', color: '#495057', fontWeight: '600' }, footer: { background: '#f8f9fa', color: '#495057', fontWeight: '600' }, content: { background: '#ffffff', color: '#495057' } },
-            tree: { root: { background: '#ffffff', color: '#495057', borderRadius: '3px', padding: '1rem' }, loading: { iconSize: '2rem' } },
+            tree: { root: { background: '#ffffff', color: '#495057', borderRadius: '3px', padding: '1rem' }, loading: { iconSize: '2rem' }, node: { dragoverColor: '#495057', dragoverBackground: '#e9ecef' } },
             orderlist: {
                 header: { background: '#f8f9fa', color: '#495057', fontWeight: '600', borderRadius: '3px' },
                 list: { background: '#ffffff', color: '#495057', padding: '0.5rem 0' },

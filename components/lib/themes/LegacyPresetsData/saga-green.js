@@ -266,7 +266,7 @@ const legacyPresetOverrides = {
                 loading: { iconSize: '2rem' }
             },
             datascroller: { header: { background: '#f8f9fa', color: '#495057', fontWeight: '600' }, footer: { background: '#f8f9fa', color: '#495057', fontWeight: '600' }, content: { background: '#ffffff', color: '#495057' } },
-            tree: { root: { background: '#ffffff', color: '#495057', borderRadius: '3px', padding: '1rem' }, loading: { iconSize: '2rem' } },
+            tree: { root: { background: '#ffffff', color: '#495057', borderRadius: '3px', padding: '1rem' }, loading: { iconSize: '2rem' }, node: { dragoverColor: '#495057', dragoverBackground: '#e9ecef' } },
             orderlist: {
                 header: { background: '#f8f9fa', color: '#495057', fontWeight: '600', borderRadius: '3px' },
                 list: { background: '#ffffff', color: '#495057', padding: '0.5rem 0' },
@@ -278,7 +278,7 @@ const legacyPresetOverrides = {
                 filterContainer: { background: '#ffffff', padding: '1rem' }
             },
             breadcrumb: { root: { background: '#ffffff', borderRadius: '3px', padding: '1rem' }, item: { activeColor: '#495057' } },
-            dock: { container: { background: 'rgba(255, 255, 255, 0.1)', borderRadius: '0.5rem', padding: '0.5rem 0.5rem' } },
+            dock: { container: { background: 'rgba(255, 255, 255, 0.1)', borderRadius: '0.5rem', padding: '0.5rem 0.5rem' }, item: { activeColor: '{dock.icon.hoverColor}' } },
             menubar: {
                 root: { background: '#f8f9fa', color: '#495057', borderRadius: '3px', padding: '0.5rem' },
                 item: { color: '#495057', borderRadius: '0', activeColor: '{menubar.item.color}' },
@@ -376,6 +376,8 @@ const legacyPresetOverrides = {
             inputnumber: { input: { filledFocusBackground: '#ffffff', placeholderColor: '#6c757d' } },
             inputmask: { root: { placeholderColor: '#6c757d', filledFocusBackground: '#ffffff' } },
             inputgroup: { addon: { minWidth: '2.357rem', paddingX: '0.5rem', paddingY: '0.5rem' } },
+            multistatecheckbox: { icon: { customSelectedColor: '#495057' } },
+            tristatecheckbox: { icon: { customSelectedColor: '#495057' } },
             tabmenu: {
                 item: { hoverColor: 'rgb(108, 117, 125)', hoverBackground: 'rgb(255, 255, 255)', focusColor: 'rgb(108, 117, 125)', focusBackground: 'rgb(255, 255, 255)', pressedColor: 'rgb(108, 117, 125)', pressedBackground: 'rgb(255, 255, 255)' }
             },

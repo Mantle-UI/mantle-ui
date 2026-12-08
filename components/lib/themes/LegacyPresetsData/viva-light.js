@@ -277,8 +277,18 @@ const legacyPresetOverrides = {
                 loading: { iconSize: '2rem' },
                 layoutButton: { selectedHoverBackground: '#bdc7ec', selectedHoverBorderColor: '#bdc7ec' }
             },
-            datascroller: { header: { background: '#ffffff', color: '#6c6c6c', fontWeight: '600' }, footer: { background: '#ffffff', color: '#6c6c6c', fontWeight: '600' }, content: { background: '#ffffff', color: '#6c6c6c' } },
-            tree: { root: { background: '#ffffff', color: '#6c6c6c', borderRadius: '6px', padding: '1rem' }, loading: { iconSize: '2rem' }, node: { selectedColor: '{surface.900}' } },
+            datascroller: {
+                header: { background: '#ffffff', color: '#6c6c6c', fontWeight: '600' },
+                footer: { background: '#ffffff', color: '#6c6c6c', fontWeight: '600' },
+                content: { background: '#ffffff', color: '#6c6c6c' },
+                emptyMessage: { color: '{datascroller.content.color}' }
+            },
+            tree: {
+                root: { background: '#ffffff', color: '#6c6c6c', borderRadius: '6px', padding: '1rem' },
+                loading: { iconSize: '2rem' },
+                node: { dragoverColor: '#6c6c6c', dragoverBackground: '#edf0fa', selectedColor: '{surface.900}' },
+                emptyMessage: { color: '#6c6c6c' }
+            },
             orderlist: {
                 header: { background: '#ffffff', color: '#6c6c6c', fontWeight: '600', borderRadius: '6px' },
                 list: { background: '#ffffff', color: '#6c6c6c', padding: '0.5rem 0.5rem' },

@@ -266,8 +266,13 @@ const legacyPresetOverrides = {
                 content: { background: '#ffffff', color: '#4c566a' },
                 loading: { iconSize: '2rem' }
             },
-            datascroller: { header: { background: '#ffffff', color: '#4c566a', fontWeight: '600' }, footer: { background: '#eceff4', color: '#4c566a', fontWeight: '600' }, content: { background: '#ffffff', color: '#4c566a' } },
-            tree: { root: { background: '#ffffff', color: '#4c566a', borderRadius: '4px', padding: '1rem' }, loading: { iconSize: '2rem' } },
+            datascroller: {
+                header: { background: '#ffffff', color: '#4c566a', fontWeight: '600' },
+                footer: { background: '#eceff4', color: '#4c566a', fontWeight: '600' },
+                content: { background: '#ffffff', color: '#4c566a' },
+                emptyMessage: { color: '{datascroller.content.color}' }
+            },
+            tree: { root: { background: '#ffffff', color: '#4c566a', borderRadius: '4px', padding: '1rem' }, loading: { iconSize: '2rem' }, node: { dragoverColor: '#4c566a', dragoverBackground: 'transparent' }, emptyMessage: { color: '#4c566a' } },
             orderlist: {
                 header: { background: '#ffffff', color: '#4c566a', fontWeight: '600', borderRadius: '4px' },
                 list: { background: '#ffffff', color: '#4c566a', padding: '0.5rem 0' },
@@ -279,7 +284,7 @@ const legacyPresetOverrides = {
                 filterContainer: { background: '#ffffff', padding: '1rem' }
             },
             breadcrumb: { root: { background: '#ffffff', borderRadius: '4px', padding: '1rem' }, item: { activeColor: '#4c566a' } },
-            dock: { container: { background: 'rgba(255, 255, 255, 0.1)', borderRadius: '0.5rem', padding: '0.5rem 0.5rem' } },
+            dock: { container: { background: 'rgba(255, 255, 255, 0.1)', borderRadius: '0.5rem', padding: '0.5rem 0.5rem' }, item: { activeColor: '{dock.icon.hoverColor}' }, icon: { color: '{dock.icon.hoverColor}' } },
             menubar: {
                 root: { background: '#eceff4', color: '#4c566a', borderRadius: '4px', padding: '0.5rem' },
                 item: { color: '#4c566a', borderRadius: '0', activeColor: '{menubar.item.color}' },

@@ -1036,6 +1036,38 @@ function migrateMenuPressedPaint(tokens, name) {
     }
 }
 
+// Keep readable pointer-held Dock icons in the affected legacy palettes.
+const legacyDockPressedContrastRegressions = new Set([
+    'arya-purple',
+    'bootstrap4-light-blue',
+    'lara-light-amber',
+    'lara-light-blue',
+    'lara-light-cyan',
+    'lara-light-green',
+    'lara-light-pink',
+    'lara-light-teal',
+    'mira',
+    'nova',
+    'nova-accent',
+    'nova-alt',
+    'rhea',
+    'saga-blue',
+    'saga-green',
+    'saga-orange',
+    'vela-purple'
+]);
+
+function migrateLegacyDockIconContrast(tokens, name) {
+    if (legacyDockPressedContrastRegressions.has(name)) {
+        set(tokens, 'components.dock.item.activeColor', '{dock.icon.hoverColor}');
+    }
+
+    if (name === 'mira') {
+        // The muted accent is too faint on Mira's original translucent Dock surface.
+        set(tokens, 'components.dock.icon.color', '{dock.icon.hoverColor}');
+    }
+}
+
 function readFlexPalette(theme, aliases) {
     return Object.fromEntries(aliases.map(([name]) => [name, theme.variable('--' + name)]));
 }
@@ -2086,6 +2118,15 @@ function migrateLegacyContextMenuExpandedContrast(tokens, name) {
     set(tokens, item + '.expandedColor', name === 'viva-light' ? '{surface.900}' : '{contextmenu.item.color}');
 }
 
+const dataScrollerEmptyContrastRegressions = new Set(['luna-amber', 'luna-blue', 'luna-green', 'luna-pink', 'mira', 'nova', 'nova-accent', 'nova-alt', 'soho-light', 'viva-light']);
+
+function migrateLegacyDataScrollerEmptyContrast(tokens, name) {
+    if (dataScrollerEmptyContrastRegressions.has(name)) {
+        // The published empty row inherited the readable content foreground in these palettes.
+        set(tokens, 'components.datascroller.emptyMessage.color', '{datascroller.content.color}');
+    }
+}
+
 function migrateLegacyTieredMenuActiveContrast(tokens, name, theme) {
     const token = 'components.tieredmenu.item.activeColor';
     if (name === 'viva-light') {
@@ -2569,6 +2610,68 @@ const legacyScrollTopHoverContrastRegressions = new Set([
     'viva-dark'
 ]);
 
+const legacyTreeDragContrastPalettes = new Set([
+    'arya-purple',
+    'bootstrap4-dark-blue',
+    'bootstrap4-dark-purple',
+    'bootstrap4-light-blue',
+    'bootstrap4-light-purple',
+    'fluent-light',
+    'lara-dark-blue',
+    'lara-dark-indigo',
+    'lara-dark-pink',
+    'lara-dark-purple',
+    'lara-light-amber',
+    'lara-light-blue',
+    'lara-light-cyan',
+    'lara-light-green',
+    'lara-light-indigo',
+    'lara-light-pink',
+    'lara-light-purple',
+    'lara-light-teal',
+    'luna-blue',
+    'luna-pink',
+    'md-dark-deeppurple',
+    'mdc-dark-deeppurple',
+    'mira',
+    'nano',
+    'nova',
+    'nova-accent',
+    'nova-alt',
+    'rhea',
+    'saga-blue',
+    'saga-green',
+    'saga-orange',
+    'saga-purple',
+    'soho-dark',
+    'soho-light',
+    'tailwind-light',
+    'vela-blue',
+    'vela-green',
+    'vela-purple',
+    'viva-light'
+]);
+const legacyTreeEmptyContrastPalettes = new Set(['luna-amber', 'luna-blue', 'luna-green', 'luna-pink', 'mira', 'nova', 'nova-accent', 'nova-alt', 'soho-light', 'viva-light']);
+
+function migrateLegacyTreeDragAndEmptyContrast(tokens, name, theme) {
+    if (legacyTreeDragContrastPalettes.has(name)) {
+        const selector = '.p-tree .p-tree-container .p-treenode .p-treenode-content.p-treenode-dragover';
+        const foreground = theme.get(selector, 'color');
+        const background = theme.get(selector, 'background-color', 'background');
+
+        assert.ok(foreground && background, 'Missing legacy Tree drag target contrast for ' + name);
+        set(tokens, 'components.tree.node.dragoverColor', foreground);
+        set(tokens, 'components.tree.node.dragoverBackground', background);
+    }
+
+    if (legacyTreeEmptyContrastPalettes.has(name)) {
+        const foreground = theme.get('.p-tree', 'color');
+
+        assert.ok(foreground, 'Missing legacy Tree empty label color for ' + name);
+        set(tokens, 'components.tree.emptyMessage.color', foreground);
+    }
+}
+
 const legacyTreeSelectSelectedPalettes = new Set([
     'bootstrap4-dark-blue',
     'bootstrap4-dark-purple',
@@ -2811,6 +2914,7 @@ export async function generateLegacyPresets({ check = false } = {}) {
             assert.ok(ratingIconColor, 'Mira needs its original unselected Rating icon color');
             set(tokens, 'components.rating.icon.color', ratingIconColor);
         }
+        migrateLegacyTreeDragAndEmptyContrast(tokens, name, theme);
         migrateLegacyTreeSelectAppearance(tokens, name, theme);
         migrateLegacyScrollTopActionFills(tokens, name, theme);
         migrateLegacyRadioCheckedIcon(tokens, name, theme);
@@ -2929,10 +3033,18 @@ export async function generateLegacyPresets({ check = false } = {}) {
             set(tokens, 'components.datatable.reorderIndicator.rowColor', classicRowReorderColors[name]);
         }
 
+        if (['lara-light-amber', 'lara-light-cyan', 'lara-light-green', 'lara-light-teal', 'saga-green'].includes(name)) {
+            const customIconColor = theme.get('.p-checkbox .p-checkbox-box', 'color');
+            assert.ok(customIconColor, 'Missing legacy box ink for custom selection icons in ' + name);
+            set(tokens, 'components.multistatecheckbox.icon.customSelectedColor', customIconColor);
+            set(tokens, 'components.tristatecheckbox.icon.customSelectedColor', customIconColor);
+        }
+
         migrateToggleButtonSelection(tokens, name, theme);
         migrateSelectButtonSelection(tokens, name, theme);
         migrateMegaMenuLegacyActivePaint(tokens, name);
         migrateMenuPressedPaint(tokens, name);
+        migrateLegacyDockIconContrast(tokens, name);
         migrateTabMenuTextPaint(tokens, name);
         migrateProgressBarCaption(tokens, name);
         migrateAccordionFocus(tokens, name, theme.colorScheme);
@@ -2995,6 +3107,7 @@ export async function generateLegacyPresets({ check = false } = {}) {
         }
 
         migrateLegacyContextMenuExpandedContrast(tokens, name);
+        migrateLegacyDataScrollerEmptyContrast(tokens, name);
         assert.ok(tokens.semantic.primary.color, 'The preset needs a primary color: ' + name);
         await output(path.join(generated, name + '.js'), 'const legacyPresetOverrides = ' + JSON.stringify({ colorScheme: theme.colorScheme, tokens }) + ';\n\nexport default legacyPresetOverrides;\n');
     }

@@ -259,7 +259,7 @@ const legacyPresetOverrides = {
                 loading: { iconSize: '2rem' }
             },
             datascroller: { header: { background: '#efefef', color: '#212529', fontWeight: '600' }, footer: { background: '#efefef', color: '#212529', fontWeight: '600' }, content: { background: '#ffffff', color: '#212529' } },
-            tree: { root: { background: '#ffffff', color: '#212529', borderRadius: '4px', padding: '1.25rem' }, loading: { iconSize: '2rem' } },
+            tree: { root: { background: '#ffffff', color: '#212529', borderRadius: '4px', padding: '1.25rem' }, loading: { iconSize: '2rem' }, node: { dragoverColor: '#212529', dragoverBackground: '#e9ecef' } },
             orderlist: {
                 header: { background: '#efefef', color: '#212529', fontWeight: '600', borderRadius: '4px' },
                 list: { background: '#ffffff', color: '#212529', padding: '0.5rem 0' },
@@ -271,7 +271,7 @@ const legacyPresetOverrides = {
                 filterContainer: { background: '#ffffff', padding: '1rem 1.25rem' }
             },
             breadcrumb: { root: { background: '#efefef', borderRadius: '4px', padding: '1rem' } },
-            dock: { container: { background: 'rgba(255, 255, 255, 0.1)', borderRadius: '0.5rem', padding: '0.5rem 0.5rem' } },
+            dock: { container: { background: 'rgba(255, 255, 255, 0.1)', borderRadius: '0.5rem', padding: '0.5rem 0.5rem' }, item: { activeColor: '{dock.icon.hoverColor}' } },
             menubar: {
                 root: { background: '#efefef', color: 'rgba(0, 0, 0, 0.9)', borderRadius: '4px', padding: '0.5rem 1rem' },
                 item: { color: '#212529', borderRadius: '0', activeColor: '{menubar.item.color}' },

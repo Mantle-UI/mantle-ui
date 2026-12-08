@@ -257,8 +257,18 @@ const legacyPresetOverrides = {
                 content: { background: '#ffffff', color: '#333333' },
                 loading: { iconSize: '2rem' }
             },
-            datascroller: { header: { background: '#333333', color: '#ffffff', fontWeight: '700' }, footer: { background: '#ffffff', color: '#333333', fontWeight: 'normal' }, content: { background: '#ffffff', color: '#333333' } },
-            tree: { root: { background: '#ffffff', color: '#333333', borderRadius: '3px', padding: '0.571rem 1rem' }, loading: { iconSize: '2rem' } },
+            datascroller: {
+                header: { background: '#333333', color: '#ffffff', fontWeight: '700' },
+                footer: { background: '#ffffff', color: '#333333', fontWeight: 'normal' },
+                content: { background: '#ffffff', color: '#333333' },
+                emptyMessage: { color: '{datascroller.content.color}' }
+            },
+            tree: {
+                root: { background: '#ffffff', color: '#333333', borderRadius: '3px', padding: '0.571rem 1rem' },
+                loading: { iconSize: '2rem' },
+                node: { dragoverColor: '#333333', dragoverBackground: '#eaeaea' },
+                emptyMessage: { color: '#333333' }
+            },
             orderlist: {
                 header: { background: '#333333', color: '#ffffff', fontWeight: '700', borderRadius: '3px' },
                 list: { background: '#ffffff', color: '#333333', padding: '0' },
@@ -270,7 +280,7 @@ const legacyPresetOverrides = {
                 filterContainer: { background: '#ffffff', padding: '0.857rem 1rem' }
             },
             breadcrumb: { root: { background: '#ffffff', borderRadius: '3px', padding: '0.571rem 1rem' }, item: { activeColor: '#333333' } },
-            dock: { container: { background: 'rgba(255, 255, 255, 0.1)', borderRadius: '0.5rem', padding: '0.5rem 0.5rem' } },
+            dock: { container: { background: 'rgba(255, 255, 255, 0.1)', borderRadius: '0.5rem', padding: '0.5rem 0.5rem' }, item: { activeColor: '{dock.icon.hoverColor}' } },
             menubar: {
                 root: { background: '#ffffff', color: '#333333', borderRadius: '3px', padding: '0.5rem' },
                 item: { color: '#333333', borderRadius: '0', activeColor: '{menubar.item.color}' },

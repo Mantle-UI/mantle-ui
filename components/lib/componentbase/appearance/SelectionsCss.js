@@ -318,6 +318,11 @@ export const SelectionsCss = ({ prefix = 'mantle' } = {}) => {
         rule('.p-tristatecheckbox.p-checkbox .p-checkbox-icon', `width: ${variable('tristatecheckbox.icon.size')}; height: ${variable('tristatecheckbox.icon.size')}; font-size: ${variable('tristatecheckbox.icon.size')};`),
         checkboxCss({ name: 'multistatecheckbox', root: '.p-multistatecheckbox > .p-checkbox', box: '> .p-checkbox-box', filledRoot: '.p-multistatecheckbox.p-variant-filled > .p-checkbox:not(.p-highlight)' }),
         rule('.p-multistatecheckbox > .p-checkbox .p-checkbox-icon', `width: ${variable('multistatecheckbox.icon.size')}; height: ${variable('multistatecheckbox.icon.size')}; font-size: ${variable('multistatecheckbox.icon.size')};`),
+        // Authored graphics historically inherited the box ink, unlike the default glyphs.
+        ...[
+            ['tristatecheckbox', '.p-tristatecheckbox.p-checkbox'],
+            ['multistatecheckbox', '.p-multistatecheckbox > .p-checkbox']
+        ].map(([name, root]) => rule(`:where(${root}.p-highlight:not(.p-disabled):not(:hover) > .p-checkbox-box > :not(.p-checkbox-icon))`, `color: var(${property(`${name}.icon.customSelectedColor`)}, inherit);`)),
         ...['checkbox', 'radiobutton'].flatMap((name) => [
             rule(`.p-${name}.p-variant-filled:not(.p-highlight) > .p-${name}-box`, `background: ${variable(`${name}.root.filledBackground`)};`),
             rule(`.p-${name}.p-disabled`, `opacity: ${variable(`${name}.root.disabledOpacity`)};`),

@@ -287,7 +287,7 @@ const legacyPresetOverrides = {
                 layoutButton: { selectedHoverBackground: '#edebe9', selectedHoverBorderColor: '#605e5c' }
             },
             datascroller: { header: { background: '#ffffff', color: '#323130', fontWeight: '600' }, footer: { background: '#ffffff', color: '#323130', fontWeight: '600' }, content: { background: '#ffffff', color: '#323130' } },
-            tree: { root: { background: '#ffffff', color: '#323130', borderRadius: '2px', padding: '1rem' }, loading: { iconSize: '2rem' } },
+            tree: { root: { background: '#ffffff', color: '#323130', borderRadius: '2px', padding: '1rem' }, loading: { iconSize: '2rem' }, node: { dragoverColor: '#323130', dragoverBackground: '#f3f2f1' } },
             orderlist: { header: { background: '#faf9f8', color: '#323130', fontWeight: '600', borderRadius: '2px' }, list: { background: '#ffffff', color: '#323130', padding: '0' }, filterContainer: { background: '#ffffff', padding: '1rem' } },
             picklist: { header: { background: '#faf9f8', color: '#323130', fontWeight: '600', borderRadius: '2px' }, list: { background: '#ffffff', color: '#323130', padding: '0' }, filterContainer: { background: '#ffffff', padding: '1rem' } },
             breadcrumb: { root: { background: '#ffffff', borderRadius: '2px', padding: '1rem' }, item: { activeColor: '#323130' } },

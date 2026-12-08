@@ -133,7 +133,7 @@ export const auraSelectionComponents = {
     },
     tristatecheckbox: {
         root: checkbox(),
-        icon: { size: '0.875rem' },
+        icon: { size: '0.875rem', customSelectedColor: 'initial' },
         unchecked: {
             background: '{tristatecheckbox.root.checkedBackground}',
             borderColor: '{tristatecheckbox.root.checkedBorderColor}',
@@ -142,7 +142,7 @@ export const auraSelectionComponents = {
             hoverBorderColor: '{tristatecheckbox.root.checkedHoverBorderColor}'
         }
     },
-    multistatecheckbox: { root: checkbox(), icon: { size: '0.875rem' } },
+    multistatecheckbox: { root: checkbox(), icon: { size: '0.875rem', customSelectedColor: 'initial' } },
     checkbox: {
         root: {
             filledBackground: '{formField.filledBackground}',

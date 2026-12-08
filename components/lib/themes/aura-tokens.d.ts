@@ -1198,7 +1198,7 @@ export type AuraComponentShapes = {
             transitionDuration: true;
             focusRing: { width: true; style: true; color: true; offset: true };
         };
-        icon: { size: true };
+        icon: { size: true; customSelectedColor: true };
         unchecked: { background: true; borderColor: true; color: true; hoverBackground: true; hoverBorderColor: true };
     };
     multistatecheckbox: {
@@ -1222,7 +1222,7 @@ export type AuraComponentShapes = {
             transitionDuration: true;
             focusRing: { width: true; style: true; color: true; offset: true };
         };
-        icon: { size: true };
+        icon: { size: true; customSelectedColor: true };
     };
     dialog: {
         root: { background: true; borderColor: true; color: true; borderRadius: true; shadow: true; borderWidth: true; borderStyle: true };
@@ -4727,6 +4727,7 @@ export type AuraTokenPath =
     | 'multiselect.token.removeIconHoverColor'
     | 'multiselect.trigger.color'
     | 'multiselect.trigger.width'
+    | 'multistatecheckbox.icon.customSelectedColor'
     | 'multistatecheckbox.icon.size'
     | 'multistatecheckbox.root.background'
     | 'multistatecheckbox.root.borderColor'
@@ -6297,6 +6298,7 @@ export type AuraTokenPath =
     | 'treetable.toggler.hoverBackground'
     | 'treetable.toggler.hoverColor'
     | 'treetable.toggler.size'
+    | 'tristatecheckbox.icon.customSelectedColor'
     | 'tristatecheckbox.icon.size'
     | 'tristatecheckbox.root.background'
     | 'tristatecheckbox.root.borderColor'

@@ -116,6 +116,23 @@ ${selector}:disabled {
 }
 `;
 
+const inputNumberButtonSeverityCss = ({ prefix, selector }) =>
+    ['secondary', 'success', 'info', 'warning', 'danger', 'help', 'contrast']
+        .map((severity) => {
+            const solid = selector + ':where(.p-button-' + severity + ':not(.p-button-text, .p-button-link, .p-button-outlined))';
+            const token = '--' + prefix + '-button-' + severity + '-';
+            const fallback = '--' + prefix + '-inputnumber-button-';
+            const value = (name, fallbackName = name) => 'var(' + token + name + ', var(' + fallback + fallbackName + '))';
+            const foreground = value('color');
+
+            return [
+                solid + ' { background: ' + value('background') + '; color: ' + foreground + '; border-color: ' + value('background', 'border-color') + '; }',
+                solid + ':enabled:hover { background: ' + value('hover-background') + '; color: var(' + token + 'hover-color, ' + foreground + '); border-color: ' + value('hover-background', 'hover-border-color') + '; }',
+                solid + ':enabled:active { background: ' + value('active-background') + '; color: var(' + token + 'active-color, ' + foreground + '); border-color: ' + value('active-background', 'active-border-color') + '; }'
+            ].join('\n');
+        })
+        .join('\n\n');
+
 const optionCss = ({ prefix, component, selector, selectedSelector }) => `
 ${selector} {
     background: var(--${prefix}-${component}-option-background);
@@ -380,6 +397,7 @@ ${fieldCss({
 }
 
 ${buttonCss({ prefix, token: 'inputnumber-button', selector: '.p-inputnumber .p-inputnumber-button.p-button.p-button.p-button' })}
+${inputNumberButtonSeverityCss({ prefix, selector: '.p-inputnumber .p-inputnumber-button.p-button.p-button.p-button' })}
 ${buttonCss({ prefix, token: 'autocomplete-dropdown', selector: '.p-autocomplete .p-autocomplete-dropdown.p-button.p-button.p-button' })}
 
 /* Keep the corner and padding structure of joined legacy controls. */

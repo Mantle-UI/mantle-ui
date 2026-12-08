@@ -185,7 +185,7 @@ const legacyPresetOverrides = {
             },
             listbox: {
                 root: { background: '#282936', borderRadius: '6px', color: 'rgba(255, 255, 255, 0.87)' },
-                option: { hoverBackground: 'rgba(255, 255, 255, 0.03)', hoverColor: 'rgba(255, 255, 255, 0.87)' },
+                option: { hoverBackground: 'rgba(255, 255, 255, 0.03)', hoverColor: 'rgba(255, 255, 255, 0.87)', selectedHoverBackground: 'rgba(177, 157, 247, 0.16)' },
                 list: { padding: '0.75rem 0' },
                 header: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', padding: '0.75rem 1.25rem' }
             },
@@ -334,9 +334,9 @@ const legacyPresetOverrides = {
                 wrapper: { padding: '1.25rem 1.75rem' },
                 icon: { size: '1.5rem' },
                 summary: { fontWeight: '700' },
-                closeButton: { background: 'transparent', borderRadius: '50%', size: '2rem' },
+                closeButton: { background: 'transparent', borderRadius: '50%', size: '2rem', activeBackground: 'initial' },
                 success: { background: '#e4f8f0', color: '#1ea97c' },
-                info: { background: '#e9e9ff', color: '#696cff' },
+                info: { background: '#e9e9ff', color: '#696cff', closeButton: { activeBackground: 'rgba(255, 255, 255, 0.5)' } },
                 warn: { background: '#fff2e2', color: '#cc8925' },
                 error: { background: '#ffe7e6', color: '#ff5757' }
             },

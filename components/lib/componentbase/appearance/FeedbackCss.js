@@ -51,6 +51,32 @@ const closeButtonCss = ({ selector, iconSelector, name, variable, pressFallback 
     ].join('\n');
 };
 
+const noticeCloseFeedbackCss = ({ selector, iconSelector, noticeSelector, severityClass, name, variable, prefix }) => {
+    const states = {
+        hoverBackground: 'color-mix(in srgb, currentColor 10%, transparent)',
+        activeBackground: 'color-mix(in srgb, currentColor 16%, transparent)'
+    };
+    const close = closeButtonCss({
+        selector,
+        iconSelector,
+        name,
+        variable,
+        pressFallback: (state) => variable(name + '.closeFeedback.' + state, states[state])
+    });
+    const aliases = ['success', 'info', 'warn', 'error', 'secondary', 'contrast']
+        .map((severity) =>
+            rule(
+                noticeSelector + '.' + severityClass + '-' + severity,
+                Object.keys(states)
+                    .map((state) => '    ' + cssVariableName(prefix, name + '.closeFeedback.' + state) + ': ' + variable(name + '.' + severity + '.closeButton.' + state) + ';')
+                    .join('\n')
+            )
+        )
+        .join('\n');
+
+    return [close, aliases].join('\n');
+};
+
 /** Flat CSS keeps provider scoping deterministic and leaves progress animation timing in the Base styles. */
 export const FeedbackCss = ({ prefix = 'mantle' } = {}) => {
     const variable = (path, fallback) => cssVariable(prefix, path, fallback);
@@ -120,7 +146,7 @@ export const FeedbackCss = ({ prefix = 'mantle' } = {}) => {
         iconCss({ selector: '.p-message .p-message-icon', name: 'messages.icon', variable }),
         rule('.p-message .p-message-summary', `    color: ${variable('messages.summary.color')};\n    font-size: ${variable('messages.summary.fontSize')};\n    font-weight: ${variable('messages.summary.fontWeight')};`),
         rule('.p-message .p-message-detail', `    color: ${variable('messages.detail.color')};\n    font-size: ${variable('messages.detail.fontSize')};`),
-        closeButtonCss({ selector: '.p-message .p-message-close', iconSelector: '.p-message .p-message-close-icon', name: 'messages', variable }),
+        noticeCloseFeedbackCss({ selector: '.p-message .p-message-close', iconSelector: '.p-message .p-message-close-icon', noticeSelector: '.p-message', severityClass: 'p-message', name: 'messages', variable, prefix }),
         noticeSeverityCss({ selector: '.p-message', className: 'p-message', name: 'messages', variable }),
         rule('.p-toast', `    max-width: ${variable('toast.root.maxWidth')};`),
         rule(
@@ -136,30 +162,7 @@ export const FeedbackCss = ({ prefix = 'mantle' } = {}) => {
         iconCss({ selector: '.p-toast .p-toast-message-icon', name: 'toast.icon', variable }),
         rule('.p-toast .p-toast-summary', `    color: ${variable('toast.summary.color')};\n    font-size: ${variable('toast.summary.fontSize')};\n    font-weight: ${variable('toast.summary.fontWeight')};`),
         rule('.p-toast .p-toast-detail', `    color: ${variable('toast.detail.color')};\n    font-size: ${variable('toast.detail.fontSize')};\n    margin: ${variable('toast.detail.margin')};`),
-        closeButtonCss({
-            selector: '.p-toast .p-toast-icon-close',
-            iconSelector: '.p-toast .p-toast-icon-close-icon',
-            name: 'toast',
-            variable,
-            pressFallback: (state) => variable('toast.closeFeedback.' + state, state === 'hoverBackground' ? 'color-mix(in srgb, currentColor 10%, transparent)' : 'color-mix(in srgb, currentColor 16%, transparent)')
-        }),
-        ['success', 'info', 'warn', 'error', 'secondary', 'contrast']
-            .map((severity) =>
-                rule(
-                    '.p-toast .p-toast-message.p-toast-message-' + severity,
-                    '    ' +
-                        cssVariableName(prefix, 'toast.closeFeedback.hoverBackground') +
-                        ': ' +
-                        variable('toast.' + severity + '.closeButton.hoverBackground') +
-                        ';\n' +
-                        '    ' +
-                        cssVariableName(prefix, 'toast.closeFeedback.activeBackground') +
-                        ': ' +
-                        variable('toast.' + severity + '.closeButton.activeBackground') +
-                        ';'
-                )
-            )
-            .join('\n'),
+        noticeCloseFeedbackCss({ selector: '.p-toast .p-toast-icon-close', iconSelector: '.p-toast .p-toast-icon-close-icon', noticeSelector: '.p-toast .p-toast-message', severityClass: 'p-toast-message', name: 'toast', variable, prefix }),
         noticeSeverityCss({ selector: '.p-toast .p-toast-message', className: 'p-toast-message', name: 'toast', variable }),
         rule('.p-progressbar', `    background: ${variable('progressbar.root.background')};\n    border: 0;\n    border-radius: ${variable('progressbar.root.borderRadius')};\n    height: ${variable('progressbar.root.height')};`),
         rule('.p-progressbar .p-progressbar-value', `    background-color: ${variable('progressbar.value.background')};\n    border-radius: ${variable('progressbar.value.borderRadius')};\n    margin: 0;`),

@@ -166,7 +166,8 @@ const legacyPresetOverrides = {
                 root: { background: '#ffffff', borderRadius: '6px', color: '#043d75' },
                 option: { hoverBackground: '#f6f9fc', hoverColor: '#043d75' },
                 list: { padding: '0.75rem 0' },
-                header: { background: '#eff3f8', color: '#708da9', padding: '0.75rem 1.25rem' }
+                header: { background: '#eff3f8', color: '#708da9', padding: '0.75rem 1.25rem' },
+                emptyMessage: { color: '#043d75' }
             },
             multiselect: {
                 panel: { background: '#ffffff', borderRadius: '6px', shadow: '0 2px 12px 0 rgba(0, 0, 0, 0.1)', color: '#043d75' },
@@ -298,9 +299,9 @@ const legacyPresetOverrides = {
                 wrapper: { padding: '1.25rem 1.75rem' },
                 icon: { size: '1.5rem' },
                 summary: { fontWeight: '700' },
-                closeButton: { background: 'transparent', borderRadius: '50%', size: '2rem' },
+                closeButton: { background: 'transparent', borderRadius: '50%', size: '2rem', activeBackground: 'initial' },
                 success: { background: '#e4f8f0', color: '#1ea97c' },
-                info: { background: '#e9e9ff', color: '#696cff' },
+                info: { background: '#e9e9ff', color: '#696cff', closeButton: { activeBackground: 'rgba(255, 255, 255, 0.5)' } },
                 warn: { background: '#fff2e2', color: '#cc8925' },
                 error: { background: '#ffe7e6', color: '#ff5757' }
             },

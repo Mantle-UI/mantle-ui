@@ -158,7 +158,7 @@ const legacyPresetOverrides = {
             },
             listbox: {
                 root: { background: '#ffffff', borderRadius: '6px', color: '#4b5563' },
-                option: { hoverBackground: '#f3f4f6', hoverColor: '#4b5563' },
+                option: { hoverBackground: '#f3f4f6', hoverColor: '#4b5563', selectedBackground: '#fffbeb', selectedHoverBackground: '#fffbeb' },
                 list: { padding: '0.75rem 0' },
                 header: { background: '#f9fafb', color: '#374151', padding: '0.75rem 1.25rem' }
             },
@@ -295,9 +295,9 @@ const legacyPresetOverrides = {
                 wrapper: { padding: '1.25rem 1.75rem' },
                 icon: { size: '1.5rem' },
                 summary: { fontWeight: '700' },
-                closeButton: { background: 'transparent', borderRadius: '50%', size: '2rem' },
+                closeButton: { background: 'transparent', borderRadius: '50%', size: '2rem', activeBackground: 'initial', hoverBackground: 'initial' },
                 success: { background: 'rgba(228, 248, 240, 0.7)', color: '#1ea97c' },
-                info: { background: 'rgba(219, 234, 254, 0.7)', color: '#3b82f6' },
+                info: { background: 'rgba(219, 234, 254, 0.7)', color: '#3b82f6', closeButton: { activeBackground: 'rgba(255, 255, 255, 0.5)', hoverBackground: 'rgba(255, 255, 255, 0.5)' } },
                 warn: { background: 'rgba(255, 242, 226, 0.7)', color: '#cc8925' },
                 error: { background: 'rgba(255, 231, 230, 0.7)', color: '#ff5757' }
             },

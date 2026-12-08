@@ -294,10 +294,10 @@ const legacyPresetOverrides = {
                 wrapper: { padding: '1.25rem 1.75rem' },
                 icon: { size: '1.5rem' },
                 summary: { fontWeight: '700' },
-                closeButton: { background: 'transparent', borderRadius: '50%', size: '2rem' },
-                success: { background: '#ecfdf5', color: '#059669' },
+                closeButton: { background: 'transparent', borderRadius: '50%', size: '2rem', activeBackground: 'initial', hoverBackground: 'initial' },
+                success: { background: '#ecfdf5', color: '#059669', closeButton: { activeBackground: 'rgba(255, 255, 255, 0.5)' } },
                 info: { background: '#eff6ff', color: '#2563eb' },
-                warn: { background: '#fef3c7', color: '#d97706' },
+                warn: { background: '#fef3c7', color: '#d97706', closeButton: { activeBackground: 'rgba(255, 255, 255, 0.5)', hoverBackground: 'rgba(255, 255, 255, 0.5)' } },
                 error: { background: '#fef3c7', color: '#dc2626' }
             },
             toast: {

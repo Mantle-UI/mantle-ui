@@ -2065,12 +2065,12 @@ export type AuraComponentShapes = {
             focusRing: { width: true; style: true; color: true; offset: true };
         };
         closeIcon: { color: true; size: true };
-        success: { background: true; borderColor: true; color: true; colorScheme: { dark: { color: true } } };
-        info: { background: true; borderColor: true; color: true; colorScheme: { dark: { color: true } } };
-        warn: { background: true; borderColor: true; color: true; colorScheme: { dark: { color: true } } };
-        error: { background: true; borderColor: true; color: true; colorScheme: { dark: { color: true } } };
-        secondary: { background: true; borderColor: true; color: true };
-        contrast: { background: true; borderColor: true; color: true };
+        success: { background: true; borderColor: true; color: true; colorScheme: { dark: { color: true } }; closeButton: { hoverBackground: true; activeBackground: true } };
+        info: { background: true; borderColor: true; color: true; colorScheme: { dark: { color: true } }; closeButton: { hoverBackground: true; activeBackground: true } };
+        warn: { background: true; borderColor: true; color: true; colorScheme: { dark: { color: true } }; closeButton: { hoverBackground: true; activeBackground: true } };
+        error: { background: true; borderColor: true; color: true; colorScheme: { dark: { color: true } }; closeButton: { hoverBackground: true; activeBackground: true } };
+        secondary: { background: true; borderColor: true; color: true; closeButton: { hoverBackground: true; activeBackground: true } };
+        contrast: { background: true; borderColor: true; color: true; closeButton: { hoverBackground: true; activeBackground: true } };
     };
     toast: {
         root: { maxWidth: true };
@@ -4511,31 +4511,43 @@ export type AuraTokenPath =
     | 'messages.closeIcon.size'
     | 'messages.contrast.background'
     | 'messages.contrast.borderColor'
+    | 'messages.contrast.closeButton.activeBackground'
+    | 'messages.contrast.closeButton.hoverBackground'
     | 'messages.contrast.color'
     | 'messages.detail.color'
     | 'messages.detail.fontSize'
     | 'messages.error.background'
     | 'messages.error.borderColor'
+    | 'messages.error.closeButton.activeBackground'
+    | 'messages.error.closeButton.hoverBackground'
     | 'messages.error.color'
     | 'messages.icon.color'
     | 'messages.icon.size'
     | 'messages.info.background'
     | 'messages.info.borderColor'
+    | 'messages.info.closeButton.activeBackground'
+    | 'messages.info.closeButton.hoverBackground'
     | 'messages.info.color'
     | 'messages.root.borderRadius'
     | 'messages.root.borderWidth'
     | 'messages.root.margin'
     | 'messages.secondary.background'
     | 'messages.secondary.borderColor'
+    | 'messages.secondary.closeButton.activeBackground'
+    | 'messages.secondary.closeButton.hoverBackground'
     | 'messages.secondary.color'
     | 'messages.success.background'
     | 'messages.success.borderColor'
+    | 'messages.success.closeButton.activeBackground'
+    | 'messages.success.closeButton.hoverBackground'
     | 'messages.success.color'
     | 'messages.summary.color'
     | 'messages.summary.fontSize'
     | 'messages.summary.fontWeight'
     | 'messages.warn.background'
     | 'messages.warn.borderColor'
+    | 'messages.warn.closeButton.activeBackground'
+    | 'messages.warn.closeButton.hoverBackground'
     | 'messages.warn.color'
     | 'messages.wrapper.gap'
     | 'messages.wrapper.padding'

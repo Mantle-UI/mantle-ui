@@ -176,7 +176,7 @@ const legacyPresetOverrides = {
             },
             listbox: {
                 root: { background: '#161d21', borderRadius: '6px', color: 'rgba(255, 255, 255, 0.87)' },
-                option: { hoverBackground: 'rgba(158, 173, 230, 0.08)', hoverColor: 'rgba(255, 255, 255, 0.87)' },
+                option: { hoverBackground: 'rgba(158, 173, 230, 0.08)', hoverColor: 'rgba(255, 255, 255, 0.87)', selectedFocusBackground: 'rgba(158, 173, 230, 0.24)' },
                 list: { padding: '0.5rem 0.5rem' },
                 header: { background: '#161d21', color: 'rgba(255, 255, 255, 0.87)', padding: '0.5rem 1.5rem' }
             },

@@ -157,9 +157,10 @@ const legacyPresetOverrides = {
             },
             listbox: {
                 root: { background: '#ffffff', borderRadius: '3px', color: '#333333' },
-                option: { hoverBackground: '#eaeaea', hoverColor: '#333333' },
+                option: { hoverBackground: '#eaeaea', hoverColor: '#333333', selectedBackground: '#e02365', selectedHoverBackground: '#e02365', selectedFocusBackground: '#e02365' },
                 list: { padding: '0' },
-                header: { background: '#ffffff', color: '#333333', padding: '0.429rem 0.857rem' }
+                header: { background: '#ffffff', color: '#333333', padding: '0.429rem 0.857rem' },
+                emptyMessage: { color: '#333333' }
             },
             multiselect: {
                 panel: { background: '#ffffff', borderRadius: '3px', shadow: '0 3px 6px 0 rgba(0, 0, 0, 0.16)', color: '#333333' },

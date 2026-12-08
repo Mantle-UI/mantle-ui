@@ -170,7 +170,8 @@ const legacyPresetOverrides = {
                 root: { background: '#ffffff', borderRadius: '4px', color: '#4c566a' },
                 option: { hoverBackground: 'transparent', hoverColor: '#4c566a' },
                 list: { padding: '0.5rem 0' },
-                header: { background: '#eceff4', color: '#4c566a', padding: '0.5rem 1rem' }
+                header: { background: '#eceff4', color: '#4c566a', padding: '0.5rem 1rem' },
+                emptyMessage: { color: '#4c566a' }
             },
             multiselect: {
                 panel: { background: '#ffffff', borderRadius: '4px', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)', color: '#4c566a' },

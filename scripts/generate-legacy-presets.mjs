@@ -1567,6 +1567,54 @@ const colorPickerAlphaContrastRegressions = new Set([
     'viva-light'
 ]);
 
+const listBoxSelectedRestContrastRegressions = new Set(['bootstrap4-dark-blue', 'bootstrap4-dark-purple', 'bootstrap4-light-purple', 'lara-light-amber', 'luna-amber', 'luna-blue', 'luna-green', 'luna-pink', 'nova-accent']);
+
+const listBoxSelectedFocusContrastRegressions = new Set([
+    'bootstrap4-dark-blue',
+    'bootstrap4-dark-purple',
+    'bootstrap4-light-blue',
+    'bootstrap4-light-purple',
+    'md-dark-indigo',
+    'md-light-deeppurple',
+    'md-light-indigo',
+    'mdc-dark-indigo',
+    'mdc-light-deeppurple',
+    'mdc-light-indigo',
+    'nano',
+    'nova-accent',
+    'viva-dark'
+]);
+
+const listBoxEmptyContrastRegressions = new Set(['luna-amber', 'luna-blue', 'luna-green', 'luna-pink', 'mira', 'nova', 'nova-accent', 'nova-alt', 'soho-light', 'viva-light']);
+
+function migrateLegacyListBoxContrast(tokens, name, theme) {
+    const restoreSelectedRest = listBoxSelectedRestContrastRegressions.has(name);
+
+    if (restoreSelectedRest || name === 'soho-dark') {
+        const background = theme.get('.p-listbox .p-listbox-list .p-listbox-item.p-highlight', 'background-color', 'background');
+        assert.ok(background, 'Missing legacy ListBox selected background for ' + name);
+
+        if (restoreSelectedRest) {
+            set(tokens, 'components.listbox.option.selectedBackground', background);
+        }
+
+        // The published selected pointer-only state retains the normal selected background.
+        set(tokens, 'components.listbox.option.selectedHoverBackground', background);
+    }
+
+    if (listBoxSelectedFocusContrastRegressions.has(name)) {
+        const background = theme.get('.p-listbox:not(.p-disabled) .p-listbox-item.p-highlight.p-focus', 'background-color', 'background');
+        assert.ok(background, 'Missing legacy ListBox selected focus background for ' + name);
+        set(tokens, 'components.listbox.option.selectedFocusBackground', background);
+    }
+
+    if (listBoxEmptyContrastRegressions.has(name)) {
+        const color = theme.get('.p-listbox .p-listbox-list .p-listbox-empty-message', 'color');
+        assert.ok(color, 'Missing legacy ListBox empty message color for ' + name);
+        set(tokens, 'components.listbox.emptyMessage.color', color);
+    }
+}
+
 const names = () =>
     fs
         .readdirSync(source, { withFileTypes: true })
@@ -2009,18 +2057,39 @@ function migrateLegacyToastClosePaint(tokens, name, theme) {
           : name === 'soho-light' || name === 'soho-dark'
             ? { info: ['active'] }
             : {};
-    const button = '.p-toast .p-toast-message .p-toast-icon-close';
+    applyLegacyNoticeClosePaint(tokens, name, theme, { component: 'toast', button: '.p-toast .p-toast-message .p-toast-icon-close', states });
+}
 
+function applyLegacyNoticeClosePaint(tokens, name, theme, { component, button, states }) {
     for (const [severity, slots] of Object.entries(states)) {
         for (const state of slots) {
             const background = theme.get(button + ':' + state, 'background', 'background-color') ?? theme.get(button + ':hover', 'background', 'background-color');
 
-            assert.ok(background, 'Missing legacy Toast close background for ' + name + ' / ' + severity + ' / ' + state);
-            // The CSS-wide initial value lets the severity/default fallback apply; explicit app CSS/DT still wins.
-            set(tokens, 'components.toast.closeButton.' + state + 'Background', 'initial');
-            set(tokens, 'components.toast.' + severity + '.closeButton.' + state + 'Background', background);
+            assert.ok(background, 'Missing legacy close background for ' + component + ' / ' + name + ' / ' + severity + ' / ' + state);
+            // CSS-wide initial opts into a scoped severity fallback; explicit app CSS/DT wins.
+            set(tokens, 'components.' + component + '.closeButton.' + state + 'Background', 'initial');
+            set(tokens, 'components.' + component + '.' + severity + '.closeButton.' + state + 'Background', background);
         }
     }
+}
+
+const messagesCloseRegressions = {
+    'lara-light-amber': { info: ['active', 'hover'] },
+    'lara-light-blue': { info: ['active', 'hover'] },
+    'lara-light-cyan': { info: ['active', 'hover'] },
+    'lara-light-green': { info: ['active', 'hover'] },
+    'lara-light-indigo': { info: ['active', 'hover'] },
+    'lara-light-pink': { info: ['active', 'hover'] },
+    'lara-light-purple': { info: ['active', 'hover'] },
+    'lara-light-teal': { info: ['active', 'hover'] },
+    'soho-dark': { info: ['active'] },
+    'soho-light': { info: ['active'] },
+    'tailwind-light': { success: ['active'], warn: ['active', 'hover'] }
+};
+
+function migrateLegacyMessagesClosePaint(tokens, name, theme) {
+    const states = Object.hasOwn(messagesCloseRegressions, name) ? messagesCloseRegressions[name] : {};
+    applyLegacyNoticeClosePaint(tokens, name, theme, { component: 'messages', button: '.p-message .p-message-close', states });
 }
 
 function migrateLegacyBreadcrumbStates(tokens, name, theme) {
@@ -2172,10 +2241,12 @@ export async function generateLegacyPresets({ check = false } = {}) {
         migrateLegacyTerminalContrast(tokens, name, theme);
         migrateLegacyTimelineContrast(tokens, name);
         migrateLegacyChipsPlaceholderContrast(tokens, name, theme);
+        migrateLegacyListBoxContrast(tokens, name, theme);
         if (colorPickerAlphaContrastRegressions.has(name)) {
             set(tokens, 'components.colorpicker.alpha.color', '#fff');
         }
         migrateLegacyToastClosePaint(tokens, name, theme);
+        migrateLegacyMessagesClosePaint(tokens, name, theme);
         migrateLegacyCascadeSelectContrast(tokens, name);
 
         if (name === 'fluent-light' || name === 'viva-light') {

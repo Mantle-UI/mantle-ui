@@ -52,7 +52,11 @@ const legacyPresetOverrides = {
             },
             selectButton: { button: { invalidBorderColor: '#f44336' } },
             toggleButton: { root: { invalidBorderColor: '#f44336' } },
-            inputtext: { root: { background: '#ffffff', borderRadius: '3px', color: '#495057', hoverBorderColor: '#4caf50', focusBorderColor: '#4caf50', focusShadow: '0 0 0 0.2rem #b7e0b8', filledBackground: '#f8f9fa' } },
+            inputtext: {
+                root: { background: '#ffffff', borderRadius: '3px', color: '#495057', hoverBorderColor: '#4caf50', focusBorderColor: '#4caf50', focusShadow: '0 0 0 0.2rem #b7e0b8', filledBackground: '#f8f9fa', placeholderColor: '#6c757d' },
+                small: { paddingX: '0.4375rem', paddingY: '0.4375rem', fontSize: '0.875rem' },
+                large: { paddingX: '0.625rem', paddingY: '0.625rem', fontSize: '1.25rem' }
+            },
             dropdown: {
                 root: { background: '#ffffff', borderRadius: '3px', hoverBorderColor: '#4caf50', focusBorderColor: '#4caf50', filledBackground: '#f8f9fa' },
                 label: { placeholderColor: '#6c757d' },

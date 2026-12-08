@@ -233,6 +233,44 @@ const legacyLinkPalettes = new Set([
     'saga-orange', 'saga-purple', 'soho-light', 'tailwind-light', 'viva-light'
 ]);
 
+// These fixed themes lost placeholder contrast when the old prefixed declaration was not migrated.
+const inputTextPlaceholderContrastRegressions = new Set([
+    'arya-blue',
+    'arya-green',
+    'arya-orange',
+    'arya-purple',
+    'bootstrap4-dark-blue',
+    'bootstrap4-dark-purple',
+    'bootstrap4-light-blue',
+    'bootstrap4-light-purple',
+    'lara-dark-amber',
+    'lara-dark-blue',
+    'lara-dark-cyan',
+    'lara-dark-green',
+    'lara-dark-indigo',
+    'lara-dark-pink',
+    'lara-dark-purple',
+    'lara-dark-teal',
+    'luna-amber',
+    'luna-blue',
+    'luna-green',
+    'luna-pink',
+    'md-light-deeppurple',
+    'md-light-indigo',
+    'mdc-light-deeppurple',
+    'mdc-light-indigo',
+    'saga-blue',
+    'saga-green',
+    'saga-orange',
+    'saga-purple',
+    'soho-dark',
+    'vela-blue',
+    'vela-green',
+    'vela-orange',
+    'vela-purple',
+    'viva-dark'
+]);
+
 function migrateControls(tokens, theme, presetName) {
     const buttonSelector = '.p-button';
     const isLegacyMaterialButton = /^mdc?-(?:light|dark)-(?:deeppurple|indigo)$/.test(presetName);
@@ -344,6 +382,25 @@ function migrateControls(tokens, theme, presetName) {
     }
 
     set(tokens, 'components.inputtext.root.focusShadow', getState(theme, inputSelector, 'focus', 'box-shadow'));
+
+    if (inputTextPlaceholderContrastRegressions.has(presetName)) {
+        const color = theme.get('::-webkit-input-placeholder', 'color');
+        assert.ok(color, 'Missing legacy InputText placeholder color for ' + presetName);
+        set(tokens, 'components.inputtext.root.placeholderColor', color);
+    }
+
+    // The named Aura styles did not apply their authored sizes. Keep their rendered defaults.
+    if (!presetName.startsWith('aura-')) {
+        const sizes = { small: '.p-inputtext.p-inputtext-sm', large: '.p-inputtext.p-inputtext-lg' };
+
+        for (const [part, selector] of Object.entries(sizes)) {
+            const values = { ...getPadding(theme, selector), fontSize: theme.get(selector, 'font-size') };
+
+            for (const [name, value] of Object.entries(values)) {
+                set(tokens, 'components.inputtext.' + part + '.' + name, value);
+            }
+        }
+    }
 
     const disabledInput = inputSelector + ':disabled';
 
@@ -911,6 +968,11 @@ export async function generateLegacyPresets({ check = false } = {}) {
         }
 
         if (/^mdc?-(?:light|dark)-/.test(name)) {
+            const panelFocusFill = theme.get('.p-panel .p-panel-header-icon:focus', 'background-color', 'background');
+            assert.ok(panelFocusFill, 'Missing legacy Panel focus background for ' + name);
+            // Preserve Material's original focus fill without changing the existing override slot.
+            set(tokens, 'components.panel.toggler.focusShadow', 'inset 0 0 0 999px ' + panelFocusFill);
+
             // These legacy presets disable the global focus ring. Keep an inset indicator on keyboard-focused accordion headings.
             set(tokens, 'components.accordion.header.focusShadow', 'inset 0 0 0 2px {accordion.header.color}');
             // Only focusable, actionable Avatars use this component-level ring.

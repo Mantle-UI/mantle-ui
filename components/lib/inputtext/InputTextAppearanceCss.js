@@ -14,6 +14,18 @@ export const InputTextAppearanceCss = ({ prefix }) => `.p-inputtext {
     border-color: var(--${prefix}-inputtext-root-hover-border-color);
 }
 
+.p-inputtext.p-inputtext-sm[data-pc-name="inputtext"] {
+    font-size: var(--${prefix}-inputtext-small-font-size, var(--${prefix}-typography-component-font-size, inherit));
+    padding: var(--${prefix}-inputtext-small-padding-y, var(--${prefix}-inputtext-root-padding-y))
+        var(--${prefix}-inputtext-small-padding-x, var(--${prefix}-inputtext-root-padding-x));
+}
+
+.p-inputtext.p-inputtext-lg[data-pc-name="inputtext"] {
+    font-size: var(--${prefix}-inputtext-large-font-size, var(--${prefix}-typography-component-font-size, inherit));
+    padding: var(--${prefix}-inputtext-large-padding-y, var(--${prefix}-inputtext-root-padding-y))
+        var(--${prefix}-inputtext-large-padding-x, var(--${prefix}-inputtext-root-padding-x));
+}
+
 .p-inputtext:enabled:focus {
     border-color: var(--${prefix}-inputtext-root-focus-border-color);
     box-shadow: 0 0 0 1px var(--${prefix}-inputtext-root-focus-border-color);

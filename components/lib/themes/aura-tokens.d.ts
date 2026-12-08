@@ -412,6 +412,8 @@ export type AuraComponentShapes = {
             disabledBorderColor: true;
             disabledColor: true;
         };
+        small: { fontSize: true; paddingX: true; paddingY: true };
+        large: { fontSize: true; paddingX: true; paddingY: true };
     };
     checkbox: {
         root: {
@@ -3979,6 +3981,9 @@ export type AuraTokenPath =
     | 'inputswitch.root.hoverBackground'
     | 'inputswitch.root.invalidBorderColor'
     | 'inputswitch.root.width'
+    | 'inputtext.large.fontSize'
+    | 'inputtext.large.paddingX'
+    | 'inputtext.large.paddingY'
     | 'inputtext.root.background'
     | 'inputtext.root.borderColor'
     | 'inputtext.root.borderRadius'
@@ -3999,6 +4004,9 @@ export type AuraTokenPath =
     | 'inputtext.root.placeholderColor'
     | 'inputtext.root.placeholderOpacity'
     | 'inputtext.root.transitionDuration'
+    | 'inputtext.small.fontSize'
+    | 'inputtext.small.paddingX'
+    | 'inputtext.small.paddingY'
     | 'inputtextarea.root.background'
     | 'inputtextarea.root.borderColor'
     | 'inputtextarea.root.borderRadius'

@@ -116,7 +116,9 @@ const legacyPresetOverrides = {
                     focusBorderColor: '#CE93D8',
                     focusShadow: 'inset 0 0 0 1px #CE93D8, inset 0 0 0 1px #CE93D8, inset 0 0 0 1px #CE93D8, inset 0 0 0 1px #CE93D8',
                     filledBackground: 'hsla(0, 0%, 100%, 0.06)'
-                }
+                },
+                small: { paddingX: '0.65625rem', paddingY: '0.65625rem', fontSize: '0.875rem' },
+                large: { paddingX: '0.9375rem', paddingY: '0.9375rem', fontSize: '1.25rem' }
             },
             dropdown: {
                 root: { background: '#1e1e1e', borderRadius: '4px', hoverBorderColor: 'rgba(255, 255, 255, 0.6)', focusBorderColor: '#CE93D8', filledBackground: 'hsla(0, 0%, 100%, 0.06)' },
@@ -267,7 +269,7 @@ const legacyPresetOverrides = {
                 timePicker: { padding: '0.5rem' },
                 buttonbar: { padding: '0.75rem 0' }
             },
-            panel: { root: { borderRadius: '4px', color: 'rgba(255, 255, 255, 0.87)' } },
+            panel: { root: { borderRadius: '4px', color: 'rgba(255, 255, 255, 0.87)' }, toggler: { focusShadow: 'inset 0 0 0 999px rgba(255, 255, 255, 0.12)' } },
             card: { root: { background: '#1e1e1e', color: 'rgba(255, 255, 255, 0.87)', borderRadius: '4px', shadow: '0 2px 1px -1px rgba(0, 0, 0, 0.2), 0 1px 1px 0 rgba(0, 0, 0, 0.14), 0 1px 3px 0 rgba(0, 0, 0, 0.12)' } },
             paginator: { root: { background: '#1e1e1e', color: 'rgba(255, 255, 255, 0.87)', borderRadius: '4px' }, current: { color: 'rgba(255, 255, 255, 0.6)' } },
             datatable: {

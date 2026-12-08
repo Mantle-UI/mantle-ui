@@ -65,7 +65,9 @@ const legacyPresetOverrides = {
                     disabledBackground: '#f3f2f1',
                     disabledBorderColor: '#f3f2f1',
                     disabledColor: '#a19f9d'
-                }
+                },
+                small: { paddingX: '0.4375rem', paddingY: '0.4375rem', fontSize: '0.875rem' },
+                large: { paddingX: '0.625rem', paddingY: '0.625rem', fontSize: '1.25rem' }
             },
             dropdown: {
                 root: { background: '#ffffff', borderRadius: '2px', hoverBorderColor: '#323130', focusBorderColor: '#0078d4', filledBackground: '#faf9f8', disabledOpacity: '1' },

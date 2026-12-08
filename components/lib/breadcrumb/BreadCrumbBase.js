@@ -48,6 +48,14 @@ const styles = `
         transform: scaleX(-1);
     }
 
+    /* Keep a visible focus ring even when no theme is loaded. */
+    @media (forced-colors: active) {
+        .p-breadcrumb .p-menuitem-link:focus-visible {
+            outline: 2px solid Highlight;
+            outline-offset: -2px;
+        }
+    }
+
     .p-breadcrumb::-webkit-scrollbar {
         display: none;
     }

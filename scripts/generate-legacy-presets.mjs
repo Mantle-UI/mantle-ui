@@ -226,6 +226,13 @@ function migrateInlineMessageBorders(tokens, theme) {
     });
 }
 
+// Restore the Link palette only where migration made at least one enabled Link nearly unreadable.
+const legacyLinkPalettes = new Set([
+    'bootstrap4-light-blue', 'bootstrap4-light-purple', 'fluent-light', 'lara-light-amber', 'md-light-deeppurple', 'md-light-indigo',
+    'mdc-light-deeppurple', 'mdc-light-indigo', 'nano', 'nova', 'nova-accent', 'nova-alt', 'rhea', 'saga-blue', 'saga-green',
+    'saga-orange', 'saga-purple', 'soho-light', 'tailwind-light', 'viva-light'
+]);
+
 function migrateControls(tokens, theme, presetName) {
     const buttonSelector = '.p-button';
     const inputSelector = '.p-inputtext';
@@ -268,7 +275,7 @@ function migrateControls(tokens, theme, presetName) {
         const field = (state, ...properties) => selectors.map((selector) => (state ? getState(theme, selector, state, ...properties) : theme.get(selector, ...properties))).find((value) => value !== undefined);
         const quiet = selectors.map((selector) => theme.get(selector + '.p-button-text', 'color')).find((value) => value !== undefined);
         // These fixed dark presets have no authored Contrast rules; the default quiet fallback is their dark Solid surface.
-        const needsReadableQuietContrast = name === 'contrast' && /^(?:arya-(?:blue|green|orange|purple)|luna-(?:amber|blue|green|pink))$/.test(presetName);
+        const needsReadableQuietContrast = name === 'contrast' && /^(?:(?:arya|vela)-(?:blue|green|orange|purple)|luna-(?:amber|blue|green|pink))$/.test(presetName);
         const values = {
             background: field(undefined, 'background-color', 'background'),
             color: field(undefined, 'color'),
@@ -293,6 +300,27 @@ function migrateControls(tokens, theme, presetName) {
 
     for (const [token, value] of Object.entries(quiet)) {
         set(tokens, 'components.button.quiet.' + token, value);
+    }
+
+    if (legacyLinkPalettes.has(presetName)) {
+        const selector = '.p-button.p-button-link';
+        const background = theme.get(selector, 'background-color', 'background') ?? 'transparent';
+        const borderColor = getBorder(theme, selector).borderColor ?? 'transparent';
+        const link = {
+            color: theme.get(selector, 'color'),
+            background,
+            borderColor,
+            hoverColor: getState(theme, selector, 'hover', 'color'),
+            hoverBackground: getState(theme, selector, 'hover', 'background-color', 'background') ?? background,
+            hoverBorderColor: getState(theme, selector, 'hover', 'border-color') ?? borderColor,
+            activeColor: getState(theme, selector, 'active', 'color'),
+            activeBackground: getState(theme, selector, 'active', 'background-color', 'background'),
+            activeBorderColor: getState(theme, selector, 'active', 'border-color')
+        };
+
+        for (const [token, value] of Object.entries(link)) {
+            set(tokens, 'components.button.link.' + token, value);
+        }
     }
 
     const field = {

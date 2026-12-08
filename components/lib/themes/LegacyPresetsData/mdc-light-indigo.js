@@ -32,9 +32,8 @@ const legacyPresetOverrides = {
                 small: { fontSize: '0.875rem', paddingX: '0.65625rem', paddingY: '0.499625rem' },
                 large: { fontSize: '1.25rem', paddingX: '0.9375rem', paddingY: '0.71375rem' },
                 outlined: { background: 'transparent' },
-                quiet: { color: '#3F51B5', hoverBorderColor: 'transparent', hoverBackground: 'rgba(63, 81, 181, 0.04)' },
+                quiet: { color: '#3F51B5', hoverBackground: 'rgba(63, 81, 181, 0.04)', hoverBorderColor: 'transparent' },
                 text: { background: 'transparent', borderColor: 'transparent' },
-                link: { background: 'transparent' },
                 secondary: {
                     quietHoverBackground: 'rgba(255, 64, 129, 0.04)',
                     background: '#ff4081',
@@ -104,6 +103,17 @@ const legacyPresetOverrides = {
                     activeColor: '#ffffff',
                     quietColor: '#212121',
                     quietHoverBackground: 'rgba(33, 33, 33, 0.04)'
+                },
+                link: {
+                    color: '#3F51B5',
+                    background: 'transparent',
+                    borderColor: 'transparent',
+                    hoverColor: '#3F51B5',
+                    hoverBackground: 'transparent',
+                    hoverBorderColor: 'transparent',
+                    activeColor: '#3F51B5',
+                    activeBackground: 'transparent',
+                    activeBorderColor: 'transparent'
                 }
             },
             selectButton: { button: { invalidBorderColor: '#b00020' } },

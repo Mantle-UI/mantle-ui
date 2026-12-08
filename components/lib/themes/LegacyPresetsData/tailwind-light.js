@@ -30,15 +30,25 @@ const legacyPresetOverrides = {
                 small: { fontSize: '0.875rem', paddingX: '0.875rem', paddingY: '0.65625rem' },
                 large: { fontSize: '1.25rem', paddingX: '1.25rem', paddingY: '0.9375rem' },
                 outlined: { background: 'transparent' },
-                quiet: { color: '#4f46e5', hoverBorderColor: 'transparent', hoverBackground: 'rgba(79, 70, 229, 0.04)' },
+                quiet: { color: '#4f46e5', hoverBackground: 'rgba(79, 70, 229, 0.04)', hoverBorderColor: 'transparent' },
                 text: { background: 'transparent', borderColor: 'transparent' },
-                link: { background: 'transparent' },
                 secondary: { quietHoverBackground: 'rgba(100, 116, 139, 0.04)', background: '#64748b', color: '#ffffff', hoverBackground: '#475569', hoverColor: '#ffffff', activeBackground: '#475569', activeColor: '#ffffff', quietColor: '#64748b' },
                 success: { quietHoverBackground: 'rgba(34, 197, 94, 0.04)', background: '#22c55e', color: '#ffffff', hoverBackground: '#16a34a', hoverColor: '#ffffff', activeBackground: '#16a34a', activeColor: '#ffffff', quietColor: '#22c55e' },
                 info: { quietHoverBackground: 'rgba(59, 130, 246, 0.04)', background: '#3b82f6', color: '#ffffff', hoverBackground: '#2563eb', hoverColor: '#ffffff', activeBackground: '#2563eb', activeColor: '#ffffff', quietColor: '#3b82f6' },
                 warning: { quietHoverBackground: 'rgba(245, 158, 11, 0.04)', background: '#f59e0b', color: '#ffffff', hoverBackground: '#d97706', hoverColor: '#ffffff', activeBackground: '#d97706', activeColor: '#ffffff', quietColor: '#f59e0b' },
                 danger: { quietHoverBackground: 'rgba(239, 68, 68, 0.04)', background: '#ef4444', color: '#ffffff', hoverBackground: '#dc2626', hoverColor: '#ffffff', activeBackground: '#dc2626', activeColor: '#ffffff', quietColor: '#ef4444' },
-                help: { quietHoverBackground: 'rgba(168, 85, 247, 0.04)', background: '#a855f7', color: '#ffffff', hoverBackground: '#9333ea', hoverColor: '#ffffff', activeBackground: '#9333ea', activeColor: '#ffffff', quietColor: '#a855f7' }
+                help: { quietHoverBackground: 'rgba(168, 85, 247, 0.04)', background: '#a855f7', color: '#ffffff', hoverBackground: '#9333ea', hoverColor: '#ffffff', activeBackground: '#9333ea', activeColor: '#ffffff', quietColor: '#a855f7' },
+                link: {
+                    color: '#4f46e5',
+                    background: 'transparent',
+                    borderColor: 'transparent',
+                    hoverColor: '#4f46e5',
+                    hoverBackground: 'transparent',
+                    hoverBorderColor: 'transparent',
+                    activeColor: '#4f46e5',
+                    activeBackground: 'transparent',
+                    activeBorderColor: 'transparent'
+                }
             },
             selectButton: { button: { invalidBorderColor: '#f0a9a7' } },
             toggleButton: { root: { invalidBorderColor: '#f0a9a7' } },

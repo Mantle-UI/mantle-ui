@@ -32,9 +32,8 @@ const legacyPresetOverrides = {
                 small: { fontSize: '0.875rem', paddingX: '0.875rem', paddingY: '0.62475rem' },
                 large: { fontSize: '1.25rem', paddingX: '1.25rem', paddingY: '0.8925rem' },
                 outlined: { background: 'transparent' },
-                quiet: { color: '#CE93D8', hoverBorderColor: 'transparent', hoverBackground: 'rgba(206, 147, 216, 0.04)' },
+                quiet: { color: '#CE93D8', hoverBackground: 'rgba(206, 147, 216, 0.04)', hoverBorderColor: 'transparent' },
                 text: { background: 'transparent', borderColor: 'transparent' },
-                link: { background: 'transparent' },
                 secondary: {
                     quietHoverBackground: 'rgba(165, 214, 167, 0.04)',
                     background: '#A5D6A7',

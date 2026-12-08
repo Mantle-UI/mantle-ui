@@ -52,23 +52,100 @@ function ProgressFixture() {
                 strokeWidth: '5',
                 'aria-label': 'Custom activity'
             })
-        )
+        ),
+        h(ProgressApiFixture)
+    );
+}
+
+function ProgressApiFixture() {
+    const [active, setActive] = useState(true);
+    const [value, setValue] = useState(33);
+    const barRef = useRef(null);
+    const spinnerRef = useRef(null);
+
+    const effects = (component) => ({
+        useMountEffect() {
+            window.progressApiHooks.push(component + ':mount');
+        },
+        useUpdateEffect() {
+            window.progressApiHooks.push(component + ':update');
+        },
+        useUnmountEffect() {
+            window.progressApiHooks.push(component + ':unmount');
+        }
+    });
+
+    const recordRefs = () => {
+        window.progressApiRefs = {
+            bar: barRef.current?.getElement() === document.querySelector('#api-bar') && barRef.current?.props.value === value,
+            spinner: spinnerRef.current?.getElement() === document.querySelector('#api-spinner') && spinnerRef.current?.props.strokeWidth === '4'
+        };
+    };
+
+    return h(
+        'section',
+        { id: 'api-samples' },
+        [55, 100].map((percent) =>
+            h(ProgressBar, {
+                key: percent,
+                value: percent,
+                'aria-label': 'Default fill ' + percent
+            })
+        ),
+        h(ProgressBar, { value: '37', 'aria-label': 'Numeric string value' }),
+        h(ProgressBar, { value: null, 'aria-label': 'Null value' }),
+        h(ProgressBar, { 'aria-label': 'Omitted value' }),
+        h('button', { type: 'button', onClick: recordRefs }, 'Read progress refs'),
+        h('button', { type: 'button', onClick: () => setValue(41) }, 'Update probe progress'),
+        h('button', { type: 'button', onClick: () => setActive(false) }, 'Unmount progress probes'),
+        active &&
+            h(ProgressBar, {
+                id: 'api-bar',
+                ref: barRef,
+                unstyled: true,
+                value,
+                'aria-label': 'Unstyled progress with markup',
+                displayValueTemplate: (current) => h('strong', { 'data-part': 'template-markup' }, current + ' steps'),
+                ptOptions: { mergeSections: true, mergeProps: true },
+                pt: {
+                    root: { className: 'api-unstyled-bar', 'data-local': 'bar' },
+                    value: { 'data-part': 'unstyled-fill' },
+                    label: ({ props }) => ({ 'data-template-value': String(props.value) }),
+                    hooks: effects('bar')
+                }
+            }),
+        active &&
+            h(ProgressSpinner, {
+                id: 'api-spinner',
+                ref: spinnerRef,
+                unstyled: true,
+                strokeWidth: '4',
+                'aria-label': 'Unstyled spinner',
+                ptOptions: { mergeSections: false },
+                pt: {
+                    root: { className: 'api-unstyled-spinner', 'data-local': 'spinner' },
+                    spinner: { 'data-part': 'unstyled-svg' },
+                    hooks: effects('spinner')
+                }
+            })
     );
 }
 
 const fixture = [
-    "import { createElement as h, useState } from 'react';",
+    "import { createElement as h, useRef, useState } from 'react';",
     "import { createRoot } from 'react-dom/client';",
     "import { MantleProvider } from '@mantle-ui/react/api';",
     "import { ProgressBar } from '@mantle-ui/react/progressbar';",
     "import { ProgressSpinner } from '@mantle-ui/react/progressspinner';",
     'IMPORT_PRESET',
     'const stage = ' + JSON.stringify(stage) + ';',
+    'window.progressApiHooks = [];',
+    ProgressApiFixture.toString(),
     ProgressFixture.toString(),
     "const stylesheet = document.createElement('style');",
-    "stylesheet.textContent = '#samples{background:#a6aeb8;padding:22px;width:280px}.progress-fixture button{margin:4px} #samples [role=progressbar]:first-child{width:280px;margin-bottom:12px}';",
+    "stylesheet.textContent = '#samples{background:#a6aeb8;padding:22px;width:280px}.progress-fixture button{margin:4px;font:12px sans-serif;color:#111;background:#f6f7f8;border:1px solid #444;border-radius:2px;color-scheme:light} .progress-fixture button:focus{outline:2px solid #19536a} #samples [role=progressbar]:first-child{width:280px;margin-bottom:12px} #api-samples{background:#a6aeb8;margin-top:8px;padding:12px;width:280px} #api-samples [role=progressbar]{margin-bottom:6px} .api-unstyled-bar{height:20px;background:#d6e7ea} .api-unstyled-bar [data-part=unstyled-fill]{height:100%;background:#19536a;color:white} .api-unstyled-spinner [data-part=unstyled-svg]{width:40px;height:40px;stroke:#19536a}';",
     'document.head.append(stylesheet);',
-    "createRoot(document.querySelector('#app')).render(h(MantleProvider,{themeMode:'controlled',value:{theme:PRESET,cssTransition:false}},h(ProgressFixture)));"
+    "createRoot(document.querySelector('#app')).render(h(MantleProvider,{themeMode:'controlled',value:{theme:PRESET,cssTransition:false,pt:{progressbar:{root:{className:'provider-progress-bar'}},progressspinner:{circle:{'data-provider-circle':'true'}}}}},h(ProgressFixture)));"
 ].join('\n');
 
 const packageRoot = resolve(process.argv[2] ?? '');
@@ -99,7 +176,7 @@ assert.equal(process.env.MANTLE_TEST_FIXED_SCHEME_ONCE, '1', 'Run every named ap
 
 await mkdir(screenshots, { recursive: true });
 
-const phaseNames = ['determinate', 'indeterminate-early', 'indeterminate-late', 'restored', 'rtl'];
+const phaseNames = ['determinate', 'indeterminate-early', 'indeterminate-late', 'restored', 'rtl', 'documented-props'];
 const spinnerNames = ['Default activity', 'Custom activity'];
 
 async function assertNamedRole(locator, name) {
@@ -231,6 +308,104 @@ async function leadingPixel(page, samples, bar, png, direction) {
     );
 }
 
+function luminance(bytes) {
+    return bytes.reduce((sum, byte, index) => {
+        const channel = byte / 255;
+
+        return sum + (channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4) * [0.2126, 0.7152, 0.0722][index];
+    }, 0);
+}
+
+async function defaultInk(page, panel, image, percent) {
+    const bar = page.getByRole('progressbar', { name: 'Default fill ' + percent, exact: true });
+    const label = bar.locator('.p-progressbar-label');
+    const ink = await label.evaluate((element) => {
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 1;
+        const context = canvas.getContext('2d');
+        const foreground = getComputedStyle(element).color;
+        context.fillStyle = foreground;
+        context.fillRect(0, 0, 1, 1);
+
+        return {
+            foreground,
+            inFill: element.parentElement.classList.contains('p-progressbar-label-overlay-fill'),
+            rgba: Array.from(context.getImageData(0, 0, 1, 1).data)
+        };
+    });
+
+    assert.equal(ink.inFill, true, 'Expected default caption over the fill at ' + percent + '%');
+    const surface = (await leadingPixel(page, panel, bar, image, 'ltr')).slice(0, 3);
+    const foreground = ink.rgba.slice(0, 3).map((channel, index) => (channel * ink.rgba[3] + surface[index] * (255 - ink.rgba[3])) / 255);
+    const [low, high] = [luminance(foreground), luminance(surface)].sort((left, right) => left - right);
+
+    return { percent, foreground: ink.foreground, surface, contrast: Math.round(((high + 0.05) / (low + 0.05)) * 100) / 100 };
+}
+
+async function verifyProgressApi(page, theme, mode, scheme) {
+    const panel = page.locator('#api-samples');
+    const numeric = page.getByRole('progressbar', { name: 'Numeric string value', exact: true });
+    await assertNamedRole(numeric, 'Numeric string value');
+    assert.equal(await numeric.getAttribute('aria-valuenow'), '37');
+    assert.equal(await numeric.locator('.p-progressbar-label').textContent(), '37%');
+    const numericWidth = await numeric.evaluate((element) => element.querySelector('.p-progressbar-value').getBoundingClientRect().width / element.getBoundingClientRect().width);
+    assert.ok(Math.abs(numericWidth - 0.37) < 0.01);
+
+    for (const name of ['Null value', 'Omitted value']) {
+        const unset = page.getByRole('progressbar', { name, exact: true });
+        await assertNamedRole(unset, name);
+        assert.equal(await unset.getAttribute('aria-valuenow'), null);
+        assert.equal(await unset.locator('.p-progressbar-label').count(), 0);
+        const fill = await unset.locator('.p-progressbar-value').boundingBox();
+        assert.equal(fill?.width ?? 0, 0);
+    }
+
+    const bar = page.getByRole('progressbar', { name: 'Unstyled progress with markup', exact: true });
+    const spinner = page.getByRole('progressbar', { name: 'Unstyled spinner', exact: true });
+    await assertNamedRole(bar, 'Unstyled progress with markup');
+    await assertNamedRole(spinner, 'Unstyled spinner');
+    assert.equal(await bar.getAttribute('data-local'), 'bar');
+    assert.equal(await spinner.getAttribute('data-local'), 'spinner');
+    assert.equal(await spinner.getAttribute('aria-busy'), 'true');
+    assert.equal(await panel.locator('#api-bar.p-progressbar,#api-bar .p-progressbar-value,#api-spinner.p-progress-spinner,#api-spinner .p-progress-spinner-circle').count(), 0);
+    const classes = (await bar.getAttribute('class')).split(/\s+/);
+    assert.ok(classes.includes('provider-progress-bar') && classes.includes('api-unstyled-bar'), 'mergeProps preserves local and provider classes');
+    assert.equal(await spinner.locator('circle').getAttribute('data-provider-circle'), null, 'mergeSections:false does not add the provider-only circle section');
+    assert.equal(await spinner.locator('[data-part=unstyled-svg]').count(), 1);
+    assert.equal(await spinner.locator('circle').getAttribute('stroke-width'), '4');
+    assert.equal(await bar.locator('[data-template-value="33"] strong[data-part=template-markup]').textContent(), '33 steps');
+    assert.equal(await bar.locator('[data-part=unstyled-fill]').evaluate((el) => getComputedStyle(el).backgroundColor), 'rgb(25, 83, 106)');
+
+    await page.getByRole('button', { name: 'Read progress refs' }).click();
+    assert.deepEqual(await page.evaluate(() => window.progressApiRefs), { bar: true, spinner: true });
+    await page.getByRole('button', { name: 'Update probe progress' }).click();
+    assert.equal(await bar.getAttribute('aria-valuenow'), '41');
+    assert.equal(await bar.locator('[data-template-value="41"] strong[data-part=template-markup]').textContent(), '41 steps');
+    await page.getByRole('button', { name: 'Read progress refs' }).click();
+    assert.deepEqual(await page.evaluate(() => window.progressApiRefs), { bar: true, spinner: true });
+
+    const path = join(screenshots, [theme, scheme, mode, 'documented-props'].join('-') + '.png');
+    const png = await panel.screenshot({ path, caret: 'hide' });
+    const contrast = [];
+    for (const percent of [55, 100]) {
+        contrast.push(await defaultInk(page, panel, png, percent));
+    }
+
+    await page.getByRole('button', { name: 'Unmount progress probes' }).click();
+    await bar.waitFor({ state: 'detached' });
+    await spinner.waitFor({ state: 'detached' });
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    const hookEvents = await page.evaluate(() => [...new Set(window.progressApiHooks)].sort());
+    const missingHooks = ['bar:mount', 'bar:update', 'bar:unmount', 'spinner:mount', 'spinner:update', 'spinner:unmount'].filter((event) => !hookEvents.includes(event));
+
+    return {
+        contrast,
+        hookEvents,
+        missingHooks,
+        capture: { path, sha256: createHash('sha256').update(png).digest('hex') }
+    };
+}
+
 async function verify(page, url, mode, scheme, theme) {
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
@@ -301,9 +476,11 @@ async function verify(page, url, mode, scheme, theme) {
     const rtl = await assertDeterminate(bar, 72, 'rtl');
     const rtlPng = await capture('rtl', 250);
     assert.deepEqual(await leadingPixel(page, samples, bar, rtlPng, 'rtl'), [14, 78, 123, 255]);
+    const api = await verifyProgressApi(page, theme, mode, scheme);
+    captures['documented-props'] = api.capture;
     assert.deepEqual(errors, []);
 
-    return { visual, captures, geometry: { determinate, restored, rtl }, timeline: { early, late } };
+    return { visual, captures, api, geometry: { determinate, restored, rtl }, timeline: { early, late } };
 }
 
 const report = await runPackedAuraBrowser({
@@ -327,12 +504,20 @@ const comparisons = report
 
         return { theme: base.theme, scheme: base.scheme, computedPaint, differentFrames };
     });
+const findings = report.flatMap(({ theme, mode, scheme, api }) => [
+    ...api.contrast.filter(({ contrast }) => contrast < 4.5).map((result) => ({ kind: 'default-label-contrast', theme, mode, scheme, ...result })),
+    ...api.missingHooks.map((hook) => ({ kind: 'missing-lifecycle-hook', theme, mode, scheme, hook }))
+]);
 const summary = {
+    findings,
     contexts: report.length,
     screenshots: report.length * phaseNames.length,
     comparisons,
     identicalPairs: comparisons.filter(({ computedPaint, differentFrames }) => computedPaint && !differentFrames.length).length
 };
 await writeFile(output + '.summary.json', JSON.stringify(summary, null, 2));
-console.log(JSON.stringify({ contexts: summary.contexts, screenshots: summary.screenshots, identicalPairs: summary.identicalPairs }));
+console.log(JSON.stringify({ contexts: summary.contexts, screenshots: summary.screenshots, identicalPairs: summary.identicalPairs, findings: findings.length }));
+if (process.env.MANTLE_TEST_PROGRESS_OBSERVE !== '1') {
+    assert.equal(findings.length, 0, 'Review failed default contrast or documented lifecycle cases in the summary');
+}
 assert.equal(summary.identicalPairs, comparisons.length, 'Review differing CSS/tokenized frames and computed paint in the summary');

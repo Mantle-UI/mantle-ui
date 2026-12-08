@@ -14,6 +14,7 @@ const generated = path.join(modules, 'themes/LegacyPresetsData');
 
 const reference = /^var\(--mantle-([a-z0-9-]+)\)$/;
 const inputTextStateReference = /^var\(--mantle-inputtext-state-[a-z-]+,\s*var\(--mantle-([a-z0-9-]+)\)\)$/;
+const contextMenuActiveColorReference = /^var\(--mantle-(contextmenu-(?:item|icon|submenu-icon)-active-color),\s*var\(--mantle-contextmenu-item-stock-active-color\)\)$/;
 const size = /^(?:0|(?:-?(?:\d+(?:\.\d+)?|\.\d+))(?:px|rem|em|%|vh|dvh|vw|ch|ex|lh))$/;
 const kebab = (value) =>
     value
@@ -1052,7 +1053,7 @@ function collectAppearanceMappings() {
 
     for (const [selector, props] of shared) {
         for (const [property, declaration] of props) {
-            const match = declaration.value.match(reference) ?? declaration.value.match(inputTextStateReference);
+            const match = declaration.value.match(reference) ?? declaration.value.match(inputTextStateReference) ?? declaration.value.match(contextMenuActiveColorReference);
             const token = match && paths.get(match[1]);
 
             if (token) {
@@ -2035,6 +2036,56 @@ function migrateLegacyCascadeSelectContrast(tokens, name) {
     }
 }
 
+const contextMenuExpandedContrastRegressions = new Set([
+    'arya-purple',
+    'bootstrap4-dark-purple',
+    'bootstrap4-light-blue',
+    'fluent-light',
+    'lara-dark-amber',
+    'lara-dark-blue',
+    'lara-dark-cyan',
+    'lara-dark-green',
+    'lara-dark-indigo',
+    'lara-dark-pink',
+    'lara-dark-purple',
+    'lara-dark-teal',
+    'lara-light-amber',
+    'lara-light-blue',
+    'lara-light-cyan',
+    'lara-light-green',
+    'lara-light-indigo',
+    'lara-light-pink',
+    'lara-light-purple',
+    'lara-light-teal',
+    'md-dark-deeppurple',
+    'mdc-dark-deeppurple',
+    'mira',
+    'nano',
+    'nova',
+    'nova-accent',
+    'nova-alt',
+    'rhea',
+    'saga-blue',
+    'saga-green',
+    'saga-orange',
+    'soho-dark',
+    'soho-light',
+    'vela-purple'
+]);
+
+function migrateLegacyContextMenuExpandedContrast(tokens, name) {
+    if (name !== 'viva-light' && !contextMenuExpandedContrastRegressions.has(name)) {
+        return;
+    }
+
+    const item = 'components.contextmenu.item';
+    const activeColor = tokens.components?.contextmenu?.item?.activeColor ?? '{primary.color}';
+    // Preserve pressed and icon paints; a user-authored activeColor takes precedence in all states.
+    set(tokens, item + '.stockActiveColor', activeColor);
+    set(tokens, item + '.activeColor', 'initial');
+    set(tokens, item + '.expandedColor', name === 'viva-light' ? '{surface.900}' : '{contextmenu.item.color}');
+}
+
 function migrateLegacyTieredMenuActiveContrast(tokens, name, theme) {
     const token = 'components.tieredmenu.item.activeColor';
     if (name === 'viva-light') {
@@ -2943,6 +2994,7 @@ export async function generateLegacyPresets({ check = false } = {}) {
             }
         }
 
+        migrateLegacyContextMenuExpandedContrast(tokens, name);
         assert.ok(tokens.semantic.primary.color, 'The preset needs a primary color: ' + name);
         await output(path.join(generated, name + '.js'), 'const legacyPresetOverrides = ' + JSON.stringify({ colorScheme: theme.colorScheme, tokens }) + ';\n\nexport default legacyPresetOverrides;\n');
     }

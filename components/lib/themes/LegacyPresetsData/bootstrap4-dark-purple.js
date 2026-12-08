@@ -135,7 +135,7 @@ const legacyPresetOverrides = {
             },
             contextmenu: {
                 root: { background: '#2a323d', borderRadius: '4px', shadow: 'none', color: 'rgba(255, 255, 255, 0.87)', padding: '0.5rem 0' },
-                item: { color: 'rgba(255, 255, 255, 0.87)', borderRadius: '0' },
+                item: { color: 'rgba(255, 255, 255, 0.87)', borderRadius: '0', stockActiveColor: '{primary.color}', activeColor: 'initial', expandedColor: '{contextmenu.item.color}' },
                 submenu: { background: '#2a323d', borderRadius: '4px', shadow: 'none', padding: '0.5rem 0' },
                 submenuIcon: { size: '0.875rem' },
                 separator: { margin: '0.5rem 0' }

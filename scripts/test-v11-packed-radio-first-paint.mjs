@@ -28,7 +28,7 @@ requestAnimationFrame(record);
 function Content(){
  const [mounted,setMounted]=useState(true);
  const [checked,setChecked]=useState(true);
- return h('section',{style:{background:'var(--mantle-surface-ground,#f4f4f5)',padding:'20px'}},
+ return h('section',{style:{background:'#f4f4f5',padding:'20px'}},
   h('h1',null,'RadioButton initial paint'),
   h('button',{id:'mount',onClick:()=>{if(mounted){setMounted(false)}else{reset('mount');setMounted(true)}}},'Toggle mount'),
   h('button',{id:'check',onClick:()=>{reset(checked?'uncheck':'check');setChecked(!checked)}},'Toggle checked'),

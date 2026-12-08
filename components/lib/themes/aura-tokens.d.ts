@@ -1359,6 +1359,8 @@ export type AuraComponentShapes = {
             disabledOpacity: true;
             transitionDuration: true;
             focusRing: { width: true; style: true; color: true; offset: true };
+            stockActiveColor: true;
+            expandedColor: true;
         };
         label: { color: true };
         icon: { color: true; hoverColor: true; focusColor: true; activeColor: true; size: true };
@@ -3217,6 +3219,7 @@ export type AuraTokenPath =
     | 'contextmenu.item.borderRadius'
     | 'contextmenu.item.color'
     | 'contextmenu.item.disabledOpacity'
+    | 'contextmenu.item.expandedColor'
     | 'contextmenu.item.focusBackground'
     | 'contextmenu.item.focusColor'
     | 'contextmenu.item.focusRing.color'
@@ -3227,6 +3230,7 @@ export type AuraTokenPath =
     | 'contextmenu.item.hoverBackground'
     | 'contextmenu.item.hoverColor'
     | 'contextmenu.item.padding'
+    | 'contextmenu.item.stockActiveColor'
     | 'contextmenu.item.transitionDuration'
     | 'contextmenu.label.color'
     | 'contextmenu.root.background'

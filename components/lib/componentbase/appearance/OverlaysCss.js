@@ -1,8 +1,8 @@
-const cssVariable = (prefix, path) =>
+const cssVariable = (prefix, path, fallback) =>
     `var(--${prefix}-${path
         .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
         .replaceAll('.', '-')
-        .toLowerCase()})`;
+        .toLowerCase()}${fallback ? ', ' + fallback : ''})`;
 
 const rule = (selectors, declarations) => `${Array.isArray(selectors) ? selectors.join(',\n') : selectors} {\n${declarations}\n}\n`;
 
@@ -97,6 +97,10 @@ const menuCss = ({ name, variable, nested = false, direct = false }) => {
     // Menu's documented template callback can replace the content wrapper with
     // an action that retains the supplied option className.
     const templateLink = name === 'menu' ? `${root} .p-menuitem > .p-menuitem-link` : null;
+    const contextMenu = name === 'contextmenu';
+    const stockActiveColor = contextMenu ? variable('contextmenu.item.stockActiveColor') : undefined;
+    const stateColor = (part, state) => variable(`${name}.${part}.${state}Color`, state === 'active' ? stockActiveColor : undefined);
+    const expandedLink = contextMenu ? `${enabledItem}.p-menuitem-active:where([aria-expanded="true"]) > .p-menuitem-content:not(.p-disabled) > ${enabledLink}` : null;
 
     const stateTargets = (state) => {
         const itemState = state === 'focus' ? '.p-focus' : state === 'active' ? '.p-menuitem-active' : '';
@@ -116,15 +120,15 @@ const menuCss = ({ name, variable, nested = false, direct = false }) => {
 
         return [
             rule(painters, `    background: ${variable(`${name}.item.${state}Background`)};`),
-            rule(selectors, `    color: ${variable(`${name}.item.${state}Color`)};${state === 'focus' ? `\n${focusCss(`${name}.item`, variable)}` : ''}`),
+            rule(selectors, `    color: ${stateColor('item', state)};${state === 'focus' ? `\n${focusCss(`${name}.item`, variable)}` : ''}`),
             rule(
                 selectors.map((selector) => `${selector} .p-menuitem-icon`),
-                `    color: ${variable(`${name}.icon.${state}Color`)};`
+                `    color: ${stateColor('icon', state)};`
             ),
             nested
                 ? rule(
                       selectors.map((selector) => `${selector} .p-submenu-icon`),
-                      `    color: ${variable(`${name}.submenuIcon.${state}Color`)};`
+                      `    color: ${stateColor('submenuIcon', state)};`
                   )
                 : ''
         ].join('\n');
@@ -157,6 +161,8 @@ const menuCss = ({ name, variable, nested = false, direct = false }) => {
               )
             : '',
         ...states,
+        // Color only the expanded action, leaving authored label.color and icon colors independent.
+        expandedLink ? rule(expandedLink, `    color: ${variable('contextmenu.item.activeColor', variable('contextmenu.item.expandedColor', stockActiveColor))};`) : '',
         rule(
             direct
                 ? `${root} .p-menuitem.p-disabled > .p-menuitem-link`
@@ -217,7 +223,7 @@ const mobileNavCss = (variable) => {
 
 /** Flat rules are scoped by the Mantle theme engine. */
 export const OverlaysCss = ({ prefix = 'mantle' } = {}) => {
-    const variable = (path) => cssVariable(prefix, path);
+    const variable = (path, fallback) => cssVariable(prefix, path, fallback);
 
     return [
         dialogCss({ selector: '.p-dialog', name: 'dialog', maskSelector: '.p-dialog-mask.p-component-overlay', variable }),

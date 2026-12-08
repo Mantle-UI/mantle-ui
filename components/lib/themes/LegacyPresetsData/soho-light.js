@@ -149,7 +149,16 @@ const legacyPresetOverrides = {
             },
             megamenu: {
                 root: { background: '#eff3f8', borderRadius: '6px', color: '#043d75', padding: '0.5rem' },
-                item: { color: '#043d75', borderRadius: '0' },
+                item: {
+                    color: '#043d75',
+                    borderRadius: '0',
+                    rootPressedColor: 'rgb(4, 61, 117)',
+                    rootPressedBackground: 'rgb(246, 249, 252)',
+                    activeColor: 'rgb(4, 61, 117)',
+                    activeBackground: 'rgb(203, 192, 250)',
+                    leafPressedColor: 'rgb(4, 61, 117)',
+                    leafPressedBackground: 'rgb(246, 249, 252)'
+                },
                 button: { color: '#708da9', borderRadius: '50%', size: '2rem' },
                 panel: { background: '#eff3f8', color: '#043d75', shadow: '0 2px 12px 0 rgba(0, 0, 0, 0.1)' }
             },
@@ -350,7 +359,7 @@ const legacyPresetOverrides = {
             },
             floatlabel: { label: { color: '#708da9', offsetX: '0.75rem', transitionDuration: '0.2s' } },
             iconfield: { root: { iconOffset: '0.75rem', inputPadding: '2.5rem' } },
-            colorpicker: { panel: { background: '#323232' }, handle: { borderColor: '#ffffff' } },
+            colorpicker: { panel: { background: '#323232' }, handle: { borderColor: '#ffffff' }, alpha: { color: '#fff' } },
             fileupload: { buttonbar: { background: '#eff3f8', color: '#708da9', padding: '1.25rem', gap: '0.5rem' }, content: { background: '#ffffff', color: '#043d75', padding: '2rem 1rem' } },
             inputmask: { root: { filledFocusBackground: '#ffffff' } },
             inputgroup: { addon: { minWidth: '3rem', paddingX: '0.75rem', paddingY: '0.75rem' } },

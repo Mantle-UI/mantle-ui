@@ -158,7 +158,7 @@ const legacyPresetOverrides = {
             },
             megamenu: {
                 root: { background: '#efefef', borderRadius: '4px', color: 'rgba(0, 0, 0, 0.9)', padding: '0.5rem 1rem' },
-                item: { color: '#212529', borderRadius: '0' },
+                item: { color: '#212529', borderRadius: '0', rootPressedColor: 'rgba(0, 0, 0, 0.7)', rootPressedBackground: 'rgb(239, 239, 239)' },
                 button: { color: 'rgba(0, 0, 0, 0.5)', borderRadius: '50%', size: '2rem' },
                 panel: { background: '#ffffff', color: '#212529', shadow: 'none' }
             },
@@ -363,8 +363,9 @@ const legacyPresetOverrides = {
             },
             floatlabel: { label: { color: '#6c757d', offsetX: '0.75rem', transitionDuration: '0.15s' } },
             iconfield: { root: { iconOffset: '0.75rem', inputPadding: '2.5rem' } },
-            colorpicker: { panel: { background: '#212529' }, handle: { borderColor: '#ffffff' } },
+            colorpicker: { panel: { background: '#212529' }, handle: { borderColor: '#ffffff' }, alpha: { color: '#fff' } },
             fileupload: { buttonbar: { background: '#efefef', color: '#212529', padding: '1rem 1.25rem', gap: '0.5rem' }, content: { background: '#ffffff', color: '#212529', padding: '2rem 1rem' } },
+            inputnumber: { input: { placeholderColor: '#6c757d' } },
             inputmask: { root: { placeholderColor: '#6c757d' } },
             inputgroup: { addon: { minWidth: '2.357rem', paddingX: '0.75rem', paddingY: '0.5rem' } },
             tabmenu: { item: { hoverColor: 'rgb(108, 117, 125)', hoverBackground: 'rgb(255, 255, 255)', focusColor: 'rgb(108, 117, 125)', focusBackground: 'rgb(255, 255, 255)' } },

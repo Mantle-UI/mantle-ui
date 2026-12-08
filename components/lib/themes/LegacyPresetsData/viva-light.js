@@ -161,7 +161,17 @@ const legacyPresetOverrides = {
             },
             megamenu: {
                 root: { background: '#f5f5f5', borderRadius: '6px', color: '#6c6c6c', padding: '0.5rem' },
-                item: { color: '#6c6c6c', borderRadius: '6px' },
+                item: {
+                    color: '#6c6c6c',
+                    borderRadius: '6px',
+                    rootHoverBackground: 'rgb(237, 240, 250)',
+                    rootPressedColor: 'rgb(108, 108, 108)',
+                    rootPressedBackground: 'rgb(237, 240, 250)',
+                    activeColor: 'rgb(108, 108, 108)',
+                    activeBackground: 'rgb(237, 240, 250)',
+                    leafPressedColor: 'rgb(108, 108, 108)',
+                    leafPressedBackground: 'rgb(237, 240, 250)'
+                },
                 button: { color: '#898989', borderRadius: '50%', size: '2rem' },
                 panel: { background: '#ffffff', color: '#6c6c6c', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)' }
             },
@@ -283,7 +293,7 @@ const legacyPresetOverrides = {
                 item: { color: '#6c6c6c', borderRadius: '6px', activeColor: '{surface.900}' },
                 submenu: { background: '#ffffff', padding: '0.5rem 0.5rem', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)' }
             },
-            panelmenu: { content: { background: '#ffffff', color: '#6c6c6c', padding: '0.5rem 0.5rem' }, header: { activeColor: '{surface.900}' }, item: { activeColor: '{surface.900}' } },
+            panelmenu: { content: { background: '#ffffff', color: '#6c6c6c', padding: '0.5rem 0.5rem' }, header: { activeColor: '#6c6c6c', activeBackground: '{panelmenu.header.background}' }, item: { activeColor: '{surface.900}' } },
             steps: { connector: { offset: '50%' } },
             badge: {
                 root: { background: '#5472d4', color: '#050505', fontSize: '0.75rem', fontWeight: '700', size: '1.5rem' },
@@ -370,7 +380,7 @@ const legacyPresetOverrides = {
             },
             floatlabel: { label: { color: '#898989', offsetX: '0.75rem', transitionDuration: '0.3s' } },
             iconfield: { root: { iconOffset: '0.75rem', inputPadding: '2.5rem' } },
-            colorpicker: { panel: { background: '#585858' }, handle: { borderColor: '#ffffff' } },
+            colorpicker: { panel: { background: '#585858' }, handle: { borderColor: '#ffffff' }, alpha: { color: '#fff' } },
             fileupload: { buttonbar: { background: '#ffffff', color: '#6c6c6c', padding: '1rem', gap: '0.5rem' }, content: { background: '#ffffff', color: '#6c6c6c', padding: '2rem 1rem' } },
             inputgroup: { addon: { minWidth: '2.857rem', paddingX: '0.75rem', paddingY: '0.5rem' } },
             accordion: { header: { focusShadow: 'inset 0 0 0 2px {accordion.header.color}' } }

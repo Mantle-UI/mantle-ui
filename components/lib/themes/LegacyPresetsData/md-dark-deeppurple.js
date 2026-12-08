@@ -236,7 +236,7 @@ const legacyPresetOverrides = {
             },
             megamenu: {
                 root: { background: '#1e1e1e', borderRadius: '4px', color: 'rgba(255, 255, 255, 0.87)', padding: '1rem' },
-                item: { color: 'rgba(255, 255, 255, 0.87)', borderRadius: '0' },
+                item: { color: 'rgba(255, 255, 255, 0.87)', borderRadius: '0', leafPressedColor: 'rgba(255, 255, 255, 0.87)', leafPressedBackground: 'rgb(76, 76, 76)' },
                 button: { color: 'rgba(255, 255, 255, 0.6)', borderRadius: '50%', size: '2.5rem' },
                 panel: { background: '#2b2b2b', color: 'rgba(255, 255, 255, 0.87)', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)' }
             },
@@ -315,7 +315,7 @@ const legacyPresetOverrides = {
                 handle: { background: '#CE93D8', borderRadius: '50%', width: '20px', height: '20px', hoverBackground: '#CE93D8', hoverBorderColor: '0 none', focusShadow: '0 0 1px 10px rgba(165, 214, 167, 0.2)' }
             },
             rating: { root: { gap: '0' }, item: { borderRadius: '50%' }, icon: { activeColor: '#CE93D8', hoverColor: '#CE93D8' } },
-            tooltip: { root: { background: '#444444', borderRadius: '4px', shadow: 'none', color: 'rgba(255, 255, 255, 0.87)' }, text: { padding: '0.5rem' }, arrow: { color: '#444444' } },
+            tooltip: { root: { background: '#444444', borderRadius: '4px', shadow: 'none', color: 'rgba(255, 255, 255, 0.87)' }, text: { padding: '0.5rem', fontSize: '0.875rem' }, arrow: { display: 'none', color: '#444444' } },
             confirmpopup: {
                 root: { background: '#262626', borderRadius: '4px', shadow: '0 11px 15px -7px rgba(0, 0, 0, 0.2), 0 24px 38px 3px rgba(0, 0, 0, 0.14), 0 9px 46px 8px rgba(0, 0, 0, 0.12)', color: 'rgba(255, 255, 255, 0.87)' },
                 content: { padding: '1.5rem' },
@@ -368,7 +368,7 @@ const legacyPresetOverrides = {
                 item: { color: 'rgba(255, 255, 255, 0.87)', borderRadius: '0' },
                 submenu: { background: '#2b2b2b', padding: '0.5rem 0', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)' }
             },
-            panelmenu: { content: { background: '#1e1e1e', color: 'rgba(255, 255, 255, 0.87)', padding: '0.5rem 0' }, header: { activeColor: '{surface.0}' } },
+            panelmenu: { content: { background: '#1e1e1e', color: 'rgba(255, 255, 255, 0.87)', padding: '0.5rem 0' }, header: { activeColor: '{primary.color}', activeBackground: '{panelmenu.header.background}' } },
             steps: { root: { padding: '1rem 0' }, connector: { offset: 'auto' } },
             badge: {
                 root: { background: '#CE93D8', color: '#121212', fontSize: '0.75rem', fontWeight: '700', size: '1.5rem' },

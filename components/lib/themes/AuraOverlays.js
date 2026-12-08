@@ -113,8 +113,8 @@ export const auraOverlayComponents = {
     },
     tooltip: {
         root: surfaceTokens(),
-        text: { padding: '0.5rem 0.75rem' },
-        arrow: { color: '{tooltip.root.background}', thickness: '0.25em', depth: '0.25rem', offset: '0.25rem' }
+        text: { padding: '0.5rem 0.75rem', fontSize: 'inherit' },
+        arrow: { display: 'block', color: '{tooltip.root.background}', thickness: '0.25em', depth: '0.25rem', offset: '0.25rem' }
     },
     confirmpopup: {
         root: surfaceTokens(),

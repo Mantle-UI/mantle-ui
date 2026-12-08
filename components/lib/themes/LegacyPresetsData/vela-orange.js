@@ -293,7 +293,7 @@ const legacyPresetOverrides = {
                 item: { color: 'rgba(255, 255, 255, 0.87)', borderRadius: '0' },
                 submenu: { background: '#1f2d40', padding: '0.25rem 0', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)' }
             },
-            panelmenu: { content: { background: '#1f2d40', color: 'rgba(255, 255, 255, 0.87)', padding: '0.25rem 0' }, header: { activeColor: '{surface.0}' } },
+            panelmenu: { content: { background: '#1f2d40', color: 'rgba(255, 255, 255, 0.87)', padding: '0.25rem 0' }, header: { activeColor: '{primary.color}', activeBackground: '{panelmenu.header.background}' } },
             steps: { connector: { offset: '50%' } },
             badge: {
                 root: { background: '#ffd54f', color: '#212529', fontSize: '0.75rem', fontWeight: '700', size: '1.5rem' },
@@ -385,6 +385,7 @@ const legacyPresetOverrides = {
             iconfield: { root: { iconOffset: '0.5rem', inputPadding: '2rem' } },
             colorpicker: { panel: { background: '#1f2d40' }, handle: { borderColor: '#ffffff' } },
             fileupload: { buttonbar: { background: '#1f2d40', color: 'rgba(255, 255, 255, 0.87)', padding: '1rem', gap: '0.5rem' }, content: { background: '#1f2d40', color: 'rgba(255, 255, 255, 0.87)', padding: '2rem 1rem' } },
+            inputnumber: { input: { placeholderColor: 'rgba(255, 255, 255, 0.6)' } },
             inputmask: { root: { placeholderColor: 'rgba(255, 255, 255, 0.6)' } },
             inputgroup: { addon: { minWidth: '2.357rem', paddingX: '0.5rem', paddingY: '0.5rem' } },
             image: { indicator: { color: '#f8f9fa' }, action: { color: '#f8f9fa', hoverColor: '#f8f9fa', activeColor: '#f8f9fa' }, mask: { color: 'light-dark(#000, #fff)' } }

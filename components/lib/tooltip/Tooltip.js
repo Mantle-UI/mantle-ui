@@ -496,6 +496,8 @@ export const Tooltip = React.memo(
         }, [show, hide, props.target]);
 
         useUpdateEffect(() => {
+            let waitForFont = true;
+
             if (visibleState) {
                 const position = getPosition(currentTargetRef.current);
                 const classname = getTargetOption(currentTargetRef.current, 'classname');
@@ -510,6 +512,27 @@ export const Tooltip = React.memo(
 
                 updateTooltipState(position);
 
+                // A visible tooltip can be the first consumer of the preset font.
+                // Re-align if its measured dimensions change once that font loads.
+                const element = elementRef.current;
+                const anchor = currentTargetRef.current;
+
+                if (element && anchor && position !== 'mouse' && !isMouseTrack(anchor) && element.ownerDocument.fonts) {
+                    const before = element.getBoundingClientRect();
+
+                    element.ownerDocument.fonts.ready.then(() => {
+                        if (!waitForFont || elementRef.current !== element || currentTargetRef.current !== anchor || !anchor.isConnected) {
+                            return;
+                        }
+
+                        const after = element.getBoundingClientRect();
+
+                        if (before.width !== after.width || before.height !== after.height) {
+                            align(anchor, null, position);
+                        }
+                    });
+                }
+
                 bindWindowResizeListener();
                 bindOverlayScrollListener();
             } else {
@@ -521,6 +544,7 @@ export const Tooltip = React.memo(
             }
 
             return () => {
+                waitForFont = false;
                 unbindWindowResizeListener();
                 unbindOverlayScrollListener();
             };

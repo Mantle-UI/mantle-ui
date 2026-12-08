@@ -1280,7 +1280,7 @@ export type AuraComponentShapes = {
         closeIcon: { size: true; color: true };
         arrow: { color: true; borderColor: true; size: true; outerSize: true; inset: true; gap: true };
     };
-    tooltip: { root: { background: true; borderColor: true; color: true; borderRadius: true; shadow: true }; text: { padding: true }; arrow: { color: true; thickness: true; depth: true; offset: true } };
+    tooltip: { root: { background: true; borderColor: true; color: true; borderRadius: true; shadow: true }; text: { padding: true; fontSize: true }; arrow: { display: true; color: true; thickness: true; depth: true; offset: true } };
     confirmpopup: {
         root: { background: true; borderColor: true; color: true; borderRadius: true; shadow: true };
         content: { background: true; color: true; padding: true; gap: true };
@@ -1847,6 +1847,11 @@ export type AuraComponentShapes = {
             disabledOpacity: true;
             transitionDuration: true;
             focusRing: { width: true; style: true; color: true; offset: true };
+            rootHoverBackground: true;
+            rootPressedBackground: true;
+            rootPressedColor: true;
+            leafPressedBackground: true;
+            leafPressedColor: true;
         };
         label: { color: true };
         icon: { color: true; hoverColor: true; focusColor: true; activeColor: true; size: true };
@@ -4281,7 +4286,12 @@ export type AuraTokenPath =
     | 'megamenu.item.gap'
     | 'megamenu.item.hoverBackground'
     | 'megamenu.item.hoverColor'
+    | 'megamenu.item.leafPressedBackground'
+    | 'megamenu.item.leafPressedColor'
     | 'megamenu.item.padding'
+    | 'megamenu.item.rootHoverBackground'
+    | 'megamenu.item.rootPressedBackground'
+    | 'megamenu.item.rootPressedColor'
     | 'megamenu.item.transitionDuration'
     | 'megamenu.label.color'
     | 'megamenu.mobileMenu.background'
@@ -5914,6 +5924,7 @@ export type AuraTokenPath =
     | 'toolbar.start.gap'
     | 'tooltip.arrow.color'
     | 'tooltip.arrow.depth'
+    | 'tooltip.arrow.display'
     | 'tooltip.arrow.offset'
     | 'tooltip.arrow.thickness'
     | 'tooltip.root.background'
@@ -5921,6 +5932,7 @@ export type AuraTokenPath =
     | 'tooltip.root.borderRadius'
     | 'tooltip.root.color'
     | 'tooltip.root.shadow'
+    | 'tooltip.text.fontSize'
     | 'tooltip.text.padding'
     | 'transitionDuration'
     | 'tree.checkbox.background'

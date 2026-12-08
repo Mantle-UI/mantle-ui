@@ -294,6 +294,25 @@ const tabMenuCss = (variable) => {
     ].join('\n');
 };
 
+const megaMenuPaletteStatesCss = (variable) => {
+    const baseRoot = '.p-megamenu > .p-megamenu-root-list > .p-menuitem';
+    const baseLeaf = '.p-megamenu .p-megamenu-submenu > .p-menuitem';
+    const enabled = (base) => `${base}:not(.p-disabled):not([aria-disabled="true"]) > .p-menuitem-content:not(.p-disabled)`;
+    const action = '.p-menuitem-link:not(.p-disabled):not([aria-disabled="true"])';
+
+    const pressed = (base, kind) => {
+        const content = enabled(base);
+        const ink = variable('megamenu.item.' + kind + 'PressedColor', variable('megamenu.item.activeColor'));
+        const fill = variable('megamenu.item.' + kind + 'PressedBackground', variable('megamenu.item.activeBackground'));
+
+        return [rule(`${content}:has(> ${action}:active)`, `    background: ${fill};`), rule(`${content} > ${action}:active`, `    color: ${ink};`)].join('\n');
+    };
+
+    const hovered = enabled(baseRoot + ':not(.p-menuitem-active)');
+
+    return [rule(`${hovered}:has(> ${action}:hover:not(:active))`, `    background: ${variable('megamenu.item.rootHoverBackground', variable('megamenu.item.hoverBackground'))};`), pressed(baseRoot, 'root'), pressed(baseLeaf, 'leaf')].join('\n');
+};
+
 /** Flat rules are scoped by the Mantle theme engine. */
 export const NavigationCss = ({ prefix = 'mantle' } = {}) => {
     const variable = (path, fallback) => cssVariable(prefix, path, fallback);
@@ -302,6 +321,7 @@ export const NavigationCss = ({ prefix = 'mantle' } = {}) => {
         breadcrumbCss(variable),
         dockCss(variable),
         menuCss({ name: 'megamenu', variable }),
+        megaMenuPaletteStatesCss(variable),
         surfaceCss({ selector: '.p-megamenu .p-megamenu-panel', name: 'megamenu.panel', variable }),
         rule('.p-megamenu .p-megamenu-submenu', `    padding: ${variable('megamenu.submenu.padding')};`),
         contentCss({ selector: '.p-megamenu .p-megamenu-submenu-header', name: 'megamenu.submenuHeader', variable }),

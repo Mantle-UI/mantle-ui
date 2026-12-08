@@ -337,7 +337,7 @@ const legacyPresetOverrides = {
                 handle: { background: '#3F51B5', borderRadius: '50%', width: '20px', height: '20px', hoverBackground: '#3F51B5', hoverBorderColor: '0 none', focusShadow: '0 0 1px 10px rgba(255, 64, 129, 0.2)' }
             },
             rating: { root: { gap: '0' }, item: { borderRadius: '50%' }, icon: { activeColor: '#3F51B5', hoverColor: '#3F51B5' } },
-            tooltip: { root: { background: 'rgba(97, 97, 97, 0.9)', borderRadius: '4px', shadow: 'none', color: '#ffffff' }, text: { padding: '0.5rem' }, arrow: { color: 'rgba(97, 97, 97, 0.9)' } },
+            tooltip: { root: { background: 'rgba(97, 97, 97, 0.9)', borderRadius: '4px', shadow: 'none', color: '#ffffff' }, text: { padding: '0.5rem', fontSize: '0.875rem' }, arrow: { display: 'none', color: 'rgba(97, 97, 97, 0.9)' } },
             confirmpopup: {
                 root: { background: '#ffffff', borderRadius: '4px', shadow: '0 11px 15px -7px rgba(0, 0, 0, 0.2), 0 24px 38px 3px rgba(0, 0, 0, 0.14), 0 9px 46px 8px rgba(0, 0, 0, 0.12)', color: 'rgba(0, 0, 0, 0.87)' },
                 content: { padding: '1.5rem' },
@@ -476,8 +476,9 @@ const legacyPresetOverrides = {
             },
             floatlabel: { label: { color: 'rgba(0, 0, 0, 0.6)', offsetX: '1rem', transitionDuration: '0.2s' } },
             iconfield: { root: { iconOffset: '1rem', inputPadding: '3rem' } },
-            colorpicker: { panel: { background: '#323232' }, handle: { borderColor: '#ffffff' } },
+            colorpicker: { panel: { background: '#323232' }, handle: { borderColor: '#ffffff' }, alpha: { color: '#fff' } },
             fileupload: { buttonbar: { background: '#ffffff', color: 'rgba(0, 0, 0, 0.87)', padding: '1rem', gap: '0.5rem' }, content: { background: '#ffffff', color: 'rgba(0, 0, 0, 0.87)', padding: '2rem 1rem' } },
+            inputnumber: { input: { placeholderColor: 'rgba(0, 0, 0, 0.6)' } },
             inputmask: { root: { placeholderColor: 'rgba(0, 0, 0, 0.6)' } },
             inputgroup: { addon: { minWidth: '2.357rem', paddingX: '1rem', paddingY: '1rem' } },
             accordion: { header: { focusShadow: 'inset 0 0 0 2px {accordion.header.color}' } },

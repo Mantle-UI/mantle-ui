@@ -28,7 +28,7 @@ export const InputText = React.memo(
         const hasTooltip = ObjectUtils.isNotEmpty(props.tooltip);
         const useTooltipWrapper = hasTooltip && !!props.tooltipOptions?.showOnDisabled;
         const rootPassThrough = ptm('root');
-        const isStandaloneStyled = !isUnstyled && props.variant !== 'outlined' && !props.__parentMetadata && !/(?:^|\s)p-inputotp-input(?:\s|$)/.test(props.className ?? '');
+        const isStandaloneStyled = !isUnstyled() && props.variant !== 'outlined' && !props.__parentMetadata && !/(?:^|\s)p-inputotp-input(?:\s|$)/.test(props.className ?? '');
 
         React.useImperativeHandle(ref, () => elementRef.current);
         React.useImperativeHandle(rootPassThrough?.ref, () => elementRef.current);

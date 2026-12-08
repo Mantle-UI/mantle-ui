@@ -154,7 +154,16 @@ const legacyPresetOverrides = {
             },
             megamenu: {
                 root: { background: '#f8f9fa', borderRadius: '3px', color: '#495057', padding: '0.5rem' },
-                item: { color: '#495057', borderRadius: '0' },
+                item: {
+                    color: '#495057',
+                    borderRadius: '0',
+                    rootPressedColor: 'rgb(73, 80, 87)',
+                    rootPressedBackground: 'rgb(233, 236, 239)',
+                    activeColor: 'rgb(73, 80, 87)',
+                    activeBackground: 'rgb(233, 236, 239)',
+                    leafPressedColor: 'rgb(73, 80, 87)',
+                    leafPressedBackground: 'rgb(233, 236, 239)'
+                },
                 button: { color: '#6c757d', borderRadius: '50%', size: '2rem' },
                 panel: { background: '#ffffff', color: '#495057', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)' }
             },
@@ -273,7 +282,7 @@ const legacyPresetOverrides = {
                 item: { color: '#495057', borderRadius: '0', activeColor: '{menubar.item.color}' },
                 submenu: { background: '#ffffff', padding: '0.25rem 0', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)' }
             },
-            panelmenu: { content: { background: '#ffffff', color: '#495057', padding: '0.25rem 0' }, header: { activeColor: '#495057' }, item: { activeColor: '#495057' } },
+            panelmenu: { content: { background: '#ffffff', color: '#495057', padding: '0.25rem 0' }, header: { activeColor: '#495057', activeBackground: '#f8f9fa' }, item: { activeColor: '#495057' } },
             steps: { connector: { offset: '50%' } },
             badge: {
                 root: { background: '#ffc107', color: '#212529', fontSize: '0.75rem', fontWeight: '700', size: '1.5rem' },
@@ -363,8 +372,9 @@ const legacyPresetOverrides = {
             },
             floatlabel: { label: { color: '#6c757d', offsetX: '0.5rem', transitionDuration: '0.2s' } },
             iconfield: { root: { iconOffset: '0.5rem', inputPadding: '2rem' } },
-            colorpicker: { panel: { background: '#323232' }, handle: { borderColor: '#ffffff' } },
+            colorpicker: { panel: { background: '#323232' }, handle: { borderColor: '#ffffff' }, alpha: { color: '#fff' } },
             fileupload: { buttonbar: { background: '#f8f9fa', color: '#495057', padding: '1rem', gap: '0.5rem' }, content: { background: '#ffffff', color: '#495057', padding: '2rem 1rem' } },
+            inputnumber: { input: { placeholderColor: '#6c757d' } },
             inputmask: { root: { placeholderColor: '#6c757d', filledFocusBackground: '#ffffff' } },
             inputgroup: { addon: { minWidth: '2.357rem', paddingX: '0.5rem', paddingY: '0.5rem' } },
             tabmenu: {

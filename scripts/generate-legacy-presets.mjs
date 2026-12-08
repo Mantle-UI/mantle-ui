@@ -250,6 +250,44 @@ const legacyLinkPalettes = new Set([
     'viva-light'
 ]);
 
+// InputNumber uses its own placeholder token; restore the published foreground only where it lost contrast.
+const inputNumberPlaceholderContrastRegressions = new Set([
+    'arya-blue',
+    'arya-green',
+    'arya-orange',
+    'arya-purple',
+    'bootstrap4-dark-blue',
+    'bootstrap4-dark-purple',
+    'bootstrap4-light-blue',
+    'bootstrap4-light-purple',
+    'lara-dark-amber',
+    'lara-dark-blue',
+    'lara-dark-cyan',
+    'lara-dark-green',
+    'lara-dark-indigo',
+    'lara-dark-pink',
+    'lara-dark-purple',
+    'lara-dark-teal',
+    'luna-amber',
+    'luna-blue',
+    'luna-green',
+    'luna-pink',
+    'md-light-deeppurple',
+    'md-light-indigo',
+    'mdc-light-deeppurple',
+    'mdc-light-indigo',
+    'saga-blue',
+    'saga-green',
+    'saga-orange',
+    'saga-purple',
+    'soho-dark',
+    'vela-blue',
+    'vela-green',
+    'vela-orange',
+    'vela-purple',
+    'viva-dark'
+]);
+
 // Only fixed themes whose masked field placeholder lost legibility vs the published v10 stylesheet.
 const inputMaskPlaceholderContrastRegressions = new Set([
     'arya-blue',
@@ -486,6 +524,12 @@ function migrateControls(tokens, theme, presetName) {
         const color = theme.get('::-webkit-input-placeholder', 'color');
         assert.ok(color, 'Missing legacy InputText placeholder color for ' + presetName);
         set(tokens, 'components.inputtext.root.placeholderColor', color);
+    }
+
+    if (inputNumberPlaceholderContrastRegressions.has(presetName)) {
+        const color = theme.get('::-webkit-input-placeholder', 'color');
+        assert.ok(color, 'Missing legacy InputNumber placeholder color for ' + presetName);
+        set(tokens, 'components.inputnumber.input.placeholderColor', color);
     }
 
     if (inputMaskPlaceholderContrastRegressions.has(presetName)) {
@@ -1160,6 +1204,291 @@ function migrateTabMenuTextPaint(tokens, name) {
     }
 }
 
+// Effective v10 label and backdrop in measured MegaMenu-only regressions.
+const megaMenuLegacyActivePaint = {
+    'arya-purple': {
+        rootPressedColor: 'rgba(255, 255, 255, 0.87)',
+        rootPressedBackground: 'rgb(37, 37, 37)',
+        activeColor: 'rgba(255, 255, 255, 0.87)',
+        activeBackground: 'rgb(37, 37, 37)',
+        leafPressedColor: 'rgba(255, 255, 255, 0.87)',
+        leafPressedBackground: 'rgb(37, 37, 37)'
+    },
+    'bootstrap4-dark-purple': {
+        rootPressedColor: 'rgba(255, 255, 255, 0.87)',
+        rootPressedBackground: 'rgb(52, 62, 77)',
+        activeColor: 'rgba(255, 255, 255, 0.6)',
+        activeBackground: 'rgb(32, 38, 46)',
+        leafPressedColor: 'rgba(255, 255, 255, 0.87)',
+        leafPressedBackground: 'rgb(51, 58, 69)'
+    },
+    'bootstrap4-light-blue': {
+        rootPressedColor: 'rgba(0, 0, 0, 0.7)',
+        rootPressedBackground: 'rgb(239, 239, 239)',
+        leafPressedColor: 'rgb(33, 37, 41)',
+        leafPressedBackground: 'rgb(233, 236, 239)'
+    },
+    'bootstrap4-light-purple': {
+        rootPressedColor: 'rgba(0, 0, 0, 0.7)',
+        rootPressedBackground: 'rgb(239, 239, 239)'
+    },
+    'fluent-light': {
+        rootPressedColor: 'rgb(50, 49, 48)',
+        rootPressedBackground: 'rgb(243, 242, 241)',
+        activeColor: 'rgb(50, 49, 48)',
+        activeBackground: 'rgb(225, 223, 221)',
+        leafPressedColor: 'rgb(50, 49, 48)',
+        leafPressedBackground: 'rgb(243, 242, 241)'
+    },
+    'lara-dark-amber': {
+        rootPressedColor: 'rgba(255, 255, 255, 0.87)',
+        rootPressedBackground: 'rgb(61, 71, 86)',
+        activeColor: 'rgba(255, 255, 255, 0.87)',
+        activeBackground: 'rgb(102, 95, 70)',
+        leafPressedColor: 'rgba(255, 255, 255, 0.87)',
+        leafPressedBackground: 'rgb(61, 71, 86)'
+    },
+    'lara-dark-blue': {
+        rootPressedColor: 'rgba(255, 255, 255, 0.87)',
+        rootPressedBackground: 'rgb(61, 71, 86)',
+        activeColor: 'rgba(255, 255, 255, 0.87)',
+        activeBackground: 'rgb(65, 89, 122)',
+        leafPressedColor: 'rgba(255, 255, 255, 0.87)',
+        leafPressedBackground: 'rgb(61, 71, 86)'
+    },
+    'lara-dark-cyan': {
+        rootPressedColor: 'rgba(255, 255, 255, 0.87)',
+        rootPressedBackground: 'rgb(61, 71, 86)',
+        activeColor: 'rgba(255, 255, 255, 0.87)',
+        activeBackground: 'rgb(50, 100, 119)',
+        leafPressedColor: 'rgba(255, 255, 255, 0.87)',
+        leafPressedBackground: 'rgb(61, 71, 86)'
+    },
+    'lara-dark-green': {
+        rootPressedColor: 'rgba(255, 255, 255, 0.87)',
+        rootPressedBackground: 'rgb(61, 71, 86)',
+        activeColor: 'rgba(255, 255, 255, 0.87)',
+        activeBackground: 'rgb(54, 100, 98)',
+        leafPressedColor: 'rgba(255, 255, 255, 0.87)',
+        leafPressedBackground: 'rgb(61, 71, 86)'
+    },
+    'lara-dark-indigo': {
+        rootPressedColor: 'rgba(255, 255, 255, 0.87)',
+        rootPressedBackground: 'rgb(61, 71, 86)',
+        activeColor: 'rgba(255, 255, 255, 0.87)',
+        activeBackground: 'rgb(73, 83, 121)',
+        leafPressedColor: 'rgba(255, 255, 255, 0.87)',
+        leafPressedBackground: 'rgb(61, 71, 86)'
+    },
+    'lara-dark-pink': {
+        rootPressedColor: 'rgba(255, 255, 255, 0.87)',
+        rootPressedBackground: 'rgb(61, 71, 86)',
+        activeColor: 'rgba(255, 255, 255, 0.87)',
+        activeBackground: 'rgb(100, 77, 105)',
+        leafPressedColor: 'rgba(255, 255, 255, 0.87)',
+        leafPressedBackground: 'rgb(61, 71, 86)'
+    },
+    'lara-dark-purple': {
+        rootPressedColor: 'rgba(255, 255, 255, 0.87)',
+        rootPressedBackground: 'rgb(61, 71, 86)',
+        activeColor: 'rgba(255, 255, 255, 0.87)',
+        activeBackground: 'rgb(82, 83, 122)',
+        leafPressedColor: 'rgba(255, 255, 255, 0.87)',
+        leafPressedBackground: 'rgb(61, 71, 86)'
+    },
+    'lara-dark-teal': {
+        rootPressedColor: 'rgba(255, 255, 255, 0.87)',
+        rootPressedBackground: 'rgb(61, 71, 86)',
+        activeColor: 'rgba(255, 255, 255, 0.87)',
+        activeBackground: 'rgb(53, 100, 107)',
+        leafPressedColor: 'rgba(255, 255, 255, 0.87)',
+        leafPressedBackground: 'rgb(61, 71, 86)'
+    },
+    'lara-light-amber': {
+        rootPressedColor: 'rgb(75, 85, 99)',
+        rootPressedBackground: 'rgb(243, 244, 246)',
+        activeColor: 'rgb(75, 85, 99)',
+        activeBackground: 'rgb(248, 228, 193)',
+        leafPressedColor: 'rgb(75, 85, 99)',
+        leafPressedBackground: 'rgb(243, 244, 246)'
+    },
+    'lara-light-blue': {
+        rootPressedColor: 'rgb(75, 85, 99)',
+        rootPressedBackground: 'rgb(243, 244, 246)',
+        activeColor: 'rgb(75, 85, 99)',
+        activeBackground: 'rgb(203, 221, 250)',
+        leafPressedColor: 'rgb(75, 85, 99)',
+        leafPressedBackground: 'rgb(243, 244, 246)'
+    },
+    'lara-light-cyan': {
+        rootPressedColor: 'rgb(75, 85, 99)',
+        rootPressedBackground: 'rgb(243, 244, 246)',
+        activeColor: 'rgb(75, 85, 99)',
+        activeBackground: 'rgb(191, 234, 242)',
+        leafPressedColor: 'rgb(75, 85, 99)',
+        leafPressedBackground: 'rgb(243, 244, 246)'
+    },
+    'lara-light-green': {
+        rootPressedColor: 'rgb(75, 85, 99)',
+        rootPressedBackground: 'rgb(243, 244, 246)',
+        activeColor: 'rgb(75, 85, 99)',
+        activeBackground: 'rgb(193, 234, 222)',
+        leafPressedColor: 'rgb(75, 85, 99)',
+        leafPressedBackground: 'rgb(243, 244, 246)'
+    },
+    'lara-light-indigo': {
+        rootPressedColor: 'rgb(75, 85, 99)',
+        rootPressedBackground: 'rgb(243, 244, 246)',
+        activeColor: 'rgb(75, 85, 99)',
+        activeBackground: 'rgb(213, 214, 249)',
+        leafPressedColor: 'rgb(75, 85, 99)',
+        leafPressedBackground: 'rgb(243, 244, 246)'
+    },
+    'lara-light-pink': {
+        rootPressedColor: 'rgb(75, 85, 99)',
+        rootPressedBackground: 'rgb(243, 244, 246)',
+        activeColor: 'rgb(75, 85, 99)',
+        activeBackground: 'rgb(246, 207, 227)',
+        leafPressedColor: 'rgb(75, 85, 99)',
+        leafPressedBackground: 'rgb(243, 244, 246)'
+    },
+    'lara-light-purple': {
+        rootPressedColor: 'rgb(75, 85, 99)',
+        rootPressedBackground: 'rgb(243, 244, 246)',
+        activeColor: 'rgb(75, 85, 99)',
+        activeBackground: 'rgb(223, 212, 250)',
+        leafPressedColor: 'rgb(75, 85, 99)',
+        leafPressedBackground: 'rgb(243, 244, 246)'
+    },
+    'lara-light-teal': {
+        rootPressedColor: 'rgb(75, 85, 99)',
+        rootPressedBackground: 'rgb(243, 244, 246)',
+        activeColor: 'rgb(75, 85, 99)',
+        activeBackground: 'rgb(194, 234, 231)',
+        leafPressedColor: 'rgb(75, 85, 99)',
+        leafPressedBackground: 'rgb(243, 244, 246)'
+    },
+    'md-dark-deeppurple': {
+        leafPressedColor: 'rgba(255, 255, 255, 0.87)',
+        leafPressedBackground: 'rgb(76, 76, 76)'
+    },
+    'mdc-dark-deeppurple': {
+        leafPressedColor: 'rgba(255, 255, 255, 0.87)',
+        leafPressedBackground: 'rgb(76, 76, 76)'
+    },
+    mira: {
+        rootPressedColor: 'rgb(76, 86, 106)',
+        rootPressedBackground: 'rgb(255, 255, 255)',
+        activeColor: 'rgb(76, 86, 106)',
+        activeBackground: 'rgb(255, 255, 255)',
+        leafPressedColor: 'rgb(76, 86, 106)',
+        leafPressedBackground: 'rgb(255, 255, 255)'
+    },
+    nano: {
+        rootPressedColor: 'rgb(52, 58, 63)',
+        rootPressedBackground: 'rgb(221, 225, 230)',
+        activeColor: 'rgb(52, 58, 63)',
+        activeBackground: 'rgb(221, 225, 230)',
+        leafPressedColor: 'rgb(52, 58, 63)',
+        leafPressedBackground: 'rgb(221, 225, 230)'
+    },
+    nova: {
+        rootPressedColor: 'rgb(51, 51, 51)',
+        rootPressedBackground: 'rgb(234, 234, 234)',
+        activeColor: 'rgb(51, 51, 51)',
+        activeBackground: 'rgb(234, 234, 234)',
+        leafPressedColor: 'rgb(51, 51, 51)',
+        leafPressedBackground: 'rgb(234, 234, 234)'
+    },
+    'nova-accent': {
+        rootPressedColor: 'rgb(51, 51, 51)',
+        rootPressedBackground: 'rgb(234, 234, 234)',
+        activeColor: 'rgb(51, 51, 51)',
+        activeBackground: 'rgb(234, 234, 234)',
+        leafPressedColor: 'rgb(51, 51, 51)',
+        leafPressedBackground: 'rgb(234, 234, 234)'
+    },
+    'nova-alt': {
+        rootPressedColor: 'rgb(51, 51, 51)',
+        rootPressedBackground: 'rgb(234, 234, 234)',
+        activeColor: 'rgb(51, 51, 51)',
+        activeBackground: 'rgb(234, 234, 234)',
+        leafPressedColor: 'rgb(51, 51, 51)',
+        leafPressedBackground: 'rgb(234, 234, 234)'
+    },
+    rhea: {
+        rootPressedColor: 'rgb(102, 102, 102)',
+        rootPressedBackground: 'rgb(234, 234, 234)',
+        activeColor: 'rgb(102, 102, 102)',
+        activeBackground: 'rgb(234, 234, 234)',
+        leafPressedColor: 'rgb(102, 102, 102)',
+        leafPressedBackground: 'rgb(234, 234, 234)'
+    },
+    'saga-blue': {
+        rootPressedColor: 'rgb(73, 80, 87)',
+        rootPressedBackground: 'rgb(233, 236, 239)',
+        activeColor: 'rgb(73, 80, 87)',
+        activeBackground: 'rgb(233, 236, 239)',
+        leafPressedColor: 'rgb(73, 80, 87)',
+        leafPressedBackground: 'rgb(233, 236, 239)'
+    },
+    'saga-green': {
+        rootPressedColor: 'rgb(73, 80, 87)',
+        rootPressedBackground: 'rgb(233, 236, 239)',
+        activeColor: 'rgb(73, 80, 87)',
+        activeBackground: 'rgb(233, 236, 239)',
+        leafPressedColor: 'rgb(73, 80, 87)',
+        leafPressedBackground: 'rgb(233, 236, 239)'
+    },
+    'saga-orange': {
+        rootPressedColor: 'rgb(73, 80, 87)',
+        rootPressedBackground: 'rgb(233, 236, 239)',
+        activeColor: 'rgb(73, 80, 87)',
+        activeBackground: 'rgb(233, 236, 239)',
+        leafPressedColor: 'rgb(73, 80, 87)',
+        leafPressedBackground: 'rgb(233, 236, 239)'
+    },
+    'soho-dark': {
+        rootPressedColor: 'rgba(255, 255, 255, 0.87)',
+        rootPressedBackground: 'rgb(57, 59, 74)',
+        activeColor: 'rgba(255, 255, 255, 0.87)',
+        activeBackground: 'rgb(81, 78, 111)',
+        leafPressedColor: 'rgba(255, 255, 255, 0.87)',
+        leafPressedBackground: 'rgb(57, 59, 74)'
+    },
+    'soho-light': {
+        rootPressedColor: 'rgb(4, 61, 117)',
+        rootPressedBackground: 'rgb(246, 249, 252)',
+        activeColor: 'rgb(4, 61, 117)',
+        activeBackground: 'rgb(203, 192, 250)',
+        leafPressedColor: 'rgb(4, 61, 117)',
+        leafPressedBackground: 'rgb(246, 249, 252)'
+    },
+    'vela-purple': {
+        rootPressedColor: 'rgba(255, 255, 255, 0.87)',
+        rootPressedBackground: 'rgb(38, 51, 70)',
+        activeColor: 'rgba(255, 255, 255, 0.87)',
+        activeBackground: 'rgb(23, 33, 47)',
+        leafPressedColor: 'rgba(255, 255, 255, 0.87)',
+        leafPressedBackground: 'rgb(38, 51, 70)'
+    },
+    'viva-light': {
+        rootHoverBackground: 'rgb(237, 240, 250)',
+        rootPressedColor: 'rgb(108, 108, 108)',
+        rootPressedBackground: 'rgb(237, 240, 250)',
+        activeColor: 'rgb(108, 108, 108)',
+        activeBackground: 'rgb(237, 240, 250)',
+        leafPressedColor: 'rgb(108, 108, 108)',
+        leafPressedBackground: 'rgb(237, 240, 250)'
+    }
+};
+
+function migrateMegaMenuLegacyActivePaint(tokens, name) {
+    for (const [part, value] of Object.entries(megaMenuLegacyActivePaint[name] ?? {})) {
+        set(tokens, 'components.megamenu.item.' + part, value);
+    }
+}
+
 const progressBarDarkInkPresets = new Set([
     'arya-purple',
     'bootstrap4-light-blue',
@@ -1205,6 +1534,38 @@ export function readLegacyFontFaceRules(name) {
 
     return faces;
 }
+
+// v10 opacity text and its focus ring were white on these legacy dark picker panels.
+const colorPickerAlphaContrastRegressions = new Set([
+    'bootstrap4-light-blue',
+    'bootstrap4-light-purple',
+    'fluent-light',
+    'lara-light-amber',
+    'lara-light-blue',
+    'lara-light-cyan',
+    'lara-light-green',
+    'lara-light-indigo',
+    'lara-light-pink',
+    'lara-light-purple',
+    'lara-light-teal',
+    'md-light-deeppurple',
+    'md-light-indigo',
+    'mdc-light-deeppurple',
+    'mdc-light-indigo',
+    'mira',
+    'nano',
+    'nova',
+    'nova-accent',
+    'nova-alt',
+    'rhea',
+    'saga-blue',
+    'saga-green',
+    'saga-orange',
+    'saga-purple',
+    'soho-light',
+    'tailwind-light',
+    'viva-light'
+]);
 
 const names = () =>
     fs
@@ -1390,6 +1751,90 @@ function migrateLegacyTieredMenuActiveContrast(tokens, name, theme) {
 
         assert.ok(color, 'Missing legacy TieredMenu active label color for ' + name);
         set(tokens, token, color);
+    }
+}
+
+function restoreLegacyPanelMenuHeaderSurfaces(tokens, name) {
+    // Preserve the published opaque header where the new translucent active fill loses contrast on real host canvases.
+    // Use existing header tokens so normal component and author transitions retain independent overrides.
+    const restored = {
+        activeColor: {
+            '{primary.color}': [
+                'arya-blue',
+                'arya-green',
+                'arya-orange',
+                'arya-purple',
+                'bootstrap4-dark-blue',
+                'bootstrap4-dark-purple',
+                'lara-dark-amber',
+                'lara-dark-blue',
+                'lara-dark-cyan',
+                'lara-dark-green',
+                'lara-dark-indigo',
+                'lara-dark-pink',
+                'lara-dark-purple',
+                'lara-dark-teal',
+                'md-dark-deeppurple',
+                'md-dark-indigo',
+                'mdc-dark-deeppurple',
+                'mdc-dark-indigo',
+                'soho-dark',
+                'vela-blue',
+                'vela-green',
+                'vela-orange',
+                'viva-dark'
+            ],
+            '#212529': ['bootstrap4-light-blue'],
+            '#323130': ['fluent-light'],
+            '#6b7280': ['lara-light-amber', 'lara-light-blue', 'lara-light-cyan', 'lara-light-green', 'lara-light-indigo', 'lara-light-pink', 'lara-light-purple', 'lara-light-teal'],
+            '#4c566a': ['mira'],
+            '#343a3f': ['nano'],
+            '#495057': ['saga-blue', 'saga-green', 'saga-orange'],
+            'rgba(255, 255, 255, 0.87)': ['vela-purple'],
+            '#6c6c6c': ['viva-light']
+        },
+        activeBackground: {
+            '{panelmenu.header.background}': [
+                'arya-blue',
+                'arya-green',
+                'arya-orange',
+                'arya-purple',
+                'bootstrap4-dark-blue',
+                'bootstrap4-dark-purple',
+                'lara-dark-amber',
+                'lara-dark-blue',
+                'lara-dark-cyan',
+                'lara-dark-green',
+                'lara-dark-indigo',
+                'lara-dark-pink',
+                'lara-dark-purple',
+                'lara-dark-teal',
+                'md-dark-deeppurple',
+                'md-dark-indigo',
+                'mdc-dark-deeppurple',
+                'mdc-dark-indigo',
+                'mira',
+                'soho-dark',
+                'vela-blue',
+                'vela-green',
+                'vela-orange',
+                'vela-purple',
+                'viva-dark',
+                'viva-light'
+            ],
+            '#efefef': ['bootstrap4-light-blue'],
+            '#faf9f8': ['fluent-light'],
+            '{surface.50}': ['lara-light-amber', 'lara-light-blue', 'lara-light-cyan', 'lara-light-green', 'lara-light-indigo', 'lara-light-pink', 'lara-light-purple', 'lara-light-teal'],
+            '#f2f4f8': ['nano'],
+            '#f8f9fa': ['saga-blue', 'saga-green', 'saga-orange']
+        }
+    };
+
+    for (const [state, values] of Object.entries(restored)) {
+        const match = Object.entries(values).find(([, presets]) => presets.includes(name));
+        if (match) {
+            set(tokens, 'components.panelmenu.header.' + state, match[0]);
+        }
     }
 }
 
@@ -1727,6 +2172,9 @@ export async function generateLegacyPresets({ check = false } = {}) {
         migrateLegacyTerminalContrast(tokens, name, theme);
         migrateLegacyTimelineContrast(tokens, name);
         migrateLegacyChipsPlaceholderContrast(tokens, name, theme);
+        if (colorPickerAlphaContrastRegressions.has(name)) {
+            set(tokens, 'components.colorpicker.alpha.color', '#fff');
+        }
         migrateLegacyToastClosePaint(tokens, name, theme);
         migrateLegacyCascadeSelectContrast(tokens, name);
 
@@ -1742,6 +2190,7 @@ export async function generateLegacyPresets({ check = false } = {}) {
         }
         migrateLegacyMenubarActiveContrast(tokens, name);
         migrateLegacyPanelMenuActiveContrast(tokens, name);
+        restoreLegacyPanelMenuHeaderSurfaces(tokens, name);
         migrateLegacyTieredMenuActiveContrast(tokens, name, theme);
 
         if (theme.colorScheme === 'dark') {
@@ -1824,6 +2273,7 @@ export async function generateLegacyPresets({ check = false } = {}) {
 
         migrateToggleButtonSelection(tokens, name, theme);
         migrateSelectButtonSelection(tokens, name, theme);
+        migrateMegaMenuLegacyActivePaint(tokens, name);
         migrateTabMenuTextPaint(tokens, name);
         migrateProgressBarCaption(tokens, name);
         migrateAccordionFocus(tokens, name, theme.colorScheme);

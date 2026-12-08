@@ -126,7 +126,8 @@ const report = await runPackedAuraBrowser({
                 await page.keyboard.press('Tab');
                 check('native focus order ' + index, await item.evaluate((el) => el === document.activeElement || el.contains(document.activeElement)));
                 await capture('keyboard-' + index, item);
-                await rec('keyboard-' + index, item);
+                // Keep the outside edge of the focused control in frame.
+                await rec('keyboard-' + index);
             }
             await page.keyboard.press('Space');
             const panel = page.getByRole('listbox');

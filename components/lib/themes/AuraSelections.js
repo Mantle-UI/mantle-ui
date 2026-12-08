@@ -89,6 +89,7 @@ export const auraSelectionComponents = {
     listbox: { root: formField(), list: { padding: '0.25rem' }, header: header(), filter: filter(), option: option(), optionGroup: group(), emptyMessage: emptyMessage() },
     treeselect: {
         ...select('treeselect'),
+        label: { ...select('treeselect').label, clearance: 'initial' },
         root: { ...formField(), filledFocusBackground: 'initial' },
         header: header(),
         filter: filter(),

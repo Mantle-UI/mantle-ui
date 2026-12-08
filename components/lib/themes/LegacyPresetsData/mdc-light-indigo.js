@@ -232,7 +232,8 @@ const legacyPresetOverrides = {
             sidebar: {
                 root: { background: '#ffffff', shadow: '0 11px 15px -7px rgba(0, 0, 0, 0.2), 0 24px 38px 3px rgba(0, 0, 0, 0.14), 0 9px 46px 8px rgba(0, 0, 0, 0.12)', color: 'rgba(0, 0, 0, 0.87)' },
                 header: { padding: '0.75rem' },
-                content: { padding: '0.75rem' }
+                content: { padding: '0 0.75rem 0.75rem' },
+                mask: { background: 'rgba(0, 0, 0, 0.32)' }
             },
             overlaypanel: {
                 root: { background: '#ffffff', borderRadius: '4px', shadow: '0 11px 15px -7px rgba(0, 0, 0, 0.2), 0 24px 38px 3px rgba(0, 0, 0, 0.14), 0 9px 46px 8px rgba(0, 0, 0, 0.12)', color: 'rgba(0, 0, 0, 0.87)' },
@@ -322,7 +323,7 @@ const legacyPresetOverrides = {
             },
             treeselect: {
                 root: { background: '#ffffff', borderRadius: '4px', filledBackground: '#f5f5f5' },
-                label: { placeholderColor: 'rgba(0, 0, 0, 0.6)' },
+                label: { placeholderColor: 'rgba(0, 0, 0, 0.6)', clearance: '1rem' },
                 trigger: { color: 'rgba(0, 0, 0, 0.6)', width: '2.357rem' },
                 panel: { background: '#ffffff', borderRadius: '4px', color: 'rgba(0, 0, 0, 0.87)', shadow: '0 5px 5px -3px rgba(0, 0, 0, 0.2), 0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12)' },
                 header: { background: '#ffffff', color: 'rgba(0, 0, 0, 0.87)', padding: '0.75rem' }

@@ -123,7 +123,8 @@ const legacyPresetOverrides = {
             sidebar: {
                 root: { background: '#ffffff', shadow: '0px 11px 15px -7px rgba(0, 0, 0, 0.2), 0px 24px 38px 3px rgba(0, 0, 0, 0.14), 0px 9px 46px 8px rgba(0, 0, 0, 0.12)', color: '#4c566a' },
                 header: { padding: '1rem' },
-                content: { padding: '1rem' }
+                content: { padding: '0 1rem 1rem' },
+                mask: { background: 'rgba(112, 120, 136, 0.5)' }
             },
             overlaypanel: {
                 root: { background: '#ffffff', borderRadius: '4px', shadow: '0px 11px 15px -7px rgba(0, 0, 0, 0.2), 0px 24px 38px 3px rgba(0, 0, 0, 0.14), 0px 9px 46px 8px rgba(0, 0, 0, 0.12)', color: '#4c566a' },
@@ -219,7 +220,7 @@ const legacyPresetOverrides = {
             },
             treeselect: {
                 root: { background: '#ffffff', borderRadius: '4px', filledBackground: '#eceff4', filledFocusBackground: '#ffffff' },
-                label: { placeholderColor: '#4c566a' },
+                label: { placeholderColor: '#4c566a', clearance: '1rem' },
                 trigger: { color: '#81a1c1', width: '2.357rem' },
                 panel: { background: '#ffffff', borderRadius: '4px', color: '#4c566a', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)' },
                 header: { background: '#eceff4', color: '#4c566a', padding: '0.5rem 1rem' },
@@ -248,7 +249,7 @@ const legacyPresetOverrides = {
             divider: { root: { horizontalMargin: '1rem 0', verticalMargin: '0 1rem' } },
             fieldset: { root: { background: '#ffffff', borderRadius: '4px', color: '#4c566a' } },
             splitter: { root: { background: '#ffffff', borderRadius: '4px', color: '#4c566a' } },
-            tabview: { nav: { background: '#ffffff' } },
+            tabview: { nav: { background: '#ffffff' }, header: { background: '#ffffff', color: '#4c566a', selectedBackground: '#ffffff', selectedColor: '#4c566a' } },
             toolbar: { root: { background: '#ffffff', borderRadius: '4px', gap: '0.5rem', padding: '1rem' } },
             treetable: {
                 header: { background: '#ffffff', color: '#4c566a', fontWeight: '600' },

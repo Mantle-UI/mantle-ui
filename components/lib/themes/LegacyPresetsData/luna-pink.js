@@ -103,7 +103,7 @@ const legacyPresetOverrides = {
                 closeButton: { background: 'transparent', color: 'rgba(136, 136, 136, 0.5333333333)', borderRadius: '50%', size: '2rem', hoverBackground: 'transparent', hoverColor: '#dedede' },
                 mask: { background: 'rgba(0, 0, 0, 0.4)' }
             },
-            sidebar: { root: { background: '#323232', shadow: '0 0 6px 0 rgba(0, 0, 0, 0.16)', color: '#dedede' }, header: { padding: '0.857rem 1rem' }, content: { padding: '0.571rem 1rem' } },
+            sidebar: { root: { background: '#323232', shadow: '0 0 6px 0 rgba(0, 0, 0, 0.16)', color: '#dedede' }, header: { padding: '0.857rem 1rem' }, content: { padding: '0 1rem 0.571rem' } },
             overlaypanel: {
                 root: { background: '#323232', borderRadius: '3px', shadow: '0 0 6px 0 rgba(0, 0, 0, 0.16)', color: '#dedede' },
                 content: { padding: '0.571rem 1rem' },
@@ -190,7 +190,7 @@ const legacyPresetOverrides = {
             },
             treeselect: {
                 root: { background: '#191919', borderRadius: '3px', filledBackground: '#4b4b4b' },
-                label: { placeholderColor: '#9b9b9b' },
+                label: { placeholderColor: '#9b9b9b', clearance: '1rem' },
                 trigger: { color: '#888888', width: '2.357rem' },
                 panel: { background: '#323232', borderRadius: '3px', color: '#dedede', shadow: '0 3px 6px 0 rgba(0, 0, 0, 0.16)' },
                 header: { background: '#252525', color: '#dedede', padding: '0.429rem 0.857rem' },
@@ -216,7 +216,7 @@ const legacyPresetOverrides = {
             divider: { root: { horizontalMargin: '1rem 0', verticalMargin: '0 1rem' } },
             fieldset: { root: { background: '#323232', borderRadius: '3px', color: '#dedede' } },
             splitter: { root: { background: '#323232', borderRadius: '3px', color: '#dedede' } },
-            tabview: { nav: { background: 'transparent' } },
+            tabview: { nav: { background: 'transparent' }, header: { background: '#191919', color: '#dedede' } },
             toolbar: { root: { background: '#191919', borderRadius: '3px', gap: '0.5rem', padding: '0.857rem 1rem' } },
             treetable: {
                 header: { background: '#191919', color: '#dedede', fontWeight: '700' },

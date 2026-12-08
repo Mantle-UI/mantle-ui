@@ -604,6 +604,34 @@ function migrateControls(tokens, theme, presetName) {
     set(tokens, 'components.inputtext.root.disabledOpacity', theme.get(disabledInput, 'opacity'));
 }
 
+function restoreLegacySidebarDefaults(tokens, theme) {
+    const sidebar = '.p-sidebar';
+    const header = sidebar + ' .p-sidebar-header';
+    const content = sidebar + ' .p-sidebar-content';
+    const close = header + ' .p-sidebar-close';
+    const mask = theme.get('.p-component-overlay', 'background-color', 'background') ?? theme.variable('--maskbg');
+
+    // Keep Sidebar's published scrim, without changing the Dialog or MobileNav masks.
+    if (mask && mask !== 'rgba(0, 0, 0, 0.4)') {
+        set(tokens, 'components.sidebar.mask.background', mask);
+    }
+
+    // The old adjacent-header rule overrode the shorthand's first value, not all four sides.
+    const top = theme.get(header + ' + .p-sidebar-content', 'padding-top');
+    const [normalTop, right = normalTop, bottom = normalTop, left = right] = words(theme.get(content, 'padding'));
+
+    if (top !== undefined && [top, right, bottom, left].every((value) => size.test(value))) {
+        set(tokens, 'components.sidebar.content.padding', top + ' ' + right + ' ' + bottom + (left === right ? '' : ' ' + left));
+    }
+
+    const width = theme.get(close, 'width');
+    const height = theme.get(close, 'height');
+
+    if (width && width === height && width !== '2rem') {
+        set(tokens, 'components.sidebar.closeButton.size', width);
+    }
+}
+
 function migrateDialog(tokens, theme) {
     const dialog = '.p-dialog';
     const header = dialog + ' .p-dialog-header';
@@ -2758,7 +2786,67 @@ const legacyTreeSelectReadableSelection = {
     'soho-light': '#644ad6'
 };
 
+const legacyTreeSelectClearancePalettes = new Set([
+    'arya-blue',
+    'arya-green',
+    'arya-orange',
+    'arya-purple',
+    'bootstrap4-dark-blue',
+    'bootstrap4-dark-purple',
+    'bootstrap4-light-blue',
+    'bootstrap4-light-purple',
+    'fluent-light',
+    'lara-dark-amber',
+    'lara-dark-blue',
+    'lara-dark-cyan',
+    'lara-dark-green',
+    'lara-dark-indigo',
+    'lara-dark-pink',
+    'lara-dark-purple',
+    'lara-dark-teal',
+    'lara-light-amber',
+    'lara-light-blue',
+    'lara-light-cyan',
+    'lara-light-green',
+    'lara-light-indigo',
+    'lara-light-pink',
+    'lara-light-purple',
+    'lara-light-teal',
+    'luna-amber',
+    'luna-blue',
+    'luna-green',
+    'luna-pink',
+    'mdc-dark-deeppurple',
+    'mdc-dark-indigo',
+    'mdc-light-deeppurple',
+    'mdc-light-indigo',
+    'mira',
+    'nano',
+    'nova',
+    'nova-accent',
+    'nova-alt',
+    'rhea',
+    'saga-blue',
+    'saga-green',
+    'saga-orange',
+    'saga-purple',
+    'soho-dark',
+    'soho-light',
+    'tailwind-light',
+    'vela-blue',
+    'vela-green',
+    'vela-orange',
+    'vela-purple',
+    'viva-dark',
+    'viva-light'
+]);
+
 function migrateLegacyTreeSelectAppearance(tokens, name, theme) {
+    if (legacyTreeSelectClearancePalettes.has(name)) {
+        // Reserve the legacy extra inline-end space only when a clear icon is actually rendered.
+        set(tokens, 'components.treeselect.label.clearance', '1rem');
+    }
+
     if (legacyTreeSelectSelectedPalettes.has(name)) {
         const selector = '.p-tree .p-tree-container .p-treenode .p-treenode-content.p-highlight';
         const background = theme.get(selector, 'background-color', 'background');
@@ -2901,6 +2989,7 @@ export async function generateLegacyPresets({ check = false } = {}) {
         migrateControls(tokens, theme, name);
         migrateInputGroupSpacing(tokens, theme, name);
         migrateDialog(tokens, theme);
+        restoreLegacySidebarDefaults(tokens, theme);
         migrateInlineMessageBorders(tokens, theme);
         migrateLegacyBadgeContrast(tokens, name, theme.colorScheme);
         migrateLegacyPasswordInfoContrast(tokens, name);
@@ -3048,6 +3137,23 @@ export async function generateLegacyPresets({ check = false } = {}) {
         migrateTabMenuTextPaint(tokens, name);
         migrateProgressBarCaption(tokens, name);
         migrateAccordionFocus(tokens, name, theme.colorScheme);
+
+        // The fixed presets used state-specific header inks/fills that the common TabView defaults cannot infer.
+        const tabViewHeaderPaint = {
+            'arya-purple': { selectedBackground: '#1e1e1e' },
+            'bootstrap4-light-blue': { selectedBackground: '#ffffff', selectedColor: '#495057' },
+            mira: { background: '#ffffff', color: '#4c566a', selectedBackground: '#ffffff', selectedColor: '#4c566a' },
+            nova: { background: '#f4f4f4', color: '#333333', selectedBackground: '#007ad9', selectedColor: '#ffffff' },
+            'nova-accent': { background: '#007ad9', color: '#ffffff', selectedBackground: '#007ad9', selectedColor: '#ffffff' },
+            'nova-alt': { background: '#333333', color: '#ffffff', selectedBackground: '#007ad9', selectedColor: '#ffffff' },
+            rhea: { selectedBackground: '#afd3c8', selectedColor: '#385048' }
+        };
+        const legacyTabHeader = /^luna-(?:amber|blue|green|pink)$/.test(name) ? { background: '#191919', color: '#dedede' } : tabViewHeaderPaint[name];
+        if (legacyTabHeader) {
+            for (const [part, paint] of Object.entries(legacyTabHeader)) {
+                set(tokens, 'components.tabview.header.' + part, paint);
+            }
+        }
 
         if (theme.colorScheme === 'dark' || name === 'soho-light') {
             // Fixed presets keep their original current-date paint rather than Aura's neutral fill.

@@ -103,7 +103,7 @@ export const auraOverlayComponents = {
         content: contentTokens('sidebar', '0 1.25rem 1.25rem'),
         closeButton: closeButtonTokens(),
         closeIcon: { size: '1rem', color: 'inherit' },
-        mask: maskTokens()
+        mask: { ...maskTokens(), background: 'rgba(0, 0, 0, 0.4)' }
     },
     overlaypanel: {
         root: surfaceTokens(),

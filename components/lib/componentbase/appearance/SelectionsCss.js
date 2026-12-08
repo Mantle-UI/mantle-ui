@@ -185,6 +185,8 @@ export const SelectionsCss = ({ prefix = 'mantle' } = {}) => {
         rule('.p-multiselect:not(.p-disabled) .p-multiselect-token-icon:hover', `color: ${variable('multiselect.token.removeIconHoverColor')};`),
         rule('.p-multiselect-panel.p-multiselect-inline', 'border: 0; box-shadow: none;'),
         rule('.p-treeselect.p-variant-filled:not(.p-disabled):not(:disabled).p-focus', `background: var(${property('treeselect.root.filledFocusBackground')}, ${variable('treeselect.root.filledBackground')});`),
+        rule('.p-treeselect .p-treeselect-label', `padding-inline-end: calc(${variable('treeselect.label.paddingX')} + var(--${prefix}-treeselect-active-clearance, 0px));`),
+        rule('.p-treeselect:not(.p-treeselect-chip):dir(ltr):has(> .p-treeselect-clear-icon) .p-treeselect-label', `--${prefix}-treeselect-active-clearance: var(${property('treeselect.label.clearance')}, 0px);`),
         rule('.p-treeselect-panel .p-tree', `background: transparent; border: 0; padding: ${variable('treeselect.tree.padding')};`),
         rule('.p-treeselect-panel .p-treenode-children', `padding-inline-start: ${variable('treeselect.tree.indent')};`),
         optionsCss({

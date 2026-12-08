@@ -120,7 +120,7 @@ const legacyPresetOverrides = {
                 closeButton: { background: 'transparent', color: '#708da9', borderRadius: '50%', size: '2rem', hoverBackground: '#f6f9fc', hoverColor: '#043d75' },
                 mask: { background: 'rgba(0, 0, 0, 0.4)' }
             },
-            sidebar: { root: { background: '#ffffff', shadow: '0 1px 3px rgba(0, 0, 0, 0.3)', color: '#043d75' }, header: { padding: '1.25rem' }, content: { padding: '1.25rem' } },
+            sidebar: { root: { background: '#ffffff', shadow: '0 1px 3px rgba(0, 0, 0, 0.3)', color: '#043d75' }, header: { padding: '1.25rem' }, content: { padding: '0 1.25rem 1.25rem' } },
             overlaypanel: {
                 root: { background: '#ffffff', borderRadius: '6px', shadow: '0 1px 3px rgba(0, 0, 0, 0.3)', color: '#043d75' },
                 content: { padding: '1.25rem' },
@@ -217,7 +217,7 @@ const legacyPresetOverrides = {
             },
             treeselect: {
                 root: { background: '#ffffff', borderRadius: '6px', filledBackground: '#f6f9fc', filledFocusBackground: '#ffffff' },
-                label: { placeholderColor: '#708da9' },
+                label: { placeholderColor: '#708da9', clearance: '1rem' },
                 trigger: { color: '#708da9', width: '3rem' },
                 panel: { background: '#ffffff', borderRadius: '6px', color: '#043d75', shadow: '0 2px 12px 0 rgba(0, 0, 0, 0.1)' },
                 header: { background: '#eff3f8', color: '#708da9', padding: '0.75rem 1.25rem' },

@@ -1045,7 +1045,7 @@ export type AuraComponentShapes = {
             focusRing: { width: true; style: true; color: true; offset: true };
             filledFocusBackground: true;
         };
-        label: { color: true; placeholderColor: true; paddingX: true; paddingY: true };
+        label: { color: true; placeholderColor: true; paddingX: true; paddingY: true; clearance: true };
         trigger: { color: true; width: true };
         panel: { background: true; borderColor: true; color: true; borderRadius: true; shadow: true; padding: true };
         header: { background: true; color: true; borderColor: true; padding: true; gap: true };
@@ -6115,6 +6115,7 @@ export type AuraTokenPath =
     | 'treeselect.header.color'
     | 'treeselect.header.gap'
     | 'treeselect.header.padding'
+    | 'treeselect.label.clearance'
     | 'treeselect.label.color'
     | 'treeselect.label.paddingX'
     | 'treeselect.label.paddingY'

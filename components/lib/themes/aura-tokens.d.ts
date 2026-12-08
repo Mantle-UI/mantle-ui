@@ -1880,7 +1880,7 @@ export type AuraComponentShapes = {
         start: { color: true };
         end: { color: true };
         panel: { background: true; color: true; borderColor: true; borderRadius: true; padding: true; shadow: true };
-        submenu: { padding: true };
+        submenu: { padding: true; width: true };
         submenuHeader: { background: true; color: true; padding: true; fontWeight: true };
         grid: { gap: true };
         column: { padding: true };
@@ -4319,6 +4319,7 @@ export type AuraTokenPath =
     | 'megamenu.separator.margin'
     | 'megamenu.start.color'
     | 'megamenu.submenu.padding'
+    | 'megamenu.submenu.width'
     | 'megamenu.submenuHeader.background'
     | 'megamenu.submenuHeader.color'
     | 'megamenu.submenuHeader.fontWeight'

@@ -1683,6 +1683,42 @@ function migrateLegacyMultiSelectContrast(tokens, name, theme) {
     }
 }
 
+const multiSelectSelectedRestContrastRegressions = new Set(['bootstrap4-dark-blue', 'bootstrap4-dark-purple', 'bootstrap4-light-purple', 'lara-light-amber', 'luna-amber', 'luna-blue', 'luna-green', 'luna-pink', 'nova-accent']);
+
+const multiSelectSelectedHoverContrastRegressions = new Set([
+    'bootstrap4-dark-blue',
+    'bootstrap4-dark-purple',
+    'bootstrap4-light-purple',
+    'lara-light-amber',
+    'lara-light-cyan',
+    'lara-light-green',
+    'lara-light-pink',
+    'luna-amber',
+    'luna-blue',
+    'luna-green',
+    'luna-pink',
+    'md-dark-indigo',
+    'mdc-dark-indigo',
+    'nova-accent',
+    'soho-dark'
+]);
+
+function migrateLegacyMultiSelectRestHoverContrast(tokens, name, theme) {
+    if (!multiSelectSelectedHoverContrastRegressions.has(name)) {
+        return;
+    }
+
+    const background = theme.get('.p-multiselect-panel .p-multiselect-items .p-multiselect-item.p-highlight', 'background-color', 'background');
+    assert.ok(background, 'Missing legacy MultiSelect selected background for ' + name);
+
+    if (multiSelectSelectedRestContrastRegressions.has(name)) {
+        set(tokens, 'components.multiselect.option.selectedBackground', background);
+    }
+
+    // The historical pointer-only selected state uses the normal selected fill.
+    set(tokens, 'components.multiselect.option.selectedHoverBackground', background);
+}
+
 const names = () =>
     fs
         .readdirSync(source, { withFileTypes: true })
@@ -2417,6 +2453,7 @@ export async function generateLegacyPresets({ check = false } = {}) {
         migrateLegacyPasswordMeterContrast(tokens, name, theme);
         migrateLegacyTimelineContrast(tokens, name);
         migrateLegacyChipsPlaceholderContrast(tokens, name, theme);
+        migrateLegacyMultiSelectRestHoverContrast(tokens, name, theme);
         migrateLegacyMultiSelectContrast(tokens, name, theme);
         migrateLegacyListBoxContrast(tokens, name, theme);
         if (colorPickerAlphaContrastRegressions.has(name)) {

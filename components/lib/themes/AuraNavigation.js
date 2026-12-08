@@ -79,7 +79,7 @@ export const auraNavigationComponents = {
             leafPressedColor: 'initial'
         },
         panel: surfaceTokens(true),
-        submenu: { padding: '0.25rem' },
+        submenu: { padding: '0.25rem', width: '12.5rem' },
         submenuHeader: { background: 'transparent', color: '{text.mutedColor}', padding: '0.75rem 1rem', fontWeight: '600' },
         grid: { gap: '0' },
         column: { padding: '0.5rem' }

@@ -195,7 +195,8 @@ const legacyPresetOverrides = {
                 label: { placeholderColor: 'rgba(255, 255, 255, 0.6)' },
                 trigger: { color: 'rgba(255, 255, 255, 0.6)', width: '3rem' },
                 list: { padding: '0.75rem 0' },
-                header: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', padding: '0.75rem 1.25rem' }
+                header: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', padding: '0.75rem 1.25rem' },
+                option: { selectedHoverBackground: 'rgba(177, 157, 247, 0.16)' }
             },
             calendar: {
                 panel: { background: '#282936', borderRadius: '6px', color: 'rgba(255, 255, 255, 0.87)', padding: '0.5rem' },

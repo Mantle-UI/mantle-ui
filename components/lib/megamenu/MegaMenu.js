@@ -8,6 +8,7 @@ import { BarsIcon } from '../icons/bars';
 import { Ripple } from '../ripple/Ripple';
 import { DomHandler, IconUtils, ObjectUtils, UniqueComponentId, ZIndexUtils, classNames } from '../utils/Utils';
 import { MegaMenuBase } from './MegaMenuBase';
+import { bindMegaMenuPanelPlacement } from './MegaMenuPlacement';
 
 export const MegaMenu = React.memo(
     React.forwardRef((inProps, ref) => {
@@ -278,6 +279,18 @@ export const MegaMenu = React.memo(
                 setFocusTrigger(false);
             }
         }, [focusTrigger]);
+
+        const unstyled = isUnstyled();
+
+        React.useLayoutEffect(() => {
+            if (!activeItemState || isMobileMode || unstyled) {
+                return undefined;
+            }
+
+            const currentPanel = DomHandler.findSingle(elementRef.current, '.p-menuitem-active > .p-megamenu-panel');
+
+            return currentPanel ? bindMegaMenuPanelPlacement(currentPanel) : undefined;
+        }, [activeItemState, isMobileMode, unstyled, vertical]);
 
         useUpdateEffect(() => {
             const currentPanel = DomHandler.findSingle(elementRef.current, '.p-menuitem-active > .p-megamenu-panel');

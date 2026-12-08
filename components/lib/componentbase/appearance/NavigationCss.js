@@ -324,6 +324,7 @@ export const NavigationCss = ({ prefix = 'mantle' } = {}) => {
         megaMenuPaletteStatesCss(variable),
         surfaceCss({ selector: '.p-megamenu .p-megamenu-panel', name: 'megamenu.panel', variable }),
         rule('.p-megamenu .p-megamenu-submenu', `    padding: ${variable('megamenu.submenu.padding')};`),
+        rule('.p-megamenu:where(:not(.p-megamenu-mobile-active)) .p-megamenu-submenu', `    width: ${variable('megamenu.submenu.width')};`),
         contentCss({ selector: '.p-megamenu .p-megamenu-submenu-header', name: 'megamenu.submenuHeader', variable }),
         rule('.p-megamenu .p-megamenu-submenu-header', `    font-weight: ${variable('megamenu.submenuHeader.fontWeight')};`),
         rule('.p-megamenu .p-megamenu-submenu-header.p-disabled', `    opacity: ${variable('megamenu.item.disabledOpacity')};`),

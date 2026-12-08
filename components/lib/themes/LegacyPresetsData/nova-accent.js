@@ -169,7 +169,7 @@ const legacyPresetOverrides = {
                 trigger: { color: '#848484', width: '2.357rem' },
                 list: { padding: '0' },
                 header: { background: '#ffffff', color: '#333333', padding: '0.429rem 0.857rem' },
-                option: { selectedFocusBackground: '#e02365' },
+                option: { selectedBackground: '#e02365', selectedHoverBackground: '#e02365', selectedFocusBackground: '#e02365' },
                 emptyMessage: { color: '#333333' }
             },
             calendar: {

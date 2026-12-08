@@ -113,7 +113,8 @@ const legacyPresetOverrides = {
                     hoverBorderColor: 'transparent',
                     activeColor: '#673AB7',
                     activeBackground: 'transparent',
-                    activeBorderColor: 'transparent'
+                    activeBorderColor: 'transparent',
+                    focusOutline: '2px solid {button.link.color}'
                 }
             },
             selectButton: { button: { invalidBorderColor: '#b00020' } },

@@ -601,6 +601,7 @@ export type AuraComponentShapes = {
             selectedBackground: true;
             selectedBorderColor: true;
             selectedColor: true;
+            selectedHoverColor: true;
             selectedHoverBackground: true;
             selectedHoverBorderColor: true;
             focusBorderColor: true;
@@ -612,7 +613,7 @@ export type AuraComponentShapes = {
             focusRing: { width: true; style: true; color: true; offset: true };
         };
         label: { color: true; selectedColor: true; hoverColor: true; selectedHoverColor: true; fontWeight: true };
-        icon: { color: true; selectedColor: true; size: true; gap: true };
+        icon: { color: true; selectedColor: true; selectedHoverColor: true; size: true; gap: true };
     };
     splitbutton: {
         root: { borderRadius: true; disabledOpacity: true };
@@ -5840,6 +5841,7 @@ export type AuraTokenPath =
     | 'toggleButton.icon.color'
     | 'toggleButton.icon.gap'
     | 'toggleButton.icon.selectedColor'
+    | 'toggleButton.icon.selectedHoverColor'
     | 'toggleButton.icon.size'
     | 'toggleButton.label.color'
     | 'toggleButton.label.fontWeight'
@@ -5866,6 +5868,7 @@ export type AuraTokenPath =
     | 'toggleButton.root.selectedColor'
     | 'toggleButton.root.selectedHoverBackground'
     | 'toggleButton.root.selectedHoverBorderColor'
+    | 'toggleButton.root.selectedHoverColor'
     | 'toolbar.center.gap'
     | 'toolbar.end.gap'
     | 'toolbar.root.background'

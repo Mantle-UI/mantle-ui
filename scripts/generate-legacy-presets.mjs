@@ -228,26 +228,9 @@ function migrateInlineMessageBorders(tokens, theme) {
 
 // Restore the Link palette only where migration made at least one enabled Link nearly unreadable.
 const legacyLinkPalettes = new Set([
-    'bootstrap4-light-blue',
-    'bootstrap4-light-purple',
-    'fluent-light',
-    'lara-light-amber',
-    'md-light-deeppurple',
-    'md-light-indigo',
-    'mdc-light-deeppurple',
-    'mdc-light-indigo',
-    'nano',
-    'nova',
-    'nova-accent',
-    'nova-alt',
-    'rhea',
-    'saga-blue',
-    'saga-green',
-    'saga-orange',
-    'saga-purple',
-    'soho-light',
-    'tailwind-light',
-    'viva-light'
+    'bootstrap4-light-blue', 'bootstrap4-light-purple', 'fluent-light', 'lara-light-amber', 'md-light-deeppurple', 'md-light-indigo',
+    'mdc-light-deeppurple', 'mdc-light-indigo', 'nano', 'nova', 'nova-accent', 'nova-alt', 'rhea', 'saga-blue', 'saga-green',
+    'saga-orange', 'saga-purple', 'soho-light', 'tailwind-light', 'viva-light'
 ]);
 
 // These fixed themes lost placeholder contrast when the old prefixed declaration was not migrated.
@@ -587,10 +570,7 @@ function parseLegacyBadgeColor(value) {
 
     const rgb = /^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*,\s*([\d.]+))?\s*\)$/i.exec(value ?? '');
     if (rgb) {
-        return rgb
-            .slice(1, 4)
-            .map(Number)
-            .concat(Number(rgb[4] ?? 1));
+        return rgb.slice(1, 4).map(Number).concat(Number(rgb[4] ?? 1));
     }
 
     const hsl = /^hsl\(\s*([\d.]+)(?:deg)?\s*,\s*([\d.]+)%\s*,\s*([\d.]+)%\s*\)$/i.exec(value ?? '');
@@ -599,23 +579,20 @@ function parseLegacyBadgeColor(value) {
         const light = lightness / 100;
         const peak = (saturation / 100) * Math.min(light, 1 - light);
 
-        return [0, 8, 4]
-            .map((offset) => {
-                const wave = (offset + hue / 30) % 12;
+        return [0, 8, 4].map((offset) => {
+            const wave = (offset + hue / 30) % 12;
 
-                return 255 * (light - peak * Math.max(-1, Math.min(wave - 3, 9 - wave, 1)));
-            })
-            .concat(1);
+            return 255 * (light - peak * Math.max(-1, Math.min(wave - 3, 9 - wave, 1)));
+        }).concat(1);
     }
 }
 
 const compositeLegacyBadgeColor = (color, surface) => color.slice(0, 3).map((channel, index) => channel * color[3] + surface[index] * (1 - color[3]));
-const legacyBadgeLuminance = (color) =>
-    [0.2126, 0.7152, 0.0722].reduce((luminance, weight, index) => {
-        const srgb = color[index] / 255;
+const legacyBadgeLuminance = (color) => [0.2126, 0.7152, 0.0722].reduce((luminance, weight, index) => {
+    const srgb = color[index] / 255;
 
-        return luminance + weight * (srgb <= 0.04045 ? srgb / 12.92 : ((srgb + 0.055) / 1.055) ** 2.4);
-    }, 0);
+    return luminance + weight * (srgb <= 0.04045 ? srgb / 12.92 : ((srgb + 0.055) / 1.055) ** 2.4);
+}, 0);
 const legacyBadgeContrast = (foreground, background) => {
     const light = legacyBadgeLuminance(foreground);
     const dark = legacyBadgeLuminance(background);
@@ -911,7 +888,17 @@ const breadcrumbCurrentContrastRegressions = new Set([
 ]);
 
 // Radio palettes with a neutral checked fill historically use a colored inner dot.
-const legacyRadioDotPalettes = new Set(['fluent-light', 'md-dark-deeppurple', 'md-dark-indigo', 'md-light-deeppurple', 'md-light-indigo', 'mdc-dark-deeppurple', 'mdc-dark-indigo', 'mdc-light-deeppurple', 'mdc-light-indigo']);
+const legacyRadioDotPalettes = new Set([
+    'fluent-light',
+    'md-dark-deeppurple',
+    'md-dark-indigo',
+    'md-light-deeppurple',
+    'md-light-indigo',
+    'mdc-dark-deeppurple',
+    'mdc-dark-indigo',
+    'mdc-light-deeppurple',
+    'mdc-light-indigo'
+]);
 
 function migrateLegacyRadioCheckedIcon(tokens, name, theme) {
     if (legacyRadioDotPalettes.has(name)) {

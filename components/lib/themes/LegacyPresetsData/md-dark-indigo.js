@@ -468,7 +468,7 @@ const legacyPresetOverrides = {
             accordion: { header: { focusShadow: 'inset 0 0 0 2px {accordion.header.color}' } },
             knob: { root: { focusRing: { width: '2px', style: 'solid', color: '{text.color}', offset: '2px' } } },
             tabmenu: { item: { focusRing: { width: '2px', style: 'solid', color: '{tabmenu.root.color}', offset: '-3px' } } },
-            mobilenav: { mask: { background: 'rgba(0, 0, 0, 0.4)' } }
+            mobilenav: { mask: { background: 'rgba(0, 0, 0, 0.4)', unstyledBackground: 'rgba(0, 0, 0, 0.4)' } }
         },
         semantic: {
             colorSchemeValue: 'dark',

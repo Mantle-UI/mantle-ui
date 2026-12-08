@@ -217,7 +217,8 @@ const mobileNavCss = (variable) => {
         rule([`${action}:disabled`, `${action}[aria-disabled="true"]`], `    opacity: ${variable('mobilenav.item.disabledOpacity')};`),
         rule('.p-mobilenav .p-mobilenav-group-label', `    color: ${variable('mobilenav.groupLabel.color')};`),
         rule('.p-mobilenav .p-mobilenav-separator', `    background: ${variable('mobilenav.separator.background')};`),
-        maskCss({ selector: '.p-mobilenav-mask', name: 'mobilenav', variable })
+        maskCss({ selector: '.p-mobilenav-mask', name: 'mobilenav', variable }),
+        rule('.p-mobilenav-mask:where(.p-mobilenav-mask-unstyled)', `    background: ${variable('mobilenav.mask.unstyledBackground', variable('mobilenav.mask.background', 'rgba(0, 0, 0, 0.4)'))};`)
     ].join('\n');
 };
 

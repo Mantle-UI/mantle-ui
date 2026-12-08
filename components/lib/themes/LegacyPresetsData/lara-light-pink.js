@@ -352,6 +352,7 @@ const legacyPresetOverrides = {
             inputnumber: { input: { filledFocusBackground: '#ffffff' } },
             inputmask: { root: { filledFocusBackground: '#ffffff' } },
             inputgroup: { addon: { minWidth: '3rem', paddingX: '0.75rem', paddingY: '0.75rem' } },
+            mobilenav: { mask: { unstyledBackground: 'rgba(0, 0, 0, 0.4)' } },
             tabmenu: {
                 item: { hoverColor: 'rgb(107, 114, 128)', hoverBackground: 'rgb(255, 255, 255)', focusColor: 'rgb(107, 114, 128)', focusBackground: 'rgb(255, 255, 255)', pressedColor: 'rgb(107, 114, 128)', pressedBackground: 'rgb(255, 255, 255)' }
             },

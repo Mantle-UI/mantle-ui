@@ -144,7 +144,7 @@ export const auraSpecialFormComponents = {
     },
     editor: {
         root: { borderColor: '{formField.borderColor}', borderRadius: '{formField.borderRadius}', focusBorderColor: '{formField.focusBorderColor}', invalidBorderColor: '{red.500}', disabledOpacity: '{disabledOpacity}' },
-        toolbar: { background: '{selectionSurface.subtle}', borderColor: '{surface.border}', padding: '0.5rem' },
+        toolbar: { background: '{selectionSurface.subtle}', color: '{text.color}', borderColor: '{surface.border}', padding: '0.5rem' },
         content: { background: '{formField.background}', color: '{formField.color}', padding: '0.75rem', placeholderColor: '{formField.placeholderColor}', fontFamily: 'inherit', fontSize: '1rem' },
         tool: { color: '{text.mutedColor}', hoverColor: '{primary.color}', activeColor: '{primary.color}', hoverBackground: '{selectionSurface.hover}' },
         tooltip: { background: '{overlay.background}', color: '{overlay.color}', borderColor: '{overlay.borderColor}', borderRadius: '{borderRadius.md}' }

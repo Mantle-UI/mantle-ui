@@ -185,7 +185,7 @@ export const auraOverlayComponents = {
         submenuIcon: { color: '{text.mutedColor}', hoverColor: '{primary.color}', focusColor: '{mobilenav.item.focusColor}', activeColor: '{primary.color}' },
         groupLabel: { color: '{text.color}' },
         separator: { background: '{surface.border}' },
-        mask: maskTokens()
+        mask: { ...maskTokens(), unstyledBackground: 'initial' }
     },
     blockui: {
         // The mask is the fullscreen root; it is a backdrop, not a content card.

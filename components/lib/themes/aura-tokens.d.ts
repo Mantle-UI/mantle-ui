@@ -714,7 +714,7 @@ export type AuraComponentShapes = {
     };
     editor: {
         root: { borderColor: true; borderRadius: true; focusBorderColor: true; invalidBorderColor: true; disabledOpacity: true };
-        toolbar: { background: true; borderColor: true; padding: true };
+        toolbar: { background: true; color: true; borderColor: true; padding: true };
         content: { background: true; color: true; padding: true; placeholderColor: true; fontFamily: true; fontSize: true };
         tool: { color: true; hoverColor: true; activeColor: true; hoverBackground: true };
         tooltip: { background: true; color: true; borderColor: true; borderRadius: true };
@@ -1427,7 +1427,7 @@ export type AuraComponentShapes = {
         submenuIcon: { color: true; hoverColor: true; focusColor: true; activeColor: true };
         groupLabel: { color: true };
         separator: { background: true };
-        mask: { background: true; color: true; transitionDuration: true };
+        mask: { background: true; color: true; transitionDuration: true; unstyledBackground: true };
     };
     blockui: { root: { background: true; color: true }; mask: { background: true; color: true; transitionDuration: true } };
     accordion: {
@@ -3662,6 +3662,7 @@ export type AuraTokenPath =
     | 'editor.tool.hoverColor'
     | 'editor.toolbar.background'
     | 'editor.toolbar.borderColor'
+    | 'editor.toolbar.color'
     | 'editor.toolbar.padding'
     | 'editor.tooltip.background'
     | 'editor.tooltip.borderColor'
@@ -4604,6 +4605,7 @@ export type AuraTokenPath =
     | 'mobilenav.mask.background'
     | 'mobilenav.mask.color'
     | 'mobilenav.mask.transitionDuration'
+    | 'mobilenav.mask.unstyledBackground'
     | 'mobilenav.root.background'
     | 'mobilenav.root.borderRadius'
     | 'mobilenav.root.color'

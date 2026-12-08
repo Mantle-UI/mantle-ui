@@ -373,6 +373,7 @@ const legacyPresetOverrides = {
             inputnumber: { input: { placeholderColor: '#6c757d' } },
             inputmask: { root: { placeholderColor: '#6c757d' } },
             inputgroup: { addon: { minWidth: '2.357rem', paddingX: '0.75rem', paddingY: '0.5rem' } },
+            mobilenav: { mask: { unstyledBackground: 'rgba(0, 0, 0, 0.4)' } },
             tabmenu: {
                 item: {
                     activeColor: 'rgb(73, 80, 87)',

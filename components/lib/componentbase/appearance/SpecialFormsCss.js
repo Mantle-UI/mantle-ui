@@ -152,7 +152,7 @@ export const SpecialFormsCss = ({ prefix = 'mantle' } = {}) => {
     [data-pc-name="editor"].p-invalid.p-invalid { border-color: ${variable('editor-root-invalid-border-color')}; }
     [data-pc-name="editor"].p-invalid:focus-within { outline: var(--${prefix}-focus-ring-width) solid ${variable('editor-root-invalid-border-color')}; outline-offset: var(--${prefix}-focus-ring-offset); }
     [data-pc-name="editor"]:has(.ql-disabled) { opacity: ${variable('editor-root-disabled-opacity')}; }
-    [data-pc-name="editor"] .ql-toolbar { background: ${variable('editor-toolbar-background')}; border: 0; border-bottom: ${variable('border-width')} ${variable('border-style')} ${variable('editor-toolbar-border-color')}; padding: ${variable('editor-toolbar-padding')}; }
+    [data-pc-name="editor"] .ql-toolbar { background: ${variable('editor-toolbar-background')}; color: ${variable('editor-toolbar-color')}; border: 0; border-bottom: ${variable('border-width')} ${variable('border-style')} ${variable('editor-toolbar-border-color')}; padding: ${variable('editor-toolbar-padding')}; }
     [data-pc-name="editor"] .ql-container { background: ${variable('editor-content-background')}; color: ${variable('editor-content-color')}; border: 0; font-family: ${variable('editor-content-font-family')}; font-size: ${variable('editor-content-font-size')}; }
     [data-pc-name="editor"] .ql-editor { padding: ${variable('editor-content-padding')}; }
     [data-pc-name="editor"] .ql-editor.ql-blank::before { color: ${variable('editor-content-placeholder-color')}; }

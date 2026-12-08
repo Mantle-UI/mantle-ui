@@ -335,7 +335,7 @@ export const MobileNav = React.forwardRef((inProps, ref) => {
                 {...mergeProps(
                     {
                         ref: maskRef,
-                        className: classNames('p-mobilenav-mask', props.maskClassName, { 'p-mobilenav-mask-active': active }),
+                        className: classNames('p-mobilenav-mask', props.maskClassName, { 'p-mobilenav-mask-active': active, 'p-mobilenav-mask-unstyled': isUnstyled() }),
                         style: props.maskStyle,
                         onMouseDown: (event) => props.dismissable && event.target === event.currentTarget && props.onHide && props.onHide(event)
                     },

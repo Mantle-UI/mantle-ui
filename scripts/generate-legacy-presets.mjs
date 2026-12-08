@@ -3337,6 +3337,8 @@ export async function generateLegacyPresets({ check = false } = {}) {
         migrateMenuPressedPaint(tokens, name);
         migrateLegacyDockIconContrast(tokens, name);
         migrateLegacyMobileNavContrast(tokens, name);
+        // Classic CSS publishes preset values globally; legacy unstyled masks keep their original native backdrop.
+        set(tokens, 'components.mobilenav.mask.unstyledBackground', 'rgba(0, 0, 0, 0.4)');
         migrateTabMenuTextPaint(tokens, name);
         migrateProgressBarCaption(tokens, name);
         migrateAccordionFocus(tokens, name, theme.colorScheme);

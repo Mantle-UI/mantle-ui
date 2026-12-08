@@ -253,10 +253,7 @@ export const DataCss = ({ prefix = 'mantle' } = {}) => {
         // usePortalTheme when this helper is appended to document.body.
         rule('.p-datatable-drag-selection-helper', `background: ${variable('datatable.dragSelection.background')}; border: ${variable('border.width')} ${variable('border.style')} ${variable('datatable.dragSelection.borderColor')};`),
         filterCss({ name: 'treetable', selector: '.p-treetable .p-treetable-thead .p-inputtext' }),
-        rule(
-            ['.p-treetable .p-treetable-tbody > tr.p-highlight .p-treetable-toggler', '.p-treetable .p-treetable-tbody > tr.p-highlight .p-treetable-toggler:not(:disabled):hover'],
-            `color: ${variable('treetable.row.selectedColor')};`
-        ),
+        rule(['.p-treetable .p-treetable-tbody > tr.p-highlight .p-treetable-toggler', '.p-treetable .p-treetable-tbody > tr.p-highlight .p-treetable-toggler:not(:disabled):hover'], `color: ${variable('treetable.row.selectedColor')};`),
         rule(
             '.p-treetable .p-treetable-checkbox.p-indeterminate > .p-checkbox-box',
             `background: ${variable('treetable.partialCheckbox.background')}; color: ${variable('treetable.partialCheckbox.color')}; border-color: ${variable('treetable.partialCheckbox.borderColor')};`

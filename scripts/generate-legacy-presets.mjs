@@ -832,6 +832,27 @@ export async function generateLegacyPresets({ check = false } = {}) {
         migrateProgressBarCaption(tokens, name);
         migrateAccordionFocus(tokens, name, theme.colorScheme);
 
+        if (theme.colorScheme === 'dark' || name === 'soho-light') {
+            // Fixed presets keep their original current-date paint rather than Aura's neutral fill.
+            const today = '.p-datepicker table td.p-datepicker-today > span';
+
+            set(tokens, 'components.calendar.day.todayBackground', theme.get(today, 'background', 'background-color'));
+            set(tokens, 'components.calendar.day.todayColor', theme.get(today, 'color'));
+            set(tokens, 'components.calendar.day.todayShadow', theme.get(today, 'box-shadow'));
+        }
+
+        if (name === 'soho-light') {
+            // The purple Calendar panel has its own white ink, distinct from Soho's usual dark body text.
+            const panelColor = theme.get('.p-datepicker', 'color');
+            const buttonColor = theme.get('.p-datepicker .p-datepicker-buttonbar .p-button', 'color');
+
+            for (const token of ['day.color', 'day.otherMonthColor', 'month.color', 'year.color', 'timePicker.color']) {
+                set(tokens, 'components.calendar.' + token, panelColor);
+            }
+
+            set(tokens, 'components.calendar.buttonbar.button.color', buttonColor);
+        }
+
         const calendarCompact = parseStyles(css, 'screen and (max-width: 769px)');
         for (const [part, element] of [
             ['Header', 'th'],

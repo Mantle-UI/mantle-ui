@@ -614,7 +614,7 @@ export type AuraComponentShapes = {
     };
     splitbutton: {
         root: { borderRadius: true; disabledOpacity: true };
-        button: { background: true; color: true; hoverBackground: true; activeBackground: true };
+        button: { background: true; color: true; hoverBackground: true; activeBackground: true; activeColor: true };
         menuButton: { width: true };
         panel: { background: true; color: true; borderColor: true; borderRadius: true; padding: true; shadow: true };
     };
@@ -651,6 +651,7 @@ export type AuraComponentShapes = {
             selectedColor: true;
             todayBackground: true;
             todayColor: true;
+            todayShadow: true;
             otherMonthColor: true;
             size: true;
             borderRadius: true;
@@ -2810,6 +2811,7 @@ export type AuraTokenPath =
     | 'calendar.day.size'
     | 'calendar.day.todayBackground'
     | 'calendar.day.todayColor'
+    | 'calendar.day.todayShadow'
     | 'calendar.dropdown.background'
     | 'calendar.dropdown.color'
     | 'calendar.dropdown.hoverBackground'
@@ -5447,6 +5449,7 @@ export type AuraTokenPath =
     | 'speeddial.root.disabledOpacity'
     | 'speeddial.root.gap'
     | 'splitbutton.button.activeBackground'
+    | 'splitbutton.button.activeColor'
     | 'splitbutton.button.background'
     | 'splitbutton.button.color'
     | 'splitbutton.button.hoverBackground'

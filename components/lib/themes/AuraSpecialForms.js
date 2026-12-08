@@ -53,7 +53,7 @@ export const auraSpecialFormComponents = {
     },
     splitbutton: {
         root: { borderRadius: '{button.root.borderRadius}', disabledOpacity: '{disabledOpacity}' },
-        button: { background: '{button.root.background}', color: '{button.root.color}', hoverBackground: '{button.root.hoverBackground}', activeBackground: '{button.root.activeBackground}' },
+        button: { background: '{button.root.background}', color: '{button.root.color}', hoverBackground: '{button.root.hoverBackground}', activeBackground: '{button.root.activeBackground}', activeColor: 'initial' },
         menuButton: { width: '3rem' },
         panel: panel()
     },
@@ -75,6 +75,7 @@ export const auraSpecialFormComponents = {
             selectedColor: '{primary.950}',
             todayBackground: '{selectionSurface.active}',
             todayColor: '{text.color}',
+            todayShadow: 'none',
             otherMonthColor: '{text.mutedColor}',
             size: '2.5rem',
             borderRadius: '50%',

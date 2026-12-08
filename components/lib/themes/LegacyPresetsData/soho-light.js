@@ -162,9 +162,11 @@ const legacyPresetOverrides = {
                 header: { background: 'linear-gradient(90deg, #7254f3 0%, #9554f3 100%)', color: '#ffffff', padding: '0.5rem', fontWeight: '700' },
                 navigationButton: { color: '#708da9', size: '2rem', borderRadius: '50%', hoverColor: '#043d75', hoverBackground: '#f6f9fc' },
                 grid: { headerPadding: '0.5rem', cellPadding: '0.5rem', compactHeaderPadding: '0', compactCellPadding: '0' },
-                day: { size: '2.5rem', borderRadius: '50%', selectedBackground: 'rgba(255, 255, 255, 0.3)', selectedColor: '#ffffff' },
-                timePicker: { padding: '0.5rem' },
-                buttonbar: { padding: '1rem 0' }
+                day: { size: '2.5rem', borderRadius: '50%', selectedBackground: 'rgba(255, 255, 255, 0.3)', selectedColor: '#ffffff', todayBackground: 'rgba(255, 255, 255, 0.1)', todayColor: '#ffffff', color: '#ffffff', otherMonthColor: '#ffffff' },
+                timePicker: { padding: '0.5rem', color: '#ffffff' },
+                buttonbar: { padding: '1rem 0', button: { color: '#ffffff' } },
+                month: { color: '#ffffff' },
+                year: { color: '#ffffff' }
             },
             card: { root: { background: '#ffffff', color: '#043d75', borderRadius: '6px', shadow: '0 2px 1px -1px rgba(0, 0, 0, 0.2), 0 1px 1px 0 rgba(0, 0, 0, 0.14), 0 1px 3px 0 rgba(0, 0, 0, 0.12)' } },
             paginator: { root: { background: '#ffffff', color: '#708da9', borderRadius: '6px' }, current: { color: '#708da9' } },

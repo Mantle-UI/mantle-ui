@@ -28,12 +28,21 @@ export const SpecialFormsCss = ({ prefix = 'mantle' } = {}) => {
         border-start-start-radius: 0;
         border-end-start-radius: 0;
     }
+    .p-splitbutton.p-button-rounded > .p-splitbutton-defaultbutton.p-button.p-button {
+        border-start-start-radius: ${variable('button-root-rounded-radius')};
+        border-end-start-radius: ${variable('button-root-rounded-radius')};
+    }
+    .p-splitbutton.p-button-rounded > .p-splitbutton-menubutton.p-button.p-button {
+        border-start-end-radius: ${variable('button-root-rounded-radius')};
+        border-end-end-radius: ${variable('button-root-rounded-radius')};
+    }
     .p-splitbutton .p-splitbutton-menubutton { width: ${variable('splitbutton-menu-button-width')}; }
+    .p-splitbutton > .p-splitbutton-menubutton > .p-button-icon { flex-shrink: 0; }
     .p-splitbutton-menu.p-tieredmenu { background: ${variable('splitbutton-panel-background')}; color: ${variable('splitbutton-panel-color')}; border-color: ${variable('splitbutton-panel-border-color')}; border-radius: ${variable('splitbutton-panel-border-radius')}; padding: ${variable('splitbutton-panel-padding')}; box-shadow: ${variable('splitbutton-panel-shadow')}; }`;
-    const split = '.p-splitbutton:not(.p-button-secondary):not(.p-button-success):not(.p-button-info):not(.p-button-warning):not(.p-button-danger):not(.p-button-help):not(.p-button-text):not(.p-button-outlined) > .p-button';
+    const split = '.p-splitbutton:not(.p-button-secondary):not(.p-button-success):not(.p-button-info):not(.p-button-warning):not(.p-button-danger):not(.p-button-help):not(.p-button-contrast):not(.p-button-text):not(.p-button-outlined) > .p-button';
     const splitButtons = `${split} { background: ${variable('splitbutton-button-background')}; color: ${variable('splitbutton-button-color')}; border-color: ${variable('splitbutton-button-background')}; }
     ${split}:not(:disabled):hover { background: ${variable('splitbutton-button-hover-background')}; border-color: ${variable('splitbutton-button-hover-background')}; }
-    ${split}:not(:disabled):active { background: ${variable('splitbutton-button-active-background')}; border-color: ${variable('splitbutton-button-active-background')}; }`;
+    ${split}:not(:disabled):active { background: ${variable('splitbutton-button-active-background')}; color: var(--${prefix}-splitbutton-button-active-color, var(--${prefix}-button-root-active-color, ${variable('splitbutton-button-color')})); border-color: ${variable('splitbutton-button-active-background')}; }`;
     const utilities = `.p-float-label > label { color: ${variable('floatlabel-label-color')}; left: ${variable('floatlabel-label-offset-x')}; transition-duration: ${variable('floatlabel-label-transition-duration')}; }
     .p-float-label:focus-within > label, .p-float-label:has(.p-inputwrapper-focus) > label { color: ${variable('floatlabel-label-active-color')}; }
     .p-float-label:has(.p-filled) > label, .p-float-label:focus-within > label, .p-float-label:has(.p-inputwrapper-filled) > label { top: ${variable('floatlabel-label-active-top')}; font-size: ${variable('floatlabel-label-active-font-size')}; }
@@ -88,6 +97,7 @@ export const SpecialFormsCss = ({ prefix = 'mantle' } = {}) => {
     }
     .p-datepicker table td > span { color: ${variable('calendar-day-color')}; width: ${variable('calendar-day-size')}; height: ${variable('calendar-day-size')}; border-radius: ${variable('calendar-day-border-radius')}; }
     .p-datepicker table td > span:not(.p-disabled):not(.p-highlight):hover { background: ${variable('calendar-day-hover-background')}; color: ${variable('calendar-day-hover-color')}; }
+    .p-datepicker table td.p-datepicker-today > span { box-shadow: ${variable('calendar-day-today-shadow')}; }
     .p-datepicker table td.p-datepicker-today > span:not(.p-highlight) { background: ${variable('calendar-day-today-background')}; color: ${variable('calendar-day-today-color')}; }
     .p-datepicker table td.p-datepicker-other-month > span { color: ${variable('calendar-day-other-month-color')}; }
     .p-datepicker table td > span.p-highlight { background: ${variable('calendar-day-selected-background')}; color: ${variable('calendar-day-selected-color')}; }

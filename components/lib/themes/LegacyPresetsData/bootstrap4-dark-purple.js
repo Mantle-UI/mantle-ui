@@ -151,7 +151,7 @@ const legacyPresetOverrides = {
                 header: { background: '#2a323d', color: 'rgba(255, 255, 255, 0.87)', padding: '0.5rem', fontWeight: '600' },
                 navigationButton: { color: 'rgba(255, 255, 255, 0.6)', size: '2rem', borderRadius: '50%', hoverColor: 'rgba(255, 255, 255, 0.87)', hoverBackground: 'transparent' },
                 grid: { headerPadding: '0.5rem', cellPadding: '0.5rem', compactHeaderPadding: '0', compactCellPadding: '0' },
-                day: { size: '2.5rem', borderRadius: '4px', selectedBackground: '#c298d8', selectedColor: '#151515' },
+                day: { size: '2.5rem', borderRadius: '4px', selectedBackground: '#c298d8', selectedColor: '#151515', todayBackground: 'transparent', todayColor: '#c298d8' },
                 timePicker: { padding: '0.5rem' },
                 buttonbar: { padding: '1rem 0' }
             },

@@ -256,7 +256,7 @@ const legacyPresetOverrides = {
             tree: { root: { background: '#ffffff', color: '#323130', borderRadius: '2px', padding: '1rem' }, loading: { iconSize: '2rem' } },
             orderlist: { header: { background: '#faf9f8', color: '#323130', fontWeight: '600', borderRadius: '2px' }, list: { background: '#ffffff', color: '#323130', padding: '0' }, filterContainer: { background: '#ffffff', padding: '1rem' } },
             picklist: { header: { background: '#faf9f8', color: '#323130', fontWeight: '600', borderRadius: '2px' }, list: { background: '#ffffff', color: '#323130', padding: '0' }, filterContainer: { background: '#ffffff', padding: '1rem' } },
-            breadcrumb: { root: { background: '#ffffff', borderRadius: '2px', padding: '1rem' } },
+            breadcrumb: { root: { background: '#ffffff', borderRadius: '2px', padding: '1rem' }, item: { activeColor: '#323130' } },
             dock: { container: { background: 'rgba(255, 255, 255, 0.1)', borderRadius: '0.5rem', padding: '0.5rem 0.5rem' } },
             menubar: {
                 root: { background: '#ffffff', color: '#323130', borderRadius: '2px', padding: '0.5rem' },

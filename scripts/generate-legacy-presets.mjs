@@ -756,6 +756,63 @@ const names = () =>
         .map((entry) => entry.name)
         .sort();
 
+// Restore the historical terminal text only where the new current-route treatment regresses contrast.
+const breadcrumbCurrentContrastRegressions = new Set([
+    'arya-purple',
+    'bootstrap4-dark-purple',
+    'fluent-light',
+    'lara-dark-amber',
+    'lara-dark-blue',
+    'lara-dark-cyan',
+    'lara-dark-green',
+    'lara-dark-indigo',
+    'lara-dark-pink',
+    'lara-dark-purple',
+    'lara-dark-teal',
+    'lara-light-amber',
+    'lara-light-blue',
+    'lara-light-cyan',
+    'lara-light-green',
+    'lara-light-indigo',
+    'lara-light-pink',
+    'lara-light-purple',
+    'lara-light-teal',
+    'mira',
+    'nano',
+    'nova',
+    'nova-accent',
+    'nova-alt',
+    'rhea',
+    'saga-blue',
+    'saga-green',
+    'saga-orange',
+    'soho-dark',
+    'soho-light',
+    'vela-purple',
+    'viva-light'
+]);
+
+function migrateLegacyBreadcrumbStates(tokens, name, theme) {
+    if (breadcrumbCurrentContrastRegressions.has(name)) {
+        const legacyItem = '.p-breadcrumb .p-breadcrumb-list li';
+        const terminal = theme.get(legacyItem + ':last-child .p-menuitem-text', 'color');
+        const color = terminal ?? theme.get(legacyItem + ' .p-menuitem-link .p-menuitem-text', 'color');
+        assert.ok(color, 'Missing legacy Breadcrumb terminal color for ' + name);
+        set(tokens, 'components.breadcrumb.item.activeColor', color);
+
+        if (name === 'viva-light') {
+            // Retain legacy ink without the tint that puts it under 4.5:1.
+            set(tokens, 'components.breadcrumb.item.activeBackground', 'transparent');
+        }
+    }
+
+    if (/^mdc?-(?:light|dark)-/.test(name)) {
+        const focus = theme.get('.p-breadcrumb .p-menuitem-link:focus', 'background-color', 'background');
+        assert.ok(focus, 'Missing legacy Breadcrumb focus background for ' + name);
+        set(tokens, 'components.breadcrumb.item.focusBackground', focus);
+    }
+}
+
 export async function generateLegacyPresets({ check = false } = {}) {
     const { legacyFlexAliases } = loadModule(path.join(modules, 'componentbase/appearance/LegacyFlexAliasesCss.js'));
     const readPalette = (name) => readFlexPalette(summarizeTheme(name, fs.readFileSync(path.join(source, name, 'theme.css'), 'utf8')), legacyFlexAliases);
@@ -829,6 +886,7 @@ export async function generateLegacyPresets({ check = false } = {}) {
         migrateDialog(tokens, theme);
         migrateInlineMessageBorders(tokens, theme);
         migrateLegacyBadgeContrast(tokens, name, theme.colorScheme);
+        migrateLegacyBreadcrumbStates(tokens, name, theme);
 
         const carouselNavigatorPaint = carouselLegacyNavigatorPaint[name];
 

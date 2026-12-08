@@ -178,6 +178,7 @@ const breadcrumbCss = (variable) => {
     return [
         surfaceCss({ selector: root, name: 'breadcrumb.root', variable }),
         linkCss({ root, name: 'breadcrumb', variable, contentClass: '', activeItem: '', activeAction: '[aria-current="page"]', itemFocus: false }),
+        `@media (forced-colors: active) {\n${rule(`${paths.enabledAction}:focus-visible`, '    outline: 2px solid Highlight;\n    outline-offset: -2px;')}}\n`,
         rule(`${root} .p-breadcrumb-home .p-menuitem-icon`, `    color: ${variable('breadcrumb.home.iconColor')};`),
         ...homeStates,
         rule(`${root} .p-menuitem-separator`, `    color: ${variable('breadcrumb.separator.color')};\n    margin: ${variable('breadcrumb.separator.margin')};`),

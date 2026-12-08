@@ -24,7 +24,7 @@ const variants = VARIANTS;
 window.splitEvents = [];
 const log = (id, kind, event) => window.splitEvents.push({id, kind, trusted: event?.isTrusted ?? event?.originalEvent?.isTrusted ?? null});
 const style=document.createElement('style');
-style.textContent='body{margin:0;background:#e8ebee;color:#182230;font-family:system-ui}#split-matrix{background:#e8ebee;color:#182230;padding:16px;box-sizing:border-box;width:1630px}.split-grid{display:grid;grid-template-columns:repeat(8,minmax(180px,1fr));gap:7px}.split-cell{display:grid;justify-items:start;gap:3px;white-space:nowrap;min-width:0}.split-cell small{font:12px system-ui}.split-title{font:700 18px system-ui;margin:12px 0}.split-boxes{display:flex;align-items:center;justify-content:space-between;margin:9px 0}.split-boxes button:focus-visible{outline-offset:3px}';
+style.textContent='body{margin:0;background:#e8ebee;color:#182230;font-family:system-ui}#split-matrix{background:#e8ebee;color:#182230;padding:16px;box-sizing:border-box;width:1630px}.split-grid{display:grid;grid-template-columns:repeat(8,minmax(180px,1fr));gap:7px}.split-cell{display:grid;justify-items:start;gap:3px;white-space:nowrap;min-width:0}.split-cell small{font:12px system-ui}.split-title{font:700 18px system-ui;margin:12px 0}.split-boxes{display:flex;align-items:center;justify-content:space-between;margin:9px 0}#before,#outside{appearance:none;border:1px solid #6b7280;background:#f8fafc;color:#172033;border-radius:3px}.split-boxes button:focus-visible{outline-offset:3px}#split-matrix .p-button-loading-icon{animation:none!important}';
 document.head.append(style);
 const actions=(id)=>[
   {label:'First',command:event=>log(id,'first',event)},
@@ -51,7 +51,7 @@ function Fixture() {
     h('div',{className:'split-boxes'},h('button',{id:'before',type:'button'},'Before'),split('keyboard'),
        h('div',{dir:'rtl'},split('rtl-outlined',{outlined:true,rounded:true})),
        split('self-menu',{appendTo:'self'}),h('button',{id:'outside',type:'button'},'Outside')),
-    h('div',{style:{position:'absolute',top:0,left:'-4000px'},'aria-hidden':true},
+    h('div',{style:{position:'absolute',top:0,left:'-4000px',width:1,height:1,overflow:'hidden',pointerEvents:'none'},'aria-hidden':true},
        ...variants.flatMap(([variant,props])=>severities.map(severity=>
           h(Button,{...props,key:variant+'-'+severity,label:'Save',tabIndex:-1,
              severity:severity==='primary'?undefined:severity,id:'reference-'+variant+'-'+severity,

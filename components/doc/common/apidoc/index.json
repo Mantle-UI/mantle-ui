@@ -7521,6 +7521,13 @@
                             "description": "Uses to pass attributes to the hour's DOM element."
                         },
                         {
+                            "name": "hourInput",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "CalendarPassThroughType<InputHTMLAttributes<HTMLInputElement>>",
+                            "description": "Attributes for the hour input."
+                        },
+                        {
                             "name": "separatorContainer",
                             "optional": true,
                             "readonly": false,
@@ -7547,6 +7554,13 @@
                             "readonly": false,
                             "type": "CalendarPassThroughType<HTMLAttributes<HTMLSpanElement>>",
                             "description": "Uses to pass attributes to the minute's DOM element."
+                        },
+                        {
+                            "name": "minuteInput",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "CalendarPassThroughType<InputHTMLAttributes<HTMLInputElement>>",
+                            "description": "Attributes for the minute input."
                         },
                         {
                             "name": "secondPicker",
@@ -32543,6 +32557,15 @@
                             "optional": true,
                             "readonly": false,
                             "type": "boolean",
+                            "default": "",
+                            "description": "Legacy alias for readOnly. When both are provided, readOnly takes precedence.",
+                            "deprecated": "Use readOnly instead."
+                        },
+                        {
+                            "name": "readOnly",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "boolean",
                             "default": "false",
                             "description": "When present, it specifies that an input field is read-only."
                         },
@@ -43989,6 +44012,14 @@
                             "description": "Template that gets the options for the source items and returns the content for it."
                         },
                         {
+                            "name": "sourceListProps",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "HTMLAttributes<HTMLUListElement>",
+                            "default": "",
+                            "description": "HTML attributes of the source listbox, including aria-label and aria-labelledby."
+                        },
+                        {
                             "name": "sourceSelection",
                             "optional": true,
                             "readonly": false,
@@ -44075,6 +44106,14 @@
                             "type": "ReactNode | ((item: any) => ReactNode)",
                             "default": "",
                             "description": "Template that gets the options for the target items and returns the content for it."
+                        },
+                        {
+                            "name": "targetListProps",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "HTMLAttributes<HTMLUListElement>",
+                            "default": "",
+                            "description": "HTML attributes of the target listbox, including aria-label and aria-labelledby."
                         },
                         {
                             "name": "targetSelection",
@@ -45701,6 +45740,13 @@
                             "readonly": false,
                             "type": "RatingPassThroughType<HTMLAttributes<HTMLDivElement>>",
                             "description": "Uses to pass attributes to the root's DOM element."
+                        },
+                        {
+                            "name": "group",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "RatingPassThroughType<HTMLAttributes<HTMLDivElement>>",
+                            "description": "Uses to pass attributes to the radio group. With cancel disabled, the radio group is the root element."
                         },
                         {
                             "name": "cancelIcon",

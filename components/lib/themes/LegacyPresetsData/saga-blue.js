@@ -373,8 +373,8 @@ const legacyPresetOverrides = {
                 nav: { padding: '0' },
                 header: { padding: '0.5rem' },
                 action: { background: '#ffffff', borderRadius: '3px' },
-                number: { activeBackground: '#e3f2fd', activeColor: '#495057' },
-                title: { activeColor: '#495057' },
+                number: { activeBackground: '#e3f2fd', activeColor: '#495057', completedColor: 'rgb(73, 80, 87)' },
+                title: { activeColor: '#495057', completedColor: 'rgb(108, 117, 125)', hoverColor: 'rgb(99, 108, 115)' },
                 separator: { color: '#dee2e6', size: '2px', horizontalMargin: '1rem', completedColor: '#2196f3', verticalMargin: 'calc(1.75rem + 2px)' },
                 panels: { background: '#ffffff', color: '#495057', padding: '1rem' },
                 content: { background: '#ffffff', color: '#495057' }

@@ -275,7 +275,11 @@ const legacyPresetOverrides = {
             },
             panel: { root: { borderRadius: '4px', color: 'rgba(255, 255, 255, 0.87)' }, toggler: { focusShadow: 'inset 0 0 0 999px rgba(255, 255, 255, 0.12)' } },
             card: { root: { background: '#1e1e1e', color: 'rgba(255, 255, 255, 0.87)', borderRadius: '4px', shadow: '0 2px 1px -1px rgba(0, 0, 0, 0.2), 0 1px 1px 0 rgba(0, 0, 0, 0.14), 0 1px 3px 0 rgba(0, 0, 0, 0.12)' } },
-            paginator: { root: { background: '#1e1e1e', color: 'rgba(255, 255, 255, 0.87)', borderRadius: '4px' }, current: { color: 'rgba(255, 255, 255, 0.6)' } },
+            paginator: {
+                root: { background: '#1e1e1e', color: 'rgba(255, 255, 255, 0.87)', borderRadius: '4px' },
+                current: { color: 'rgba(255, 255, 255, 0.6)' },
+                pageButton: { selectedHoverColor: 'rgb(213, 163, 222)', selectedHoverBackground: 'rgba(206, 147, 216, 0.16)' }
+            },
             datatable: {
                 columnHeader: { background: '#1e1e1e', color: 'rgba(255, 255, 255, 0.87)', fontWeight: '500' },
                 cell: { borderWidth: '0 0 1px 0', selectedBackground: 'rgba(206, 147, 216, 0.16)', selectedColor: '#CE93D8' },

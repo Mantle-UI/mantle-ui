@@ -171,7 +171,7 @@ const legacyPresetOverrides = {
                 buttonbar: { padding: '1rem 0' }
             },
             card: { root: { background: '#ffffff', color: '#4b5563', borderRadius: '6px', shadow: '0 2px 1px -1px rgba(0, 0, 0, 0.2), 0 1px 1px 0 rgba(0, 0, 0, 0.14), 0 1px 3px 0 rgba(0, 0, 0, 0.12)' } },
-            paginator: { root: { background: '#ffffff', color: '#6b7280', borderRadius: '6px' }, current: { color: '#6b7280' } },
+            paginator: { root: { background: '#ffffff', color: '#6b7280', borderRadius: '6px' }, current: { color: '#6b7280' }, pageButton: { selectedHoverBackground: 'rgb(253, 242, 248)' } },
             datatable: {
                 columnHeader: { background: '#f9fafb', color: '#374151', fontWeight: '700' },
                 cell: { borderWidth: '0 0 1px 0', selectedBackground: '#fdf2f8', selectedColor: '#be185d' },
@@ -339,8 +339,8 @@ const legacyPresetOverrides = {
                 nav: { padding: '0' },
                 header: { padding: '0.5rem' },
                 action: { background: '#ffffff', borderRadius: '6px' },
-                number: { activeBackground: '#ec4899', activeColor: '#ffffff' },
-                title: { activeColor: '#4b5563' },
+                number: { activeBackground: '#ec4899', activeColor: '#ffffff', completedColor: 'rgb(75, 85, 99)' },
+                title: { activeColor: '#4b5563', completedColor: 'rgb(107, 114, 128)', hoverColor: 'rgb(100, 106, 119)' },
                 separator: { color: '#e5e7eb', size: '2px', horizontalMargin: '1rem', completedColor: '#ec4899', verticalMargin: 'calc(1.75rem + 2px)' },
                 panels: { background: '#ffffff', color: '#4b5563', padding: '1.25rem' },
                 content: { background: '#ffffff', color: '#4b5563' }

@@ -210,7 +210,11 @@ const legacyPresetOverrides = {
             },
             card: { root: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', borderRadius: '6px', shadow: '0 2px 1px -1px rgba(0, 0, 0, 0.2), 0 1px 1px 0 rgba(0, 0, 0, 0.14), 0 1px 3px 0 rgba(0, 0, 0, 0.12)' } },
             panel: { root: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)' } },
-            paginator: { root: { background: '#282936', color: 'rgba(255, 255, 255, 0.6)', borderRadius: '6px' }, current: { color: 'rgba(255, 255, 255, 0.6)' } },
+            paginator: {
+                root: { background: '#282936', color: 'rgba(255, 255, 255, 0.6)', borderRadius: '6px' },
+                current: { color: 'rgba(255, 255, 255, 0.6)' },
+                pageButton: { selectedHoverColor: 'rgb(200, 185, 249)', selectedHoverBackground: 'rgba(177, 157, 247, 0.16)' }
+            },
             datatable: {
                 columnHeader: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', fontWeight: '700' },
                 cell: { borderWidth: '0 0 1px 0', selectedBackground: 'rgba(177, 157, 247, 0.16)', selectedColor: '#b19df7' },
@@ -275,7 +279,7 @@ const legacyPresetOverrides = {
             treetable: {
                 header: { background: '#282936', color: 'rgba(255, 255, 255, 0.6)', fontWeight: '700' },
                 footer: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', fontWeight: '700' },
-                columnHeader: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', fontWeight: '700' },
+                columnHeader: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', fontWeight: '700', selectedHoverBackground: 'rgba(177, 157, 247, 0.16)' },
                 row: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', selectedBackground: 'rgba(177, 157, 247, 0.16)', selectedColor: '#b19df7' },
                 cell: { borderWidth: '0 0 1px 0' },
                 sortIcon: { selectedColor: '#b19df7' },

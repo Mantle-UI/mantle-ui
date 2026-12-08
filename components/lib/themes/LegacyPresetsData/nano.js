@@ -201,7 +201,11 @@ const legacyPresetOverrides = {
             },
             card: { root: { background: '#ffffff', color: '#343a3f', borderRadius: '1px', shadow: '0 2px 1px -1px rgba(0, 0, 0, 0.2), 0 1px 1px 0 rgba(0, 0, 0, 0.14), 0 1px 3px 0 rgba(0, 0, 0, 0.12)' } },
             panel: { root: { color: '#343a3f' } },
-            paginator: { root: { background: '#ffffff', color: '#697077', borderRadius: '1px' }, current: { color: '#697077' } },
+            paginator: {
+                root: { background: '#ffffff', color: '#697077', borderRadius: '1px' },
+                current: { color: '#697077' },
+                pageButton: { selectedColor: 'rgb(48, 48, 48)', selectedBackground: 'rgb(68, 161, 217)', selectedHoverColor: 'rgb(48, 48, 48)', selectedHoverBackground: 'rgb(68, 161, 217)' }
+            },
             datatable: {
                 columnHeader: { background: '#f2f4f8', color: '#343a3f', fontWeight: '600' },
                 cell: { borderWidth: '0 0 1px 0', selectedBackground: '#44a1d9', selectedColor: '#ffffff' },
@@ -267,7 +271,7 @@ const legacyPresetOverrides = {
             treetable: {
                 header: { background: '#f2f4f8', color: '#343a3f', fontWeight: '600' },
                 footer: { background: '#f2f4f8', color: '#343a3f', fontWeight: '600' },
-                columnHeader: { background: '#f2f4f8', color: '#343a3f', fontWeight: '600' },
+                columnHeader: { background: '#f2f4f8', color: '#343a3f', fontWeight: '600', selectedBackground: 'rgb(242, 244, 248)', selectedHoverBackground: 'rgb(242, 244, 248)', selectedColor: 'rgb(17, 114, 188)' },
                 row: { background: '#ffffff', color: '#343a3f', selectedBackground: '#44a1d9', selectedColor: '#ffffff' },
                 cell: { borderWidth: '0 0 1px 0' },
                 sortIcon: { selectedColor: '#1174c0' },
@@ -373,8 +377,8 @@ const legacyPresetOverrides = {
                 nav: { padding: '0' },
                 header: { padding: '0.5rem' },
                 action: { background: '#ffffff', borderRadius: '1px' },
-                number: { activeBackground: '#44a1d9', activeColor: '#ffffff' },
-                title: { activeColor: '#343a3f' },
+                number: { activeBackground: '#44a1d9', activeColor: '#ffffff', completedColor: 'rgb(52, 58, 63)' },
+                title: { activeColor: '#343a3f', hoverColor: 'rgb(100, 106, 113)' },
                 separator: { color: '#dee2e6', size: '2px', horizontalMargin: '1rem', completedColor: '#1174c0', verticalMargin: 'calc(1.75rem + 2px)' },
                 panels: { background: '#ffffff', color: '#343a3f', padding: '0.5rem' },
                 content: { background: '#ffffff', color: '#343a3f' }

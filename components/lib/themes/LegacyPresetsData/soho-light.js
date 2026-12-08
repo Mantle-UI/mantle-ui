@@ -191,7 +191,7 @@ const legacyPresetOverrides = {
                 year: { color: '#ffffff' }
             },
             card: { root: { background: '#ffffff', color: '#043d75', borderRadius: '6px', shadow: '0 2px 1px -1px rgba(0, 0, 0, 0.2), 0 1px 1px 0 rgba(0, 0, 0, 0.14), 0 1px 3px 0 rgba(0, 0, 0, 0.12)' } },
-            paginator: { root: { background: '#ffffff', color: '#708da9', borderRadius: '6px' }, current: { color: '#708da9' } },
+            paginator: { root: { background: '#ffffff', color: '#708da9', borderRadius: '6px' }, current: { color: '#708da9' }, pageButton: { selectedHoverColor: 'rgb(100, 74, 214)', selectedHoverBackground: 'rgb(226, 220, 252)' } },
             datatable: {
                 columnHeader: { background: '#eff3f8', color: '#708da9', fontWeight: '700' },
                 cell: { borderWidth: '0 0 1px 0', selectedBackground: '#e2dcfc', selectedColor: '#7254f3' },
@@ -365,7 +365,7 @@ const legacyPresetOverrides = {
                 nav: { padding: '0' },
                 header: { padding: '0.5rem' },
                 action: { background: '#ffffff', borderRadius: '6px' },
-                number: { activeBackground: '#e2dcfc', activeColor: '#7254f3' },
+                number: { activeBackground: '#e2dcfc', activeColor: '#7254f3', color: 'rgb(4, 61, 117)', completedColor: 'rgb(4, 61, 117)' },
                 title: { activeColor: '#043d75' },
                 separator: { color: '#dfe7ef', size: '2px', horizontalMargin: '1rem', completedColor: '#7254f3', verticalMargin: 'calc(1.75rem + 2px)' },
                 panels: { background: '#ffffff', color: '#043d75', padding: '1.25rem' },

@@ -2241,6 +2241,51 @@ function migrateLegacyContextMenuExpandedContrast(tokens, name) {
     set(tokens, item + '.expandedColor', name === 'viva-light' ? '{surface.900}' : '{contextmenu.item.color}');
 }
 
+// Scoped to measured legacy Stepper foreground contrast regressions. Keep the v11 fills, layout and
+// all public style hooks unchanged. Most colors match the published foreground; the few adjusted
+// neutrals preserve readability over the newly tinted hover/completed backgrounds.
+const stepperLegacyReadableForegrounds = {
+    'arya-purple': { 'number.completedColor': 'rgba(255, 255, 255, 0.87)', 'title.hoverColor': 'rgba(255, 255, 255, 0.6)' },
+    'bootstrap4-light-blue': { 'number.completedColor': 'rgb(33, 37, 41)' },
+    'fluent-light': { 'number.completedColor': 'rgb(50, 49, 48)', 'title.hoverColor': 'rgb(96, 94, 92)' },
+    'lara-dark-indigo': { 'number.completedColor': 'rgba(255, 255, 255, 0.87)' },
+    'lara-light-amber': { 'number.completedColor': 'rgb(75, 85, 99)', 'title.completedColor': 'rgb(107, 114, 128)', 'title.hoverColor': 'rgb(103, 109, 123)' },
+    'lara-light-blue': { 'number.completedColor': 'rgb(75, 85, 99)', 'title.completedColor': 'rgb(107, 114, 128)', 'title.hoverColor': 'rgb(101, 107, 120)' },
+    'lara-light-cyan': { 'number.completedColor': 'rgb(75, 85, 99)', 'title.completedColor': 'rgb(107, 114, 128)', 'title.hoverColor': 'rgb(102, 108, 122)' },
+    'lara-light-green': { 'number.completedColor': 'rgb(75, 85, 99)', 'title.completedColor': 'rgb(107, 114, 128)', 'title.hoverColor': 'rgb(102, 108, 122)' },
+    'lara-light-indigo': { 'number.completedColor': 'rgb(75, 85, 99)', 'title.completedColor': 'rgb(107, 114, 128)', 'title.hoverColor': 'rgb(100, 106, 119)' },
+    'lara-light-pink': { 'number.completedColor': 'rgb(75, 85, 99)', 'title.completedColor': 'rgb(107, 114, 128)', 'title.hoverColor': 'rgb(100, 106, 119)' },
+    'lara-light-purple': { 'number.completedColor': 'rgb(75, 85, 99)', 'title.completedColor': 'rgb(107, 114, 128)', 'title.hoverColor': 'rgb(100, 106, 119)' },
+    'lara-light-teal': { 'number.completedColor': 'rgb(75, 85, 99)', 'title.completedColor': 'rgb(107, 114, 128)', 'title.hoverColor': 'rgb(102, 108, 122)' },
+    'luna-amber': { 'number.color': 'rgb(222, 222, 222)' },
+    'luna-blue': { 'number.color': 'rgb(222, 222, 222)' },
+    'luna-green': { 'number.color': 'rgb(222, 222, 222)' },
+    'luna-pink': { 'number.color': 'rgb(222, 222, 222)' },
+    mira: { 'number.color': 'rgb(76, 86, 106)', 'number.completedColor': 'rgb(76, 86, 106)' },
+    nano: { 'number.completedColor': 'rgb(52, 58, 63)', 'title.hoverColor': 'rgb(100, 106, 113)' },
+    nova: { 'number.color': 'rgb(51, 51, 51)', 'number.completedColor': 'rgb(51, 51, 51)' },
+    'nova-accent': { 'number.color': 'rgb(51, 51, 51)', 'number.completedColor': 'rgb(51, 51, 51)' },
+    'nova-alt': { 'number.color': 'rgb(51, 51, 51)', 'number.completedColor': 'rgb(51, 51, 51)' },
+    'saga-blue': { 'number.completedColor': 'rgb(73, 80, 87)', 'title.completedColor': 'rgb(108, 117, 125)', 'title.hoverColor': 'rgb(99, 108, 115)' },
+    'saga-green': { 'number.completedColor': 'rgb(73, 80, 87)', 'title.completedColor': 'rgb(108, 117, 125)', 'title.hoverColor': 'rgb(100, 109, 116)' },
+    'saga-orange': { 'number.completedColor': 'rgb(73, 80, 87)', 'title.completedColor': 'rgb(108, 117, 125)', 'title.hoverColor': 'rgb(103, 111, 119)' },
+    'soho-light': { 'number.color': 'rgb(4, 61, 117)', 'number.completedColor': 'rgb(4, 61, 117)' },
+    'vela-purple': { 'number.completedColor': 'rgba(255, 255, 255, 0.87)', 'title.hoverColor': 'rgba(255, 255, 255, 0.6)' },
+    'viva-light': { 'number.color': 'rgb(108, 108, 108)', 'number.completedColor': 'rgb(103, 103, 103)' }
+};
+
+function migrateLegacyStepperContrast(tokens, name) {
+    const changes = stepperLegacyReadableForegrounds[name];
+
+    if (!changes) {
+        return;
+    }
+
+    for (const [key, color] of Object.entries(changes)) {
+        set(tokens, 'components.stepper.' + key, color);
+    }
+}
+
 const dataScrollerEmptyContrastRegressions = new Set(['luna-amber', 'luna-blue', 'luna-green', 'luna-pink', 'mira', 'nova', 'nova-accent', 'nova-alt', 'soho-light', 'viva-light']);
 
 function migrateLegacyDataScrollerEmptyContrast(tokens, name) {
@@ -2936,6 +2981,33 @@ const legacyTreeSelectClearancePalettes = new Set([
     'viva-light'
 ]);
 
+// Restore only named themes whose sorted header contrast regressed.
+// Keep the published colors where readable; otherwise use the closest readable foreground.
+const legacyTreeTableReadableSelection = Object.freeze({
+    'bootstrap4-dark-blue': { selectedColor: 'rgb(141, 208, 255)' },
+    'bootstrap4-dark-purple': { selectedHoverBackground: 'rgb(42, 50, 61)', selectedColor: 'rgb(194, 152, 216)' },
+    'bootstrap4-light-blue': { selectedBackground: 'rgb(255, 255, 255)', selectedHoverBackground: 'rgb(255, 255, 255)', selectedColor: 'rgb(0, 114, 237)' },
+    'bootstrap4-light-purple': { selectedColor: 'rgb(136, 60, 174)' },
+    'lara-light-amber': { selectedHoverBackground: 'rgb(255, 251, 235)' },
+    'lara-light-cyan': { selectedHoverBackground: 'rgb(236, 254, 255)' },
+    'lara-light-green': { selectedHoverBackground: 'rgb(240, 253, 250)' },
+    'luna-amber': { selectedBackground: 'rgb(255, 224, 130)', selectedHoverBackground: 'rgb(255, 224, 130)' },
+    'luna-blue': { selectedBackground: 'rgb(129, 212, 250)', selectedHoverBackground: 'rgb(129, 212, 250)' },
+    'luna-green': { selectedBackground: 'rgb(197, 225, 165)', selectedHoverBackground: 'rgb(197, 225, 165)' },
+    'luna-pink': { selectedBackground: 'rgb(244, 143, 177)', selectedHoverBackground: 'rgb(244, 143, 177)' },
+    nano: { selectedBackground: 'rgb(242, 244, 248)', selectedHoverBackground: 'rgb(242, 244, 248)', selectedColor: 'rgb(17, 114, 188)' },
+    nova: { selectedBackground: 'rgb(0, 122, 217)', selectedHoverBackground: 'rgb(0, 122, 217)', selectedColor: 'rgb(8, 8, 8)' },
+    'nova-accent': { selectedBackground: 'rgb(224, 35, 101)', selectedHoverBackground: 'rgb(224, 35, 101)' },
+    'nova-alt': { selectedBackground: 'rgb(0, 122, 217)', selectedHoverBackground: 'rgb(0, 122, 217)', selectedColor: 'rgb(8, 8, 8)' },
+    'soho-dark': { selectedHoverBackground: 'rgba(177, 157, 247, 0.16)' }
+});
+
+function migrateLegacyTreeTableSelectionContrast(tokens, name) {
+    for (const [state, color] of Object.entries(legacyTreeTableReadableSelection[name] ?? {})) {
+        set(tokens, 'components.treetable.columnHeader.' + state, color);
+    }
+}
+
 function migrateLegacyTreeSelectAppearance(tokens, name, theme) {
     if (legacyTreeSelectClearancePalettes.has(name)) {
         // Reserve the legacy extra inline-end space only when a clear icon is actually rendered.
@@ -2990,6 +3062,37 @@ function migrateLegacyTreeSelectAppearance(tokens, name, theme) {
 
         assert.ok(byVariant && byVariant === byWrapper, 'Missing legacy TreeSelect filled focus background for ' + name);
         set(tokens, 'components.treeselect.root.filledFocusBackground', byVariant);
+    }
+}
+
+// Restore only named themes whose selected page contrast regressed.
+// Keep the published colors where readable; otherwise use the closest readable foreground.
+const legacyPaginatorReadableSelection = Object.freeze({
+    'bootstrap4-dark-blue': { selectedBackground: 'rgb(141, 208, 255)', selectedHoverBackground: 'rgb(141, 208, 255)' },
+    'bootstrap4-dark-purple': { selectedBackground: 'rgb(194, 152, 216)', selectedHoverBackground: 'rgb(194, 152, 216)' },
+    'bootstrap4-light-blue': { selectedColor: 'rgb(20, 20, 20)', selectedBackground: 'rgb(0, 123, 255)', selectedHoverColor: 'rgb(20, 20, 20)', selectedHoverBackground: 'rgb(0, 123, 255)' },
+    'bootstrap4-light-purple': { selectedBackground: 'rgb(136, 60, 174)', selectedHoverBackground: 'rgb(136, 60, 174)' },
+    'lara-light-amber': { selectedBackground: 'rgb(255, 251, 235)', selectedHoverBackground: 'rgb(255, 251, 235)' },
+    'lara-light-cyan': { selectedHoverBackground: 'rgb(236, 254, 255)' },
+    'lara-light-green': { selectedHoverBackground: 'rgb(240, 253, 250)' },
+    'lara-light-pink': { selectedHoverBackground: 'rgb(253, 242, 248)' },
+    'luna-amber': { selectedBackground: 'rgb(255, 224, 130)', selectedHoverBackground: 'rgb(255, 224, 130)' },
+    'luna-blue': { selectedBackground: 'rgb(129, 212, 250)', selectedHoverBackground: 'rgb(129, 212, 250)' },
+    'luna-green': { selectedBackground: 'rgb(197, 225, 165)', selectedHoverBackground: 'rgb(197, 225, 165)' },
+    'luna-pink': { selectedBackground: 'rgb(244, 143, 177)', selectedHoverBackground: 'rgb(244, 143, 177)' },
+    'md-dark-deeppurple': { selectedHoverColor: 'rgb(213, 163, 222)', selectedHoverBackground: 'rgba(206, 147, 216, 0.16)' },
+    'mdc-dark-deeppurple': { selectedHoverColor: 'rgb(213, 163, 222)', selectedHoverBackground: 'rgba(206, 147, 216, 0.16)' },
+    nano: { selectedColor: 'rgb(48, 48, 48)', selectedBackground: 'rgb(68, 161, 217)', selectedHoverColor: 'rgb(48, 48, 48)', selectedHoverBackground: 'rgb(68, 161, 217)' },
+    nova: { selectedColor: 'rgb(8, 8, 8)', selectedBackground: 'rgb(0, 122, 217)', selectedHoverColor: 'rgb(8, 8, 8)', selectedHoverBackground: 'rgb(0, 122, 217)' },
+    'nova-accent': { selectedBackground: 'rgb(224, 35, 101)', selectedHoverBackground: 'rgb(224, 35, 101)' },
+    'nova-alt': { selectedColor: 'rgb(8, 8, 8)', selectedBackground: 'rgb(0, 122, 217)', selectedHoverColor: 'rgb(8, 8, 8)', selectedHoverBackground: 'rgb(0, 122, 217)' },
+    'soho-dark': { selectedHoverColor: 'rgb(200, 185, 249)', selectedHoverBackground: 'rgba(177, 157, 247, 0.16)' },
+    'soho-light': { selectedHoverColor: 'rgb(100, 74, 214)', selectedHoverBackground: 'rgb(226, 220, 252)' }
+});
+
+function migrateLegacyPaginatorSelectionContrast(tokens, name) {
+    for (const [state, color] of Object.entries(legacyPaginatorReadableSelection[name] ?? {})) {
+        set(tokens, 'components.paginator.pageButton.' + state, color);
     }
 }
 
@@ -3101,7 +3204,9 @@ export async function generateLegacyPresets({ check = false } = {}) {
             set(tokens, 'components.rating.icon.color', ratingIconColor);
         }
         migrateLegacyTreeDragAndEmptyContrast(tokens, name, theme);
+        migrateLegacyTreeTableSelectionContrast(tokens, name);
         migrateLegacyTreeSelectAppearance(tokens, name, theme);
+        migrateLegacyPaginatorSelectionContrast(tokens, name);
         migrateLegacyScrollTopActionFills(tokens, name, theme);
         migrateLegacyRadioCheckedIcon(tokens, name, theme);
         migrateLegacyInputSwitchContrast(tokens, name, theme);
@@ -3312,6 +3417,7 @@ export async function generateLegacyPresets({ check = false } = {}) {
 
         migrateLegacyContextMenuExpandedContrast(tokens, name);
         migrateLegacyDataScrollerEmptyContrast(tokens, name);
+        migrateLegacyStepperContrast(tokens, name);
         assert.ok(tokens.semantic.primary.color, 'The preset needs a primary color: ' + name);
         await output(path.join(generated, name + '.js'), 'const legacyPresetOverrides = ' + JSON.stringify({ colorScheme: theme.colorScheme, tokens }) + ';\n\nexport default legacyPresetOverrides;\n');
     }

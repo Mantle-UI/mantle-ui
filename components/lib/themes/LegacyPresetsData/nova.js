@@ -183,7 +183,11 @@ const legacyPresetOverrides = {
             },
             card: { root: { background: '#ffffff', color: '#333333', borderRadius: '3px', shadow: '0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24)' } },
             panel: { root: { color: '#333333' } },
-            paginator: { root: { background: '#f4f4f4', color: '#333333', borderRadius: '3px' }, current: { color: '#848484' } },
+            paginator: {
+                root: { background: '#f4f4f4', color: '#333333', borderRadius: '3px' },
+                current: { color: '#848484' },
+                pageButton: { selectedColor: 'rgb(8, 8, 8)', selectedBackground: 'rgb(0, 122, 217)', selectedHoverColor: 'rgb(8, 8, 8)', selectedHoverBackground: 'rgb(0, 122, 217)' }
+            },
             datatable: {
                 columnHeader: { background: '#f4f4f4', color: '#333333', fontWeight: '700' },
                 cell: { borderWidth: '1px', selectedBackground: '#007ad9', selectedColor: '#ffffff' },
@@ -245,7 +249,7 @@ const legacyPresetOverrides = {
             treetable: {
                 header: { background: '#f4f4f4', color: '#333333', fontWeight: '700' },
                 footer: { color: '#333333' },
-                columnHeader: { background: '#f4f4f4', color: '#333333', fontWeight: '700' },
+                columnHeader: { background: '#f4f4f4', color: '#333333', fontWeight: '700', selectedBackground: 'rgb(0, 122, 217)', selectedHoverBackground: 'rgb(0, 122, 217)', selectedColor: 'rgb(8, 8, 8)' },
                 row: { background: '#ffffff', color: '#333333', selectedBackground: '#007ad9', selectedColor: '#ffffff' },
                 cell: { borderWidth: '1px' },
                 sortIcon: { selectedColor: '#ffffff' },
@@ -366,7 +370,7 @@ const legacyPresetOverrides = {
                 nav: { padding: '0' },
                 header: { padding: '0.5rem' },
                 action: { background: '#ffffff', borderRadius: '3px' },
-                number: { activeBackground: '#007ad9', activeColor: '#ffffff' },
+                number: { activeBackground: '#007ad9', activeColor: '#ffffff', color: 'rgb(51, 51, 51)', completedColor: 'rgb(51, 51, 51)' },
                 title: { activeColor: '#333333' },
                 separator: { color: '#c8c8c8', size: '2px', horizontalMargin: '1rem', completedColor: '#007ad9', verticalMargin: 'calc(1.75rem + 2px)' },
                 panels: { background: '#ffffff', color: '#333333', padding: '0.571rem 1rem' },

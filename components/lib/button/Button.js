@@ -28,42 +28,32 @@ export const Button = React.memo(
 
         useHandleStyle(ButtonBase.css.styles, isUnstyled, { name: 'button', styled: true });
 
-        const elementRef = React.useRef(ref);
+        const elementRef = React.useRef(null);
+        const tooltipTargetRef = React.useRef(null);
+        const rootPassThrough = ptm('root');
+        const useTooltipWrapper = ObjectUtils.isNotEmpty(props.tooltip) && !!props.tooltipOptions?.showOnDisabled;
 
-        React.useEffect(() => {
-            ObjectUtils.combinedRefs(elementRef, ref);
-        }, [elementRef, ref]);
+        React.useImperativeHandle(ref, () => elementRef.current);
+        React.useImperativeHandle(rootPassThrough?.ref, () => elementRef.current);
 
         if (props.visible === false) {
             return null;
         }
 
         const createIcon = () => {
-            let className = classNames('p-button-icon p-c', {
-                [`p-button-icon-${props.iconPos}`]: props.label
-            });
+            const iconProps = mergeProps({ className: cx('icon') }, ptm('icon'));
 
-            const iconsProps = mergeProps(
-                {
-                    className: cx('icon')
-                },
-                ptm('icon')
-            );
+            if (props.loading) {
+                const loadingIconProps = mergeProps({ className: cx('loadingIcon', { className: cx('icon') }) }, ptm('loadingIcon'));
 
-            className = classNames(className, {
-                'p-button-loading-icon': props.loading
-            });
+                if (React.isValidElement(props.loadingIcon)) {
+                    return React.cloneElement(props.loadingIcon, mergeProps(loadingIconProps, props.loadingIcon.props));
+                }
 
-            const loadingIconProps = mergeProps(
-                {
-                    className: cx('loadingIcon', { className })
-                },
-                ptm('loadingIcon')
-            );
+                return props.loadingIcon ? IconUtils.getJSXIcon(props.loadingIcon, loadingIconProps, { props }) : <SpinnerIcon {...loadingIconProps} spin />;
+            }
 
-            const icon = props.loading ? props.loadingIcon || <SpinnerIcon {...loadingIconProps} spin /> : props.icon;
-
-            return IconUtils.getJSXIcon(icon, { ...iconsProps }, { props });
+            return IconUtils.getJSXIcon(props.icon, iconProps, { props });
         };
 
         const createLabel = () => {
@@ -113,9 +103,8 @@ export const Button = React.memo(
         const defaultAriaLabel = props.label ? props.label + (props.badge ? ' ' + props.badge : '') : props['aria-label'];
 
         const rootProps = mergeProps(
-            ptm('root'),
+            rootPassThrough,
             {
-                ref: elementRef,
                 'aria-label': defaultAriaLabel,
                 'data-pc-autofocus': props.autoFocus,
                 className: classNames(props.className, cx('root', { size, disabled })),
@@ -124,16 +113,35 @@ export const Button = React.memo(
             ButtonBase.getOtherProps(props)
         );
 
+        const button = (
+            <button {...rootProps} ref={elementRef}>
+                {icon}
+                {label}
+                {props.children}
+                {badge}
+                <Ripple />
+            </button>
+        );
+
         return (
             <>
-                <button {...rootProps}>
-                    {icon}
-                    {label}
-                    {props.children}
-                    {badge}
-                    <Ripple />
-                </button>
-                {hasTooltip && <Tooltip target={elementRef} content={props.tooltip} pt={ptm('tooltip')} {...props.tooltipOptions} />}
+                {useTooltipWrapper ? (
+                    <div ref={tooltipTargetRef} className="p-tooltip-target-wrapper">
+                        {button}
+                    </div>
+                ) : (
+                    button
+                )}
+                {hasTooltip && (
+                    <Tooltip
+                        {...props.tooltipOptions}
+                        key={useTooltipWrapper && disabled ? 'disabled' : 'active'}
+                        target={useTooltipWrapper && disabled ? tooltipTargetRef : elementRef}
+                        content={props.tooltip}
+                        pt={ptm('tooltip')}
+                        showOnDisabled={false}
+                    />
+                )}
             </>
         );
     })

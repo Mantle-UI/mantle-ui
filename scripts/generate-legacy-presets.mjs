@@ -12,6 +12,12 @@ const source = path.join(root, 'public/themes');
 const modules = path.join(root, 'components/lib');
 const generated = path.join(modules, 'themes/LegacyPresetsData');
 
+// Fixed Aura Dark's published dropdown options use 40% opacity independently of its control.
+export const getFixedAuraPresetOverrides = (colorScheme) => ({
+    colorScheme,
+    tokens: colorScheme === 'dark' ? { components: { dropdown: { option: { disabledOpacity: '0.4' } } } } : {}
+});
+
 const reference = /^var\(--mantle-([a-z0-9-]+)\)$/;
 const inputTextStateReference = /^var\(--mantle-inputtext-state-[a-z-]+,\s*var\(--mantle-([a-z0-9-]+)\)\)$/;
 const contextMenuActiveColorReference = /^var\(--mantle-(contextmenu-(?:item|icon|submenu-icon)-active-color),\s*var\(--mantle-contextmenu-item-stock-active-color\)\)$/;
@@ -3302,6 +3308,14 @@ export async function generateLegacyPresets({ check = false } = {}) {
         migrateLegacyMultiSelectRestHoverContrast(tokens, name, theme);
         migrateLegacyMultiSelectContrast(tokens, name, theme);
         migrateLegacyDropdownSelectedOptionContrast(tokens, name, theme);
+        if (name === 'fluent-light') {
+            // Its disabled control uses its own fill rather than dimming, but the list option still dims.
+            const opacity = theme.get('.p-disabled', 'opacity');
+
+            assert.ok(opacity, 'Missing legacy Fluent Dropdown disabled option opacity');
+            set(tokens, 'components.dropdown.option.disabledOpacity', opacity);
+        }
+
         migrateLegacyListBoxContrast(tokens, name, theme);
         if (colorPickerAlphaContrastRegressions.has(name)) {
             set(tokens, 'components.colorpicker.alpha.color', '#fff');

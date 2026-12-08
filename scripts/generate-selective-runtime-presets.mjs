@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFile
 import path from 'node:path';
 import postcss from 'postcss';
 import selectorParser from 'postcss-selector-parser';
+import { getFixedAuraPresetOverrides } from './generate-legacy-presets.mjs';
 import { loadModule } from './load-theme-source.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -247,7 +248,7 @@ const buildPreset = (name, preset, colorScheme) => {
 
 buildPreset('aura', Aura, 'system');
 for (const name of [...legacyThemeNames, 'aura-light-emerald', 'aura-dark-emerald']) {
-    const data = name.startsWith('aura-') ? { colorScheme: name.split('-')[1], tokens: {} } : getLegacyPresetOverrides(name);
+    const data = name.startsWith('aura-') ? getFixedAuraPresetOverrides(name.split('-')[1]) : getLegacyPresetOverrides(name);
     buildPreset(name, createLegacyPresetFromOverrides(data), data.colorScheme);
 }
 for (const conditions of Object.values(targets)) {

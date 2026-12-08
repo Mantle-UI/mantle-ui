@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { planAppearanceFragments, selectAppearanceFragments } from './appearance-fragments.mjs';
-import { readLegacyFontFaceRules } from './generate-legacy-presets.mjs';
+import { getFixedAuraPresetOverrides, readLegacyFontFaceRules } from './generate-legacy-presets.mjs';
 import { loadModule } from './load-theme-source.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -89,7 +89,7 @@ for (const name of legacyThemeNames) {
 }
 
 for (const colorScheme of ['light', 'dark']) {
-    writeVariant('aura-' + colorScheme + '-emerald', { colorScheme, tokens: {} });
+    writeVariant('aura-' + colorScheme + '-emerald', getFixedAuraPresetOverrides(colorScheme));
 }
 
 fs.writeFileSync(path.join(output, 'presets.json'), JSON.stringify(presetManifest, null, 4) + '\n');

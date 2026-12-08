@@ -97,6 +97,7 @@ export const Galleria = React.memo(
 
         const onEntering = () => {
             ZIndexUtils.set('modal', maskRef.current, (context && context.autoZIndex) || MantleUI.autoZIndex, props.baseZIndex || (context && context.zIndex.modal) || MantleUI.zIndex.modal);
+
             if (!isUnstyled()) {
                 DomHandler.removeClass(maskRef.current, 'p-component-overlay-leave');
                 DomHandler.addMultipleClasses(maskRef.current, 'p-component-overlay p-component-overlay-enter');

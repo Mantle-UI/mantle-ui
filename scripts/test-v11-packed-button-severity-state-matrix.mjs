@@ -126,23 +126,28 @@ async function verify(page, url, mode, scheme, theme) {
                       probe.remove();
                   }
               });
-        referenceCanvases.set(canvasKey, { ground: authored.ground ?? originalCanvas, card: authored.card ?? authored.ground ?? originalCanvas });
+        // Runtime delivers Button tokens on the component rather than its outer form.
+        // Compare both modes against the semantic ink authored by the classic preset.
+        const materialTextInk = materialTheme.test(theme)
+            ? await frameDut.evaluate((element) => {
+                  if (!getComputedStyle(element).getPropertyValue('--mantle-text-color').trim()) {
+                      throw new Error('Missing Material theme text color in classic CSS.');
+                  }
+                  const probe = document.createElement('span');
+                  probe.style.color = 'var(--mantle-text-color)';
+                  element.append(probe);
+                  try {
+                      return getComputedStyle(probe).color;
+                  } finally {
+                      probe.remove();
+                  }
+              })
+            : undefined;
+        referenceCanvases.set(canvasKey, { ground: authored.ground ?? originalCanvas, card: authored.card ?? authored.ground ?? originalCanvas, materialTextInk });
     }
     const reference = referenceCanvases.get(canvasKey);
     assert.ok(reference, 'Capture the classic host canvas before its runtime counterpart.');
-    const { ground: comparisonCanvas, card: comparisonCardCanvas } = reference;
-    const materialTextInk = materialTheme.test(theme)
-        ? await frameDut.evaluate((element) => {
-              const probe = document.createElement('span');
-              probe.style.color = 'var(--mantle-text-color)';
-              element.append(probe);
-              try {
-                  return getComputedStyle(probe).color;
-              } finally {
-                  probe.remove();
-              }
-          })
-        : undefined;
+    const { ground: comparisonCanvas, card: comparisonCardCanvas, materialTextInk } = reference;
     await frameDut.evaluate((element, color) => {
         element.style.backgroundColor = color;
     }, comparisonCanvas);

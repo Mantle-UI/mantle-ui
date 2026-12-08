@@ -121,7 +121,6 @@ export const ProgressBar = React.memo(
                     style: props.style,
                     role: 'progressbar',
                     'aria-valuemin': '0',
-                    'aria-valuenow': props.value,
                     'aria-valuemax': '100'
                 },
                 ProgressBarBase.getOtherProps(props)

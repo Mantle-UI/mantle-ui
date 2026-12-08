@@ -844,13 +844,25 @@ export async function generateLegacyPresets({ check = false } = {}) {
         if (name === 'soho-light') {
             // The purple Calendar panel has its own white ink, distinct from Soho's usual dark body text.
             const panelColor = theme.get('.p-datepicker', 'color');
-            const buttonColor = theme.get('.p-datepicker .p-datepicker-buttonbar .p-button', 'color');
+            const navigation = '.p-datepicker .p-datepicker-header .p-datepicker-prev';
+            const footer = '.p-datepicker .p-datepicker-buttonbar .p-button';
 
             for (const token of ['day.color', 'day.otherMonthColor', 'month.color', 'year.color', 'timePicker.color']) {
                 set(tokens, 'components.calendar.' + token, panelColor);
             }
 
-            set(tokens, 'components.calendar.buttonbar.button.color', buttonColor);
+            // The navigation and time buttons share these late overrides in the old Soho stylesheet.
+            for (const [part, selector] of [
+                ['navigationButton', navigation],
+                ['buttonbar.button', footer]
+            ]) {
+                const hover = selector + ':enabled:hover';
+                const token = 'components.calendar.' + part;
+
+                set(tokens, token + '.color', theme.get(selector, 'color'));
+                set(tokens, token + '.hoverColor', theme.get(hover, 'color'));
+                set(tokens, token + '.hoverBackground', theme.get(hover, 'background-color', 'background'));
+            }
         }
 
         const calendarCompact = parseStyles(css, 'screen and (max-width: 769px)');

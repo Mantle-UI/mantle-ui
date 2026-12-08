@@ -1,8 +1,8 @@
-const cssVariable = (prefix, path) =>
+const cssVariable = (prefix, path, fallback) =>
     `var(--${prefix}-${path
         .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
         .replaceAll('.', '-')
-        .toLowerCase()})`;
+        .toLowerCase()}${fallback === undefined ? '' : ', ' + fallback})`;
 
 const rule = (selectors, declarations) => `${Array.isArray(selectors) ? selectors.join(',\n') : selectors} {\n${declarations}\n}\n`;
 
@@ -282,6 +282,10 @@ const tabMenuCss = (variable) => {
         ),
         rule(`${paths.enabledAction.replace('.p-tabmenuitem', '.p-tabmenuitem:not(.p-highlight)')}:hover`, `    border-bottom-color: ${variable('tabmenu.item.hoverBorderColor')};`),
         rule(`${paths.enabledItem}.p-highlight > .p-menuitem-link`, `    border-bottom-color: ${variable('tabmenu.item.activeBorderColor')};`),
+        rule(
+            `${paths.enabledAction.replace('.p-tabmenuitem', '.p-tabmenuitem:not(.p-highlight)')}:active`,
+            `    color: ${variable('tabmenu.item.pressedColor', variable('tabmenu.item.activeColor'))};\n    background: ${variable('tabmenu.item.pressedBackground', variable('tabmenu.item.activeBackground'))};`
+        ),
         // Width and left are measured and written inline by TabMenu.
         rule(
             '.p-tabmenu .p-tabmenu-ink-bar',
@@ -292,7 +296,7 @@ const tabMenuCss = (variable) => {
 
 /** Flat rules are scoped by the Mantle theme engine. */
 export const NavigationCss = ({ prefix = 'mantle' } = {}) => {
-    const variable = (path) => cssVariable(prefix, path);
+    const variable = (path, fallback) => cssVariable(prefix, path, fallback);
 
     return [
         breadcrumbCss(variable),

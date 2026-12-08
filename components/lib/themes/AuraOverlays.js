@@ -92,6 +92,8 @@ const menuTokens = (name, nested = false) => ({
 });
 
 /** Component tokens for the legacy overlay and navigation DOM. */
+const tieredMenuTokens = menuTokens('tieredmenu', true);
+
 export const auraOverlayComponents = {
     dialog: dialogTokens('dialog'),
     sidebar: {
@@ -131,7 +133,7 @@ export const auraOverlayComponents = {
         ...menuTokens('menu'),
         submenuHeader: { background: '{menu.root.background}', color: '{text.mutedColor}', padding: '0.75rem 1rem', fontWeight: '600' }
     },
-    tieredmenu: menuTokens('tieredmenu', true),
+    tieredmenu: { ...tieredMenuTokens, root: { ...tieredMenuTokens.root, width: '12.5rem' } },
     contextmenu: menuTokens('contextmenu', true),
     slidemenu: {
         ...menuTokens('slidemenu', true),

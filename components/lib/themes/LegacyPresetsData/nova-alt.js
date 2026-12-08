@@ -127,8 +127,8 @@ const legacyPresetOverrides = {
                 submenuHeader: { background: '#f4f4f4', color: '#333333', padding: '0.857rem', fontWeight: '700' }
             },
             tieredmenu: {
-                root: { background: '#ffffff', borderRadius: '3px', color: '#333333', padding: '0' },
-                item: { color: '#333333', borderRadius: '0' },
+                root: { background: '#ffffff', borderRadius: '3px', color: '#333333', padding: '0', width: '12.5rem' },
+                item: { color: '#333333', borderRadius: '0', activeColor: '#333333' },
                 submenu: { background: '#ffffff', shadow: '0 0px 6px 0 rgba(0, 0, 0, 0.16)', padding: '0' },
                 submenuIcon: { size: '0.875rem' },
                 separator: { margin: '0' }
@@ -348,6 +348,18 @@ const legacyPresetOverrides = {
             colorpicker: { panel: { background: '#323232' }, handle: { borderColor: '#ffffff' } },
             fileupload: { buttonbar: { background: '#333333', color: '#ffffff', padding: '0.857rem 1rem', gap: '0.5rem' }, content: { background: '#ffffff', color: '#333333', padding: '0.571rem 1rem' } },
             inputgroup: { addon: { minWidth: '2.357rem', paddingX: '0.429rem', paddingY: '0.429rem' } },
+            tabmenu: {
+                item: {
+                    color: 'rgb(255, 255, 255)',
+                    background: 'rgb(51, 51, 51)',
+                    hoverColor: 'rgb(51, 51, 51)',
+                    hoverBackground: 'rgb(219, 219, 219)',
+                    focusColor: 'rgb(255, 255, 255)',
+                    focusBackground: 'rgb(51, 51, 51)',
+                    pressedColor: 'rgb(51, 51, 51)',
+                    pressedBackground: 'rgb(219, 219, 219)'
+                }
+            },
             accordion: { header: { focusShadow: 'inset 0 0 0 2px {accordion.header.color}' } }
         },
         semantic: {

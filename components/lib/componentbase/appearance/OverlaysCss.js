@@ -273,6 +273,7 @@ export const OverlaysCss = ({ prefix = 'mantle' } = {}) => {
         rule('.p-menu .p-submenu-header', `    font-weight: ${variable('menu.submenuHeader.fontWeight')};`),
         rule('.p-menu .p-submenu-header.p-disabled', `    opacity: ${variable('menu.item.disabledOpacity')};`),
         menuCss({ name: 'tieredmenu', variable, nested: true }),
+        rule('.p-tieredmenu', `    width: ${variable('tieredmenu.root.width')};`),
         menuCss({ name: 'contextmenu', variable, nested: true }),
         menuCss({ name: 'slidemenu', variable, nested: true, direct: true }),
         contentCss({ selector: '.p-slidemenu .p-slidemenu-backward', name: 'slidemenu.backward', variable }),

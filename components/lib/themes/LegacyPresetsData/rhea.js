@@ -127,8 +127,8 @@ const legacyPresetOverrides = {
                 submenuHeader: { background: '#f4f4f4', color: '#666666', padding: '0.857rem', fontWeight: '700' }
             },
             tieredmenu: {
-                root: { background: '#ffffff', borderRadius: '2px', color: '#666666', padding: '0' },
-                item: { color: '#666666', borderRadius: '0' },
+                root: { background: '#ffffff', borderRadius: '2px', color: '#666666', padding: '0', width: '12.5rem' },
+                item: { color: '#666666', borderRadius: '0', activeColor: '#666666' },
                 submenu: { background: '#ffffff', shadow: '0 0px 6px 0 rgba(0, 0, 0, 0.16)', padding: '0' },
                 submenuIcon: { size: '0.875rem' },
                 separator: { margin: '0' }
@@ -343,6 +343,7 @@ const legacyPresetOverrides = {
             colorpicker: { panel: { background: '#323232' }, handle: { borderColor: '#ffffff' } },
             fileupload: { buttonbar: { background: '#7b95a3', color: '#ffffff', padding: '0.857rem 1rem', gap: '0.5rem' }, content: { background: '#ffffff', color: '#666666', padding: '0.571rem 1rem' } },
             inputgroup: { addon: { minWidth: '2.357rem', paddingX: '0.429rem', paddingY: '0.429rem' } },
+            tabmenu: { item: { activeColor: 'rgb(56, 80, 72)', activeBackground: 'rgb(175, 211, 200)' } },
             accordion: { header: { focusShadow: 'inset 0 0 0 2px {accordion.header.color}' } }
         },
         semantic: {

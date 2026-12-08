@@ -250,6 +250,48 @@ const legacyLinkPalettes = new Set([
     'viva-light'
 ]);
 
+// Only fixed themes whose masked field placeholder lost legibility vs the published v10 stylesheet.
+const inputMaskPlaceholderContrastRegressions = new Set([
+    'arya-blue',
+    'arya-green',
+    'arya-orange',
+    'arya-purple',
+    'bootstrap4-dark-blue',
+    'bootstrap4-dark-purple',
+    'bootstrap4-light-blue',
+    'bootstrap4-light-purple',
+    'lara-dark-amber',
+    'lara-dark-blue',
+    'lara-dark-cyan',
+    'lara-dark-green',
+    'lara-dark-indigo',
+    'lara-dark-pink',
+    'lara-dark-purple',
+    'lara-dark-teal',
+    'luna-amber',
+    'luna-blue',
+    'luna-green',
+    'luna-pink',
+    'md-dark-deeppurple',
+    'md-dark-indigo',
+    'md-light-deeppurple',
+    'md-light-indigo',
+    'mdc-dark-deeppurple',
+    'mdc-dark-indigo',
+    'mdc-light-deeppurple',
+    'mdc-light-indigo',
+    'saga-blue',
+    'saga-green',
+    'saga-orange',
+    'saga-purple',
+    'soho-dark',
+    'vela-blue',
+    'vela-green',
+    'vela-orange',
+    'vela-purple',
+    'viva-dark'
+]);
+
 // These fixed themes lost placeholder contrast when the old prefixed declaration was not migrated.
 const inputTextPlaceholderContrastRegressions = new Set([
     'arya-blue',
@@ -415,6 +457,12 @@ function migrateControls(tokens, theme, presetName) {
         const color = theme.get('::-webkit-input-placeholder', 'color');
         assert.ok(color, 'Missing legacy InputText placeholder color for ' + presetName);
         set(tokens, 'components.inputtext.root.placeholderColor', color);
+    }
+
+    if (inputMaskPlaceholderContrastRegressions.has(presetName)) {
+        const color = theme.get('::-webkit-input-placeholder', 'color');
+        assert.ok(color, 'Missing legacy InputMask placeholder color for ' + presetName);
+        set(tokens, 'components.inputmask.root.placeholderColor', color);
     }
 
     // The named Aura styles did not apply their authored sizes. Keep their rendered defaults.
@@ -873,6 +921,210 @@ function migrateToggleButtonSelection(tokens, name, theme) {
     migrate('icon.selectedHoverColor', hover + ' .p-button-icon-left', 'color');
 }
 
+// Only states whose text contrast regressed are mapped to their effective published v10 paints.
+const tabMenuLegacyTextPaint = {
+    'bootstrap4-light-blue': {
+        activeColor: 'rgb(73, 80, 87)',
+        activeBackground: 'rgb(255, 255, 255)',
+        hoverColor: 'rgb(108, 117, 125)',
+        hoverBackground: 'rgb(255, 255, 255)',
+        focusColor: 'rgb(108, 117, 125)',
+        focusBackground: 'rgb(255, 255, 255)',
+        pressedColor: 'rgb(108, 117, 125)',
+        pressedBackground: 'rgb(255, 255, 255)'
+    },
+    'bootstrap4-light-purple': {
+        hoverColor: 'rgb(108, 117, 125)',
+        hoverBackground: 'rgb(255, 255, 255)',
+        focusColor: 'rgb(108, 117, 125)',
+        focusBackground: 'rgb(255, 255, 255)'
+    },
+    'lara-light-amber': {
+        hoverColor: 'rgb(107, 114, 128)',
+        hoverBackground: 'rgb(255, 255, 255)',
+        focusColor: 'rgb(107, 114, 128)',
+        focusBackground: 'rgb(255, 255, 255)',
+        pressedColor: 'rgb(107, 114, 128)',
+        pressedBackground: 'rgb(255, 255, 255)'
+    },
+    'lara-light-blue': {
+        hoverColor: 'rgb(107, 114, 128)',
+        hoverBackground: 'rgb(255, 255, 255)',
+        focusColor: 'rgb(107, 114, 128)',
+        focusBackground: 'rgb(255, 255, 255)',
+        pressedColor: 'rgb(107, 114, 128)',
+        pressedBackground: 'rgb(255, 255, 255)'
+    },
+    'lara-light-cyan': {
+        hoverColor: 'rgb(107, 114, 128)',
+        hoverBackground: 'rgb(255, 255, 255)',
+        focusColor: 'rgb(107, 114, 128)',
+        focusBackground: 'rgb(255, 255, 255)',
+        pressedColor: 'rgb(107, 114, 128)',
+        pressedBackground: 'rgb(255, 255, 255)'
+    },
+    'lara-light-green': {
+        hoverColor: 'rgb(107, 114, 128)',
+        hoverBackground: 'rgb(255, 255, 255)',
+        focusColor: 'rgb(107, 114, 128)',
+        focusBackground: 'rgb(255, 255, 255)',
+        pressedColor: 'rgb(107, 114, 128)',
+        pressedBackground: 'rgb(255, 255, 255)'
+    },
+    'lara-light-indigo': {
+        hoverColor: 'rgb(107, 114, 128)',
+        hoverBackground: 'rgb(255, 255, 255)',
+        focusColor: 'rgb(107, 114, 128)',
+        focusBackground: 'rgb(255, 255, 255)',
+        pressedColor: 'rgb(107, 114, 128)',
+        pressedBackground: 'rgb(255, 255, 255)'
+    },
+    'lara-light-pink': {
+        hoverColor: 'rgb(107, 114, 128)',
+        hoverBackground: 'rgb(255, 255, 255)',
+        focusColor: 'rgb(107, 114, 128)',
+        focusBackground: 'rgb(255, 255, 255)',
+        pressedColor: 'rgb(107, 114, 128)',
+        pressedBackground: 'rgb(255, 255, 255)'
+    },
+    'lara-light-purple': {
+        hoverColor: 'rgb(107, 114, 128)',
+        hoverBackground: 'rgb(255, 255, 255)',
+        focusColor: 'rgb(107, 114, 128)',
+        focusBackground: 'rgb(255, 255, 255)',
+        pressedColor: 'rgb(107, 114, 128)',
+        pressedBackground: 'rgb(255, 255, 255)'
+    },
+    'lara-light-teal': {
+        hoverColor: 'rgb(107, 114, 128)',
+        hoverBackground: 'rgb(255, 255, 255)',
+        focusColor: 'rgb(107, 114, 128)',
+        focusBackground: 'rgb(255, 255, 255)',
+        pressedColor: 'rgb(107, 114, 128)',
+        pressedBackground: 'rgb(255, 255, 255)'
+    },
+    'luna-amber': {
+        color: 'rgb(222, 222, 222)',
+        background: 'rgb(25, 25, 25)',
+        hoverColor: 'rgb(255, 224, 130)',
+        hoverBackground: 'rgb(25, 25, 25)',
+        focusColor: 'rgb(222, 222, 222)',
+        focusBackground: 'rgb(25, 25, 25)'
+    },
+    'luna-blue': {
+        color: 'rgb(222, 222, 222)',
+        background: 'rgb(25, 25, 25)',
+        hoverColor: 'rgb(129, 212, 250)',
+        hoverBackground: 'rgb(25, 25, 25)',
+        focusColor: 'rgb(222, 222, 222)',
+        focusBackground: 'rgb(25, 25, 25)'
+    },
+    'luna-green': {
+        color: 'rgb(222, 222, 222)',
+        background: 'rgb(25, 25, 25)',
+        hoverColor: 'rgb(197, 225, 165)',
+        hoverBackground: 'rgb(25, 25, 25)',
+        focusColor: 'rgb(222, 222, 222)',
+        focusBackground: 'rgb(25, 25, 25)'
+    },
+    'luna-pink': {
+        color: 'rgb(222, 222, 222)',
+        background: 'rgb(25, 25, 25)',
+        hoverColor: 'rgb(244, 143, 177)',
+        hoverBackground: 'rgb(25, 25, 25)',
+        focusColor: 'rgb(222, 222, 222)',
+        focusBackground: 'rgb(25, 25, 25)'
+    },
+    mira: {
+        activeColor: 'rgb(76, 86, 106)',
+        activeBackground: 'rgb(255, 255, 255)',
+        color: 'rgb(76, 86, 106)',
+        background: 'rgb(255, 255, 255)',
+        hoverColor: 'rgb(76, 86, 106)',
+        hoverBackground: 'rgb(255, 255, 255)',
+        focusColor: 'rgb(76, 86, 106)',
+        focusBackground: 'rgb(255, 255, 255)',
+        pressedColor: 'rgb(76, 86, 106)',
+        pressedBackground: 'rgb(255, 255, 255)'
+    },
+    nova: {
+        color: 'rgb(51, 51, 51)',
+        background: 'rgb(244, 244, 244)',
+        hoverColor: 'rgb(51, 51, 51)',
+        hoverBackground: 'rgb(219, 219, 219)',
+        focusColor: 'rgb(51, 51, 51)',
+        focusBackground: 'rgb(244, 244, 244)',
+        pressedColor: 'rgb(51, 51, 51)',
+        pressedBackground: 'rgb(219, 219, 219)'
+    },
+    'nova-accent': {
+        hoverColor: 'rgb(51, 51, 51)',
+        hoverBackground: 'rgb(219, 219, 219)',
+        pressedColor: 'rgb(51, 51, 51)',
+        pressedBackground: 'rgb(219, 219, 219)'
+    },
+    'nova-alt': {
+        color: 'rgb(255, 255, 255)',
+        background: 'rgb(51, 51, 51)',
+        hoverColor: 'rgb(51, 51, 51)',
+        hoverBackground: 'rgb(219, 219, 219)',
+        focusColor: 'rgb(255, 255, 255)',
+        focusBackground: 'rgb(51, 51, 51)',
+        pressedColor: 'rgb(51, 51, 51)',
+        pressedBackground: 'rgb(219, 219, 219)'
+    },
+    rhea: {
+        activeColor: 'rgb(56, 80, 72)',
+        activeBackground: 'rgb(175, 211, 200)'
+    },
+    'saga-blue': {
+        hoverColor: 'rgb(108, 117, 125)',
+        hoverBackground: 'rgb(255, 255, 255)',
+        focusColor: 'rgb(108, 117, 125)',
+        focusBackground: 'rgb(255, 255, 255)',
+        pressedColor: 'rgb(108, 117, 125)',
+        pressedBackground: 'rgb(255, 255, 255)'
+    },
+    'saga-green': {
+        hoverColor: 'rgb(108, 117, 125)',
+        hoverBackground: 'rgb(255, 255, 255)',
+        focusColor: 'rgb(108, 117, 125)',
+        focusBackground: 'rgb(255, 255, 255)',
+        pressedColor: 'rgb(108, 117, 125)',
+        pressedBackground: 'rgb(255, 255, 255)'
+    },
+    'saga-orange': {
+        hoverColor: 'rgb(108, 117, 125)',
+        hoverBackground: 'rgb(255, 255, 255)',
+        focusColor: 'rgb(108, 117, 125)',
+        focusBackground: 'rgb(255, 255, 255)',
+        pressedColor: 'rgb(108, 117, 125)',
+        pressedBackground: 'rgb(255, 255, 255)'
+    },
+    'saga-purple': {
+        hoverColor: 'rgb(108, 117, 125)',
+        hoverBackground: 'rgb(255, 255, 255)',
+        focusColor: 'rgb(108, 117, 125)',
+        focusBackground: 'rgb(255, 255, 255)'
+    },
+    'tailwind-light': {
+        hoverColor: 'rgb(113, 113, 122)',
+        hoverBackground: 'rgb(255, 255, 255)',
+        focusColor: 'rgb(113, 113, 122)',
+        focusBackground: 'rgb(255, 255, 255)'
+    },
+    'vela-purple': {
+        pressedColor: 'rgba(255, 255, 255, 0.87)',
+        pressedBackground: 'rgb(31, 45, 64)'
+    }
+};
+
+function migrateTabMenuTextPaint(tokens, name) {
+    for (const [part, value] of Object.entries(tabMenuLegacyTextPaint[name] ?? {})) {
+        set(tokens, 'components.tabmenu.item.' + part, value);
+    }
+}
+
 const progressBarDarkInkPresets = new Set([
     'arya-purple',
     'bootstrap4-light-blue',
@@ -1058,6 +1310,51 @@ function migrateLegacyCascadeSelectContrast(tokens, name) {
     } else if (['luna-amber', 'luna-blue', 'luna-green', 'luna-pink'].includes(name)) {
         // Luna needs more contrast on the selected keyboard-focus tint than its usual muted option foreground.
         set(tokens, 'components.cascadeselect.option.selectedColor', '#fff');
+    }
+}
+
+function migrateLegacyTieredMenuActiveContrast(tokens, name, theme) {
+    const token = 'components.tieredmenu.item.activeColor';
+    if (name === 'viva-light') {
+        // Its old foreground is too faint against the current active tint.
+        set(tokens, token, '{surface.900}');
+        return;
+    }
+
+    const readableLegacyForeground = [
+        'arya-purple',
+        'bootstrap4-dark-purple',
+        'bootstrap4-light-blue',
+        'fluent-light',
+        'lara-dark-amber',
+        'lara-dark-blue',
+        'lara-dark-cyan',
+        'lara-dark-green',
+        'lara-dark-indigo',
+        'lara-dark-pink',
+        'lara-dark-purple',
+        'lara-dark-teal',
+        'lara-light-blue',
+        'lara-light-indigo',
+        'lara-light-purple',
+        'mira',
+        'nano',
+        'nova',
+        'nova-accent',
+        'nova-alt',
+        'rhea',
+        'saga-blue',
+        'saga-green',
+        'saga-orange',
+        'vela-purple'
+    ];
+
+    if (readableLegacyForeground.includes(name)) {
+        const active = '.p-tieredmenu .p-menuitem.p-highlight > .p-menuitem-content';
+        const color = theme.get(active + ' .p-menuitem-link .p-menuitem-text', 'color') ?? theme.get(active, 'color');
+
+        assert.ok(color, 'Missing legacy TieredMenu active label color for ' + name);
+        set(tokens, token, color);
     }
 }
 
@@ -1310,6 +1607,7 @@ export async function generateLegacyPresets({ check = false } = {}) {
         migrateLegacyChipsPlaceholderContrast(tokens, name, theme);
         migrateLegacyCascadeSelectContrast(tokens, name);
         migrateLegacyMenubarActiveContrast(tokens, name);
+        migrateLegacyTieredMenuActiveContrast(tokens, name, theme);
 
         if (theme.colorScheme === 'dark') {
             // The preview and thumbnail are under dark overlays regardless of the semantic surface scale.
@@ -1325,6 +1623,9 @@ export async function generateLegacyPresets({ check = false } = {}) {
             if (theme.colorSchemeValue === 'dark') {
                 // Older fixed-dark themes display the native fallback text in white.
                 set(tokens, 'components.image.mask.color', '#fff');
+            } else if (name.startsWith('vela-') && theme.colorSchemeValue === 'light dark') {
+                // Vela's legacy native fallback text follows the browser's selected scheme.
+                set(tokens, 'components.image.mask.color', 'light-dark(#000, #fff)');
             }
         }
 
@@ -1356,6 +1657,11 @@ export async function generateLegacyPresets({ check = false } = {}) {
             // Preserve Material's original focus fill without changing the existing override slot.
             set(tokens, 'components.panel.toggler.focusShadow', 'inset 0 0 0 999px ' + panelFocusFill);
 
+            // These fixed palettes historically focused Slider handles with an accent halo.
+            const sliderFocusShadow = theme.get('.p-slider .p-slider-handle:focus', 'box-shadow');
+            assert.ok(sliderFocusShadow && sliderFocusShadow !== 'none', 'Missing legacy Slider focus shadow for ' + name);
+            set(tokens, 'components.slider.handle.focusShadow', sliderFocusShadow);
+
             // These legacy presets disable the global focus ring. Keep an inset indicator on keyboard-focused accordion headings.
             set(tokens, 'components.accordion.header.focusShadow', 'inset 0 0 0 2px {accordion.header.color}');
             // Only focusable, actionable Avatars use this component-level ring.
@@ -1363,10 +1669,27 @@ export async function generateLegacyPresets({ check = false } = {}) {
             set(tokens, 'components.avatar.root.focusRing.style', 'solid');
             set(tokens, 'components.avatar.root.focusRing.color', '{avatar.root.color}');
             set(tokens, 'components.avatar.root.focusRing.offset', '2px');
+
+            // The tokenized zero-width Material ring suppresses the native outline on Knob's focusable SVG.
+            set(tokens, 'components.knob.root.focusRing.width', '2px');
+            set(tokens, 'components.knob.root.focusRing.style', 'solid');
+            set(tokens, 'components.knob.root.focusRing.color', '{text.color}');
+            set(tokens, 'components.knob.root.focusRing.offset', '2px');
+        }
+
+        if (/^mdc?-(?:light|dark)-(?:indigo|deeppurple)$/.test(name)) {
+            // The historical Material TabMenu painted focus on selected tabs with a
+            // tint. The consolidated active rule now owns the fill, so keep the focus
+            // marker distinct and within the horizontally scrolling menu's clip.
+            set(tokens, 'components.tabmenu.item.focusRing.width', '2px');
+            set(tokens, 'components.tabmenu.item.focusRing.style', 'solid');
+            set(tokens, 'components.tabmenu.item.focusRing.color', '{tabmenu.root.color}');
+            set(tokens, 'components.tabmenu.item.focusRing.offset', '-3px');
         }
 
         migrateToggleButtonSelection(tokens, name, theme);
         migrateSelectButtonSelection(tokens, name, theme);
+        migrateTabMenuTextPaint(tokens, name);
         migrateProgressBarCaption(tokens, name);
         migrateAccordionFocus(tokens, name, theme.colorScheme);
 

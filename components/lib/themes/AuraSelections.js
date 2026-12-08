@@ -114,6 +114,7 @@ export const auraSelectionComponents = {
             width: '1.25rem',
             height: '1.25rem',
             borderRadius: '50%',
+            focusShadow: 'none',
             focusRing: focusRing()
         }
     },

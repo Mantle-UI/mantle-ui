@@ -1154,6 +1154,7 @@ export type AuraComponentShapes = {
             width: true;
             height: true;
             borderRadius: true;
+            focusShadow: true;
             focusRing: { width: true; style: true; color: true; offset: true };
         };
     };
@@ -1311,7 +1312,7 @@ export type AuraComponentShapes = {
         message: { color: true; margin: true };
     };
     tieredmenu: {
-        root: { background: true; borderColor: true; color: true; borderRadius: true; shadow: true; padding: true };
+        root: { background: true; borderColor: true; color: true; borderRadius: true; shadow: true; padding: true; width: true };
         item: {
             background: true;
             color: true;
@@ -2011,6 +2012,8 @@ export type AuraComponentShapes = {
             borderColor: true;
             hoverBorderColor: true;
             activeBorderColor: true;
+            pressedBackground: true;
+            pressedColor: true;
             fontWeight: true;
         };
         label: { color: true };
@@ -5412,6 +5415,7 @@ export type AuraTokenPath =
     | 'slider.handle.focusRing.offset'
     | 'slider.handle.focusRing.style'
     | 'slider.handle.focusRing.width'
+    | 'slider.handle.focusShadow'
     | 'slider.handle.height'
     | 'slider.handle.hoverBackground'
     | 'slider.handle.hoverBorderColor'
@@ -5644,6 +5648,8 @@ export type AuraTokenPath =
     | 'tabmenu.item.hoverBorderColor'
     | 'tabmenu.item.hoverColor'
     | 'tabmenu.item.padding'
+    | 'tabmenu.item.pressedBackground'
+    | 'tabmenu.item.pressedColor'
     | 'tabmenu.item.transitionDuration'
     | 'tabmenu.label.color'
     | 'tabmenu.root.background'
@@ -5770,6 +5776,7 @@ export type AuraTokenPath =
     | 'tieredmenu.root.color'
     | 'tieredmenu.root.padding'
     | 'tieredmenu.root.shadow'
+    | 'tieredmenu.root.width'
     | 'tieredmenu.separator.borderColor'
     | 'tieredmenu.separator.margin'
     | 'tieredmenu.submenu.background'

@@ -137,8 +137,8 @@ const legacyPresetOverrides = {
                 submenuHeader: { background: '#ffffff', color: '#212529', padding: '0.75rem 1rem', fontWeight: '600' }
             },
             tieredmenu: {
-                root: { background: '#ffffff', borderRadius: '4px', color: '#212529', padding: '0.5rem 0' },
-                item: { color: '#212529', borderRadius: '0' },
+                root: { background: '#ffffff', borderRadius: '4px', color: '#212529', padding: '0.5rem 0', width: '12.5rem' },
+                item: { color: '#212529', borderRadius: '0', activeColor: '#212529' },
                 submenu: { background: '#ffffff', shadow: 'none', padding: '0.5rem 0' },
                 submenuIcon: { size: '0.875rem' },
                 separator: { margin: '0.5rem 0' }
@@ -359,7 +359,20 @@ const legacyPresetOverrides = {
             iconfield: { root: { iconOffset: '0.75rem', inputPadding: '2.5rem' } },
             colorpicker: { panel: { background: '#212529' }, handle: { borderColor: '#ffffff' } },
             fileupload: { buttonbar: { background: '#efefef', color: '#212529', padding: '1rem 1.25rem', gap: '0.5rem' }, content: { background: '#ffffff', color: '#212529', padding: '2rem 1rem' } },
+            inputmask: { root: { placeholderColor: '#6c757d' } },
             inputgroup: { addon: { minWidth: '2.357rem', paddingX: '0.75rem', paddingY: '0.5rem' } },
+            tabmenu: {
+                item: {
+                    activeColor: 'rgb(73, 80, 87)',
+                    activeBackground: 'rgb(255, 255, 255)',
+                    hoverColor: 'rgb(108, 117, 125)',
+                    hoverBackground: 'rgb(255, 255, 255)',
+                    focusColor: 'rgb(108, 117, 125)',
+                    focusBackground: 'rgb(255, 255, 255)',
+                    pressedColor: 'rgb(108, 117, 125)',
+                    pressedBackground: 'rgb(255, 255, 255)'
+                }
+            },
             accordion: { header: { focusShadow: 'inset 0 0 0 2px {accordion.header.color}' } }
         },
         semantic: {

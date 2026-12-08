@@ -247,7 +247,7 @@ const legacyPresetOverrides = {
                 submenuHeader: { background: '#ffffff', color: 'rgba(0, 0, 0, 0.6)', padding: '1rem', fontWeight: '400' }
             },
             tieredmenu: {
-                root: { background: '#ffffff', borderRadius: '4px', color: 'rgba(0, 0, 0, 0.87)', padding: '0.5rem 0' },
+                root: { background: '#ffffff', borderRadius: '4px', color: 'rgba(0, 0, 0, 0.87)', padding: '0.5rem 0', width: '12.5rem' },
                 item: { color: 'rgba(0, 0, 0, 0.87)', borderRadius: '0' },
                 submenu: { background: '#ffffff', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)', padding: '0.5rem 0' },
                 submenuIcon: { size: '0.875rem' },
@@ -334,7 +334,7 @@ const legacyPresetOverrides = {
             slider: {
                 root: { background: '#c1c1c1', borderRadius: '4px', size: '2px' },
                 range: { background: '#673AB7' },
-                handle: { background: '#673AB7', borderRadius: '50%', width: '20px', height: '20px', hoverBackground: '#673AB7', hoverBorderColor: '0 none' }
+                handle: { background: '#673AB7', borderRadius: '50%', width: '20px', height: '20px', hoverBackground: '#673AB7', hoverBorderColor: '0 none', focusShadow: '0 0 1px 10px rgba(76, 175, 80, 0.2)' }
             },
             rating: { root: { gap: '0' }, item: { borderRadius: '50%' }, icon: { activeColor: '#673AB7', hoverColor: '#673AB7' } },
             tooltip: { root: { background: 'rgba(97, 97, 97, 0.9)', borderRadius: '4px', shadow: 'none', color: '#ffffff' }, text: { padding: '0.5rem' }, arrow: { color: 'rgba(97, 97, 97, 0.9)' } },
@@ -478,8 +478,11 @@ const legacyPresetOverrides = {
             iconfield: { root: { iconOffset: '1rem', inputPadding: '3rem' } },
             colorpicker: { panel: { background: '#323232' }, handle: { borderColor: '#ffffff' } },
             fileupload: { buttonbar: { background: '#ffffff', color: 'rgba(0, 0, 0, 0.87)', padding: '1rem', gap: '0.5rem' }, content: { background: '#ffffff', color: 'rgba(0, 0, 0, 0.87)', padding: '2rem 1rem' } },
+            inputmask: { root: { placeholderColor: 'rgba(0, 0, 0, 0.6)' } },
             inputgroup: { addon: { minWidth: '2.357rem', paddingX: '1rem', paddingY: '1rem' } },
-            accordion: { header: { focusShadow: 'inset 0 0 0 2px {accordion.header.color}' } }
+            accordion: { header: { focusShadow: 'inset 0 0 0 2px {accordion.header.color}' } },
+            knob: { root: { focusRing: { width: '2px', style: 'solid', color: '{text.color}', offset: '2px' } } },
+            tabmenu: { item: { focusRing: { width: '2px', style: 'solid', color: '{tabmenu.root.color}', offset: '-3px' } } }
         },
         semantic: {
             colorSchemeValue: 'light',

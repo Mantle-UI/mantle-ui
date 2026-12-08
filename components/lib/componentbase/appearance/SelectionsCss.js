@@ -239,7 +239,7 @@ export const SelectionsCss = ({ prefix = 'mantle' } = {}) => {
             ['.p-slider:not(.p-disabled) .p-slider-handle:active', '.p-slider:not(.p-disabled) .p-slider-handle.p-slider-handle-active'],
             `background: ${variable('slider.handle.activeBackground')}; border-color: ${variable('slider.handle.activeBorderColor')};`
         ),
-        rule('.p-slider:not(.p-disabled) .p-slider-handle:focus-visible', ring('slider.handle.focusRing')),
+        rule('.p-slider:not(.p-disabled) .p-slider-handle:focus-visible', `${ring('slider.handle.focusRing')} box-shadow: var(${property('slider.handle.focusShadow')}, none);`),
         rule('.p-slider.p-disabled', `opacity: ${variable('slider.root.disabledOpacity')};`),
         rule('.p-rating', `gap: ${variable('rating.root.gap')};`),
         rule('.p-rating .p-rating-item', `border-radius: ${variable('rating.item.borderRadius')};`),
@@ -263,6 +263,11 @@ export const SelectionsCss = ({ prefix = 'mantle' } = {}) => {
         rule('.p-rating.p-disabled', `opacity: ${variable('rating.root.disabledOpacity')};`),
         rule('.p-knob > svg', `border-radius: ${variable('knob.root.borderRadius')};`),
         rule('.p-knob:not(.p-disabled) > svg:focus-visible', ring('knob.root.focusRing')),
+        `@media (forced-colors: active) {
+    .p-knob:not(.p-disabled) > svg:focus-visible {
+        outline-color: CanvasText;
+    }
+}`,
         // CSS wins SVG presentation attributes; !important also makes token
         // overrides work when passthrough supplies inline stroke/fill styles.
         // Apply theme colors only to the SVG attributes used by the legacy defaults.

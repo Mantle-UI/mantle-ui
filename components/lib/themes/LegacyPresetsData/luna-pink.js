@@ -117,7 +117,7 @@ const legacyPresetOverrides = {
                 submenuHeader: { background: '#191919', color: '#dedede', padding: '0.857rem', fontWeight: '700' }
             },
             tieredmenu: {
-                root: { background: '#252525', borderRadius: '3px', color: '#dedede', padding: '0' },
+                root: { background: '#252525', borderRadius: '3px', color: '#dedede', padding: '0', width: '12.5rem' },
                 item: { color: '#dedede', borderRadius: '0' },
                 submenu: { background: '#252525', shadow: '0 0px 6px 0 rgba(0, 0, 0, 0.16)', padding: '0' },
                 submenuIcon: { size: '0.875rem' },
@@ -328,8 +328,10 @@ const legacyPresetOverrides = {
             iconfield: { root: { iconOffset: '0.429rem', inputPadding: '1.858rem' } },
             colorpicker: { panel: { background: '#323232' }, handle: { borderColor: '#ffffff' } },
             fileupload: { buttonbar: { background: '#191919', color: '#dedede', padding: '0.857rem 1rem', gap: '0.5rem' }, content: { background: '#323232', color: '#dedede', padding: '0.571rem 1rem' } },
+            inputmask: { root: { placeholderColor: '#9b9b9b' } },
             inputgroup: { addon: { minWidth: '2.357rem', paddingX: '0.429rem', paddingY: '0.429rem' } },
-            image: { indicator: { color: '#f8f9fa' }, action: { color: '#f8f9fa', hoverColor: '#f8f9fa', activeColor: '#f8f9fa' }, mask: { color: '#fff' } }
+            image: { indicator: { color: '#f8f9fa' }, action: { color: '#f8f9fa', hoverColor: '#f8f9fa', activeColor: '#f8f9fa' }, mask: { color: '#fff' } },
+            tabmenu: { item: { color: 'rgb(222, 222, 222)', background: 'rgb(25, 25, 25)', hoverColor: 'rgb(244, 143, 177)', hoverBackground: 'rgb(25, 25, 25)', focusColor: 'rgb(222, 222, 222)', focusBackground: 'rgb(25, 25, 25)' } }
         },
         semantic: {
             colorSchemeValue: 'dark',

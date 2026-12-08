@@ -122,6 +122,8 @@ export const auraNavigationComponents = {
             hoverBorderColor: '{surface.border}',
             activeBorderColor: '{primary.color}',
             activeBackground: 'transparent',
+            pressedBackground: 'initial',
+            pressedColor: 'initial',
             fontWeight: '600'
         },
         label: { color: 'inherit' },

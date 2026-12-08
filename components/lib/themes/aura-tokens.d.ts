@@ -467,6 +467,9 @@ export type AuraComponentShapes = {
     inputswitch: {
         root: {
             width: true;
+            borderColor: true;
+            hoverBorderColor: true;
+            hoverHandleBackground: true;
             height: true;
             borderRadius: true;
             background: true;
@@ -480,7 +483,7 @@ export type AuraComponentShapes = {
             disabledOpacity: true;
             focusRing: { width: true; style: true; color: true; offset: true };
         };
-        handle: { size: true; offset: true; borderRadius: true };
+        handle: { size: true; offset: true; borderRadius: true; checkedTravelAdjustment: true };
     };
     dropdown: {
         root: { background: true; borderColor: true; borderRadius: true; color: true; hoverBorderColor: true; focusBorderColor: true; filledBackground: true; invalidBorderColor: true; disabledOpacity: true };
@@ -715,7 +718,7 @@ export type AuraComponentShapes = {
         tool: { color: true; hoverColor: true; activeColor: true; hoverBackground: true };
         tooltip: { background: true; color: true; borderColor: true; borderRadius: true };
     };
-    inputgroup: { addon: { background: true; color: true; borderColor: true } };
+    inputgroup: { addon: { background: true; color: true; borderColor: true; minWidth: true; paddingX: true; paddingY: true } };
     inputmask: {
         root: {
             background: true;
@@ -3892,6 +3895,9 @@ export type AuraTokenPath =
     | 'inputgroup.addon.background'
     | 'inputgroup.addon.borderColor'
     | 'inputgroup.addon.color'
+    | 'inputgroup.addon.minWidth'
+    | 'inputgroup.addon.paddingX'
+    | 'inputgroup.addon.paddingY'
     | 'inputicon.root.color'
     | 'inputicon.root.size'
     | 'inputmask.root.background'
@@ -3964,9 +3970,11 @@ export type AuraTokenPath =
     | 'inputotp.root.disabledOpacity'
     | 'inputotp.root.gap'
     | 'inputswitch.handle.borderRadius'
+    | 'inputswitch.handle.checkedTravelAdjustment'
     | 'inputswitch.handle.offset'
     | 'inputswitch.handle.size'
     | 'inputswitch.root.background'
+    | 'inputswitch.root.borderColor'
     | 'inputswitch.root.borderRadius'
     | 'inputswitch.root.checkedBackground'
     | 'inputswitch.root.checkedHandleBackground'
@@ -3980,6 +3988,8 @@ export type AuraTokenPath =
     | 'inputswitch.root.handleBackground'
     | 'inputswitch.root.height'
     | 'inputswitch.root.hoverBackground'
+    | 'inputswitch.root.hoverBorderColor'
+    | 'inputswitch.root.hoverHandleBackground'
     | 'inputswitch.root.invalidBorderColor'
     | 'inputswitch.root.width'
     | 'inputtext.large.fontSize'

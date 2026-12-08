@@ -387,7 +387,7 @@ const materialLinkKeyboardFocus = report
                     const [background, foreground, , , , , , ringColor, ringStyle, ringWidth] = computed;
                     const transparent = readColor(background)[3] === 0;
                     const ratioOn = (surface) => {
-                        const canvas = readColor(surface);
+                        const canvas = readColor(surface).slice(0, 3);
                         const ring = composite(readColor(ringColor), canvas);
                         const [low, high] = [luminance(canvas), luminance(ring)].sort((first, second) => first - second);
                         return (high + 0.05) / (low + 0.05);

@@ -36,6 +36,7 @@ export const MultiSelect = React.memo(
         const inputRef = React.useRef(props.inputRef);
         const labelContainerRef = React.useRef(null);
         const overlayRef = React.useRef(null);
+        const virtualScrollerRef = React.useRef(null);
         const labelRef = React.useRef(null);
         const hasFilter = filterState && filterState.trim().length > 0;
         const empty = ObjectUtils.isEmpty(props.value);
@@ -567,6 +568,21 @@ export const MultiSelect = React.memo(
 
                 const wrapperElement = panelElement.querySelector('.p-multiselect-items-wrapper');
                 const itemElement = panelElement.querySelector(`[data-p-index="${index}"]`);
+
+                if (!itemElement && virtualScrollerRef.current) {
+                    const scroller = virtualScrollerRef.current;
+                    const element = scroller.getElementRef().current;
+                    const itemSize = props.virtualScrollerOptions?.itemSize;
+
+                    if (element && Number.isFinite(itemSize) && itemSize > 0) {
+                        const itemOffset = index * itemSize;
+                        const top = itemOffset < element.scrollTop ? itemOffset : Math.max(0, itemOffset + itemSize - element.clientHeight);
+
+                        scroller.scrollTo({ top, behavior: 'auto' });
+                    }
+
+                    return;
+                }
 
                 if (wrapperElement && itemElement) {
                     const wrapperRect = wrapperElement.getBoundingClientRect();
@@ -1286,6 +1302,8 @@ export const MultiSelect = React.memo(
                         {...props}
                         listId={listId}
                         activeOptionId={activeOptionId}
+                        virtualScrollerRef={virtualScrollerRef}
+                        committedFilter={filterState}
                         onClick={onPanelClick}
                         onOverlayHide={hide}
                         filterValue={filterValue}

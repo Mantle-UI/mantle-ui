@@ -378,7 +378,7 @@ export type AuraComponentShapes = {
         large: { fontSize: true; paddingX: true; paddingY: true };
         outlined: { background: true; borderColor: true };
         text: { background: true; borderColor: true };
-        link: { background: true; borderColor: true };
+        link: { color: true; background: true; borderColor: true; hoverColor: true; hoverBackground: true; hoverBorderColor: true; activeColor: true; activeBackground: true; activeBorderColor: true };
         quiet: { color: true; hoverBorderColor: true; hoverBackground: true };
         secondary: { background: true; hoverBackground: true; activeBackground: true; color: true; hoverColor: true; activeColor: true; quietColor: true; quietHoverBackground: true };
         success: { background: true; hoverBackground: true; activeBackground: true; color: true; hoverColor: true; activeColor: true; quietColor: true; quietHoverBackground: true };
@@ -2700,8 +2700,15 @@ export type AuraTokenPath =
     | 'button.large.fontSize'
     | 'button.large.paddingX'
     | 'button.large.paddingY'
+    | 'button.link.activeBackground'
+    | 'button.link.activeBorderColor'
+    | 'button.link.activeColor'
     | 'button.link.background'
     | 'button.link.borderColor'
+    | 'button.link.color'
+    | 'button.link.hoverBackground'
+    | 'button.link.hoverBorderColor'
+    | 'button.link.hoverColor'
     | 'button.outlined.background'
     | 'button.outlined.borderColor'
     | 'button.quiet.color'

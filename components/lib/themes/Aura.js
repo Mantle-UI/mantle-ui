@@ -303,7 +303,18 @@ const basePreset = {
             large: { fontSize: '1.25rem', paddingX: '1.5625rem', paddingY: '0.9375rem' },
             outlined: { background: 'transparent', borderColor: '{buttonPalette.primaryQuiet}' },
             text: { background: 'transparent', borderColor: 'transparent' },
-            link: { background: 'transparent', borderColor: 'transparent' },
+            // A custom property's initial value lets Link keep the per-severity CSS fallback.
+            link: {
+                color: 'initial',
+                background: 'transparent',
+                borderColor: 'transparent',
+                hoverColor: 'initial',
+                hoverBackground: 'initial',
+                hoverBorderColor: 'initial',
+                activeColor: 'initial',
+                activeBackground: 'initial',
+                activeBorderColor: 'initial'
+            },
             quiet: { color: '{buttonPalette.primaryQuiet}', hoverBorderColor: '{buttonPalette.primaryQuiet}', hoverBackground: 'color-mix(in srgb, {primary.color}, transparent 90%)' },
             secondary: {
                 background: '{slate.700}',

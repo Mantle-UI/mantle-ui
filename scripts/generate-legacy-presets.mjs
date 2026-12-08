@@ -1064,6 +1064,54 @@ function migrateMenuPressedPaint(tokens, name) {
     }
 }
 
+// Keep the readable foreground on the tinted, retained parent item in measured legacy palettes.
+const slideMenuActiveLabelContrastRegressions = new Set([
+    'arya-purple',
+    'bootstrap4-dark-purple',
+    'bootstrap4-light-blue',
+    'fluent-light',
+    'lara-light-amber',
+    'lara-light-blue',
+    'lara-light-cyan',
+    'lara-light-green',
+    'lara-light-indigo',
+    'lara-light-pink',
+    'lara-light-purple',
+    'lara-light-teal',
+    'mira',
+    'nano',
+    'nova-accent',
+    'nova-alt',
+    'nova',
+    'rhea',
+    'saga-blue',
+    'saga-green',
+    'saga-orange',
+    'soho-dark',
+    'soho-light',
+    'vela-purple',
+    'viva-light'
+]);
+const slideMenuActiveChevronContrastRegressions = new Set(['lara-dark-indigo']);
+
+function migrateSlideMenuActiveContrast(tokens, name) {
+    const component = 'components.slidemenu.';
+
+    if (slideMenuActiveLabelContrastRegressions.has(name)) {
+        // Viva Light also needs a slightly darker ink against the existing active fill.
+        set(tokens, component + 'item.activeColor', name === 'viva-light' ? '#676767' : '{slidemenu.item.color}');
+    }
+
+    // The remaining active chevrons inherit their repaired item foreground.
+    if (slideMenuActiveChevronContrastRegressions.has(name)) {
+        set(tokens, component + 'submenuIcon.activeColor', '{slidemenu.item.color}');
+    }
+
+    if (name === 'mira') {
+        set(tokens, component + 'submenuIcon.color', '{slidemenu.item.color}');
+    }
+}
+
 // Keep readable pointer-held Dock icons in the affected legacy palettes.
 const legacyDockPressedContrastRegressions = new Set([
     'arya-purple',
@@ -2032,6 +2080,42 @@ const multiSelectSelectedHoverContrastRegressions = new Set([
     'nova-accent',
     'soho-dark'
 ]);
+
+const dropdownLegacySelectedOptionInk = {
+    'bootstrap4-dark-blue': ['selectedColor', 'selectedFocusColor'],
+    'bootstrap4-dark-purple': ['selectedColor', 'selectedFocusColor'],
+    'bootstrap4-light-blue': ['selectedColor', 'selectedFocusColor'],
+    'bootstrap4-light-purple': ['selectedColor', 'selectedFocusColor'],
+    'luna-amber': ['selectedColor'],
+    'luna-blue': ['selectedColor'],
+    'luna-green': ['selectedColor'],
+    'luna-pink': ['selectedColor'],
+    mira: ['selectedFocusColor'],
+    nano: ['selectedFocusColor'],
+    nova: ['selectedColor', 'selectedFocusColor'],
+    'nova-accent': ['selectedColor', 'selectedFocusColor'],
+    'nova-alt': ['selectedColor', 'selectedFocusColor'],
+    'viva-light': ['selectedColor', 'selectedFocusColor']
+};
+
+function migrateLegacyDropdownSelectedOptionContrast(tokens, name, theme) {
+    const states = dropdownLegacySelectedOptionInk[name];
+
+    if (!states) {
+        return;
+    }
+
+    // Selected rest and focus can have very different fills on a legacy palette.
+    const selected = '.p-dropdown-panel .p-dropdown-items .p-dropdown-item.p-highlight';
+    const restInk = theme.get(selected, 'color');
+
+    for (const token of states) {
+        const color = token === 'selectedFocusColor' ? (theme.get(selected + '.p-focus', 'color') ?? restInk) : restInk;
+
+        assert.ok(color, 'Missing legacy Dropdown selected ink for ' + name + '/' + token);
+        set(tokens, 'components.dropdown.option.' + token, color);
+    }
+}
 
 function migrateLegacyMultiSelectRestHoverContrast(tokens, name, theme) {
     if (!multiSelectSelectedHoverContrastRegressions.has(name)) {
@@ -3217,6 +3301,7 @@ export async function generateLegacyPresets({ check = false } = {}) {
         migrateLegacyChipsPlaceholderContrast(tokens, name, theme);
         migrateLegacyMultiSelectRestHoverContrast(tokens, name, theme);
         migrateLegacyMultiSelectContrast(tokens, name, theme);
+        migrateLegacyDropdownSelectedOptionContrast(tokens, name, theme);
         migrateLegacyListBoxContrast(tokens, name, theme);
         if (colorPickerAlphaContrastRegressions.has(name)) {
             set(tokens, 'components.colorpicker.alpha.color', '#fff');
@@ -3335,6 +3420,7 @@ export async function generateLegacyPresets({ check = false } = {}) {
         migrateSelectButtonSelection(tokens, name, theme);
         migrateMegaMenuLegacyActivePaint(tokens, name);
         migrateMenuPressedPaint(tokens, name);
+        migrateSlideMenuActiveContrast(tokens, name);
         migrateLegacyDockIconContrast(tokens, name);
         migrateLegacyMobileNavContrast(tokens, name);
         // Classic CSS publishes preset values globally; legacy unstyled masks keep their original native backdrop.

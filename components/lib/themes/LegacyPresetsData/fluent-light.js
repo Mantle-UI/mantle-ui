@@ -267,7 +267,7 @@ const legacyPresetOverrides = {
                 icon: { size: '1.5rem' },
                 arrow: { color: '#ffffff' }
             },
-            slidemenu: { root: { background: '#ffffff', borderRadius: '2px', color: '#323130', padding: '0' }, backward: { color: '#323130', padding: '0.75rem 0.5rem' } },
+            slidemenu: { root: { background: '#ffffff', borderRadius: '2px', color: '#323130', padding: '0' }, backward: { color: '#323130', padding: '0.75rem 0.5rem' }, item: { activeColor: '{slidemenu.item.color}' } },
             divider: { root: { horizontalMargin: '1rem 0', verticalMargin: '0 1rem' } },
             fieldset: { root: { background: '#ffffff', borderRadius: '2px', color: '#323130' } },
             splitter: { root: { background: '#ffffff', borderRadius: '2px', color: '#323130' } },

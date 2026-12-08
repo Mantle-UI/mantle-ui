@@ -62,7 +62,7 @@ const legacyPresetOverrides = {
                 trigger: { color: 'rgba(255, 255, 255, 0.6)', width: '3rem' },
                 panel: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', borderRadius: '6px', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)', listPadding: '0.75rem 0' },
                 header: { padding: '0.75rem 1.25rem' },
-                option: { padding: '0.75rem 1.25rem', focusBackground: 'rgba(255, 255, 255, 0.03)', selectedBackground: 'rgba(177, 157, 247, 0.16)', selectedFocusBackground: 'rgba(177, 157, 247, 0.24)' }
+                option: { color: 'rgba(255, 255, 255, 0.87)', padding: '0.75rem 1.25rem', focusBackground: 'rgba(255, 255, 255, 0.03)', selectedBackground: 'rgba(177, 157, 247, 0.16)', selectedFocusBackground: 'rgba(177, 157, 247, 0.24)' }
             },
             autocomplete: {
                 panel: { background: '#282936', borderRadius: '6px', color: 'rgba(255, 255, 255, 0.87)', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)' },
@@ -270,7 +270,11 @@ const legacyPresetOverrides = {
                 icon: { size: '1.5rem' },
                 arrow: { color: '#282936' }
             },
-            slidemenu: { root: { background: '#333544', borderRadius: '6px', color: 'rgba(255, 255, 255, 0.87)', padding: '0.25rem 0' }, backward: { color: 'rgba(255, 255, 255, 0.87)', padding: '0.75rem 1.25rem' } },
+            slidemenu: {
+                root: { background: '#333544', borderRadius: '6px', color: 'rgba(255, 255, 255, 0.87)', padding: '0.25rem 0' },
+                backward: { color: 'rgba(255, 255, 255, 0.87)', padding: '0.75rem 1.25rem' },
+                item: { activeColor: '{slidemenu.item.color}' }
+            },
             divider: { root: { horizontalMargin: '1.25rem 0', verticalMargin: '0 1.25rem' } },
             fieldset: { root: { background: '#282936', borderRadius: '6px', color: 'rgba(255, 255, 255, 0.87)' } },
             splitter: { root: { background: '#282936', borderRadius: '6px', color: 'rgba(255, 255, 255, 0.87)' } },

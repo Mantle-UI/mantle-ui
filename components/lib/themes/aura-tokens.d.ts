@@ -492,7 +492,7 @@ export type AuraComponentShapes = {
         trigger: { color: true; width: true };
         panel: { background: true; borderColor: true; color: true; borderWidth: true; borderRadius: true; shadow: true; listPadding: true };
         header: { padding: true; filterPadding: true; filterIconOffset: true };
-        option: { padding: true; color: true; focusBackground: true; selectedBackground: true; selectedFocusBackground: true };
+        option: { padding: true; color: true; focusBackground: true; selectedBackground: true; selectedFocusBackground: true; selectedColor: true; selectedFocusColor: true };
     };
     autocomplete: {
         root: { invalidBorderColor: true; disabledOpacity: true };
@@ -3626,7 +3626,9 @@ export type AuraTokenPath =
     | 'dropdown.option.focusBackground'
     | 'dropdown.option.padding'
     | 'dropdown.option.selectedBackground'
+    | 'dropdown.option.selectedColor'
     | 'dropdown.option.selectedFocusBackground'
+    | 'dropdown.option.selectedFocusColor'
     | 'dropdown.panel.background'
     | 'dropdown.panel.borderColor'
     | 'dropdown.panel.borderRadius'

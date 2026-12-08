@@ -53,7 +53,7 @@ const legacyPresetOverrides = {
                 trigger: { color: '#888888', width: '2.357rem' },
                 panel: { color: '#dedede', borderRadius: '3px', shadow: '0 3px 6px 0 rgba(0, 0, 0, 0.16)', listPadding: '0' },
                 header: { padding: '0.429rem 0.857rem' },
-                option: { padding: '0.429rem 0.857rem', focusBackground: '#4c4c4c', selectedBackground: '#ffe082', selectedFocusBackground: 'rgba(255, 224, 130, 0.24)' }
+                option: { color: '#dedede', padding: '0.429rem 0.857rem', focusBackground: '#4c4c4c', selectedBackground: '#ffe082', selectedFocusBackground: 'rgba(255, 224, 130, 0.24)', selectedColor: '#212529' }
             },
             autocomplete: {
                 panel: { background: '#323232', borderRadius: '3px', color: '#dedede', shadow: '0 3px 6px 0 rgba(0, 0, 0, 0.16)' },

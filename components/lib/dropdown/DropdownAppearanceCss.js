@@ -84,11 +84,12 @@ export const DropdownAppearanceCss = ({ prefix, legacyStatic }) => `.p-dropdown 
 
 .p-dropdown-panel .p-dropdown-items .p-dropdown-item.p-highlight {
     background: var(--${prefix}-dropdown-option-selected-background);
-    color: var(--${prefix}-dropdown-option-color);
+    color: var(--${prefix}-dropdown-option-selected-color, var(--${prefix}-dropdown-option-color));
 }
 
 .p-dropdown-panel .p-dropdown-items .p-dropdown-item.p-highlight.p-focus {
     background: var(--${prefix}-dropdown-option-selected-focus-background);
+    color: var(--${prefix}-dropdown-option-selected-focus-color, var(--${prefix}-dropdown-option-color));
 }
 
 ${

@@ -63,7 +63,7 @@ const legacyPresetOverrides = {
                 trigger: { color: '#a6a6a6', width: '2.357rem' },
                 panel: { background: '#ffffff', color: '#666666', borderRadius: '2px', shadow: '0 0 6px 0 rgba(0, 0, 0, 0.16)', listPadding: '0' },
                 header: { padding: '0.429rem 0.857rem' },
-                option: { padding: '0.429rem 0.857rem', focusBackground: '#f4f4f4', selectedBackground: '#afd3c8', selectedFocusBackground: '#aed3c7' }
+                option: { color: '#666666', padding: '0.429rem 0.857rem', focusBackground: '#f4f4f4', selectedBackground: '#afd3c8', selectedFocusBackground: '#aed3c7' }
             },
             autocomplete: {
                 panel: { background: '#ffffff', borderRadius: '2px', color: '#666666', shadow: '0 0 6px 0 rgba(0, 0, 0, 0.16)' },
@@ -227,7 +227,7 @@ const legacyPresetOverrides = {
                 icon: { size: '1.5rem' },
                 arrow: { color: '#ffffff' }
             },
-            slidemenu: { root: { background: '#ffffff', borderRadius: '2px', color: '#666666', padding: '0' }, backward: { color: '#666666', padding: '0.857rem' } },
+            slidemenu: { root: { background: '#ffffff', borderRadius: '2px', color: '#666666', padding: '0' }, backward: { color: '#666666', padding: '0.857rem' }, item: { activeColor: '{slidemenu.item.color}' } },
             divider: { root: { horizontalMargin: '1rem 0', verticalMargin: '0 1rem' } },
             fieldset: { root: { background: '#ffffff', borderRadius: '2px', color: '#666666' } },
             splitter: { root: { background: '#ffffff', borderRadius: '2px', color: '#666666' } },

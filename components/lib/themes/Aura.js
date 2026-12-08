@@ -495,7 +495,9 @@ const basePreset = {
                 color: '{overlay.color}',
                 focusBackground: 'color-mix(in srgb, {overlay.color}, transparent 94%)',
                 selectedBackground: 'color-mix(in srgb, {primary.color}, transparent 84%)',
-                selectedFocusBackground: 'color-mix(in srgb, {primary.color}, transparent 76%)'
+                selectedFocusBackground: 'color-mix(in srgb, {primary.color}, transparent 76%)',
+                selectedColor: 'initial',
+                selectedFocusColor: 'initial'
             }
         },
         autocomplete: {

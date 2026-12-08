@@ -62,7 +62,15 @@ const legacyPresetOverrides = {
                 trigger: { color: 'rgba(255, 255, 255, 0.6)', width: '2.357rem' },
                 panel: { background: '#2a323d', color: 'rgba(255, 255, 255, 0.87)', borderRadius: '4px', shadow: 'none', listPadding: '0.5rem 0' },
                 header: { padding: '0.75rem 1.5rem' },
-                option: { padding: '0.5rem 1.5rem', focusBackground: 'rgba(255, 255, 255, 0.04)', selectedBackground: '#c298d8', selectedFocusBackground: '#b07acd' }
+                option: {
+                    color: 'rgba(255, 255, 255, 0.87)',
+                    padding: '0.5rem 1.5rem',
+                    focusBackground: 'rgba(255, 255, 255, 0.04)',
+                    selectedBackground: '#c298d8',
+                    selectedFocusBackground: '#b07acd',
+                    selectedColor: '#151515',
+                    selectedFocusColor: '#151515'
+                }
             },
             autocomplete: {
                 panel: { background: '#2a323d', borderRadius: '4px', color: 'rgba(255, 255, 255, 0.87)', shadow: 'none' },
@@ -233,7 +241,11 @@ const legacyPresetOverrides = {
                 icon: { size: '1.5rem' },
                 arrow: { color: '#2a323d' }
             },
-            slidemenu: { root: { background: '#2a323d', borderRadius: '4px', color: 'rgba(255, 255, 255, 0.87)', padding: '0.5rem 0' }, backward: { color: 'rgba(255, 255, 255, 0.87)', padding: '0.75rem 1rem' } },
+            slidemenu: {
+                root: { background: '#2a323d', borderRadius: '4px', color: 'rgba(255, 255, 255, 0.87)', padding: '0.5rem 0' },
+                backward: { color: 'rgba(255, 255, 255, 0.87)', padding: '0.75rem 1rem' },
+                item: { activeColor: '{slidemenu.item.color}' }
+            },
             divider: { root: { horizontalMargin: '1rem 0', verticalMargin: '0 1rem' } },
             fieldset: { root: { background: '#2a323d', borderRadius: '4px', color: 'rgba(255, 255, 255, 0.87)' } },
             splitter: { root: { background: '#2a323d', borderRadius: '4px', color: 'rgba(255, 255, 255, 0.87)' } },

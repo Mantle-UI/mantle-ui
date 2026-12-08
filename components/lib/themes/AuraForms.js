@@ -97,7 +97,7 @@ export const auraFormComponents = {
             disabledOpacity: '{disabledOpacity}',
             invalidBorderColor: '{inputnumber.input.invalidBorderColor}'
         },
-        input: fieldTokens({ disabledOpacity: '1' }),
+        input: fieldTokens({ disabledOpacity: '1', filledFocusBackground: 'initial' }),
         button: buttonTokens()
     },
     inputtextarea: {

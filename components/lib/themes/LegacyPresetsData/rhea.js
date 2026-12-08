@@ -190,7 +190,8 @@ const legacyPresetOverrides = {
                 loading: { iconSize: '2rem' },
                 columnResize: { color: '#7b95a3' },
                 filterPanel: { background: '#ffffff', color: '#666666', borderRadius: '2px', shadow: '0 0 6px 0 rgba(0, 0, 0, 0.16)' },
-                dragSelection: { background: 'rgba(123, 149, 163, 0.16)' }
+                dragSelection: { background: 'rgba(123, 149, 163, 0.16)' },
+                reorderIndicator: { rowColor: '#afd3c8' }
             },
             chips: { multipleContainer: { focusBorderColor: '#7b95a3', focusShadow: '0 0 0 0.2rem #e4e9ec' }, input: { color: '#666666' }, token: { background: '#dadada', borderRadius: '16px', color: '#666666' } },
             inputotp: { root: { gap: '0.5rem' } },

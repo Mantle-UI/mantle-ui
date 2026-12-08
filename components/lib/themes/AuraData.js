@@ -118,7 +118,7 @@ const table = (name) => ({
     toggler: iconButton(),
     checkbox: checkbox(),
     columnResize: { color: '{primary.color}' },
-    reorderIndicator: { color: '{primary.color}' }
+    reorderIndicator: { color: '{primary.color}', ...(name === 'datatable' ? { rowColor: 'initial' } : {}) }
 });
 const transferList = () => ({
     root: { gap: '1rem' },

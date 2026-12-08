@@ -278,7 +278,8 @@ const legacyPresetOverrides = {
                 label: { placeholderColor: 'rgba(0, 0, 0, 0.6)' },
                 trigger: { color: 'rgba(0, 0, 0, 0.6)', width: '2.357rem' },
                 list: { padding: '0' },
-                header: { background: '#ffffff', color: 'rgba(0, 0, 0, 0.87)', padding: '0.75rem' }
+                header: { background: '#ffffff', color: 'rgba(0, 0, 0, 0.87)', padding: '0.75rem' },
+                option: { selectedFocusBackground: 'rgba(103, 58, 183, 0.24)' }
             },
             calendar: {
                 panel: { background: '#ffffff', borderRadius: '4px', color: 'rgba(0, 0, 0, 0.87)', padding: '0.5rem' },
@@ -479,7 +480,7 @@ const legacyPresetOverrides = {
             iconfield: { root: { iconOffset: '0.75rem', inputPadding: '2.5rem' } },
             colorpicker: { panel: { background: '#323232' }, handle: { borderColor: '#ffffff' }, alpha: { color: '#fff' } },
             fileupload: { buttonbar: { background: '#ffffff', color: 'rgba(0, 0, 0, 0.87)', padding: '0.75rem', gap: '0.5rem' }, content: { background: '#ffffff', color: 'rgba(0, 0, 0, 0.87)', padding: '2rem 1rem' } },
-            inputnumber: { input: { placeholderColor: 'rgba(0, 0, 0, 0.6)' } },
+            inputnumber: { input: { filledFocusBackground: '#dcdcdc', placeholderColor: 'rgba(0, 0, 0, 0.6)' } },
             inputmask: { root: { placeholderColor: 'rgba(0, 0, 0, 0.6)' } },
             inputgroup: { addon: { minWidth: '2.357rem', paddingX: '0.75rem', paddingY: '0.75rem' } },
             accordion: { header: { focusShadow: 'inset 0 0 0 2px {accordion.header.color}' } },

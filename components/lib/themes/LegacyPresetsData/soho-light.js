@@ -175,7 +175,8 @@ const legacyPresetOverrides = {
                 label: { placeholderColor: '#708da9' },
                 trigger: { color: '#708da9', width: '3rem' },
                 list: { padding: '0.75rem 0' },
-                header: { background: '#eff3f8', color: '#708da9', padding: '0.75rem 1.25rem' }
+                header: { background: '#eff3f8', color: '#708da9', padding: '0.75rem 1.25rem' },
+                emptyMessage: { color: '#043d75' }
             },
             calendar: {
                 panel: { background: 'linear-gradient(90deg, #7254f3 0%, #9554f3 100%)', borderRadius: '6px', color: '#ffffff', padding: '0.5rem' },
@@ -366,6 +367,7 @@ const legacyPresetOverrides = {
             iconfield: { root: { iconOffset: '0.75rem', inputPadding: '2.5rem' } },
             colorpicker: { panel: { background: '#323232' }, handle: { borderColor: '#ffffff' }, alpha: { color: '#fff' } },
             fileupload: { buttonbar: { background: '#eff3f8', color: '#708da9', padding: '1.25rem', gap: '0.5rem' }, content: { background: '#ffffff', color: '#043d75', padding: '2rem 1rem' } },
+            inputnumber: { input: { filledFocusBackground: '#ffffff' } },
             inputmask: { root: { filledFocusBackground: '#ffffff' } },
             inputgroup: { addon: { minWidth: '3rem', paddingX: '0.75rem', paddingY: '0.75rem' } },
             accordion: { header: { focusShadow: 'inset 0 0 0 2px {accordion.header.color}' } }

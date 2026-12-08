@@ -179,7 +179,8 @@ const legacyPresetOverrides = {
                 label: { placeholderColor: '#4c566a' },
                 trigger: { color: '#81a1c1', width: '2.357rem' },
                 list: { padding: '0.5rem 0' },
-                header: { background: '#eceff4', color: '#4c566a', padding: '0.5rem 1rem' }
+                header: { background: '#eceff4', color: '#4c566a', padding: '0.5rem 1rem' },
+                emptyMessage: { color: '#4c566a' }
             },
             calendar: {
                 panel: { background: '#ffffff', borderRadius: '4px', color: '#4c566a', padding: '0.5rem' },
@@ -375,6 +376,7 @@ const legacyPresetOverrides = {
             iconfield: { root: { iconOffset: '0.5rem', inputPadding: '2rem' } },
             colorpicker: { panel: { background: '#323232' }, handle: { borderColor: '#ffffff' }, alpha: { color: '#fff' } },
             fileupload: { buttonbar: { background: '#ffffff', color: '#4c566a', padding: '1rem', gap: '0.5rem' }, content: { background: '#ffffff', color: '#4c566a', padding: '2rem 1rem' } },
+            inputnumber: { input: { filledFocusBackground: '#ffffff' } },
             inputmask: { root: { filledFocusBackground: '#ffffff' } },
             inputgroup: { addon: { minWidth: '2.357rem', paddingX: '0.5rem', paddingY: '0.5rem' } },
             tabmenu: {

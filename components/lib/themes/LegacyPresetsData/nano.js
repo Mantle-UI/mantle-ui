@@ -185,7 +185,8 @@ const legacyPresetOverrides = {
                 label: { placeholderColor: '#697077' },
                 trigger: { color: '#697077', width: '2.357rem' },
                 list: { padding: '0.25rem 0' },
-                header: { background: '#f2f4f8', color: '#343a3f', padding: '0.25rem 0.5rem' }
+                header: { background: '#f2f4f8', color: '#343a3f', padding: '0.25rem 0.5rem' },
+                option: { selectedFocusBackground: '#1174c0' }
             },
             calendar: {
                 panel: { background: '#ffffff', borderRadius: '1px', color: '#343a3f', padding: '0.25rem' },
@@ -209,7 +210,8 @@ const legacyPresetOverrides = {
                 loading: { iconSize: '2rem' },
                 columnResize: { color: '#1174c0' },
                 filterPanel: { background: '#ffffff', color: '#343a3f', borderRadius: '1px', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)' },
-                dragSelection: { background: 'rgba(17, 116, 192, 0.16)' }
+                dragSelection: { background: 'rgba(17, 116, 192, 0.16)' },
+                reorderIndicator: { rowColor: '#44a1d9' }
             },
             chips: { multipleContainer: { focusBorderColor: '#1174c0', focusShadow: '0 0 0 0.2rem #90c9f5' }, input: { color: '#343a3f' }, token: { background: '#dee2e6', borderRadius: '16px', color: '#343a3f' } },
             inputotp: { root: { gap: '0.5rem' } },
@@ -378,6 +380,7 @@ const legacyPresetOverrides = {
             iconfield: { root: { iconOffset: '0.25rem', inputPadding: '1.5rem' } },
             colorpicker: { panel: { background: '#323232' }, handle: { borderColor: '#ffffff' }, alpha: { color: '#fff' } },
             fileupload: { buttonbar: { background: '#f2f4f8', color: '#343a3f', padding: '0.75rem', gap: '0.5rem' }, content: { background: '#ffffff', color: '#343a3f', padding: '2rem 1rem' } },
+            inputnumber: { input: { filledFocusBackground: '#ffffff' } },
             inputmask: { root: { filledFocusBackground: '#ffffff' } },
             inputgroup: { addon: { minWidth: '2.357rem', paddingX: '0.25rem', paddingY: '0.25rem' } },
             accordion: { header: { focusShadow: 'inset 0 0 0 2px {accordion.header.color}' } }

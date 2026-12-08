@@ -250,6 +250,34 @@ const legacyLinkPalettes = new Set([
     'viva-light'
 ]);
 
+// Only legacy native filled focus differs in these InputNumber palettes.
+const inputNumberFilledFocusBackgroundRegressions = new Set([
+    'lara-light-amber',
+    'lara-light-blue',
+    'lara-light-cyan',
+    'lara-light-green',
+    'lara-light-indigo',
+    'lara-light-pink',
+    'lara-light-purple',
+    'lara-light-teal',
+    'md-dark-deeppurple',
+    'md-dark-indigo',
+    'md-light-deeppurple',
+    'md-light-indigo',
+    'mdc-dark-deeppurple',
+    'mdc-dark-indigo',
+    'mdc-light-deeppurple',
+    'mdc-light-indigo',
+    'mira',
+    'nano',
+    'saga-blue',
+    'saga-green',
+    'saga-orange',
+    'saga-purple',
+    'soho-light',
+    'tailwind-light'
+]);
+
 // InputNumber uses its own placeholder token; restore the published foreground only where it lost contrast.
 const inputNumberPlaceholderContrastRegressions = new Set([
     'arya-blue',
@@ -272,8 +300,12 @@ const inputNumberPlaceholderContrastRegressions = new Set([
     'luna-blue',
     'luna-green',
     'luna-pink',
+    'md-dark-deeppurple',
+    'md-dark-indigo',
     'md-light-deeppurple',
     'md-light-indigo',
+    'mdc-dark-deeppurple',
+    'mdc-dark-indigo',
     'mdc-light-deeppurple',
     'mdc-light-indigo',
     'saga-blue',
@@ -524,6 +556,12 @@ function migrateControls(tokens, theme, presetName) {
         const color = theme.get('::-webkit-input-placeholder', 'color');
         assert.ok(color, 'Missing legacy InputText placeholder color for ' + presetName);
         set(tokens, 'components.inputtext.root.placeholderColor', color);
+    }
+
+    if (inputNumberFilledFocusBackgroundRegressions.has(presetName)) {
+        const background = theme.get('.p-inputtext.p-variant-filled:enabled:focus', 'background-color');
+        assert.ok(background, 'Missing legacy InputNumber filled focus background for ' + presetName);
+        set(tokens, 'components.inputnumber.input.filledFocusBackground', background);
     }
 
     if (inputNumberPlaceholderContrastRegressions.has(presetName)) {
@@ -1615,6 +1653,36 @@ function migrateLegacyListBoxContrast(tokens, name, theme) {
     }
 }
 
+const multiSelectSelectedFocusContrastRegressions = new Set([
+    'bootstrap4-dark-blue',
+    'bootstrap4-dark-purple',
+    'bootstrap4-light-blue',
+    'bootstrap4-light-purple',
+    'md-light-deeppurple',
+    'md-light-indigo',
+    'mdc-light-deeppurple',
+    'mdc-light-indigo',
+    'nano',
+    'nova-accent',
+    'viva-dark'
+]);
+
+const multiSelectEmptyContrastRegressions = new Set(['luna-amber', 'luna-blue', 'luna-green', 'luna-pink', 'mira', 'nova', 'nova-accent', 'nova-alt', 'soho-light', 'viva-light']);
+
+function migrateLegacyMultiSelectContrast(tokens, name, theme) {
+    if (multiSelectSelectedFocusContrastRegressions.has(name)) {
+        const background = theme.get('.p-multiselect-panel .p-multiselect-items .p-multiselect-item.p-highlight.p-focus', 'background-color', 'background');
+        assert.ok(background, 'Missing legacy MultiSelect selected focus background for ' + name);
+        set(tokens, 'components.multiselect.option.selectedFocusBackground', background);
+    }
+
+    if (multiSelectEmptyContrastRegressions.has(name)) {
+        const color = theme.get('.p-multiselect-panel .p-multiselect-items .p-multiselect-empty-message', 'color');
+        assert.ok(color, 'Missing legacy MultiSelect empty message color for ' + name);
+        set(tokens, 'components.multiselect.emptyMessage.color', color);
+    }
+}
+
 const names = () =>
     fs
         .readdirSync(source, { withFileTypes: true })
@@ -2349,6 +2417,7 @@ export async function generateLegacyPresets({ check = false } = {}) {
         migrateLegacyPasswordMeterContrast(tokens, name, theme);
         migrateLegacyTimelineContrast(tokens, name);
         migrateLegacyChipsPlaceholderContrast(tokens, name, theme);
+        migrateLegacyMultiSelectContrast(tokens, name, theme);
         migrateLegacyListBoxContrast(tokens, name, theme);
         if (colorPickerAlphaContrastRegressions.has(name)) {
             set(tokens, 'components.colorpicker.alpha.color', '#fff');
@@ -2448,6 +2517,12 @@ export async function generateLegacyPresets({ check = false } = {}) {
             set(tokens, 'components.tabmenu.item.focusRing.style', 'solid');
             set(tokens, 'components.tabmenu.item.focusRing.color', '{tabmenu.root.color}');
             set(tokens, 'components.tabmenu.item.focusRing.offset', '-3px');
+        }
+
+        // The single-layer classics use their row-selection accent for the drag target.
+        const classicRowReorderColors = { nano: '#44a1d9', 'nova-accent': '#e02365', rhea: '#afd3c8' };
+        if (classicRowReorderColors[name]) {
+            set(tokens, 'components.datatable.reorderIndicator.rowColor', classicRowReorderColors[name]);
         }
 
         migrateToggleButtonSelection(tokens, name, theme);

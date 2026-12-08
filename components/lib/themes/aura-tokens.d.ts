@@ -239,7 +239,7 @@ export type AuraComponentShapes = {
             focusRing: { width: true; style: true; color: true; offset: true };
         };
         columnResize: { color: true };
-        reorderIndicator: { color: true };
+        reorderIndicator: { color: true; rowColor: true };
         size: { small: { paddingX: true; paddingY: true }; large: { paddingX: true; paddingY: true } };
         rowExpansion: { background: true; color: true; paddingX: true; paddingY: true };
         rowGroup: { background: true; color: true; borderColor: true; paddingX: true; paddingY: true; fontWeight: true };
@@ -762,6 +762,7 @@ export type AuraComponentShapes = {
             disabledOpacity: true;
             focusShadow: true;
             transitionDuration: true;
+            filledFocusBackground: true;
         };
         button: {
             background: true;
@@ -3410,6 +3411,7 @@ export type AuraTokenPath =
     | 'datatable.radiobutton.iconSize'
     | 'datatable.radiobutton.size'
     | 'datatable.reorderIndicator.color'
+    | 'datatable.reorderIndicator.rowColor'
     | 'datatable.root.background'
     | 'datatable.root.borderColor'
     | 'datatable.root.borderRadius'
@@ -3949,6 +3951,7 @@ export type AuraTokenPath =
     | 'inputnumber.input.color'
     | 'inputnumber.input.disabledOpacity'
     | 'inputnumber.input.filledBackground'
+    | 'inputnumber.input.filledFocusBackground'
     | 'inputnumber.input.focusBorderColor'
     | 'inputnumber.input.focusShadow'
     | 'inputnumber.input.hoverBorderColor'

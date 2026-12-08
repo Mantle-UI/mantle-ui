@@ -123,6 +123,7 @@ export const DataCss = ({ prefix = 'mantle' } = {}) => {
         const bodyRow = `${root} .p-${name}-tbody > tr`;
         const bodyCell = `${bodyRow} > td`;
         const footerCell = `${root} .p-${name}-tfoot > tr > td`;
+        const rowReorderColor = variable('datatable.reorderIndicator.rowColor').replace(/\)$/, ', ' + variable('datatable.reorderIndicator.color') + ')');
 
         return [
             frameCss(name),
@@ -173,6 +174,9 @@ export const DataCss = ({ prefix = 'mantle' } = {}) => {
             iconButtonCss(name, 'toggler', `${root} .p-${name === 'datatable' ? 'row' : name}-toggler`),
             checkboxCss(name, root),
             rule(`${root} .p-column-resizer-helper`, `background: ${variable(`${name}.columnResize.color`)};`),
+            ...(name === 'datatable'
+                ? [rule(`${bodyRow}.p-datatable-dragpoint-top > td`, `box-shadow: inset 0 2px 0 0 ${rowReorderColor};`), rule(`${bodyRow}.p-datatable-dragpoint-bottom > td`, `box-shadow: inset 0 -2px 0 0 ${rowReorderColor};`)]
+                : []),
             rule([`${root} .p-${name}-reorder-indicator-up`, `${root} .p-${name}-reorder-indicator-down`], `color: ${variable(`${name}.reorderIndicator.color`)};`)
         ].join('\n');
     };

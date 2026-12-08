@@ -6,6 +6,10 @@ const fieldCss = ({ prefix, token, invalidToken = token, selector, hoverSelector
             return `var(--${prefix}-inputmask-state-filled-background, ${value})`;
         }
 
+        if (token === 'inputnumber-input' && defaultProperty === 'filled-background') {
+            return `var(--${prefix}-inputnumber-state-filled-background, ${value})`;
+        }
+
         return token === 'inputtext-root' ? `var(--${prefix}-inputtext-state-${property}, ${value})` : value;
     };
 
@@ -229,6 +233,11 @@ ${nativeFields.map((field) => nativeFieldCss({ prefix, ...field })).join('\n')}
 .p-inputmask.p-inputtext.p-variant-filled:enabled:focus,
 .p-input-filled .p-inputmask.p-inputtext:enabled:focus {
     --${prefix}-inputmask-state-filled-background: var(--${prefix}-inputmask-root-filled-focus-background);
+}
+
+.p-inputnumber .p-inputnumber-input.p-variant-filled:where(:not(.p-inputnumber-explicit-outlined)):enabled:focus,
+.p-input-filled .p-inputnumber .p-inputnumber-input:where(:not(.p-inputnumber-explicit-outlined)):enabled:focus {
+    --${prefix}-inputnumber-state-filled-background: var(--${prefix}-inputnumber-input-filled-focus-background);
 }
 
 ${fieldCss({

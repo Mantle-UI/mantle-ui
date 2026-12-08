@@ -188,7 +188,8 @@ const legacyPresetOverrides = {
                 label: { placeholderColor: '#898989' },
                 trigger: { color: '#898989', width: '2.857rem' },
                 list: { padding: '0.5rem 0.5rem' },
-                header: { background: '#ffffff', color: '#6c6c6c', padding: '0.5rem 1.5rem' }
+                header: { background: '#ffffff', color: '#6c6c6c', padding: '0.5rem 1.5rem' },
+                emptyMessage: { color: '#6c6c6c' }
             },
             calendar: {
                 panel: { background: '#ffffff', borderRadius: '6px', color: '#6c6c6c', padding: '0.5rem' },

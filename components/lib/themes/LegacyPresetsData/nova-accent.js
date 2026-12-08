@@ -168,7 +168,9 @@ const legacyPresetOverrides = {
                 label: { placeholderColor: '#666666' },
                 trigger: { color: '#848484', width: '2.357rem' },
                 list: { padding: '0' },
-                header: { background: '#ffffff', color: '#333333', padding: '0.429rem 0.857rem' }
+                header: { background: '#ffffff', color: '#333333', padding: '0.429rem 0.857rem' },
+                option: { selectedFocusBackground: '#e02365' },
+                emptyMessage: { color: '#333333' }
             },
             calendar: {
                 panel: { background: '#ffffff', borderRadius: '3px', color: '#333333', padding: '0.857rem' },
@@ -191,7 +193,8 @@ const legacyPresetOverrides = {
                 loading: { iconSize: '2rem' },
                 columnResize: { color: '#007ad9' },
                 filterPanel: { background: '#ffffff', color: '#333333', borderRadius: '3px', shadow: '0 3px 6px 0 rgba(0, 0, 0, 0.16)' },
-                dragSelection: { background: 'rgba(0, 122, 217, 0.16)' }
+                dragSelection: { background: 'rgba(0, 122, 217, 0.16)' },
+                reorderIndicator: { rowColor: '#e02365' }
             },
             chips: { multipleContainer: { focusBorderColor: '#007ad9', focusShadow: '0 0 0 0.2rem #8dcdff' }, input: { color: '#333333' }, token: { background: '#c8c8c8', borderRadius: '16px', color: '#333333' } },
             inputotp: { root: { gap: '0.5rem' } },

@@ -50,7 +50,10 @@ const legacyPresetOverrides = {
                     activeBorderColor: 'transparent'
                 }
             },
-            selectButton: { button: { invalidBorderColor: '#a4252c' } },
+            selectButton: {
+                button: { invalidBorderColor: '#a4252c', selectedBackground: '#edebe9', selectedBorderColor: '#605e5c', selectedColor: '#323130', selectedHoverBackground: '#edebe9', selectedHoverBorderColor: '#605e5c' },
+                label: { selectedHoverColor: '#323130' }
+            },
             toggleButton: {
                 root: { invalidBorderColor: '#a4252c', selectedBackground: '#edebe9', selectedBorderColor: '#605e5c', selectedColor: '#323130', selectedHoverBackground: '#edebe9', selectedHoverBorderColor: '#605e5c', selectedHoverColor: '#323130' },
                 icon: { selectedHoverColor: '#323130' }

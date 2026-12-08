@@ -196,7 +196,7 @@ const legacyPresetOverrides = {
                 filterPanel: { background: '#ffffff', color: '#495057', borderRadius: '3px', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)' },
                 dragSelection: { background: 'rgba(33, 150, 243, 0.16)' }
             },
-            chips: { multipleContainer: { focusBorderColor: '#2196f3', focusShadow: '0 0 0 0.2rem #a6d5fa' }, input: { color: '#495057' }, token: { background: '#dee2e6', borderRadius: '16px', color: '#495057' } },
+            chips: { multipleContainer: { focusBorderColor: '#2196f3', focusShadow: '0 0 0 0.2rem #a6d5fa' }, input: { color: '#495057', placeholderColor: '#6c757d' }, token: { background: '#dee2e6', borderRadius: '16px', color: '#495057' } },
             inputotp: { root: { gap: '0.5rem' } },
             password: {
                 panel: { background: '#ffffff', borderRadius: '3px', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)', color: '#495057', padding: '1rem' },

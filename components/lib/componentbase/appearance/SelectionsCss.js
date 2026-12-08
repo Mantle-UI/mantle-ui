@@ -352,6 +352,7 @@ export const SelectionsCss = ({ prefix = 'mantle' } = {}) => {
             invalidButton: '.p-selectbutton.p-invalid.p-invalid.p-invalid > .p-button.p-button.p-button.p-button',
             disabledButton: '.p-selectbutton > .p-button.p-button.p-button.p-button.p-disabled'
         }),
+        rule('.p-selectbutton > .p-button.p-button.p-button.p-button.p-highlight:not(.p-disabled):hover', `color: ${variable('selectButton.label.selectedHoverColor')};`),
         rule('.p-selectbutton > .p-button.p-button.p-button.p-button:not(:first-child):not(:last-child)', 'border-radius: 0;'),
         rule('.p-selectbutton > .p-button.p-button.p-button.p-button:first-child:not(:last-child)', 'border-top-right-radius: 0; border-bottom-right-radius: 0;'),
         rule('.p-selectbutton > .p-button.p-button.p-button.p-button:last-child:not(:first-child)', 'border-top-left-radius: 0; border-bottom-left-radius: 0;'),

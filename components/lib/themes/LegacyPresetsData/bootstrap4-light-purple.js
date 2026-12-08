@@ -51,7 +51,10 @@ const legacyPresetOverrides = {
                     activeBorderColor: 'transparent'
                 }
             },
-            selectButton: { button: { invalidBorderColor: '#dc3545' } },
+            selectButton: {
+                button: { invalidBorderColor: '#dc3545', selectedBackground: '#545b62', selectedBorderColor: '#4e555b', selectedColor: '#ffffff', selectedHoverBackground: '#545b62', selectedHoverBorderColor: '#4e555b' },
+                label: { selectedHoverColor: '#ffffff' }
+            },
             toggleButton: {
                 root: { invalidBorderColor: '#dc3545', selectedBackground: '#545b62', selectedBorderColor: '#4e555b', selectedColor: '#ffffff', selectedHoverBackground: '#545b62', selectedHoverBorderColor: '#4e555b', selectedHoverColor: '#ffffff' },
                 icon: { selectedHoverColor: '#ffffff' }
@@ -197,7 +200,11 @@ const legacyPresetOverrides = {
                 filterPanel: { background: '#ffffff', color: '#212529', borderRadius: '4px', shadow: 'none' },
                 dragSelection: { background: 'rgba(136, 60, 174, 0.16)' }
             },
-            chips: { multipleContainer: { focusBorderColor: '#883cae', focusShadow: '0 0 0 0.2rem rgba(136, 60, 174, 0.5)' }, input: { color: '#212529' }, token: { background: '#dee2e6', borderRadius: '16px', color: '#212529' } },
+            chips: {
+                multipleContainer: { focusBorderColor: '#883cae', focusShadow: '0 0 0 0.2rem rgba(136, 60, 174, 0.5)' },
+                input: { color: '#212529', placeholderColor: '#6c757d' },
+                token: { background: '#dee2e6', borderRadius: '16px', color: '#212529' }
+            },
             inputotp: { root: { gap: '0.5rem' } },
             password: { panel: { background: '#ffffff', borderRadius: '4px', shadow: 'none', color: '#212529', padding: '1.25rem' }, meter: { background: '#e9ecef', marginBottom: '0.5rem' } },
             mention: { panel: { background: '#ffffff', borderRadius: '4px', shadow: 'none', color: '#212529' }, option: { background: 'transparent', borderRadius: '0', color: '#212529', selectedBackground: '#883cae', selectedColor: '#ffffff' } },

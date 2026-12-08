@@ -117,7 +117,18 @@ const legacyPresetOverrides = {
                     focusOutline: '2px solid {button.link.color}'
                 }
             },
-            selectButton: { button: { invalidBorderColor: '#b00020' } },
+            selectButton: {
+                button: {
+                    invalidBorderColor: '#b00020',
+                    focusRing: { width: '2px', style: 'solid', color: '{selectButton.button.color}', offset: '2px' },
+                    selectedBackground: '#e0e0e1',
+                    selectedBorderColor: '#e0e0e1',
+                    selectedColor: 'rgba(0, 0, 0, 0.87)',
+                    selectedHoverBackground: '#d9d8d9',
+                    selectedHoverBorderColor: '#d9d8d9'
+                },
+                label: { selectedHoverColor: 'rgba(0, 0, 0, 0.87)' }
+            },
             toggleButton: {
                 root: {
                     invalidBorderColor: '#b00020',
@@ -293,7 +304,11 @@ const legacyPresetOverrides = {
                 filterPanel: { background: '#ffffff', color: 'rgba(0, 0, 0, 0.87)', borderRadius: '4px', shadow: '0 5px 5px -3px rgba(0, 0, 0, 0.2), 0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12)' },
                 dragSelection: { background: 'rgba(103, 58, 183, 0.16)' }
             },
-            chips: { multipleContainer: { focusBorderColor: '#673AB7', focusShadow: 'none' }, input: { color: 'rgba(0, 0, 0, 0.87)' }, token: { background: 'rgba(0, 0, 0, 0.12)', borderRadius: '16px', color: 'rgba(0, 0, 0, 0.87)' } },
+            chips: {
+                multipleContainer: { focusBorderColor: '#673AB7', focusShadow: 'none' },
+                input: { color: 'rgba(0, 0, 0, 0.87)', placeholderColor: 'rgba(0, 0, 0, 0.6)' },
+                token: { background: 'rgba(0, 0, 0, 0.12)', borderRadius: '16px', color: 'rgba(0, 0, 0, 0.87)' }
+            },
             inputotp: { root: { gap: '0.5rem' } },
             password: {
                 panel: { background: '#ffffff', borderRadius: '4px', shadow: '0 5px 5px -3px rgba(0, 0, 0, 0.2), 0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12)', color: 'rgba(0, 0, 0, 0.87)', padding: '1rem' },

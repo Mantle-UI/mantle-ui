@@ -228,9 +228,26 @@ function migrateInlineMessageBorders(tokens, theme) {
 
 // Restore the Link palette only where migration made at least one enabled Link nearly unreadable.
 const legacyLinkPalettes = new Set([
-    'bootstrap4-light-blue', 'bootstrap4-light-purple', 'fluent-light', 'lara-light-amber', 'md-light-deeppurple', 'md-light-indigo',
-    'mdc-light-deeppurple', 'mdc-light-indigo', 'nano', 'nova', 'nova-accent', 'nova-alt', 'rhea', 'saga-blue', 'saga-green',
-    'saga-orange', 'saga-purple', 'soho-light', 'tailwind-light', 'viva-light'
+    'bootstrap4-light-blue',
+    'bootstrap4-light-purple',
+    'fluent-light',
+    'lara-light-amber',
+    'md-light-deeppurple',
+    'md-light-indigo',
+    'mdc-light-deeppurple',
+    'mdc-light-indigo',
+    'nano',
+    'nova',
+    'nova-accent',
+    'nova-alt',
+    'rhea',
+    'saga-blue',
+    'saga-green',
+    'saga-orange',
+    'saga-purple',
+    'soho-light',
+    'tailwind-light',
+    'viva-light'
 ]);
 
 // These fixed themes lost placeholder contrast when the old prefixed declaration was not migrated.
@@ -581,7 +598,10 @@ function parseLegacyBadgeColor(value) {
 
     const rgb = /^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*,\s*([\d.]+))?\s*\)$/i.exec(value ?? '');
     if (rgb) {
-        return rgb.slice(1, 4).map(Number).concat(Number(rgb[4] ?? 1));
+        return rgb
+            .slice(1, 4)
+            .map(Number)
+            .concat(Number(rgb[4] ?? 1));
     }
 
     const hsl = /^hsl\(\s*([\d.]+)(?:deg)?\s*,\s*([\d.]+)%\s*,\s*([\d.]+)%\s*\)$/i.exec(value ?? '');
@@ -590,20 +610,23 @@ function parseLegacyBadgeColor(value) {
         const light = lightness / 100;
         const peak = (saturation / 100) * Math.min(light, 1 - light);
 
-        return [0, 8, 4].map((offset) => {
-            const wave = (offset + hue / 30) % 12;
+        return [0, 8, 4]
+            .map((offset) => {
+                const wave = (offset + hue / 30) % 12;
 
-            return 255 * (light - peak * Math.max(-1, Math.min(wave - 3, 9 - wave, 1)));
-        }).concat(1);
+                return 255 * (light - peak * Math.max(-1, Math.min(wave - 3, 9 - wave, 1)));
+            })
+            .concat(1);
     }
 }
 
 const compositeLegacyBadgeColor = (color, surface) => color.slice(0, 3).map((channel, index) => channel * color[3] + surface[index] * (1 - color[3]));
-const legacyBadgeLuminance = (color) => [0.2126, 0.7152, 0.0722].reduce((luminance, weight, index) => {
-    const srgb = color[index] / 255;
+const legacyBadgeLuminance = (color) =>
+    [0.2126, 0.7152, 0.0722].reduce((luminance, weight, index) => {
+        const srgb = color[index] / 255;
 
-    return luminance + weight * (srgb <= 0.04045 ? srgb / 12.92 : ((srgb + 0.055) / 1.055) ** 2.4);
-}, 0);
+        return luminance + weight * (srgb <= 0.04045 ? srgb / 12.92 : ((srgb + 0.055) / 1.055) ** 2.4);
+    }, 0);
 const legacyBadgeContrast = (foreground, background) => {
     const light = legacyBadgeLuminance(foreground);
     const dark = legacyBadgeLuminance(background);
@@ -771,6 +794,47 @@ function migrateAccordionFocus(tokens, name, colorScheme) {
     }
 }
 
+const selectButtonSelectedRestPresets = new Set(['bootstrap4-light-purple', 'fluent-light', 'md-light-deeppurple', 'md-light-indigo', 'mdc-light-deeppurple', 'mdc-light-indigo', 'nano', 'saga-purple', 'soho-light', 'tailwind-light', 'viva-light']);
+
+const selectButtonSelectedHoverOnlyPresets = new Set(['bootstrap4-light-blue', 'lara-light-blue', 'lara-light-indigo', 'lara-light-pink', 'lara-light-purple', 'nova', 'nova-accent', 'nova-alt']);
+
+function migrateSelectButtonSelection(tokens, name, theme) {
+    if (/^mdc?-(?:light|dark)-(?:indigo|deeppurple)$/.test(name)) {
+        // Material used distinct focus fills; retain a visible component ring
+        // without hiding the selection or changing non-Material palettes.
+        set(tokens, 'components.selectButton.button.focusRing.width', '2px');
+        set(tokens, 'components.selectButton.button.focusRing.style', 'solid');
+        set(tokens, 'components.selectButton.button.focusRing.color', '{selectButton.button.color}');
+        set(tokens, 'components.selectButton.button.focusRing.offset', '2px');
+    }
+
+    const restoreRest = selectButtonSelectedRestPresets.has(name);
+    if (!restoreRest && !selectButtonSelectedHoverOnlyPresets.has(name)) {
+        return;
+    }
+
+    const selected = '.p-selectbutton .p-button.p-highlight';
+    const hoverSelector = selected + ':not(.p-disabled):hover';
+    const hover = theme.get(hoverSelector, 'background-color', 'background') ? hoverSelector : selected + ':hover';
+    const token = 'components.selectButton.';
+    const migrate = (key, selector, ...properties) => {
+        const value = theme.get(selector, ...properties);
+
+        assert.ok(value, 'Missing legacy SelectButton ' + key + ' for ' + name);
+        set(tokens, token + key, value);
+    };
+
+    if (restoreRest) {
+        migrate('button.selectedBackground', selected, 'background-color', 'background');
+        migrate('button.selectedBorderColor', selected, 'border-color');
+        migrate('button.selectedColor', selected, 'color');
+    }
+
+    migrate('button.selectedHoverBackground', hover, 'background-color', 'background');
+    migrate('button.selectedHoverBorderColor', hover, 'border-color');
+    migrate('label.selectedHoverColor', hover, 'color');
+}
+
 const toggleButtonSelectedRestPresets = new Set(['bootstrap4-light-purple', 'fluent-light', 'md-light-deeppurple', 'md-light-indigo', 'mdc-light-deeppurple', 'mdc-light-indigo', 'nano', 'saga-purple', 'soho-light', 'tailwind-light', 'viva-light']);
 
 const toggleButtonSelectedHoverOnlyPresets = new Set(['bootstrap4-light-blue', 'lara-light-blue', 'lara-light-indigo', 'lara-light-pink', 'lara-light-purple', 'nova', 'nova-accent', 'nova-alt']);
@@ -899,17 +963,7 @@ const breadcrumbCurrentContrastRegressions = new Set([
 ]);
 
 // Radio palettes with a neutral checked fill historically use a colored inner dot.
-const legacyRadioDotPalettes = new Set([
-    'fluent-light',
-    'md-dark-deeppurple',
-    'md-dark-indigo',
-    'md-light-deeppurple',
-    'md-light-indigo',
-    'mdc-dark-deeppurple',
-    'mdc-dark-indigo',
-    'mdc-light-deeppurple',
-    'mdc-light-indigo'
-]);
+const legacyRadioDotPalettes = new Set(['fluent-light', 'md-dark-deeppurple', 'md-dark-indigo', 'md-light-deeppurple', 'md-light-indigo', 'mdc-dark-deeppurple', 'mdc-dark-indigo', 'mdc-light-deeppurple', 'mdc-light-indigo']);
 
 function migrateLegacyRadioCheckedIcon(tokens, name, theme) {
     if (legacyRadioDotPalettes.has(name)) {
@@ -995,7 +1049,7 @@ function migrateLegacyCascadeSelectContrast(tokens, name) {
         'nova-accent',
         'nova-alt',
         'soho-dark',
-        'viva-dark',
+        'viva-dark'
     ];
 
     if (readableForeground.includes(name)) {
@@ -1038,7 +1092,7 @@ function migrateLegacyMenubarActiveContrast(tokens, name) {
         'saga-blue',
         'saga-green',
         'saga-orange',
-        'vela-purple',
+        'vela-purple'
     ];
 
     if (readableActiveText.includes(name)) {
@@ -1079,21 +1133,7 @@ function migrateLegacyInputSwitchTravel(tokens, name) {
     }
 }
 
-const timelineOppositeContrastRegressions = new Set([
-    'bootstrap4-light-blue',
-    'bootstrap4-light-purple',
-    'mira',
-    'nova',
-    'nova-accent',
-    'nova-alt',
-    'rhea',
-    'saga-blue',
-    'saga-green',
-    'saga-orange',
-    'saga-purple',
-    'soho-light',
-    'viva-light'
-]);
+const timelineOppositeContrastRegressions = new Set(['bootstrap4-light-blue', 'bootstrap4-light-purple', 'mira', 'nova', 'nova-accent', 'nova-alt', 'rhea', 'saga-blue', 'saga-green', 'saga-orange', 'saga-purple', 'soho-light', 'viva-light']);
 
 function migrateLegacyTimelineContrast(tokens, name) {
     // Restore the historical Timeline foreground only where the new muted treatment loses readable contrast.
@@ -1104,6 +1144,18 @@ function migrateLegacyTimelineContrast(tokens, name) {
     if (name === 'rhea') {
         // Rhea historically uses a borderless filled marker, unlike Aura's outlined default.
         set(tokens, 'components.timeline.marker.borderWidth', '0');
+    }
+}
+
+const chipsPlaceholderContrastRegressions = new Set(['bootstrap4-light-blue', 'bootstrap4-light-purple', 'md-light-deeppurple', 'md-light-indigo', 'mdc-light-deeppurple', 'mdc-light-indigo', 'saga-blue', 'saga-green', 'saga-orange', 'saga-purple']);
+
+function migrateLegacyChipsPlaceholderContrast(tokens, name, theme) {
+    // Restore the authored input placeholder only on the affected Chips presets.
+    if (chipsPlaceholderContrastRegressions.has(name)) {
+        const color = theme.get('::-webkit-input-placeholder', 'color');
+
+        assert.ok(color, 'Missing legacy Chips placeholder color for ' + name);
+        set(tokens, 'components.chips.input.placeholderColor', color);
     }
 }
 
@@ -1255,8 +1307,26 @@ export async function generateLegacyPresets({ check = false } = {}) {
         migrateLegacyInputSwitchTravel(tokens, name);
         migrateLegacyTerminalContrast(tokens, name, theme);
         migrateLegacyTimelineContrast(tokens, name);
+        migrateLegacyChipsPlaceholderContrast(tokens, name, theme);
         migrateLegacyCascadeSelectContrast(tokens, name);
         migrateLegacyMenubarActiveContrast(tokens, name);
+
+        if (theme.colorScheme === 'dark') {
+            // The preview and thumbnail are under dark overlays regardless of the semantic surface scale.
+            const action = '.p-image-action.p-link';
+            const color = theme.get(action, 'color');
+            const indicatorColor = theme.get('.p-image-preview-indicator', 'color');
+
+            assert.ok(color && indicatorColor, 'Missing legacy Image foreground for ' + name);
+            set(tokens, 'components.image.indicator.color', indicatorColor);
+            set(tokens, 'components.image.action.color', color);
+            set(tokens, 'components.image.action.hoverColor', getState(theme, action, 'hover', 'color') ?? color);
+            set(tokens, 'components.image.action.activeColor', getState(theme, action, 'active', 'color') ?? color);
+            if (theme.colorSchemeValue === 'dark') {
+                // Older fixed-dark themes display the native fallback text in white.
+                set(tokens, 'components.image.mask.color', '#fff');
+            }
+        }
 
         const carouselNavigatorPaint = carouselLegacyNavigatorPaint[name];
 
@@ -1296,6 +1366,7 @@ export async function generateLegacyPresets({ check = false } = {}) {
         }
 
         migrateToggleButtonSelection(tokens, name, theme);
+        migrateSelectButtonSelection(tokens, name, theme);
         migrateProgressBarCaption(tokens, name);
         migrateAccordionFocus(tokens, name, theme.colorScheme);
 

@@ -105,7 +105,7 @@ const legacyPresetOverrides = {
                     quietHoverBackground: 'rgba(255, 255, 255, 0.04)'
                 }
             },
-            selectButton: { button: { invalidBorderColor: '#f44435' } },
+            selectButton: { button: { invalidBorderColor: '#f44435', focusRing: { width: '2px', style: 'solid', color: '{selectButton.button.color}', offset: '2px' } } },
             toggleButton: { root: { invalidBorderColor: '#f44435' } },
             inputtext: {
                 root: {
@@ -462,6 +462,7 @@ const legacyPresetOverrides = {
             colorpicker: { panel: { background: '#2b2b2b' }, handle: { borderColor: '#ffffff' } },
             fileupload: { buttonbar: { background: '#1e1e1e', color: 'rgba(255, 255, 255, 0.87)', padding: '0.75rem', gap: '0.5rem' }, content: { background: '#1e1e1e', color: 'rgba(255, 255, 255, 0.87)', padding: '2rem 1rem' } },
             inputgroup: { addon: { minWidth: '2.357rem', paddingX: '0.75rem', paddingY: '0.75rem' } },
+            image: { indicator: { color: '#f8f9fa' }, action: { color: '#f8f9fa', hoverColor: '#f8f9fa', activeColor: '#f8f9fa' }, mask: { color: '#fff' } },
             accordion: { header: { focusShadow: 'inset 0 0 0 2px {accordion.header.color}' } }
         },
         semantic: {

@@ -81,6 +81,18 @@ async function verify(page, url, mode, scheme, theme) {
         if (!alignment.test(line.gap) || at < position[0] || at > position[1]) failures.push({ id, expectedPosition: position, actualPosition: at });
     }
     await page.locator('#ref-check').evaluate((node) => node.blur());
+    // Give the test canvas the Divider's rendered surface and foreground in both paths.
+    // Avoid comparing inherited document styles or the native harness button.
+    await matrix.evaluate((box) => {
+        const sample = getComputedStyle(box.querySelector('.p-divider-content'));
+        const fill = sample.backgroundColor;
+        const foreground = sample.color;
+        if (fill !== 'transparent' && fill !== 'rgba(0, 0, 0, 0)') {
+            box.style.backgroundColor = fill;
+            box.style.color = foreground;
+        }
+        box.querySelector('#ref-check').hidden = true;
+    });
     await page.mouse.move(0, 0);
     const frame = [theme, mode, scheme, 'divider'].join('-') + '.png';
     if (process.env.MANTLE_TEST_SCREENSHOTS) {

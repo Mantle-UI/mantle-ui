@@ -82,6 +82,10 @@ export const DropdownAppearanceCss = ({ prefix, legacyStatic }) => `.p-dropdown 
     color: var(--${prefix}-dropdown-option-color);
 }
 
+.p-dropdown-panel .p-dropdown-items .p-dropdown-item.p-disabled {
+    opacity: var(--${prefix}-dropdown-option-disabled-opacity, var(--${prefix}-dropdown-root-disabled-opacity));
+}
+
 .p-dropdown-panel .p-dropdown-items .p-dropdown-item.p-highlight {
     background: var(--${prefix}-dropdown-option-selected-background);
     color: var(--${prefix}-dropdown-option-selected-color, var(--${prefix}-dropdown-option-color));

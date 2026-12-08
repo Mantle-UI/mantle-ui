@@ -248,7 +248,8 @@ export const OverlayPanel = React.forwardRef((inProps, ref) => {
             const containerOffset = DomHandler.getOffset(overlay);
             const targetOffset = DomHandler.getOffset(target);
             const arrowLeft = Math.max(0, targetOffset.left - containerOffset.left);
-            const flipped = overlay.style.transformOrigin === 'bottom';
+            // CSSOM may expand 'bottom' to 'center bottom'.
+            const flipped = overlay.style.transformOrigin.split(/\s+/).includes('bottom');
 
             overlay.style.setProperty('--overlayArrowLeft', `${arrowLeft}px`);
             overlay.setAttribute('data-p-overlaypanel-flipped', String(flipped));

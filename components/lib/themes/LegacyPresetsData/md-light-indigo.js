@@ -26,7 +26,7 @@ const legacyPresetOverrides = {
                     iconOnlyWidth: '3rem',
                     iconOnlyPadding: '0.714rem',
                     focusShadow: 'none',
-                    focusOutline: '0 none',
+                    focusOutline: '2px solid {text.color}',
                     focusBackground: 'rgba(63, 81, 181, 0.76)'
                 },
                 small: { fontSize: '0.875rem', paddingX: '0.875rem', paddingY: '0.62475rem' },

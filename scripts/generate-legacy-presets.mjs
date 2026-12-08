@@ -235,6 +235,7 @@ const legacyLinkPalettes = new Set([
 
 function migrateControls(tokens, theme, presetName) {
     const buttonSelector = '.p-button';
+    const isLegacyMaterialButton = /^mdc?-(?:light|dark)-(?:deeppurple|indigo)$/.test(presetName);
     const inputSelector = '.p-inputtext';
     const root = {
         ...getPadding(theme, buttonSelector),
@@ -254,7 +255,8 @@ function migrateControls(tokens, theme, presetName) {
         roundedRadius: theme.get('.p-button.p-button-rounded', 'border-radius'),
         raisedShadow: theme.get('.p-button.p-button-raised', 'box-shadow'),
         focusShadow: getState(theme, buttonSelector, 'focus', 'box-shadow') ?? theme.variable('--focus-ring'),
-        focusOutline: getState(theme, buttonSelector, 'focus', 'outline'),
+        // Legacy Material used focus fills rather than outlines; several quiet Button variants no longer paint that fill.
+        focusOutline: isLegacyMaterialButton ? '2px solid {text.color}' : getState(theme, buttonSelector, 'focus', 'outline'),
         focusBackground: getState(theme, buttonSelector, 'focus', 'background-color', 'background'),
         focusTextColor: getState(theme, buttonSelector, 'focus', 'color'),
         focusBorderColor: getState(theme, buttonSelector, 'focus', 'border-color')

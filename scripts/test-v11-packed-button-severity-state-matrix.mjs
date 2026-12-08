@@ -17,6 +17,8 @@ assert.equal(process.env.MANTLE_TEST_BROWSER_ENGINE || 'chromium', 'chromium');
 assert.match(process.env.MANTLE_TEST_ARCHIVE_SHA256 || '', /^[a-f0-9]{64}$/i, 'Pass the SHA-256 of the exact consumer archive.');
 const namedPresets = JSON.parse(await readFile(path.join(process.argv[2], 'themes/presets.json'), 'utf8')).map(({ name }) => name);
 const shippedPresets = ['aura', ...namedPresets.sort()];
+const materialTheme = /^mdc?-(?:light|dark)-(?:deeppurple|indigo)$/;
+const materialLightTheme = /^mdc?-light-(?:deeppurple|indigo)$/;
 assert.equal(namedPresets.length, 58, 'Review coverage when the number of named shipped themes changes.');
 const presetNames = process.env.MANTLE_TEST_THEMES?.split(',') ?? shippedPresets;
 assert.ok(presetNames.length && presetNames.every((name) => shippedPresets.includes(name)), 'Unknown preset in this matrix.');
@@ -129,6 +131,18 @@ async function verify(page, url, mode, scheme, theme) {
     const reference = referenceCanvases.get(canvasKey);
     assert.ok(reference, 'Capture the classic host canvas before its runtime counterpart.');
     const { ground: comparisonCanvas, card: comparisonCardCanvas } = reference;
+    const materialTextInk = materialTheme.test(theme)
+        ? await frameDut.evaluate((element) => {
+              const probe = document.createElement('span');
+              probe.style.color = 'var(--mantle-text-color)';
+              element.append(probe);
+              try {
+                  return getComputedStyle(probe).color;
+              } finally {
+                  probe.remove();
+              }
+          })
+        : undefined;
     await frameDut.evaluate((element, color) => {
         element.style.backgroundColor = color;
     }, comparisonCanvas);
@@ -294,6 +308,33 @@ async function verify(page, url, mode, scheme, theme) {
     await page.locator('#start').focus();
     const afterLinkOverride = await Promise.all(peers.map((id) => capturePaint(page, id)));
     assert.deepEqual(afterLinkOverride, beforeLinkOverride, 'Link overrides must leave the other Warning variants intact.');
+    const materialForcedColors = [];
+    if (materialTheme.test(theme)) {
+        await page.emulateMedia({ forcedColors: 'active' });
+        const highlight = await page.evaluate(() => {
+            const probe = document.createElement('span');
+            probe.style.color = 'Highlight';
+            probe.style.forcedColorAdjust = 'none';
+            document.body.append(probe);
+            try {
+                return getComputedStyle(probe).color;
+            } finally {
+                probe.remove();
+            }
+        });
+        await page.locator('#start').focus();
+        for (const id of ids) {
+            await page.keyboard.press('Tab');
+            assert.equal(await activeId(page), id);
+            if (['warning-solid', 'warning-outlined', 'warning-text', 'warning-link'].includes(id)) {
+                const [{ computed }] = await capturePaint(page, id);
+                const [, , , , , , , ringColor, ringStyle, ringWidth, ringOffset] = computed;
+                const passed = ringColor === highlight && ringStyle === 'solid' && ringWidth === '2px' && ringOffset === '2px';
+                materialForcedColors.push({ id, ringColor, ringStyle, ringWidth, ringOffset, passed });
+            }
+        }
+        await page.emulateMedia({ forcedColors: 'none' });
+    }
     assert.deepEqual(errors, []);
     await cdp.detach();
     return {
@@ -305,6 +346,8 @@ async function verify(page, url, mode, scheme, theme) {
         originalCanvas,
         comparisonCanvas,
         comparisonCardCanvas,
+        materialTextInk,
+        materialForcedColors,
         checks: [
             '8 severities x 4 variants each with rest, hover, keyboard focus, pointer and Space presses, disabled and loading, plus blocked hover',
             'trusted pointer click, Enter and Space activate and submit each variant exactly once',
@@ -378,7 +421,7 @@ const quietContrast = report.flatMap((row) =>
     )
 );
 const materialLinkKeyboardFocus = report
-    .filter(({ theme }) => /^mdc?-light-(?:deeppurple|indigo)$/.test(theme))
+    .filter(({ theme }) => materialLightTheme.test(theme))
     .flatMap((row) =>
         ['focus', 'space-pressed'].flatMap((state) =>
             row.paint[state]
@@ -409,6 +452,44 @@ const materialLinkKeyboardFocus = report
         )
     );
 findings.push(...materialLinkKeyboardFocus.filter(({ passed }) => !passed));
+const materialRootKeyboardFocus = report
+    .filter(({ theme }) => materialTheme.test(theme))
+    .flatMap((row) =>
+        ['focus', 'space-pressed'].flatMap((state) =>
+            row.paint[state]
+                .filter(({ id }) => !materialLightTheme.test(row.theme) || !id.endsWith('-link'))
+                .map(({ id, computed }) => {
+                    const [, , , , , , , ringColor, ringStyle, ringWidth, ringOffset] = computed;
+                    const ratioOn = (surface) => {
+                        const canvas = readColor(surface).slice(0, 3);
+                        const ring = composite(readColor(ringColor), canvas);
+                        const [low, high] = [luminance(canvas), luminance(ring)].sort((first, second) => first - second);
+                        return (high + 0.05) / (low + 0.05);
+                    };
+                    const ratio = Math.min(ratioOn(row.comparisonCanvas), ratioOn(row.comparisonCardCanvas));
+                    return {
+                        theme: row.theme,
+                        mode: row.mode,
+                        scheme: row.scheme,
+                        id,
+                        state,
+                        ringColor,
+                        ringStyle,
+                        ringWidth,
+                        ringOffset,
+                        ratio,
+                        passed: ringColor === row.materialTextInk && ringStyle === 'solid' && ringWidth === '2px' && Number.parseFloat(ringOffset) >= 2 && ratio >= 3
+                    };
+                })
+        )
+    );
+const materialRestHoverPress = report
+    .filter(({ theme }) => materialTheme.test(theme))
+    .flatMap(({ theme, mode, scheme, paint }) =>
+        ['rest', 'hover', 'pressed'].flatMap((state) => paint[state].filter(({ computed }) => computed[8] !== 'none' && Number.parseFloat(computed[9]) > 0).map(({ id }) => ({ theme, mode, scheme, state, id })))
+    );
+const materialForcedColors = report.flatMap(({ theme, mode, scheme, materialForcedColors }) => materialForcedColors.map((check) => ({ theme, mode, scheme, state: 'forced-colors-keyboard-focus', ...check })));
+findings.push(...materialRootKeyboardFocus.filter(({ passed }) => !passed), ...materialRestHoverPress, ...materialForcedColors.filter(({ passed }) => !passed));
 const nearInvisibleQuietContrast = quietContrast.filter(({ ratio }) => ratio < 2);
 const quietContrastWarnings = quietContrast.filter(({ ratio }) => ratio < 4.5);
 const summary = {
@@ -419,6 +500,9 @@ const summary = {
     nearInvisibleQuietContrast,
     quietContrastWarnings,
     materialLinkKeyboardFocus,
+    materialRootKeyboardFocus,
+    materialRestHoverPress,
+    materialForcedColors,
     severityVariantScenarios: report.reduce((total, row) => total + ids.length * Object.keys(row.frames).length, 0),
     screenshots: report.reduce((total, row) => total + Object.keys(row.frames).length, 0),
     pairs,

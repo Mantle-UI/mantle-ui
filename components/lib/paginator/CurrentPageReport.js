@@ -10,7 +10,7 @@ export const CurrentPageReport = React.memo((inProps) => {
     const props = CurrentPageReportBase.getProps(inProps, context);
 
     const report = {
-        currentPage: props.page + 1,
+        currentPage: props.totalPages > 0 ? props.page + 1 : 0,
         totalPages: props.totalPages,
         first: Math.min(props.first + 1, props.totalRecords),
         last: Math.min(props.first + props.rows, props.totalRecords),

@@ -4,6 +4,14 @@ import React from 'react';
 import { Paginator } from './Paginator';
 
 describe('Paginator controlled state', () => {
+    it.each([0, 10])('reports zero pages for an empty dataset using %i rows per page', (rows) => {
+        render(<Paginator rows={rows} totalRecords={0} template="FirstPageLink CurrentPageReport NextPageLink" currentPageReportTemplate="{currentPage}/{totalPages} ({first}-{last})" />);
+
+        expect(screen.getByText('0/0 (0-0)')).toBeInTheDocument();
+        expect(screen.getAllByRole('button')).toHaveLength(2);
+        screen.getAllByRole('button').forEach((button) => expect(button).toBeDisabled());
+    });
+
     it('reports the page count of the new page size in its event', () => {
         const onPageChange = jest.fn();
         const template = {

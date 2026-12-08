@@ -17,9 +17,9 @@ const VirtualScrollerView = React.memo(
         const horizontal = props.orientation === 'horizontal';
         const both = props.orientation === 'both';
 
-        const [firstState, setFirstState] = React.useState(both ? { rows: 0, cols: 0 } : 0);
-        const [lastState, setLastState] = React.useState(both ? { rows: 0, cols: 0 } : 0);
-        const [pageState, setPageState] = React.useState(0);
+        const initialIndex = both ? { rows: 0, cols: 0 } : 0;
+        const [{ first: firstState, last: lastState }, setRange] = React.useState(() => ({ first: initialIndex, last: initialIndex }));
+        const pageRef = React.useRef(0);
         const [numItemsInViewportState, setNumItemsInViewportState] = React.useState(both ? { rows: 0, cols: 0 } : 0);
         const [numToleratedItemsState, setNumToleratedItemsState] = React.useState(props.numToleratedItems);
         const [loadingPropState, setLoadingState] = React.useState(props.loading || false);
@@ -32,7 +32,7 @@ const VirtualScrollerView = React.memo(
             state: {
                 first: firstState,
                 last: lastState,
-                page: pageState,
+                page: pageRef.current,
                 numItemsInViewport: numItemsInViewportState,
                 numToleratedItems: numToleratedItemsState,
                 loading: loadingState,
@@ -67,7 +67,10 @@ const VirtualScrollerView = React.memo(
         };
 
         const getPageByFirst = (first) => {
-            return Math.floor((first + numToleratedItemsState * 4) / (props.step || 1));
+            const row = both ? first.rows : first;
+            const toleratedRows = both ? numToleratedItemsState?.[0] : numToleratedItemsState;
+
+            return Math.floor((row + (toleratedRows ?? 0) * 4) / (props.step || 1));
         };
 
         const setContentElement = (element) => {
@@ -75,7 +78,7 @@ const VirtualScrollerView = React.memo(
         };
 
         const isPageChanged = (first) => {
-            return props.step ? pageState !== getPageByFirst(first) : true;
+            return props.step ? pageRef.current !== getPageByFirst(first) : true;
         };
 
         const scrollTo = (options) => {
@@ -90,26 +93,44 @@ const VirtualScrollerView = React.memo(
         };
 
         const scrollToIndex = (index, behavior = 'auto') => {
-            const { numToleratedItems } = calculateNumItems();
+            const { numItemsInViewport, numToleratedItems } = calculateNumItems();
             const contentPos = getContentPosition();
-            const calculateFirst = (_index = 0, _numT) => (_index <= _numT ? 0 : _index);
-            const calculateCoord = (_first, _size, _cpos) => _first * _size + _cpos;
-            const scrollToItem = (left = 0, top = 0) => scrollToLogical({ left, top, behavior });
-            let newFirst = both ? { rows: 0, cols: 0 } : 0;
-            let isRangeChanged = false;
 
-            if (both) {
-                newFirst = { rows: calculateFirst(index[0], numToleratedItems[0]), cols: calculateFirst(index[1], numToleratedItems[1]) };
-                scrollToItem(calculateCoord(newFirst.cols, props.itemSize[1], contentPos.start), calculateCoord(newFirst.rows, props.itemSize[0], contentPos.top));
-                isRangeChanged = firstState.rows !== newFirst.rows || firstState.cols !== newFirst.cols;
-            } else {
-                newFirst = calculateFirst(index, numToleratedItems);
-                horizontal ? scrollToItem(calculateCoord(newFirst, props.itemSize, contentPos.start), 0) : scrollToItem(0, calculateCoord(newFirst, props.itemSize, contentPos.top));
-                isRangeChanged = firstState !== newFirst;
+            const calculateFirst = (itemIndex, tolerance, columns = false) => {
+                const end = getLast(Infinity, columns);
+
+                return itemIndex <= tolerance ? 0 : Math.max(0, Math.min(itemIndex, end - 1));
+            };
+
+            const calculateCoord = (first, size, offset) => (first > 0 ? first * size + offset : 0);
+            const first = both ? { rows: calculateFirst(index[0], numToleratedItems[0]), cols: calculateFirst(index[1], numToleratedItems[1], true) } : calculateFirst(index, numToleratedItems, horizontal);
+            const left = both ? calculateCoord(first.cols, props.itemSize[1], contentPos.start) : horizontal ? calculateCoord(first, props.itemSize, contentPos.start) : 0;
+            const top = both ? calculateCoord(first.rows, props.itemSize[0], contentPos.top) : vertical ? calculateCoord(first, props.itemSize, contentPos.top) : 0;
+
+            scrollToLogical({ left, top, behavior });
+
+            // Smooth scrolling must keep rendering the rows along the way.
+            if (behavior === 'smooth' || !elementRef.current) {
+                return;
             }
 
-            isItemRangeChanged.current = isRangeChanged;
-            setFirstState(newFirst);
+            // Browsers clamp scrolling near the end. Use the actual viewport so
+            // that an immediate jump to the last row still renders preceding rows.
+            const { scrollTop, scrollLeft } = elementRef.current;
+            const viewportTop = Math.max(0, scrollTop - contentPos.top);
+            const viewportLeft = Math.max(0, getLogicalLeft(scrollLeft, contentPos.rtl) - contentPos.start);
+            const getIndex = (offset, size) => (size > 0 ? Math.floor(offset / size) : 0);
+            const newFirst = both
+                ? { rows: Math.min(first.rows, getIndex(viewportTop, props.itemSize[0])), cols: Math.min(first.cols, getIndex(viewportLeft, props.itemSize[1])) }
+                : Math.min(first, getIndex(horizontal ? viewportLeft : viewportTop, props.itemSize));
+            const newLast = calculateRangeEnd(newFirst, numItemsInViewport, numToleratedItems);
+            const changed = !sameIndex(firstState, newFirst) || !sameIndex(lastState, newLast);
+
+            if (changed) {
+                isItemRangeChanged.current = true;
+                setContentPosition({ first: newFirst });
+                setRange({ first: newFirst, last: newLast });
+            }
         };
 
         const scrollInView = (index, to, behavior = 'auto') => {
@@ -150,19 +171,23 @@ const VirtualScrollerView = React.memo(
         };
 
         const getRows = () => {
-            return loadingState && props.loaderDisabled ? loaderArrState : loadedItems();
+            return loadingState && props.loaderDisabled && !props.appendOnly ? loaderArrState : loadedItems();
         };
 
         const getColumns = () => {
             if ((props.columns && both) || horizontal) {
-                return loadingState && props.loaderDisabled ? (both ? loaderArrState[0] : loaderArrState) : props.columns.slice(props.appendOnly ? 0 : both ? firstState.cols : firstState, both ? lastState.cols : lastState);
+                return loadingState && props.loaderDisabled && !props.appendOnly
+                    ? both
+                        ? loaderArrState[0]
+                        : loaderArrState
+                    : (props.columns ?? props.items ?? []).slice(props.appendOnly ? 0 : both ? firstState.cols : firstState, both ? lastState.cols : lastState);
             }
 
             return props.columns;
         };
 
         const getRenderedRange = () => {
-            const calculateFirstInViewport = (_pos, _size) => Math.floor(_pos / (_size || _pos));
+            const calculateFirstInViewport = (position, size) => (size > 0 ? Math.floor(position / size) : 0);
 
             const first = props.appendOnly ? (both ? { rows: 0, cols: 0 } : 0) : firstState;
             let firstInViewport = first;
@@ -193,44 +218,82 @@ const VirtualScrollerView = React.memo(
             };
         };
 
+        const sameIndex = (left, right) => Object.is(left, right) || (left != null && right != null && typeof left === 'object' && typeof right === 'object' && left.rows === right.rows && left.cols === right.cols);
+
         const calculateNumItems = () => {
             const contentPos = getContentPosition();
-            const contentWidth = elementRef.current ? elementRef.current.offsetWidth - contentPos.start : 0;
-            const contentHeight = elementRef.current ? elementRef.current.offsetHeight - contentPos.top : 0;
-            const calculateNumItemsInViewport = (_contentSize, _itemSize) => Math.ceil(_contentSize / (_itemSize || _contentSize));
-            const calculateNumToleratedItems = (_numItems) => Math.ceil(_numItems / 2);
+            const contentWidth = Math.max(0, (elementRef.current?.clientWidth || elementRef.current?.offsetWidth || 0) - contentPos.start);
+            const contentHeight = Math.max(0, (elementRef.current?.clientHeight || elementRef.current?.offsetHeight || 0) - contentPos.top);
+            const calculateNumItemsInViewport = (contentSize, itemSize) => (contentSize > 0 && itemSize > 0 ? Math.ceil(contentSize / itemSize) : 0);
             const numItemsInViewport = both
                 ? { rows: calculateNumItemsInViewport(contentHeight, props.itemSize[0]), cols: calculateNumItemsInViewport(contentWidth, props.itemSize[1]) }
                 : calculateNumItemsInViewport(horizontal ? contentWidth : contentHeight, props.itemSize);
-
-            const numToleratedItems = numToleratedItemsState || (both ? [calculateNumToleratedItems(numItemsInViewport.rows), calculateNumToleratedItems(numItemsInViewport.cols)] : calculateNumToleratedItems(numItemsInViewport));
+            const getTolerance = (configured, count) => (Number.isFinite(configured) && configured >= 0 ? Math.floor(configured) : Math.ceil(count / 2));
+            const configured = props.numToleratedItems;
+            const numToleratedItems = both
+                ? [getTolerance(Array.isArray(configured) ? configured[0] : configured, numItemsInViewport.rows), getTolerance(Array.isArray(configured) ? configured[1] : configured, numItemsInViewport.cols)]
+                : getTolerance(configured, numItemsInViewport);
 
             return { numItemsInViewport, numToleratedItems };
         };
 
+        const calculateRangeEnd = (first, viewport, tolerance) => {
+            const calculateLast = (start, count, tolerated, last, columns = false) => {
+                const end = start + count + (start < tolerated ? 2 : 3) * tolerated;
+
+                return getLast(props.appendOnly ? Math.max(last, end) : end, columns);
+            };
+
+            return both
+                ? { rows: calculateLast(first.rows, viewport.rows, tolerance[0], lastState.rows), cols: calculateLast(first.cols, viewport.cols, tolerance[1], lastState.cols, true) }
+                : calculateLast(first, viewport, tolerance, lastState, horizontal);
+        };
+
+        const getLazyRange = (first, last, page) => {
+            if (!props.step) {
+                return { first, last };
+            }
+
+            const length = getLast(Infinity, horizontal);
+            const pageStart = Math.max(0, Math.min(page * props.step, Math.max(0, length - props.step)));
+            const pageEnd = Math.min((page + 1) * props.step, length);
+
+            return both ? { first: { rows: pageStart, cols: first.cols }, last: { rows: pageEnd, cols: last.cols } } : { first: pageStart, last: pageEnd };
+        };
+
+        const notifyLazyLoad = (range) => {
+            const previous = lazyLoadState.current;
+
+            if (!previous || !sameIndex(previous.first, range.first) || !sameIndex(previous.last, range.last)) {
+                lazyLoadState.current = range;
+                props.onLazyLoad?.(range);
+            }
+        };
+
         const calculateOptions = () => {
             const { numItemsInViewport, numToleratedItems } = calculateNumItems();
-            const calculateLast = (_first, _num, _numT, _isCols = false) => getLast(_first + _num + (_first < _numT ? 2 : 3) * _numT, _isCols);
-            const last = both
-                ? { rows: calculateLast(firstState.rows, numItemsInViewport.rows, numToleratedItems[0]), cols: calculateLast(firstState.cols, numItemsInViewport.cols, numToleratedItems[1], true) }
-                : calculateLast(firstState, numItemsInViewport, numToleratedItems);
+            const previousFirst = firstState;
+            const first = both
+                ? { rows: Math.min(previousFirst.rows, Math.max(0, getLast(Infinity) - 1)), cols: Math.min(previousFirst.cols, Math.max(0, getLast(Infinity, true) - 1)) }
+                : Math.min(previousFirst, Math.max(0, getLast(Infinity, horizontal) - 1));
+            const last = calculateRangeEnd(first, numItemsInViewport, numToleratedItems);
 
             setNumItemsInViewportState(numItemsInViewport);
             setNumToleratedItemsState(numToleratedItems);
-            setLastState(last);
+            setContentPosition({ first });
+            setRange((previous) => (sameIndex(previous.first, first) && sameIndex(previous.last, last) ? previous : { first, last }));
 
             if (props.showLoader) {
                 setLoaderArrState(both ? Array.from({ length: numItemsInViewport.rows }).map(() => Array.from({ length: numItemsInViewport.cols })) : Array.from({ length: numItemsInViewport }));
             }
 
             if (props.lazy) {
-                Promise.resolve().then(() => {
-                    lazyLoadState.current = {
-                        first: props.step ? (both ? { rows: 0, cols: firstState.cols } : 0) : firstState,
-                        last: Math.min(props.step ? props.step : last, (props.items || []).length)
-                    };
+                const range = getLazyRange(first, last, pageRef.current);
 
-                    props.onLazyLoad && props.onLazyLoad(lazyLoadState.current);
+                Promise.resolve().then(() => {
+                    if (elementRef.current) {
+                        notifyLazyLoad(range);
+                    }
                 });
             }
         };
@@ -262,17 +325,20 @@ const VirtualScrollerView = React.memo(
         };
 
         const getLast = (last = 0, isCols) => {
-            return props.items ? Math.min(isCols ? (props.columns || props.items[0])?.length || 0 : (props.items || []).length, last) : 0;
+            const items = props.items ?? [];
+            const columns = props.columns ?? (both ? items[0] : items);
+
+            return Math.min(isCols ? (columns?.length ?? 0) : items.length, last);
         };
 
         const getContentPosition = () => {
             if (contentRef.current) {
                 const style = getComputedStyle(contentRef.current);
                 const rtl = style.direction === 'rtl';
-                const left = parseFloat(style.paddingLeft) + Math.max(parseFloat(style.left) || 0, 0);
-                const right = parseFloat(style.paddingRight) + Math.max(parseFloat(style.right) || 0, 0);
-                const top = parseFloat(style.paddingTop) + Math.max(parseFloat(style.top) || 0, 0);
-                const bottom = parseFloat(style.paddingBottom) + Math.max(parseFloat(style.bottom) || 0, 0);
+                const left = (parseFloat(style.paddingLeft) || 0) + Math.max(parseFloat(style.left) || 0, 0);
+                const right = (parseFloat(style.paddingRight) || 0) + Math.max(parseFloat(style.right) || 0, 0);
+                const top = (parseFloat(style.paddingTop) || 0) + Math.max(parseFloat(style.top) || 0, 0);
+                const bottom = (parseFloat(style.paddingBottom) || 0) + Math.max(parseFloat(style.bottom) || 0, 0);
 
                 return { start: rtl ? right : left, top, x: left + right, y: top + bottom, rtl };
             }
@@ -338,7 +404,7 @@ const VirtualScrollerView = React.memo(
             const target = event.target;
             const contentPos = getContentPosition();
             const calculateScrollPos = (_pos, _cpos) => (_pos ? (_pos > _cpos ? _pos - _cpos : _pos) : 0);
-            const calculateCurrentIndex = (_pos, _size) => Math.floor(_pos / (_size || _pos));
+            const calculateCurrentIndex = (position, size) => (size > 0 ? Math.floor(position / size) : 0);
 
             const calculateTriggerIndex = (_currentIndex, _first, _last, _num, _numT, _isScrollDownOrRight) => {
                 return _currentIndex <= _numT ? _numT : _isScrollDownOrRight ? _last - _num - _numT : _first + _numT - 1;
@@ -359,7 +425,7 @@ const VirtualScrollerView = React.memo(
                     lastValue = lastValue + (_numT + 1);
                 }
 
-                return getLast(lastValue, _isCols);
+                return getLast(props.appendOnly ? Math.max(_last, lastValue) : lastValue, _isCols);
             };
 
             const scrollTop = calculateScrollPos(target.scrollTop, contentPos.top);
@@ -377,17 +443,17 @@ const VirtualScrollerView = React.memo(
                 if (!props.appendOnly || (props.appendOnly && (isScrollDown || isScrollRight))) {
                     const currentIndex = { rows: calculateCurrentIndex(scrollTop, props.itemSize[0]), cols: calculateCurrentIndex(scrollLeft, props.itemSize[1]) };
                     const triggerIndex = {
-                        rows: calculateTriggerIndex(currentIndex.rows, firstState.rows, lastState.rows, numItemsInViewportState.rows, numToleratedItemsState[0], isScrollDown),
-                        cols: calculateTriggerIndex(currentIndex.cols, firstState.cols, lastState.cols, numItemsInViewportState.cols, numToleratedItemsState[1], isScrollRight)
+                        rows: calculateTriggerIndex(currentIndex.rows, firstState.rows, lastState.rows, numItemsInViewportState.rows, numToleratedItemsState?.[0] ?? 0, isScrollDown),
+                        cols: calculateTriggerIndex(currentIndex.cols, firstState.cols, lastState.cols, numItemsInViewportState.cols, numToleratedItemsState?.[1] ?? 0, isScrollRight)
                     };
 
                     newFirst = {
-                        rows: calculateFirst(currentIndex.rows, triggerIndex.rows, firstState.rows, lastState.rows, numItemsInViewportState.rows, numToleratedItemsState[0], isScrollDown),
-                        cols: calculateFirst(currentIndex.cols, triggerIndex.cols, firstState.cols, lastState.cols, numItemsInViewportState.cols, numToleratedItemsState[1], isScrollRight)
+                        rows: calculateFirst(currentIndex.rows, triggerIndex.rows, firstState.rows, lastState.rows, numItemsInViewportState.rows, numToleratedItemsState?.[0] ?? 0, isScrollDown),
+                        cols: calculateFirst(currentIndex.cols, triggerIndex.cols, firstState.cols, lastState.cols, numItemsInViewportState.cols, numToleratedItemsState?.[1] ?? 0, isScrollRight)
                     };
                     newLast = {
-                        rows: calculateLast(currentIndex.rows, newFirst.rows, lastState.rows, numItemsInViewportState.rows, numToleratedItemsState[0]),
-                        cols: calculateLast(currentIndex.cols, newFirst.cols, lastState.cols, numItemsInViewportState.cols, numToleratedItemsState[1], true)
+                        rows: calculateLast(currentIndex.rows, newFirst.rows, lastState.rows, numItemsInViewportState.rows, numToleratedItemsState?.[0] ?? 0),
+                        cols: calculateLast(currentIndex.cols, newFirst.cols, lastState.cols, numItemsInViewportState.cols, numToleratedItemsState?.[1] ?? 0, true)
                     };
 
                     isRangeChanged = newFirst.rows !== firstState.rows || newLast.rows !== lastState.rows || newFirst.cols !== firstState.cols || newLast.cols !== lastState.cols || isItemRangeChanged.current;
@@ -399,10 +465,10 @@ const VirtualScrollerView = React.memo(
 
                 if (!props.appendOnly || (props.appendOnly && isScrollDownOrRight)) {
                     const currentIndex = calculateCurrentIndex(scrollPos, props.itemSize);
-                    const triggerIndex = calculateTriggerIndex(currentIndex, firstState, lastState, numItemsInViewportState, numToleratedItemsState, isScrollDownOrRight);
+                    const triggerIndex = calculateTriggerIndex(currentIndex, firstState, lastState, numItemsInViewportState, numToleratedItemsState ?? 0, isScrollDownOrRight);
 
-                    newFirst = calculateFirst(currentIndex, triggerIndex, firstState, lastState, numItemsInViewportState, numToleratedItemsState, isScrollDownOrRight);
-                    newLast = calculateLast(currentIndex, newFirst, lastState, numItemsInViewportState, numToleratedItemsState);
+                    newFirst = calculateFirst(currentIndex, triggerIndex, firstState, lastState, numItemsInViewportState, numToleratedItemsState ?? 0, isScrollDownOrRight);
+                    newLast = calculateLast(currentIndex, newFirst, lastState, numItemsInViewportState, numToleratedItemsState ?? 0, horizontal);
                     isRangeChanged = newFirst !== firstState || newLast !== lastState || isItemRangeChanged.current;
                     newScrollPos = scrollPos;
                 }
@@ -424,25 +490,16 @@ const VirtualScrollerView = React.memo(
 
                 setContentPosition(newState);
 
-                setFirstState(first);
-                setLastState(last);
-
-                props.onScrollIndexChange && props.onScrollIndexChange(newState);
+                setRange(newState);
+                isItemRangeChanged.current = false;
+                props.onScrollIndexChange?.(newState);
 
                 if (props.lazy && isPageChanged(first)) {
-                    const newLazyLoadState = {
-                        first: props.step ? Math.min(getPageByFirst(first) * props.step, (props.items || []).length - props.step) : first,
-                        last: Math.min(props.step ? (getPageByFirst(first) + 1) * props.step : last, (props.items || []).length)
-                    };
-
-                    const isLazyStateChanged = !lazyLoadState.current || lazyLoadState.current.first !== newLazyLoadState.first || lazyLoadState.current.last !== newLazyLoadState.last;
-
-                    isLazyStateChanged && props.onLazyLoad && props.onLazyLoad(newLazyLoadState);
-                    lazyLoadState.current = newLazyLoadState;
+                    notifyLazyLoad(getLazyRange(first, last, getPageByFirst(first)));
                 }
 
-                if (props.step && !both) {
-                    setPageState(getPageByFirst(first));
+                if (props.step) {
+                    pageRef.current = getPageByFirst(first);
                 }
             }
         };
@@ -481,7 +538,7 @@ const VirtualScrollerView = React.memo(
                     const reinit = both ? isDiffWidth || isDiffHeight : horizontal ? isDiffWidth : vertical ? isDiffHeight : false;
 
                     if (reinit) {
-                        setNumToleratedItemsState(props.numToleratedItems);
+                        init();
                         defaultWidth.current = width;
                         defaultHeight.current = height;
                         defaultContentWidth.current = DomHandler.getWidth(contentRef.current);
@@ -554,8 +611,8 @@ const VirtualScrollerView = React.memo(
         const init = () => {
             if (!props.disabled && isVisible()) {
                 setSize();
-                calculateOptions();
                 setSpacerSize();
+                calculateOptions();
             }
         };
 
@@ -570,10 +627,22 @@ const VirtualScrollerView = React.memo(
         };
 
         React.useEffect(() => {
-            if (!viewInitialized.current && isVisible()) {
-                viewInit();
-                viewInitialized.current = true;
+            let cancelled = false;
+
+            // Let the owning overlay attach and apply its theme before reading
+            // dimensions. The cleanup also cancels the StrictMode rehearsal.
+            if (!viewInitialized.current) {
+                Promise.resolve().then(() => {
+                    if (!cancelled && !viewInitialized.current && isVisible()) {
+                        viewInitialized.current = true;
+                        viewInit();
+                    }
+                });
             }
+
+            return () => {
+                cancelled = true;
+            };
         });
 
         useUpdateEffect(() => {
@@ -581,16 +650,8 @@ const VirtualScrollerView = React.memo(
         }, [props.itemSize, props.scrollHeight, props.scrollWidth]);
 
         useUpdateEffect(() => {
-            if (props.numToleratedItems !== numToleratedItemsState) {
-                setNumToleratedItemsState(props.numToleratedItems);
-            }
+            init();
         }, [props.numToleratedItems]);
-
-        useUpdateEffect(() => {
-            if (props.numToleratedItems === numToleratedItemsState) {
-                init(); // reinit after resizing
-            }
-        }, [numToleratedItemsState]);
 
         useUpdateEffect(() => {
             // Check if the previous/current rows array exists
@@ -607,15 +668,15 @@ const VirtualScrollerView = React.memo(
             // If both is true, we also need to check the lengths of the first element (assuming it's a matrix)
             if (both && !valuesChanged) {
                 // Get the length of the columns or 0
-                const prevColumnsLength = prevRowsExist && prevProps.items.length > 0 ? prevProps.items[0].length : 0;
-                const currentColumnsLength = currentRowsExist && props.items.length > 0 ? props.items[0].length : 0;
+                const prevColumnsLength = prevRowsExist && prevProps.items.length > 0 ? ((prevProps.columns ?? prevProps.items[0])?.length ?? 0) : 0;
+                const currentColumnsLength = currentRowsExist && props.items.length > 0 ? ((props.columns ?? props.items[0])?.length ?? 0) : 0;
 
                 // Check if the length of the columns has changed
                 valuesChanged = prevColumnsLength !== currentColumnsLength;
             }
 
             // If the previous items array doesn't exist or if any values have changed, call the init function
-            if (!prevRowsExist || valuesChanged) {
+            if ((!prevRowsExist && currentRowsExist) || valuesChanged) {
                 init();
             }
 

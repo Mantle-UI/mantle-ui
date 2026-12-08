@@ -366,7 +366,12 @@ const legacyPresetOverrides = {
                 toggler: { background: 'inherit', color: 'inherit', borderRadius: '50%' }
             },
             scrolltop: {
-                root: { background: 'rgba(244, 114, 182, 0.16)', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)' },
+                root: {
+                    background: 'rgba(244, 114, 182, 0.16)',
+                    shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)',
+                    hoverBackground: 'rgba(244, 114, 182, 0.3616)',
+                    activeBackground: 'rgba(244, 114, 182, 0.16)'
+                },
                 icon: { color: 'rgba(255, 255, 255, 0.87)', size: '1.5rem' }
             },
             speeddial: { mask: { background: 'rgba(0, 0, 0, 0.4)', borderRadius: '6px' } },

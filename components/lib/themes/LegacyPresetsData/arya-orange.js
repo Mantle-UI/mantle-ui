@@ -361,7 +361,15 @@ const legacyPresetOverrides = {
                 connector: { color: '#383838' },
                 toggler: { background: 'inherit', color: 'inherit', borderRadius: '50%' }
             },
-            scrolltop: { root: { background: 'rgba(255, 213, 79, 0.16)', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)' }, icon: { color: 'rgba(255, 255, 255, 0.87)', size: '1.5rem' } },
+            scrolltop: {
+                root: {
+                    background: 'rgba(255, 213, 79, 0.16)',
+                    shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)',
+                    hoverBackground: 'rgba(255, 213, 79, 0.3616)',
+                    activeBackground: 'rgba(255, 213, 79, 0.16)'
+                },
+                icon: { color: 'rgba(255, 255, 255, 0.87)', size: '1.5rem' }
+            },
             speeddial: { mask: { background: 'rgba(0, 0, 0, 0.4)', borderRadius: '3px' } },
             stepper: {
                 nav: { padding: '0' },

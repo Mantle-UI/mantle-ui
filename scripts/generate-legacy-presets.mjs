@@ -974,6 +974,46 @@ function migrateLegacyBreadcrumbStates(tokens, name, theme) {
     }
 }
 
+const legacyScrollTopHoverContrastRegressions = new Set([
+    'arya-blue',
+    'arya-green',
+    'arya-orange',
+    'lara-dark-amber',
+    'lara-dark-blue',
+    'lara-dark-cyan',
+    'lara-dark-green',
+    'lara-dark-indigo',
+    'lara-dark-pink',
+    'lara-dark-purple',
+    'lara-dark-teal',
+    'mira',
+    'saga-orange',
+    'soho-dark',
+    'vela-blue',
+    'vela-green',
+    'vela-orange',
+    'viva-dark'
+]);
+
+function migrateLegacyScrollTopActionFills(tokens, name, theme) {
+    if (!legacyScrollTopHoverContrastRegressions.has(name)) {
+        return;
+    }
+
+    const selector = '.p-scrolltop.p-link';
+    const hover = getState(theme, selector, 'hover', 'background-color', 'background');
+    assert.ok(hover, 'Missing legacy ScrollTop hover background for ' + name);
+    set(tokens, 'components.scrolltop.root.hoverBackground', hover);
+
+    if (name !== 'mira') {
+        // Legacy Space activation used the base fill when no active rule existed.
+        // Using that distinct fill also retains pointer-active feedback without changing the icon ink.
+        const active = getState(theme, selector, 'active', 'background-color', 'background') ?? theme.get(selector, 'background-color', 'background');
+        assert.ok(active, 'Missing legacy ScrollTop active or base background for ' + name);
+        set(tokens, 'components.scrolltop.root.activeBackground', active);
+    }
+}
+
 export async function generateLegacyPresets({ check = false } = {}) {
     const { legacyFlexAliases } = loadModule(path.join(modules, 'componentbase/appearance/LegacyFlexAliasesCss.js'));
     const readPalette = (name) => readFlexPalette(summarizeTheme(name, fs.readFileSync(path.join(source, name, 'theme.css'), 'utf8')), legacyFlexAliases);
@@ -1048,6 +1088,7 @@ export async function generateLegacyPresets({ check = false } = {}) {
         migrateInlineMessageBorders(tokens, theme);
         migrateLegacyBadgeContrast(tokens, name, theme.colorScheme);
         migrateLegacyBreadcrumbStates(tokens, name, theme);
+        migrateLegacyScrollTopActionFills(tokens, name, theme);
         migrateLegacyRadioCheckedIcon(tokens, name, theme);
         migrateLegacyTerminalContrast(tokens, name, theme);
 

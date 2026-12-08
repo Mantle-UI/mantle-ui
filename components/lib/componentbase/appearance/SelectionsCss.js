@@ -354,6 +354,8 @@ export const SelectionsCss = ({ prefix = 'mantle' } = {}) => {
         rule(`${toggleButtonSelectedHover} .p-button-label`, `color: ${variable('toggleButton.label.selectedHoverColor')};`),
         rule(`${toggleButtonSelectedHover} .p-button-icon`, `color: ${variable('toggleButton.icon.selectedHoverColor')};`),
         rule('.p-togglebutton > .p-button .p-button-icon-left', `margin-right: ${variable('toggleButton.icon.gap')};`),
-        rule('.p-togglebutton > .p-button .p-button-icon-right', `margin-left: ${variable('toggleButton.icon.gap')};`)
+        rule('.p-togglebutton > .p-button .p-button-icon-right', `margin-left: ${variable('toggleButton.icon.gap')};`),
+        rule('.p-togglebutton > .p-button.p-button.p-button.p-button.p-button-icon-only', 'padding-inline: 0;'),
+        rule('.p-togglebutton > .p-button.p-button-icon-only .p-button-icon', 'flex-shrink: 0; margin-inline: 0;')
     ].join('\n');
 };

@@ -29,8 +29,8 @@ export const InputText = React.memo(
         const useTooltipWrapper = hasTooltip && !!props.tooltipOptions?.showOnDisabled;
         const rootPassThrough = ptm('root');
 
-        React.useImperativeHandle(ref, () => elementRef.current, [useTooltipWrapper]);
-        React.useImperativeHandle(rootPassThrough?.ref, () => elementRef.current, [useTooltipWrapper]);
+        React.useImperativeHandle(ref, () => elementRef.current);
+        React.useImperativeHandle(rootPassThrough?.ref, () => elementRef.current);
 
         const onKeyDown = (event) => {
             props.onKeyDown && props.onKeyDown(event);

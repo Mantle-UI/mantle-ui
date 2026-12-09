@@ -76,6 +76,9 @@ for (const name of legacyThemeNames) {
     assert.ok(legacyTextInvalid, report('original legacy InputText invalid border exists'));
     assert.equal(light['inputtext.root.invalidBorderColor'], legacyTextInvalid, report('historical InputText invalid border'));
     assert.equal(light['inputtext.root.invalidFocusShadow'], legacyTextInvalidShadow, report('historical InputText invalid focus shadow'));
+    assert.equal(light['inputtextarea.root.focusShadow'], historicalFocusShadow, report('historical InputTextarea focus shadow'));
+    assert.equal(light['inputtextarea.root.invalidBorderColor'], legacyTextInvalid, report('historical InputTextarea invalid border'));
+    assert.equal(light['inputtextarea.root.invalidFocusShadow'], legacyTextInvalidShadow, report('historical InputTextarea invalid focus shadow'));
 
     assert.ok(legacySwitchDuration && legacySwitchInvalid && legacyNumberInvalid, report('original legacy switch and number state values exist'));
     assert.equal(light['inputswitch.handle.transitionDuration'], legacySwitchDuration, report('historical InputSwitch knob duration'));

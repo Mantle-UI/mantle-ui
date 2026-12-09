@@ -844,6 +844,7 @@ export type AuraComponentShapes = {
             disabledOpacity: true;
             focusShadow: true;
             transitionDuration: true;
+            invalidFocusShadow: true;
         };
     };
     inputotp: {
@@ -4159,6 +4160,7 @@ export type AuraTokenPath =
     | 'inputtextarea.root.focusShadow'
     | 'inputtextarea.root.hoverBorderColor'
     | 'inputtextarea.root.invalidBorderColor'
+    | 'inputtextarea.root.invalidFocusShadow'
     | 'inputtextarea.root.paddingX'
     | 'inputtextarea.root.paddingY'
     | 'inputtextarea.root.placeholderColor'

@@ -595,6 +595,11 @@ function migrateControls(tokens, theme, presetName) {
     assert.ok(invalidInputTextBorderColor, 'Missing legacy InputText invalid border for ' + presetName);
     set(tokens, 'components.inputtext.root.invalidBorderColor', invalidInputTextBorderColor);
     set(tokens, 'components.inputtext.root.invalidFocusShadow', invalidInputTextFocusShadow);
+
+    // InputTextarea used the same legacy .p-inputtext paints but now owns independent tokens.
+    set(tokens, 'components.inputtextarea.root.focusShadow', inputFocusShadow ?? 'none');
+    set(tokens, 'components.inputtextarea.root.invalidBorderColor', invalidInputTextBorderColor);
+    set(tokens, 'components.inputtextarea.root.invalidFocusShadow', invalidInputTextFocusShadow);
     // InputNumber and InputOtp rendered their focus paint through the legacy .p-inputtext rule.
     // Preserve that appearance while keeping each component's token independently overridable.
     set(tokens, 'components.inputnumber.input.focusShadow', inputFocusShadow ?? 'none');

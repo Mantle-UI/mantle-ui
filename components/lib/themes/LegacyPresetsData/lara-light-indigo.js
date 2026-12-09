@@ -412,6 +412,7 @@ const legacyPresetOverrides = {
             iconfield: { root: { iconOffset: '0.75rem', inputPadding: '2.5rem' } },
             colorpicker: { panel: { background: '#323232' }, handle: { borderColor: '#ffffff' }, alpha: { color: '#fff' } },
             fileupload: { buttonbar: { background: '#f9fafb', color: '#374151', padding: '1.25rem', gap: '0.5rem' }, content: { background: '#ffffff', color: '#4b5563', padding: '2rem 1rem' } },
+            inputtextarea: { root: { focusShadow: '0 0 0 0.2rem #c7d2fe', invalidBorderColor: '#e24c4c', invalidFocusShadow: '0 0 0 0.2rem #c7d2fe' } },
             inputnumber: { input: { focusShadow: '0 0 0 0.2rem #c7d2fe', invalidBorderColor: '#e24c4c', invalidFocusShadow: '0 0 0 0.2rem #c7d2fe', filledFocusBackground: '#ffffff' } },
             inputmask: { root: { filledFocusBackground: '#ffffff' } },
             inputgroup: { addon: { minWidth: '3rem', paddingX: '0.75rem', paddingY: '0.75rem' } },

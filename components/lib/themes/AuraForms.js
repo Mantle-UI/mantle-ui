@@ -101,7 +101,7 @@ export const auraFormComponents = {
         button: buttonTokens()
     },
     inputtextarea: {
-        root: fieldTokens()
+        root: fieldTokens({ invalidFocusShadow: 'initial' })
     },
     inputotp: {
         root: {

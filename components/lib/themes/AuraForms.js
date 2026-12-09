@@ -85,7 +85,7 @@ export const auraFormComponents = {
         }
     },
     inputtext: {
-        root: fieldTokens({ disabledBackground: 'initial', disabledBorderColor: 'initial', disabledColor: 'initial', filledFocusBackground: 'initial' }),
+        root: fieldTokens({ disabledBackground: 'initial', disabledBorderColor: 'initial', disabledColor: 'initial', filledFocusBackground: 'initial', invalidFocusShadow: 'initial' }),
         small: { fontSize: 'initial', paddingX: 'initial', paddingY: 'initial' },
         large: { fontSize: 'initial', paddingX: 'initial', paddingY: 'initial' }
     },

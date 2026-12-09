@@ -45,7 +45,18 @@ const legacyPresetOverrides = {
             selectButton: { button: { invalidBorderColor: '#e24c4c', selectedHoverBackground: '#4f46e5', selectedHoverBorderColor: '#4f46e5' }, label: { selectedHoverColor: '#ffffff' } },
             toggleButton: { root: { invalidBorderColor: '#e24c4c', selectedHoverBackground: '#4f46e5', selectedHoverBorderColor: '#4f46e5', selectedHoverColor: '#ffffff' }, icon: { selectedHoverColor: '#ffffff' } },
             inputtext: {
-                root: { background: '#ffffff', borderRadius: '6px', color: '#4b5563', hoverBorderColor: '#6366f1', focusBorderColor: '#6366f1', focusShadow: '0 0 0 0.2rem #c7d2fe', filledBackground: '#f3f4f6', filledFocusBackground: '#ffffff' },
+                root: {
+                    background: '#ffffff',
+                    borderRadius: '6px',
+                    color: '#4b5563',
+                    hoverBorderColor: '#6366f1',
+                    focusBorderColor: '#6366f1',
+                    focusShadow: '0 0 0 0.2rem #c7d2fe',
+                    filledBackground: '#f3f4f6',
+                    invalidBorderColor: '#e24c4c',
+                    invalidFocusShadow: '0 0 0 0.2rem #c7d2fe',
+                    filledFocusBackground: '#ffffff'
+                },
                 small: { paddingX: '0.65625rem', paddingY: '0.65625rem', fontSize: '0.875rem' },
                 large: { paddingX: '0.9375rem', paddingY: '0.9375rem', fontSize: '1.25rem' }
             },
@@ -238,7 +249,7 @@ const legacyPresetOverrides = {
                 input: { color: '#4b5563' },
                 token: { background: '#e5e7eb', borderRadius: '16px', color: '#4b5563' }
             },
-            inputotp: { root: { gap: '0.5rem' } },
+            inputotp: { root: { gap: '0.5rem' }, input: { focusShadow: '0 0 0 0.2rem #c7d2fe' } },
             password: {
                 panel: { background: '#ffffff', borderRadius: '6px', shadow: '0 2px 12px 0 rgba(0, 0, 0, 0.1)', color: '#4b5563', padding: '1.25rem' },
                 meter: { background: '#e5e7eb', marginBottom: '0.5rem' },

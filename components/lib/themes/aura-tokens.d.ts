@@ -413,6 +413,7 @@ export type AuraComponentShapes = {
             disabledBorderColor: true;
             disabledColor: true;
             filledFocusBackground: true;
+            invalidFocusShadow: true;
         };
         small: { fontSize: true; paddingX: true; paddingY: true };
         large: { fontSize: true; paddingX: true; paddingY: true };
@@ -4137,6 +4138,7 @@ export type AuraTokenPath =
     | 'inputtext.root.focusShadow'
     | 'inputtext.root.hoverBorderColor'
     | 'inputtext.root.invalidBorderColor'
+    | 'inputtext.root.invalidFocusShadow'
     | 'inputtext.root.paddingX'
     | 'inputtext.root.paddingY'
     | 'inputtext.root.placeholderColor'

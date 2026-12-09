@@ -587,8 +587,18 @@ function migrateControls(tokens, theme, presetName) {
     const inputFocusShadow = getState(theme, inputSelector, 'focus', 'box-shadow');
 
     set(tokens, 'components.inputtext.root.focusShadow', inputFocusShadow);
-    // The legacy InputNumber field used the same .p-inputtext focus paint.
+
+    const invalidInputText = '.p-inputtext.p-invalid.p-component';
+    const invalidInputTextBorderColor = theme.get(invalidInputText, 'border-color');
+    const invalidInputTextFocusShadow = theme.get(inputSelector + ':enabled:focus.p-invalid', 'box-shadow') ?? getState(theme, invalidInputText, 'focus', 'box-shadow') ?? inputFocusShadow ?? 'none';
+
+    assert.ok(invalidInputTextBorderColor, 'Missing legacy InputText invalid border for ' + presetName);
+    set(tokens, 'components.inputtext.root.invalidBorderColor', invalidInputTextBorderColor);
+    set(tokens, 'components.inputtext.root.invalidFocusShadow', invalidInputTextFocusShadow);
+    // InputNumber and InputOtp rendered their focus paint through the legacy .p-inputtext rule.
+    // Preserve that appearance while keeping each component's token independently overridable.
     set(tokens, 'components.inputnumber.input.focusShadow', inputFocusShadow ?? 'none');
+    set(tokens, 'components.inputotp.input.focusShadow', inputFocusShadow ?? 'none');
     const invalidNumber = '.p-inputnumber.p-invalid.p-component > .p-inputtext';
     const invalidNumberFocus = '.p-inputnumber.p-invalid .p-inputtext';
 

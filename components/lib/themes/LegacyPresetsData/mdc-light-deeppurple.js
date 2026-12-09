@@ -151,6 +151,8 @@ const legacyPresetOverrides = {
                     focusBorderColor: '#673AB7',
                     focusShadow: 'inset 0 0 0 1px #673AB7, inset 0 0 0 1px #673AB7, inset 0 0 0 1px #673AB7, inset 0 0 0 1px #673AB7',
                     filledBackground: '#f5f5f5',
+                    invalidBorderColor: '#b00020',
+                    invalidFocusShadow: 'inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020',
                     placeholderColor: 'rgba(0, 0, 0, 0.6)'
                 },
                 small: { paddingX: '0.65625rem', paddingY: '0.65625rem', fontSize: '0.875rem' },
@@ -361,7 +363,7 @@ const legacyPresetOverrides = {
                 input: { color: 'rgba(0, 0, 0, 0.87)', placeholderColor: 'rgba(0, 0, 0, 0.6)' },
                 token: { background: 'rgba(0, 0, 0, 0.12)', borderRadius: '16px', color: 'rgba(0, 0, 0, 0.87)' }
             },
-            inputotp: { root: { gap: '0.5rem' } },
+            inputotp: { root: { gap: '0.5rem' }, input: { focusShadow: 'inset 0 0 0 1px #673AB7, inset 0 0 0 1px #673AB7, inset 0 0 0 1px #673AB7, inset 0 0 0 1px #673AB7' } },
             password: {
                 panel: { background: '#ffffff', borderRadius: '4px', shadow: '0 5px 5px -3px rgba(0, 0, 0, 0.2), 0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12)', color: 'rgba(0, 0, 0, 0.87)', padding: '0.75rem' },
                 meter: { background: 'rgba(103, 58, 183, 0.32)', marginBottom: '0.5rem' },

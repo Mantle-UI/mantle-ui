@@ -56,7 +56,17 @@ const legacyPresetOverrides = {
             selectButton: { button: { invalidBorderColor: '#e24c4c' } },
             toggleButton: { root: { invalidBorderColor: '#e24c4c' } },
             inputtext: {
-                root: { background: '#ffffff', borderRadius: '6px', color: '#4b5563', hoverBorderColor: '#f59e0b', focusBorderColor: '#f59e0b', focusShadow: '0 0 0 0.2rem #fef08a', filledBackground: '#f3f4f6' },
+                root: {
+                    background: '#ffffff',
+                    borderRadius: '6px',
+                    color: '#4b5563',
+                    hoverBorderColor: '#f59e0b',
+                    focusBorderColor: '#f59e0b',
+                    focusShadow: '0 0 0 0.2rem #fef08a',
+                    filledBackground: '#f3f4f6',
+                    invalidBorderColor: '#e24c4c',
+                    invalidFocusShadow: '0 0 0 0.2rem #fef08a'
+                },
                 small: { paddingX: '0.65625rem', paddingY: '0.65625rem', fontSize: '0.875rem' },
                 large: { paddingX: '0.9375rem', paddingY: '0.9375rem', fontSize: '1.25rem' }
             },
@@ -250,7 +260,7 @@ const legacyPresetOverrides = {
                 input: { color: '#4b5563' },
                 token: { background: '#e5e7eb', borderRadius: '16px', color: '#4b5563' }
             },
-            inputotp: { root: { gap: '0.5rem' } },
+            inputotp: { root: { gap: '0.5rem' }, input: { focusShadow: '0 0 0 0.2rem #fef08a' } },
             password: {
                 panel: { background: '#ffffff', borderRadius: '6px', shadow: '0 2px 12px 0 rgba(0, 0, 0, 0.1)', color: '#4b5563', padding: '1.25rem' },
                 meter: { background: '#e5e7eb', marginBottom: '0.5rem' },

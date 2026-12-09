@@ -52,7 +52,10 @@ for (const name of legacyThemeNames) {
     assert.deepEqual(light, dark, report('legacy variant must not switch when the system scheme changes'));
     const legacyInputFocusShadow = legacyTokens.components?.inputtext?.root?.focusShadow;
 
-    assert.equal(light['inputnumber.input.focusShadow'], legacyInputFocusShadow === undefined ? 'none' : light['inputtext.root.focusShadow'], report('historical InputNumber focus shadow'));
+    const historicalFocusShadow = legacyInputFocusShadow === undefined ? 'none' : light['inputtext.root.focusShadow'];
+
+    assert.equal(light['inputnumber.input.focusShadow'], historicalFocusShadow, report('historical InputNumber focus shadow'));
+    assert.equal(light['inputotp.input.focusShadow'], historicalFocusShadow, report('historical InputOtp focus shadow'));
     assert.ok(colorScheme === 'light' || colorScheme === 'dark', report('fixed visual scheme'));
     const declared = postcss.parse(await fs.readFile(path.join(source, name, 'theme.css'), 'utf8'));
     const historicalValue = (selector, property) => {
@@ -67,6 +70,12 @@ for (const name of legacyThemeNames) {
     const legacySwitchDuration = historicalValue('.p-inputswitch .p-inputswitch-slider:before', 'transition-duration');
     const legacySwitchInvalid = historicalValue('.p-inputswitch.p-invalid > .p-inputswitch-slider', 'border-color');
     const legacyNumberInvalid = historicalValue('.p-inputnumber.p-invalid.p-component > .p-inputtext', 'border-color');
+    const legacyTextInvalid = historicalValue('.p-inputtext.p-invalid.p-component', 'border-color');
+    const legacyTextInvalidShadow = historicalValue('.p-inputtext:enabled:focus.p-invalid', 'box-shadow') ?? historicalValue('.p-inputtext.p-invalid.p-component:enabled:focus', 'box-shadow') ?? historicalFocusShadow;
+
+    assert.ok(legacyTextInvalid, report('original legacy InputText invalid border exists'));
+    assert.equal(light['inputtext.root.invalidBorderColor'], legacyTextInvalid, report('historical InputText invalid border'));
+    assert.equal(light['inputtext.root.invalidFocusShadow'], legacyTextInvalidShadow, report('historical InputText invalid focus shadow'));
 
     assert.ok(legacySwitchDuration && legacySwitchInvalid && legacyNumberInvalid, report('original legacy switch and number state values exist'));
     assert.equal(light['inputswitch.handle.transitionDuration'], legacySwitchDuration, report('historical InputSwitch knob duration'));

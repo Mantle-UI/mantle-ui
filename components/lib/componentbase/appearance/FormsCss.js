@@ -20,7 +20,7 @@ const fieldCss = ({ prefix, token, invalidToken = token, selector, hoverSelector
     };
 
     const invalidRing = `0 0 0 var(--${prefix}-focus-ring-width) var(--${prefix}-${invalidToken}-invalid-border-color)`;
-    const hasInvalidFocusShadow = token === 'autocomplete-input' || token === 'inputnumber-input';
+    const hasInvalidFocusShadow = token === 'autocomplete-input' || token === 'inputnumber-input' || token === 'inputtext-root';
     const invalidFocusShadow = hasInvalidFocusShadow ? `var(--${prefix}-${token}-invalid-focus-shadow, ${invalidRing})` : invalidRing;
 
     return `

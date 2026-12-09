@@ -69,6 +69,8 @@ const legacyPresetOverrides = {
                     focusBorderColor: '#883cae',
                     focusShadow: '0 0 0 0.2rem rgba(136, 60, 174, 0.5)',
                     filledBackground: '#efefef',
+                    invalidBorderColor: '#dc3545',
+                    invalidFocusShadow: '0 0 0 0.2rem rgba(136, 60, 174, 0.5)',
                     placeholderColor: '#6c757d'
                 },
                 small: { paddingX: '0.65625rem', paddingY: '0.4375rem', fontSize: '0.875rem' },
@@ -255,7 +257,7 @@ const legacyPresetOverrides = {
                 input: { color: '#212529', placeholderColor: '#6c757d' },
                 token: { background: '#dee2e6', borderRadius: '16px', color: '#212529' }
             },
-            inputotp: { root: { gap: '0.5rem' } },
+            inputotp: { root: { gap: '0.5rem' }, input: { focusShadow: '0 0 0 0.2rem rgba(136, 60, 174, 0.5)' } },
             password: {
                 panel: { background: '#ffffff', borderRadius: '4px', shadow: 'none', color: '#212529', padding: '1.25rem' },
                 meter: { background: '#e9ecef', marginBottom: '0.5rem' },

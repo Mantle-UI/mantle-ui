@@ -295,6 +295,9 @@ assert.equal(materialFieldTokens['calendar.input.joinedFrameInvalidOpenFocusShad
 assert.equal(materialFieldTokens['calendar.input.joinedFrameInvalidFocusShadow'], materialFieldTokens['calendar.input.invalidFocusShadow']);
 assert.match(materialFieldTokens['calendar.input.invalidFocusShadow'], /inset 0 0 0 1px #b00020/);
 assert.equal(auraFieldTokens['autocomplete.multipleContainer.invalidFocusShadow'], 'initial');
+assert.equal(auraFieldTokens['autocomplete.multipleContainer.joinedInvalidFocusShadow'], 'none');
+assert.equal(nanoFieldTokens['autocomplete.multipleContainer.joinedInvalidFocusShadow'], nanoFieldTokens['autocomplete.multipleContainer.invalidFocusShadow']);
+assert.equal(materialFieldTokens['autocomplete.multipleContainer.joinedInvalidFocusShadow'], materialFieldTokens['autocomplete.multipleContainer.invalidFocusShadow']);
 assert.equal(auraFieldTokens['calendar.input.joinedInvalidFocusShadow'], 'initial');
 assert.equal(auraFieldTokens['calendar.input.joinedFrameInvalidOpenFocusShadow'], 'initial');
 assert.match(fluent['button.root.focusShadow'], /^inset/);

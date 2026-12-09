@@ -96,7 +96,15 @@ const legacyPresetOverrides = {
                     selectedBackground: 'rgba(255, 213, 79, 0.16)',
                     selectedColor: 'rgba(255, 255, 255, 0.87)'
                 },
-                multipleContainer: { gap: '0.5rem', hoverBorderColor: '#ffd54f', focusBorderColor: '#ffd54f', focusShadow: '0 0 0 1px #ffe284', invalidBorderColor: '#ef9a9a', invalidFocusShadow: '0 0 0 1px #ffe284' },
+                multipleContainer: {
+                    gap: '0.5rem',
+                    hoverBorderColor: '#ffd54f',
+                    focusBorderColor: '#ffd54f',
+                    focusShadow: '0 0 0 1px #ffe284',
+                    invalidBorderColor: '#ef9a9a',
+                    invalidFocusShadow: '0 0 0 1px #ffe284',
+                    joinedInvalidFocusShadow: '{autocomplete.multipleContainer.invalidFocusShadow}'
+                },
                 multipleInput: { color: 'rgba(255, 255, 255, 0.87)' },
                 token: { background: 'rgba(255, 213, 79, 0.16)', borderRadius: '3px', color: 'rgba(255, 255, 255, 0.87)' },
                 input: {

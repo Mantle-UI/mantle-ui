@@ -153,7 +153,13 @@ export const auraFormComponents = {
             joinedFocusShadow: 'none',
             joinedInvalidFocusShadow: 'none'
         }),
-        multipleContainer: fieldTokens({ disabledOpacity: '1', paddingY: '0.375rem', invalidBorderColor: '{autocomplete.root.invalidBorderColor}', gap: '0.25rem' }),
+        multipleContainer: fieldTokens({
+            disabledOpacity: '1',
+            paddingY: '0.375rem',
+            invalidBorderColor: '{autocomplete.root.invalidBorderColor}',
+            joinedInvalidFocusShadow: 'none',
+            gap: '0.25rem'
+        }),
         multipleInput: {
             background: 'transparent',
             color: '{autocomplete.multipleContainer.color}',

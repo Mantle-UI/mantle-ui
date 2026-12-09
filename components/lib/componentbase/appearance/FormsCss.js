@@ -540,6 +540,52 @@ ${buttonCss({ prefix, token: 'autocomplete-dropdown', selector: '.p-autocomplete
     box-shadow: none;
 }
 
+.p-autocomplete.p-autocomplete-dd.p-autocomplete-multiple.p-invalid:not(:has(:disabled)) {
+    --${prefix}-autocomplete-joined-invalid-outer-width: var(--${prefix}-autocomplete-root-joined-border-width, var(--${prefix}-border-width));
+    border-width: var(--${prefix}-autocomplete-joined-invalid-outer-width);
+    border-color: var(--${prefix}-autocomplete-multiple-container-invalid-border-color);
+}
+.p-autocomplete.p-autocomplete-dd.p-autocomplete-multiple.p-invalid:not(:has(:disabled)):focus-within {
+    box-shadow: var(--${prefix}-autocomplete-root-joined-focus-shadow, 0 0 0 1px var(--${prefix}-autocomplete-multiple-container-invalid-border-color));
+}
+.p-autocomplete.p-autocomplete-dd.p-autocomplete-multiple.p-invalid:not(:has(:disabled)) > .p-autocomplete-multiple-container.p-inputtext {
+    border-width: max(0px, calc(var(--${prefix}-autocomplete-multiple-container-border-width) - var(--${prefix}-autocomplete-joined-invalid-outer-width)));
+    border-style: var(--${prefix}-border-style);
+    border-color: var(--${prefix}-autocomplete-multiple-container-invalid-border-color);
+}
+.p-autocomplete.p-autocomplete-dd.p-autocomplete-multiple.p-invalid:not(:has(:disabled)) > .p-autocomplete-multiple-container.p-inputtext:has(.p-autocomplete-input-token input:focus) {
+    box-shadow: var(--${prefix}-autocomplete-multiple-container-joined-invalid-focus-shadow, none);
+}
+/* A chip or trigger must retain visible focus after its old shared wrapper halo moved inward. */
+.p-autocomplete.p-autocomplete-dd.p-autocomplete-multiple.p-invalid:not(:has(:disabled))
+    :is(.p-autocomplete-token-icon, .p-autocomplete-dropdown.p-button):focus-visible {
+    outline-style: solid;
+    outline-color: currentColor;
+    outline-width: clamp(
+        0px,
+        calc((var(--${prefix}-border-width) - var(--${prefix}-autocomplete-joined-invalid-outer-width)) * 2),
+        2px
+    );
+    outline-offset: -2px;
+}
+.p-autocomplete.p-autocomplete-dd.p-autocomplete-multiple.p-invalid:not(:has(:disabled))
+    .p-autocomplete-token-icon:focus-visible {
+    outline-offset: 2px;
+}
+@media (forced-colors: active) {
+    .p-autocomplete.p-autocomplete-dd.p-autocomplete-multiple.p-invalid:not(:has(:disabled))
+        > .p-autocomplete-multiple-container.p-inputtext:has(.p-autocomplete-input-token input:focus-visible) {
+        outline: 2px solid Highlight;
+        outline-offset: 2px;
+    }
+
+    .p-autocomplete.p-autocomplete-dd.p-autocomplete-multiple.p-invalid:not(:has(:disabled))
+        :is(.p-autocomplete-token-icon, .p-autocomplete-dropdown.p-button):focus-visible {
+        outline-width: 2px;
+        outline-color: Highlight;
+    }
+}
+
 .p-autocomplete.p-autocomplete-dd.p-autocomplete-multiple > .p-autocomplete-dropdown.p-button.p-button.p-button {
     border: 0;
     box-shadow: none;

@@ -2203,6 +2203,7 @@ function migrateLegacyAutoCompleteFrame(tokens, theme, name) {
     set(tokens, 'components.autocomplete.multipleContainer.focusShadow', multipleFocusShadow);
     set(tokens, 'components.autocomplete.multipleContainer.invalidBorderColor', invalidBorderColor);
     set(tokens, 'components.autocomplete.multipleContainer.invalidFocusShadow', multipleInvalidShadow);
+    set(tokens, 'components.autocomplete.multipleContainer.joinedInvalidFocusShadow', '{autocomplete.multipleContainer.invalidFocusShadow}');
     // The published legacy themes put the focus ring on the input, not around the arrow button.
     set(tokens, 'components.autocomplete.root.joinedBorderWidth', '0px');
     set(tokens, 'components.autocomplete.root.joinedFocusShadow', 'none');

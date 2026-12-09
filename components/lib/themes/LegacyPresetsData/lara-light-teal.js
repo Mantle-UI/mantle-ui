@@ -80,7 +80,15 @@ const legacyPresetOverrides = {
             autocomplete: {
                 panel: { background: '#ffffff', borderRadius: '6px', color: '#4b5563', shadow: '0 2px 12px 0 rgba(0, 0, 0, 0.1)' },
                 option: { color: '#4b5563', background: 'transparent', borderRadius: '0', groupColor: '#374151', groupBackground: '#ffffff', selectedBackground: '#0f766e', selectedColor: '#0f766e' },
-                multipleContainer: { gap: '0.5rem', hoverBorderColor: '#14b8a6', focusBorderColor: '#14b8a6', focusShadow: '0 0 0 0.2rem #99f6e4', invalidBorderColor: '#e24c4c', invalidFocusShadow: '0 0 0 0.2rem #99f6e4' },
+                multipleContainer: {
+                    gap: '0.5rem',
+                    hoverBorderColor: '#14b8a6',
+                    focusBorderColor: '#14b8a6',
+                    focusShadow: '0 0 0 0.2rem #99f6e4',
+                    invalidBorderColor: '#e24c4c',
+                    invalidFocusShadow: '0 0 0 0.2rem #99f6e4',
+                    joinedInvalidFocusShadow: '{autocomplete.multipleContainer.invalidFocusShadow}'
+                },
                 multipleInput: { color: '#4b5563' },
                 token: { background: '#0f766e', borderRadius: '6px', color: '#0f766e' },
                 input: {

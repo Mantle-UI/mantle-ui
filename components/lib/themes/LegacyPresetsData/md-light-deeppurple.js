@@ -187,7 +187,8 @@ const legacyPresetOverrides = {
                     focusBorderColor: '#673AB7',
                     focusShadow: 'inset 0 0 0 1px #673AB7, inset 0 0 0 1px #673AB7, inset 0 0 0 1px #673AB7, inset 0 0 0 1px #673AB7',
                     invalidBorderColor: '#b00020',
-                    invalidFocusShadow: 'inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020'
+                    invalidFocusShadow: 'inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020',
+                    joinedInvalidFocusShadow: '{autocomplete.multipleContainer.invalidFocusShadow}'
                 },
                 multipleInput: { color: 'rgba(0, 0, 0, 0.87)' },
                 token: { background: 'rgba(103, 58, 183, 0.12)', borderRadius: '4px', color: '#673AB7' },

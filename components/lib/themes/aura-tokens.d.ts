@@ -534,6 +534,7 @@ export type AuraComponentShapes = {
             disabledOpacity: true;
             focusShadow: true;
             transitionDuration: true;
+            joinedInvalidFocusShadow: true;
             gap: true;
         };
         token: { background: true; color: true; borderRadius: true; hoverBackground: true; focusBackground: true; paddingX: true; paddingY: true; gap: true; focusShadow: true };
@@ -2631,6 +2632,7 @@ export type AuraTokenPath =
     | 'autocomplete.multipleContainer.hoverBorderColor'
     | 'autocomplete.multipleContainer.invalidBorderColor'
     | 'autocomplete.multipleContainer.invalidFocusShadow'
+    | 'autocomplete.multipleContainer.joinedInvalidFocusShadow'
     | 'autocomplete.multipleContainer.paddingX'
     | 'autocomplete.multipleContainer.paddingY'
     | 'autocomplete.multipleContainer.placeholderColor'

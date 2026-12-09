@@ -429,6 +429,16 @@ export const SelectionsCss = ({ prefix = 'mantle' } = {}) => {
         rule('.p-togglebutton > .p-button .p-button-icon-left', `margin-right: ${variable('toggleButton.icon.gap')};`),
         rule('.p-togglebutton > .p-button .p-button-icon-right', `margin-left: ${variable('toggleButton.icon.gap')};`),
         rule('.p-togglebutton > .p-button.p-button.p-button.p-button.p-button-icon-only', 'padding-inline: 0;'),
-        rule('.p-togglebutton > .p-button.p-button-icon-only .p-button-icon', 'flex-shrink: 0; margin-inline: 0;')
+        rule('.p-togglebutton > .p-button.p-button-icon-only .p-button-icon', 'flex-shrink: 0; margin-inline: 0;'),
+        '@media (forced-colors: none) {\n' +
+            [
+                ['checkbox.root', '.p-checkbox.p-invalid.p-invalid:not(.p-disabled):has(> .p-checkbox-input:focus-visible) > .p-checkbox-box', 'checkbox.root.invalidFocusColor'],
+                ['inputswitch.root', '.p-inputswitch.p-invalid.p-invalid:not(.p-disabled):has(> .p-inputswitch-input:focus-visible) > .p-inputswitch-slider'],
+                ['toggleButton.root', '.p-togglebutton.p-invalid.p-invalid:not(.p-disabled):has(> .p-togglebutton-input:focus-visible) > .p-button.p-button.p-button.p-button'],
+                ['selectButton.button', '.p-selectbutton.p-invalid.p-invalid:not(.p-disabled) > .p-button.p-button.p-button.p-button:not(.p-disabled):focus-visible']
+            ]
+                .map(([path, selector, fallback = path + '.focusRing.color']) => rule(selector, 'outline-color: var(' + property(path + '.invalidKeyboardFocusColor') + ', ' + variable(fallback) + ');'))
+                .join('\n') +
+            '\n}'
     ].join('\n');
 };

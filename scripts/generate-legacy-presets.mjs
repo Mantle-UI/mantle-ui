@@ -2299,6 +2299,13 @@ function migrateLegacyChoiceInvalidShade(tokens, theme, name) {
     set(tokens, 'components.checkbox.root.invalidHoverBorderColor', 'color-mix(in srgb, {checkbox.root.invalidBorderColor} 92%, black)');
     set(tokens, 'components.checkbox.root.invalidCheckedHoverBackground', '{checkbox.root.invalidHoverBorderColor}');
 
+    // Tailwind Light used an indigo keyboard outline even when its invalid border was pale red.
+    if (name === 'tailwind-light') {
+        for (const path of ['checkbox.root', 'inputswitch.root', 'toggleButton.root', 'selectButton.button']) {
+            set(tokens, 'components.' + path + '.invalidKeyboardFocusColor', tokens.semantic.focusRing.color);
+        }
+    }
+
     // These light legacy reds cannot support a white tick once the fill uses the historical red.
     if (['rhea', 'soho-light', 'tailwind-light', 'viva-light'].includes(name)) {
         set(tokens, 'components.checkbox.root.invalidCheckedColor', '#18181b');

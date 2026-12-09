@@ -53,11 +53,28 @@ const legacyPresetOverrides = {
                 }
             },
             selectButton: {
-                button: { invalidBorderColor: '#f0a9a7', selectedBackground: '#4f46e5', selectedBorderColor: '#4f46e5', selectedColor: '#ffffff', selectedHoverBackground: '#4338ca', selectedHoverBorderColor: '#4338ca' },
+                button: {
+                    invalidBorderColor: '#f0a9a7',
+                    invalidKeyboardFocusColor: '#6366f1',
+                    selectedBackground: '#4f46e5',
+                    selectedBorderColor: '#4f46e5',
+                    selectedColor: '#ffffff',
+                    selectedHoverBackground: '#4338ca',
+                    selectedHoverBorderColor: '#4338ca'
+                },
                 label: { selectedHoverColor: '#ffffff' }
             },
             toggleButton: {
-                root: { invalidBorderColor: '#f0a9a7', selectedBackground: '#4f46e5', selectedBorderColor: '#4f46e5', selectedColor: '#ffffff', selectedHoverBackground: '#4338ca', selectedHoverBorderColor: '#4338ca', selectedHoverColor: '#ffffff' },
+                root: {
+                    invalidBorderColor: '#f0a9a7',
+                    invalidKeyboardFocusColor: '#6366f1',
+                    selectedBackground: '#4f46e5',
+                    selectedBorderColor: '#4f46e5',
+                    selectedColor: '#ffffff',
+                    selectedHoverBackground: '#4338ca',
+                    selectedHoverBorderColor: '#4338ca',
+                    selectedHoverColor: '#ffffff'
+                },
                 icon: { selectedHoverColor: '#ffffff' }
             },
             inputtext: {
@@ -126,6 +143,7 @@ const legacyPresetOverrides = {
                     invalidBorderColor: '#f0a9a7',
                     invalidHoverBorderColor: 'color-mix(in srgb, {checkbox.root.invalidBorderColor} 92%, black)',
                     invalidCheckedHoverBackground: '{checkbox.root.invalidHoverBorderColor}',
+                    invalidKeyboardFocusColor: '#6366f1',
                     invalidCheckedColor: '#18181b'
                 }
             },
@@ -155,7 +173,8 @@ const legacyPresetOverrides = {
                     checkedBackground: '#4f46e5',
                     checkedHandleBackground: '#ffffff',
                     checkedHoverBackground: '#4338ca',
-                    invalidBorderColor: '#f0a9a7'
+                    invalidBorderColor: '#f0a9a7',
+                    invalidKeyboardFocusColor: '#6366f1'
                 },
                 handle: { size: '1.25rem', offset: '0.25rem', borderRadius: '50%', transitionDuration: '0.2s' }
             },

@@ -225,7 +225,15 @@ assert.equal(laraDarkCyanCascade['cascadeselect.panel.borderColor'], '#424b57');
 assert.equal(laraDarkCyanCascade['checkbox.root.invalidBorderColor'], '#fca5a5');
 assert.equal(laraDarkCyanCascade['checkbox.root.invalidCheckedBackground'], '#fca5a5');
 assert.equal(bootstrap['checkbox.root.invalidBorderColor'], '#dc3545');
-assert.equal(resolvePreset(createLegacyPreset('tailwind-light'), 'light')['checkbox.root.invalidCheckedColor'], '#18181b');
+const tailwindLight = resolvePreset(createLegacyPreset('tailwind-light'), 'light');
+
+assert.equal(tailwindLight['checkbox.root.invalidCheckedColor'], '#18181b');
+for (const path of ['checkbox.root', 'inputswitch.root', 'toggleButton.root', 'selectButton.button']) {
+    assert.equal(tailwindLight[path + '.invalidBorderColor'], '#f0a9a7');
+    assert.equal(tailwindLight[path + '.invalidKeyboardFocusColor'], '#6366f1');
+    assert.equal(laraDarkCyanCascade[path + '.invalidKeyboardFocusColor'], undefined);
+    assert.equal(resolvePreset(Aura, 'light')[path + '.invalidKeyboardFocusColor'], undefined);
+}
 assert.equal(resolvePreset(Aura, 'dark')['checkbox.root.invalidBorderColor'], '#ef4444');
 assert.equal(laraDarkCyanCascade['floatlabel.label.color'], 'rgba(255, 255, 255, 0.6)');
 assert.equal(laraDarkCyanCascade['floatlabel.label.activeColor'], laraDarkCyanCascade['floatlabel.label.color']);

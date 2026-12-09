@@ -29,6 +29,16 @@ export function Root({ children }) {
 - The standalone CDN bundle can use static CSS, or load its optional `themes/themes.min.js` after the main MantleUI script for runtime Aura. Individually importable fixed variants are available through package entry points.
 - `unstyled` continues to suppress Mantle's styled appearance; do not load a static theme if you want no default styling.
 
+## Optional: migrate PrimeReact imports
+
+If you're moving an app from PrimeReact, install the Mantle version you want to use, then preview the import changes from the app's root:
+
+```sh
+npx --no-install mantleui migrate --dir . --dry-run
+```
+
+Run the same command without `--dry-run` to apply the changes, then review the diff. The command rewrites JavaScript, TypeScript, and CSS imports; it does not change your dependencies or cascade layer order. If your app already uses Mantle, you don't need this command to adopt v11 theming.
+
 ## Cascade layers with static CSS
 
 If your Tailwind setup imports the theme with `layer(primereact)`, keep one theme import and put app overrides in a later layer:

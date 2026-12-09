@@ -584,7 +584,11 @@ function migrateControls(tokens, theme, presetName) {
         set(tokens, 'semantic.formField.' + token, value);
     }
 
-    set(tokens, 'components.inputtext.root.focusShadow', getState(theme, inputSelector, 'focus', 'box-shadow'));
+    const inputFocusShadow = getState(theme, inputSelector, 'focus', 'box-shadow');
+
+    set(tokens, 'components.inputtext.root.focusShadow', inputFocusShadow);
+    // The legacy InputNumber field used the same .p-inputtext focus paint.
+    set(tokens, 'components.inputnumber.input.focusShadow', inputFocusShadow ?? 'none');
 
     if (standaloneInputTextFilledFocusRegressions.has(presetName)) {
         const background = theme.get('.p-input-filled .p-inputtext:enabled:focus', 'background-color', 'background');

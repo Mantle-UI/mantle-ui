@@ -420,6 +420,7 @@ const legacyPresetOverrides = {
             iconfield: { root: { iconOffset: '0.429rem', inputPadding: '1.858rem' } },
             colorpicker: { panel: { background: '#323232' }, handle: { borderColor: '#ffffff' }, alpha: { color: '#fff' } },
             fileupload: { buttonbar: { background: '#007ad9', color: '#ffffff', padding: '0.857rem 1rem', gap: '0.5rem' }, content: { background: '#ffffff', color: '#333333', padding: '0.571rem 1rem' } },
+            inputnumber: { input: { focusShadow: '0 0 0 0.2rem #8dcdff' } },
             inputgroup: { addon: { minWidth: '2.357rem', paddingX: '0.429rem', paddingY: '0.429rem' } },
             mobilenav: { mask: { unstyledBackground: 'rgba(0, 0, 0, 0.4)' } },
             tabmenu: { item: { hoverColor: 'rgb(51, 51, 51)', hoverBackground: 'rgb(219, 219, 219)', pressedColor: 'rgb(51, 51, 51)', pressedBackground: 'rgb(219, 219, 219)' } },

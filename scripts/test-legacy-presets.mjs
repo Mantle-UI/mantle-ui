@@ -43,13 +43,16 @@ assert.throws(() => getLegacyPresetOverrides('toString'), RangeError);
 assert.throws(() => getLegacyPresetOverrides('nonexistent'), RangeError);
 
 for (const name of legacyThemeNames) {
-    const { colorScheme } = getLegacyPresetOverrides(name);
+    const { colorScheme, tokens: legacyTokens } = getLegacyPresetOverrides(name);
     const preset = createLegacyPreset(name);
     const light = resolvePreset(preset, 'light');
     const dark = resolvePreset(preset, 'dark');
     const report = (token) => name + ': ' + token;
 
     assert.deepEqual(light, dark, report('legacy variant must not switch when the system scheme changes'));
+    const legacyInputFocusShadow = legacyTokens.components?.inputtext?.root?.focusShadow;
+
+    assert.equal(light['inputnumber.input.focusShadow'], legacyInputFocusShadow === undefined ? 'none' : light['inputtext.root.focusShadow'], report('historical InputNumber focus shadow'));
     assert.ok(colorScheme === 'light' || colorScheme === 'dark', report('fixed visual scheme'));
     const declared = postcss.parse(await fs.readFile(path.join(source, name, 'theme.css'), 'utf8'));
     const shades = [];

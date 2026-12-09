@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import postcss from 'postcss';
 import { planAppearanceFragments, selectAppearanceFragments } from './appearance-fragments.mjs';
 import { getFixedAuraPresetOverrides, readLegacyFontFaceRules } from './generate-legacy-presets.mjs';
 import { loadModule } from './load-theme-source.mjs';
@@ -22,9 +23,28 @@ const write = (name, css) => fs.writeFileSync(path.join(output, name + '.css'), 
 const sharedStyles = createComponentStyles();
 write('components', sharedStyles);
 
+// Fixed Aura has historical document-selection colors separate from component selection tokens.
+function readAuraDocsSelection(colorScheme) {
+    const file = path.join(root, 'public/themes', 'aura-' + colorScheme + '-emerald', 'theme.css');
+    const declarations = {};
+
+    postcss.parse(fs.readFileSync(file, 'utf8'), { from: file }).walkDecls(/^--highlight-(bg|text-color)$/, ({ prop, value }) => {
+        declarations[prop] = value;
+    });
+
+    if (!declarations['--highlight-bg'] || !declarations['--highlight-text-color']) {
+        throw new Error('Missing document selection colors in ' + file);
+    }
+
+    return ':root { --docs-selection-background: ' + declarations['--highlight-bg'] + '; --docs-selection-color: ' + declarations['--highlight-text-color'] + '; }';
+}
+
+const auraDocsSelection = docs ? { light: readAuraDocsSelection('light'), dark: readAuraDocsSelection('dark') } : {};
+
 // One CSS import for consumers; multiple presets share the same rule file.
-const writePreset = (name, preset, { fonts, ...options } = {}) => write(name, '@import "./components.css";\n' + (fonts ? '@import "./' + name + '.fonts.css";\n' : '') + createPresetCssWithStyles(preset, { compactDarkVariables: true, ...options }));
-writePreset('aura', Aura);
+const writePreset = (name, preset, { fonts, docsSelection, ...options } = {}) =>
+    write(name, '@import "./components.css";\n' + (fonts ? '@import "./' + name + '.fonts.css";\n' : '') + createPresetCssWithStyles(preset, { compactDarkVariables: true, ...options }) + (docsSelection ? '\n' + docsSelection + '\n' : ''));
+writePreset('aura', Aura, { docsSelection: docs ? auraDocsSelection.light + '\n@media (prefers-color-scheme: dark) { ' + auraDocsSelection.dark + ' }' : undefined });
 
 // Experimental, explicitly closed set for the v11 size pilot. Known related
 // classes are retained, and the original source order is not reconstructed.
@@ -47,7 +67,7 @@ if (!docs) {
 // and Aura base are resolved once when multiple variants are used together.
 const presetManifest = [];
 
-function writeVariant(name, data, fontCss) {
+function writeVariant(name, data, fontCss, docsSelection) {
     if (!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(name)) {
         throw new Error('Invalid Mantle preset name: ' + name);
     }
@@ -72,7 +92,7 @@ function writeVariant(name, data, fontCss) {
 
     if (fontCss) write(name + '.fonts', fontCss);
 
-    writePreset(name, createLegacyPresetFromOverrides(data), { darkModeSelector: false, fonts: !!fontCss });
+    writePreset(name, createLegacyPresetFromOverrides(data), { darkModeSelector: false, fonts: !!fontCss, docsSelection });
     if (!docs) {
         const old = path.join(distribution, 'resources/themes', name);
         fs.mkdirSync(old, { recursive: true });
@@ -89,7 +109,7 @@ for (const name of legacyThemeNames) {
 }
 
 for (const colorScheme of ['light', 'dark']) {
-    writeVariant('aura-' + colorScheme + '-emerald', getFixedAuraPresetOverrides(colorScheme));
+    writeVariant('aura-' + colorScheme + '-emerald', getFixedAuraPresetOverrides(colorScheme), undefined, auraDocsSelection[colorScheme]);
 }
 
 fs.writeFileSync(path.join(output, 'presets.json'), JSON.stringify(presetManifest, null, 4) + '\n');

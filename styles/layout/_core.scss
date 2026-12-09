@@ -32,9 +32,9 @@ a {
 }
 
 ::selection {
-    background-color: var(--highlight-bg, Highlight);
-    color: var(--highlight-text-color, HighlightText);
-} 
+    background-color: var(--docs-selection-background, var(--mantle-selection-surface-selected-background, Highlight));
+    color: var(--docs-selection-color, var(--mantle-selection-surface-selected-text, HighlightText));
+}
 
 h1, h2, h3, h4, h5, h6 {
     margin: 1.5rem 0 1rem 0;

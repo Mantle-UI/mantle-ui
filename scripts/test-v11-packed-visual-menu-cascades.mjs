@@ -92,6 +92,8 @@ async function verify(page, url, mode, scheme, theme) {
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto(url + '/#dir=' + dir);
+    const dark = theme === 'aura' ? scheme === 'dark' : /(^|-)dark(-|$)|^(arya|luna|vela)-/.test(theme);
+    await page.addStyleTag({ content: dark ? 'html{color-scheme:dark} body{background:#121215;color:#f1f1f4}' : 'html{color-scheme:light} body{background:#f7f7f9;color:#202024}' });
     const outside = page.locator('#outside');
     await outside.waitFor();
     await page.evaluate(() => document.fonts.ready);
@@ -200,6 +202,8 @@ async function verify(page, url, mode, scheme, theme) {
         await outside.click();
         await child.waitFor({ state: 'hidden' });
         await open('keyboard');
+        // Do not let the pointer from the previous journey change the active menu item.
+        await page.mouse.move(1, 1);
         const menu = top(root);
         await menu.focus();
         const home = await pressAndRead(page, 'Home', menu);

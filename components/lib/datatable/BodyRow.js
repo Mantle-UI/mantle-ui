@@ -50,7 +50,7 @@ export const BodyRow = React.memo((props) => {
     };
 
     const getTabIndex = () => {
-        return isFocusable() && !props.allowCellSelection ? (props.rowIndex === 0 ? props.tabIndex : -1) : null;
+        return isFocusable() && !props.allowCellSelection ? (props.index === 0 ? props.tabIndex : -1) : null;
     };
 
     const findIndex = (collection, rowData) => {
@@ -272,7 +272,7 @@ export const BodyRow = React.memo((props) => {
                 focusedItem && focusedItem !== firstSelectedRow && (focusedItem.tabIndex = '-1');
             } else {
                 rows[0].tabIndex = '0';
-                focusedItem !== rows[0] && (rows[props.rowIndex].tabIndex = '-1');
+                focusedItem && focusedItem !== rows[0] && (focusedItem.tabIndex = '-1');
             }
         }
     };

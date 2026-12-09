@@ -154,7 +154,14 @@ const legacyPresetOverrides = {
                     selectedBackground: 'rgba(206, 147, 216, 0.16)',
                     selectedColor: '#CE93D8'
                 },
-                multipleContainer: { gap: '0.5rem', hoverBorderColor: 'rgba(255, 255, 255, 0.6)', focusBorderColor: '#CE93D8', focusShadow: 'none' },
+                multipleContainer: {
+                    gap: '0.5rem',
+                    hoverBorderColor: 'rgba(255, 255, 255, 0.6)',
+                    focusBorderColor: '#CE93D8',
+                    focusShadow: 'inset 0 0 0 1px #CE93D8, inset 0 0 0 1px #CE93D8, inset 0 0 0 1px #CE93D8, inset 0 0 0 1px #CE93D8',
+                    invalidBorderColor: '#f44435',
+                    invalidFocusShadow: 'inset 0 0 0 1px #f44435, inset 0 0 0 1px #f44435, inset 0 0 0 1px #f44435, inset 0 0 0 1px #f44435'
+                },
                 multipleInput: { color: 'rgba(255, 255, 255, 0.87)' },
                 token: { background: 'rgba(206, 147, 216, 0.16)', borderRadius: '4px', color: '#CE93D8' },
                 input: {
@@ -326,9 +333,13 @@ const legacyPresetOverrides = {
                     focusBorderColor: '#CE93D8',
                     invalidBorderColor: '#f44435',
                     invalidOpenFocusShadow: 'none',
+                    invalidFocusShadow: 'inset 0 0 0 1px #f44435, inset 0 0 0 1px #f44435, inset 0 0 0 1px #f44435, inset 0 0 0 1px #f44435',
                     invalidOpenFocusBorderColor: '#CE93D8',
                     joinedFrameFocusShadow: 'inset 0 0 0 1px #CE93D8, inset 0 0 0 1px #CE93D8, inset 0 0 0 1px #CE93D8, inset 0 0 0 1px #CE93D8',
                     joinedFrameOpenFocusShadow: 'none',
+                    joinedFrameInvalidFocusShadow: 'inset 0 0 0 1px #f44435, inset 0 0 0 1px #f44435, inset 0 0 0 1px #f44435, inset 0 0 0 1px #f44435',
+                    joinedFrameInvalidOpenFocusShadow: 'none',
+                    joinedInvalidFocusBorderColor: '#CE93D8',
                     joinedFrameOpenFocusBorderColor: 'hsla(0, 0%, 100%, 0.3)',
                     joinedFrameOpenFocusHoverBorderColor: 'rgba(255, 255, 255, 0.6)'
                 }

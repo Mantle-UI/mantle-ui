@@ -77,7 +77,7 @@ export const SpecialFormsCss = ({ prefix = 'mantle' } = {}) => {
     .p-calendar.p-invalid.p-invalid > .p-inputtext { border-color: ${variable('calendar-input-invalid-border-color')}; }
     .p-calendar.p-invalid.p-invalid:not(.p-calendar-w-btn) > .p-inputtext:focus {
         border-color: var(--${prefix}-calendar-input-invalid-open-focus-border-color, ${variable('calendar-input-invalid-border-color')});
-        box-shadow: var(--${prefix}-calendar-input-invalid-open-focus-shadow, 0 0 0 var(--${prefix}-focus-ring-width) ${variable('calendar-input-invalid-border-color')});
+        box-shadow: var(--${prefix}-calendar-input-invalid-focus-shadow, var(--${prefix}-calendar-input-invalid-open-focus-shadow, 0 0 0 var(--${prefix}-focus-ring-width) ${variable('calendar-input-invalid-border-color')}));
         outline-color: var(--${prefix}-calendar-input-invalid-open-focus-border-color, ${variable('calendar-input-invalid-border-color')});
     }
     .p-calendar.p-invalid.p-invalid:not(.p-calendar-w-btn).p-focus > .p-inputtext:not(:focus) {
@@ -101,6 +101,9 @@ export const SpecialFormsCss = ({ prefix = 'mantle' } = {}) => {
     }
     .p-calendar.p-calendar-w-btn.p-invalid { border-color: ${variable('calendar-input-invalid-border-color')}; }
     .p-calendar.p-calendar-w-btn.p-invalid:is(:focus-within, .p-focus) { box-shadow: var(--${prefix}-calendar-input-joined-frame-invalid-focus-shadow, 0 0 0 var(--${prefix}-focus-ring-width) ${variable('calendar-input-invalid-border-color')}); }
+    .p-calendar.p-calendar-w-btn.p-invalid.p-focus:not(.p-inputwrapper-focus) {
+        box-shadow: var(--${prefix}-calendar-input-joined-frame-invalid-open-focus-shadow, var(--${prefix}-calendar-input-joined-frame-invalid-focus-shadow, 0 0 0 var(--${prefix}-focus-ring-width) ${variable('calendar-input-invalid-border-color')}));
+    }
     .p-calendar.p-calendar-w-btn > .p-inputtext,
     .p-calendar.p-calendar-w-btn > .p-inputtext:enabled:focus {
         border-width: var(--${prefix}-calendar-input-joined-border-width, 0px); box-shadow: none;
@@ -112,6 +115,10 @@ export const SpecialFormsCss = ({ prefix = 'mantle' } = {}) => {
     .p-calendar.p-calendar-w-btn:not(.p-calendar-disabled):not(.p-invalid).p-focus > .p-inputtext:not(:focus) {
         border-color: var(--${prefix}-calendar-input-open-focus-border-color, ${variable('calendar-input-focus-border-color')});
         box-shadow: var(--${prefix}-calendar-input-joined-open-focus-shadow, none);
+    }
+    .p-calendar.p-calendar-w-btn.p-invalid.p-invalid > .p-inputtext:enabled:focus {
+        border-color: var(--${prefix}-calendar-input-joined-invalid-focus-border-color, ${variable('calendar-input-invalid-border-color')});
+        box-shadow: var(--${prefix}-calendar-input-joined-invalid-focus-shadow, none);
     }
     .p-calendar.p-calendar-w-btn.p-invalid.p-focus > .p-inputtext:not(:focus) {
         border-color: var(--${prefix}-calendar-input-invalid-open-focus-border-color, ${variable('calendar-input-invalid-border-color')});

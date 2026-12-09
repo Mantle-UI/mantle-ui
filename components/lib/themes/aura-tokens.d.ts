@@ -676,14 +676,18 @@ export type AuraComponentShapes = {
             openFocusHoverBorderColor: true;
             invalidOpenFocusBorderColor: true;
             invalidOpenFocusShadow: true;
+            invalidFocusShadow: true;
             joinedFrameWidth: true;
             joinedFrameFocusShadow: true;
             joinedFrameOpenFocusBorderColor: true;
             joinedFrameOpenFocusShadow: true;
             joinedFrameOpenFocusHoverBorderColor: true;
             joinedFrameInvalidFocusShadow: true;
+            joinedFrameInvalidOpenFocusShadow: true;
             joinedBorderWidth: true;
             joinedFocusShadow: true;
+            joinedInvalidFocusBorderColor: true;
+            joinedInvalidFocusShadow: true;
             joinedOpenFocusShadow: true;
             joinedInvalidOpenFocusShadow: true;
             transitionDuration: true;
@@ -2959,16 +2963,20 @@ export type AuraTokenPath =
     | 'calendar.input.focusShadow'
     | 'calendar.input.hoverBorderColor'
     | 'calendar.input.invalidBorderColor'
+    | 'calendar.input.invalidFocusShadow'
     | 'calendar.input.invalidOpenFocusBorderColor'
     | 'calendar.input.invalidOpenFocusShadow'
     | 'calendar.input.joinedBorderWidth'
     | 'calendar.input.joinedFocusShadow'
     | 'calendar.input.joinedFrameFocusShadow'
     | 'calendar.input.joinedFrameInvalidFocusShadow'
+    | 'calendar.input.joinedFrameInvalidOpenFocusShadow'
     | 'calendar.input.joinedFrameOpenFocusBorderColor'
     | 'calendar.input.joinedFrameOpenFocusHoverBorderColor'
     | 'calendar.input.joinedFrameOpenFocusShadow'
     | 'calendar.input.joinedFrameWidth'
+    | 'calendar.input.joinedInvalidFocusBorderColor'
+    | 'calendar.input.joinedInvalidFocusShadow'
     | 'calendar.input.joinedInvalidOpenFocusShadow'
     | 'calendar.input.joinedOpenFocusShadow'
     | 'calendar.input.openFocusBorderColor'

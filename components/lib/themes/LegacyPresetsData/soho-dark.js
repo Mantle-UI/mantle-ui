@@ -96,7 +96,7 @@ const legacyPresetOverrides = {
                     selectedBackground: 'rgba(177, 157, 247, 0.16)',
                     selectedColor: '#b19df7'
                 },
-                multipleContainer: { gap: '0.5rem', hoverBorderColor: '#b19df7', focusBorderColor: '#b19df7', focusShadow: '0 0 0 1px #e0d8fc' },
+                multipleContainer: { gap: '0.5rem', hoverBorderColor: '#b19df7', focusBorderColor: '#b19df7', focusShadow: '0 0 0 1px #e0d8fc', invalidBorderColor: '#ff9a9a', invalidFocusShadow: '0 0 0 1px #e0d8fc' },
                 multipleInput: { color: 'rgba(255, 255, 255, 0.87)' },
                 token: { background: 'rgba(177, 157, 247, 0.16)', borderRadius: '6px', color: '#b19df7' },
                 input: {
@@ -274,7 +274,9 @@ const legacyPresetOverrides = {
                     joinedBorderWidth: '1px',
                     joinedFocusShadow: '{calendar.input.focusShadow}',
                     joinedOpenFocusShadow: '{calendar.input.openFocusShadow}',
-                    joinedInvalidOpenFocusShadow: '{calendar.input.openFocusShadow}'
+                    joinedInvalidOpenFocusShadow: '{calendar.input.openFocusShadow}',
+                    joinedInvalidFocusBorderColor: '#b19df7',
+                    joinedInvalidFocusShadow: '{calendar.input.invalidOpenFocusShadow}'
                 },
                 dropdown: { joinedBorderWidth: '1px' }
             },

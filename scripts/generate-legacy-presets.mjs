@@ -2193,6 +2193,16 @@ function migrateLegacyAutoCompleteFrame(tokens, theme, name) {
     set(tokens, 'components.autocomplete.input.focusShadow', focusShadow);
     set(tokens, 'components.autocomplete.input.invalidBorderColor', invalidBorderColor);
     set(tokens, 'components.autocomplete.input.invalidFocusShadow', invalidFocusShadow ?? '{autocomplete.input.focusShadow}');
+
+    const multiple = '.p-autocomplete-multiple-container:not(.p-disabled).p-focus';
+    const multipleFocusShadow = theme.get('.p-autocomplete.p-autocomplete-multiple ' + multiple, 'box-shadow') ?? theme.get('.p-autocomplete ' + multiple, 'box-shadow');
+    const multipleInvalidShadow = theme.get('.p-autocomplete.p-invalid > ' + multiple, 'box-shadow') ?? multipleFocusShadow;
+
+    // Multiple paints its own focusable container, not the inner text input.
+    assert.ok(invalidBorderColor && multipleFocusShadow, 'Missing legacy AutoComplete Multiple field paint for ' + name);
+    set(tokens, 'components.autocomplete.multipleContainer.focusShadow', multipleFocusShadow);
+    set(tokens, 'components.autocomplete.multipleContainer.invalidBorderColor', invalidBorderColor);
+    set(tokens, 'components.autocomplete.multipleContainer.invalidFocusShadow', multipleInvalidShadow);
     // The published legacy themes put the focus ring on the input, not around the arrow button.
     set(tokens, 'components.autocomplete.root.joinedBorderWidth', '0px');
     set(tokens, 'components.autocomplete.root.joinedFocusShadow', 'none');
@@ -2229,6 +2239,7 @@ function migrateLegacyCalendarInputFrame(tokens, theme, name) {
     }
     set(tokens, 'components.calendar.input.invalidBorderColor', theme.get(invalidSelector, 'border-color'));
     set(tokens, 'components.calendar.input.invalidOpenFocusShadow', openFocusShadow);
+    set(tokens, 'components.calendar.input.invalidFocusShadow', theme.get('.p-calendar.p-invalid .p-inputtext:enabled:focus', 'box-shadow'));
     set(tokens, 'components.calendar.input.invalidOpenFocusBorderColor', openFocusBorderColor);
 
     const joinedSelector = '.p-calendar-w-btn';
@@ -2240,6 +2251,14 @@ function migrateLegacyCalendarInputFrame(tokens, theme, name) {
         // Material joins the trigger and input, but only paints its inset ring while the field itself has focus.
         set(tokens, 'components.calendar.input.joinedFrameFocusShadow', theme.get(joinedFocusSelector, 'box-shadow'));
         set(tokens, 'components.calendar.input.joinedFrameOpenFocusShadow', 'none');
+        const joinedInvalidFocusSelector = '.p-calendar.p-invalid.p-calendar-w-btn:not(.p-disabled).p-inputwrapper-focus';
+        const joinedInvalidFocusShadow = theme.get(joinedInvalidFocusSelector, 'box-shadow');
+
+        set(tokens, 'components.calendar.input.joinedFrameInvalidFocusShadow', joinedInvalidFocusShadow);
+        if (joinedInvalidFocusShadow) {
+            set(tokens, 'components.calendar.input.joinedFrameInvalidOpenFocusShadow', 'none');
+        }
+        set(tokens, 'components.calendar.input.joinedInvalidFocusBorderColor', openFocusBorderColor);
         set(tokens, 'components.calendar.input.joinedFrameOpenFocusBorderColor', joinedBorder.borderColor);
         set(tokens, 'components.calendar.input.joinedFrameOpenFocusHoverBorderColor', theme.get(joinedSelector + ':not(.p-disabled):hover', 'border-color'));
 
@@ -2254,6 +2273,8 @@ function migrateLegacyCalendarInputFrame(tokens, theme, name) {
     set(tokens, 'components.calendar.input.joinedFocusShadow', '{calendar.input.focusShadow}');
     set(tokens, 'components.calendar.input.joinedOpenFocusShadow', '{calendar.input.openFocusShadow}');
     set(tokens, 'components.calendar.input.joinedInvalidOpenFocusShadow', '{calendar.input.openFocusShadow}');
+    set(tokens, 'components.calendar.input.joinedInvalidFocusBorderColor', openFocusBorderColor);
+    set(tokens, 'components.calendar.input.joinedInvalidFocusShadow', '{calendar.input.invalidOpenFocusShadow}');
     if (buttonBorder.borderWidth && buttonBorder.borderStyle !== 'none') {
         set(tokens, 'components.calendar.dropdown.joinedBorderWidth', buttonBorder.borderWidth);
     }

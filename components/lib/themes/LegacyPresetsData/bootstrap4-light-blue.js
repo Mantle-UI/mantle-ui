@@ -91,7 +91,14 @@ const legacyPresetOverrides = {
             autocomplete: {
                 panel: { background: '#ffffff', borderRadius: '4px', color: '#212529', shadow: 'none' },
                 option: { color: '#212529', background: 'transparent', borderRadius: '0', groupColor: '#212529', groupBackground: '#ffffff', selectedBackground: '#007bff', selectedColor: '#ffffff' },
-                multipleContainer: { gap: '0.5rem', hoverBorderColor: '#ced4da', focusBorderColor: '#007bff', focusShadow: '0 0 0 0.2rem rgba(38, 143, 255, 0.5)' },
+                multipleContainer: {
+                    gap: '0.5rem',
+                    hoverBorderColor: '#ced4da',
+                    focusBorderColor: '#007bff',
+                    focusShadow: '0 0 0 0.2rem rgba(38, 143, 255, 0.5)',
+                    invalidBorderColor: '#dc3545',
+                    invalidFocusShadow: '0 0 0 0.2rem rgba(38, 143, 255, 0.5)'
+                },
                 multipleInput: { color: '#212529' },
                 token: { background: '#007bff', borderRadius: '4px', color: '#ffffff' },
                 input: {
@@ -238,7 +245,9 @@ const legacyPresetOverrides = {
                     joinedBorderWidth: '1px',
                     joinedFocusShadow: '{calendar.input.focusShadow}',
                     joinedOpenFocusShadow: '{calendar.input.openFocusShadow}',
-                    joinedInvalidOpenFocusShadow: '{calendar.input.openFocusShadow}'
+                    joinedInvalidOpenFocusShadow: '{calendar.input.openFocusShadow}',
+                    joinedInvalidFocusBorderColor: '#007bff',
+                    joinedInvalidFocusShadow: '{calendar.input.invalidOpenFocusShadow}'
                 },
                 dropdown: { joinedBorderWidth: '1px' }
             },

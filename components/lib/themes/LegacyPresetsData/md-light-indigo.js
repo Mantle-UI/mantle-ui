@@ -181,7 +181,14 @@ const legacyPresetOverrides = {
             autocomplete: {
                 panel: { background: '#ffffff', borderRadius: '4px', color: 'rgba(0, 0, 0, 0.87)', shadow: '0 5px 5px -3px rgba(0, 0, 0, 0.2), 0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12)' },
                 option: { color: 'rgba(0, 0, 0, 0.87)', background: 'transparent', borderRadius: '0', groupColor: 'rgba(0, 0, 0, 0.6)', groupBackground: '#ffffff', selectedBackground: 'rgba(63, 81, 181, 0.12)', selectedColor: '#3F51B5' },
-                multipleContainer: { gap: '0.5rem', hoverBorderColor: 'rgba(0, 0, 0, 0.87)', focusBorderColor: '#3F51B5', focusShadow: 'none' },
+                multipleContainer: {
+                    gap: '0.5rem',
+                    hoverBorderColor: 'rgba(0, 0, 0, 0.87)',
+                    focusBorderColor: '#3F51B5',
+                    focusShadow: 'inset 0 0 0 1px #3F51B5, inset 0 0 0 1px #3F51B5, inset 0 0 0 1px #3F51B5, inset 0 0 0 1px #3F51B5',
+                    invalidBorderColor: '#b00020',
+                    invalidFocusShadow: 'inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020'
+                },
                 multipleInput: { color: 'rgba(0, 0, 0, 0.87)' },
                 token: { background: 'rgba(63, 81, 181, 0.12)', borderRadius: '4px', color: '#3F51B5' },
                 input: {
@@ -352,9 +359,13 @@ const legacyPresetOverrides = {
                     focusBorderColor: '#3F51B5',
                     invalidBorderColor: '#b00020',
                     invalidOpenFocusShadow: 'none',
+                    invalidFocusShadow: 'inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020',
                     invalidOpenFocusBorderColor: '#3F51B5',
                     joinedFrameFocusShadow: 'inset 0 0 0 1px #3F51B5, inset 0 0 0 1px #3F51B5, inset 0 0 0 1px #3F51B5, inset 0 0 0 1px #3F51B5',
                     joinedFrameOpenFocusShadow: 'none',
+                    joinedFrameInvalidFocusShadow: 'inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020',
+                    joinedFrameInvalidOpenFocusShadow: 'none',
+                    joinedInvalidFocusBorderColor: '#3F51B5',
                     joinedFrameOpenFocusBorderColor: 'rgba(0, 0, 0, 0.38)',
                     joinedFrameOpenFocusHoverBorderColor: 'rgba(0, 0, 0, 0.87)'
                 }

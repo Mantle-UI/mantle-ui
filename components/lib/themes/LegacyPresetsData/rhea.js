@@ -118,8 +118,18 @@ const legacyPresetOverrides = {
                 icon: { size: '12px' }
             },
             inputswitch: {
-                root: { height: '1.75rem', width: '3rem', background: '#ffffff', borderRadius: '30px', handleBackground: '#7b95a3', checkedBackground: '#afd3c8', checkedHandleBackground: '#385048', checkedHoverBackground: '#afd3c8' },
-                handle: { size: '1.25rem', offset: '0.25rem', borderRadius: '50%' }
+                root: {
+                    height: '1.75rem',
+                    width: '3rem',
+                    background: '#ffffff',
+                    borderRadius: '30px',
+                    handleBackground: '#7b95a3',
+                    checkedBackground: '#afd3c8',
+                    checkedHandleBackground: '#385048',
+                    checkedHoverBackground: '#afd3c8',
+                    invalidBorderColor: '#e7a3a3'
+                },
+                handle: { size: '1.25rem', offset: '0.25rem', borderRadius: '50%', transitionDuration: '0.2s' }
             },
             dialog: {
                 root: { borderRadius: '2px', shadow: '0 0 6px 0 rgba(0, 0, 0, 0.16)', borderWidth: '1px', borderStyle: 'solid', borderColor: '#f1f1f1', background: '#ffffff', color: '#666666' },
@@ -406,7 +416,7 @@ const legacyPresetOverrides = {
             iconfield: { root: { iconOffset: '0.429rem', inputPadding: '1.858rem' } },
             colorpicker: { panel: { background: '#323232' }, handle: { borderColor: '#ffffff' }, alpha: { color: '#fff' } },
             fileupload: { buttonbar: { background: '#7b95a3', color: '#ffffff', padding: '0.857rem 1rem', gap: '0.5rem' }, content: { background: '#ffffff', color: '#666666', padding: '0.571rem 1rem' } },
-            inputnumber: { input: { focusShadow: '0 0 0 0.2rem #e4e9ec' } },
+            inputnumber: { input: { focusShadow: '0 0 0 0.2rem #e4e9ec', invalidBorderColor: '#e7a3a3', invalidFocusShadow: '0 0 0 0.2rem #e4e9ec' } },
             inputgroup: { addon: { minWidth: '2.357rem', paddingX: '0.429rem', paddingY: '0.429rem' } },
             mobilenav: { mask: { unstyledBackground: 'rgba(0, 0, 0, 0.4)' } },
             tabmenu: { item: { activeColor: 'rgb(56, 80, 72)', activeBackground: 'rgb(175, 211, 200)' } },

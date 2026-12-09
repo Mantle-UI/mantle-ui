@@ -361,7 +361,7 @@ export const SelectionsCss = ({ prefix = 'mantle' } = {}) => {
         ),
         rule(
             '.p-inputswitch .p-inputswitch-slider:before',
-            `width: ${variable('inputswitch.handle.size')}; height: ${variable('inputswitch.handle.size')}; left: ${variable('inputswitch.handle.offset')}; margin-top: calc(${variable('inputswitch.handle.size')} / -2); border-radius: ${variable('inputswitch.handle.borderRadius')};`
+            `width: ${variable('inputswitch.handle.size')}; height: ${variable('inputswitch.handle.size')}; left: ${variable('inputswitch.handle.offset')}; margin-top: calc(${variable('inputswitch.handle.size')} / -2); border-radius: ${variable('inputswitch.handle.borderRadius')}; transition: transform ${variable('inputswitch.handle.transitionDuration')};`
         ),
         rule(
             '.p-inputswitch.p-highlight .p-inputswitch-slider:before',

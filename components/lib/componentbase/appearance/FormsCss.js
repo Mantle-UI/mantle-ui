@@ -20,7 +20,8 @@ const fieldCss = ({ prefix, token, invalidToken = token, selector, hoverSelector
     };
 
     const invalidRing = `0 0 0 var(--${prefix}-focus-ring-width) var(--${prefix}-${invalidToken}-invalid-border-color)`;
-    const invalidFocusShadow = token === 'autocomplete-input' ? `var(--${prefix}-autocomplete-input-invalid-focus-shadow, ${invalidRing})` : invalidRing;
+    const hasInvalidFocusShadow = token === 'autocomplete-input' || token === 'inputnumber-input';
+    const invalidFocusShadow = hasInvalidFocusShadow ? `var(--${prefix}-${token}-invalid-focus-shadow, ${invalidRing})` : invalidRing;
 
     return `
 ${selector} {
@@ -582,6 +583,11 @@ ${buttonCss({ prefix, token: 'autocomplete-dropdown', selector: '.p-autocomplete
 /* A resting floating label occupies the native placeholder position. */
 .p-float-label :is(input, textarea):not(:focus)::placeholder {
     opacity: 0;
+}
+
+/* Keep the focused field's halo above adjacent add-ons. */
+.p-inputgroup .p-inputtext:focus {
+    z-index: 1;
 }
 
 .p-inputgroup > .p-inputgroup-addon {

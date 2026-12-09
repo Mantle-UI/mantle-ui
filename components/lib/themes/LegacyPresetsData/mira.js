@@ -115,9 +115,10 @@ const legacyPresetOverrides = {
                     checkedBackground: '#5e81ac',
                     checkedHandleBackground: '#ffffff',
                     checkedHoverBackground: '#81a1c1',
+                    invalidBorderColor: '#bf616a',
                     hoverBackground: '#eceff4'
                 },
-                handle: { size: '1.25rem', offset: '0.25rem', borderRadius: '50%' }
+                handle: { size: '1.25rem', offset: '0.25rem', borderRadius: '50%', transitionDuration: '0.2s' }
             },
             dialog: {
                 root: {
@@ -449,7 +450,7 @@ const legacyPresetOverrides = {
             iconfield: { root: { iconOffset: '0.5rem', inputPadding: '2rem' } },
             colorpicker: { panel: { background: '#323232' }, handle: { borderColor: '#ffffff' }, alpha: { color: '#fff' } },
             fileupload: { buttonbar: { background: '#ffffff', color: '#4c566a', padding: '1rem', gap: '0.5rem' }, content: { background: '#ffffff', color: '#4c566a', padding: '2rem 1rem' } },
-            inputnumber: { input: { focusShadow: '0 0 0 0.2rem #c0d0e0', filledFocusBackground: '#ffffff' } },
+            inputnumber: { input: { focusShadow: '0 0 0 0.2rem #c0d0e0', invalidBorderColor: '#bf616a', invalidFocusShadow: '0 0 0 0.2rem #c0d0e0', filledFocusBackground: '#ffffff' } },
             inputmask: { root: { filledFocusBackground: '#ffffff' } },
             inputgroup: { addon: { minWidth: '2.357rem', paddingX: '0.5rem', paddingY: '0.5rem' } },
             mobilenav: { mask: { unstyledBackground: 'rgba(0, 0, 0, 0.4)' } },

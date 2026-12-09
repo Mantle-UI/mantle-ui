@@ -164,7 +164,7 @@ export const auraSelectionComponents = {
         icon: { size: '0.875rem' }
     },
     radiobutton: { root: { filledBackground: '{formField.filledBackground}', disabledOpacity: '{disabledOpacity}', focusRing: focusRing() }, icon: { size: '0.625rem', color: '{radiobutton.root.checkedColor}', borderRadius: '50%' } },
-    inputswitch: { root: { disabledOpacity: '{disabledOpacity}', focusRing: focusRing() }, handle: { size: '1.25rem', offset: '0.25rem', borderRadius: '50%', checkedTravelAdjustment: '0px' } },
+    inputswitch: { root: { disabledOpacity: '{disabledOpacity}', focusRing: focusRing() }, handle: { size: '1.25rem', offset: '0.25rem', borderRadius: '50%', checkedTravelAdjustment: '0px', transitionDuration: '{transitionDuration}' } },
     selectButton: {
         root: { gap: '0' },
         button: { borderRadius: '{formField.borderRadius}', paddingX: '{formField.paddingX}', paddingY: '{formField.paddingY}', disabledOpacity: '{disabledOpacity}', focusRing: focusRing() },

@@ -125,8 +125,18 @@ const legacyPresetOverrides = {
                 icon: { size: '6px' }
             },
             inputswitch: {
-                root: { height: '1.75rem', width: '3rem', background: '#d4d4d8', borderRadius: '30px', handleBackground: '#ffffff', checkedBackground: '#4f46e5', checkedHandleBackground: '#ffffff', checkedHoverBackground: '#4338ca' },
-                handle: { size: '1.25rem', offset: '0.25rem', borderRadius: '50%' }
+                root: {
+                    height: '1.75rem',
+                    width: '3rem',
+                    background: '#d4d4d8',
+                    borderRadius: '30px',
+                    handleBackground: '#ffffff',
+                    checkedBackground: '#4f46e5',
+                    checkedHandleBackground: '#ffffff',
+                    checkedHoverBackground: '#4338ca',
+                    invalidBorderColor: '#f0a9a7'
+                },
+                handle: { size: '1.25rem', offset: '0.25rem', borderRadius: '50%', transitionDuration: '0.2s' }
             },
             dialog: {
                 root: { borderRadius: '0.375rem', shadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)', borderWidth: '0', borderStyle: 'none', borderColor: 'currentColor', background: '#ffffff', color: '#3f3f46' },
@@ -404,7 +414,7 @@ const legacyPresetOverrides = {
             iconfield: { root: { iconOffset: '0.75rem', inputPadding: '2.5rem' } },
             colorpicker: { panel: { background: '#27272a' }, handle: { borderColor: '#ffffff' }, alpha: { color: '#fff' } },
             fileupload: { buttonbar: { background: '#fafafa', color: '#3f3f46', padding: '1.25rem', gap: '0.5rem' }, content: { background: '#ffffff', color: '#3f3f46', padding: '2rem 1rem' } },
-            inputnumber: { input: { focusShadow: '0 0 0 1px #6366f1', filledFocusBackground: '#ffffff' } },
+            inputnumber: { input: { focusShadow: '0 0 0 1px #6366f1', invalidBorderColor: '#f0a9a7', invalidFocusShadow: '0 0 0 1px #6366f1', filledFocusBackground: '#ffffff' } },
             inputmask: { root: { filledFocusBackground: '#ffffff' } },
             inputgroup: { addon: { minWidth: '3rem', paddingX: '0.75rem', paddingY: '0.75rem' } },
             mobilenav: { mask: { unstyledBackground: 'rgba(0, 0, 0, 0.4)' } },

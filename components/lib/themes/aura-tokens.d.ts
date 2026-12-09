@@ -485,7 +485,7 @@ export type AuraComponentShapes = {
             disabledOpacity: true;
             focusRing: { width: true; style: true; color: true; offset: true };
         };
-        handle: { size: true; offset: true; borderRadius: true; checkedTravelAdjustment: true };
+        handle: { size: true; offset: true; borderRadius: true; checkedTravelAdjustment: true; transitionDuration: true };
     };
     dropdown: {
         root: { background: true; borderWidth: true; borderColor: true; borderRadius: true; color: true; hoverBorderColor: true; focusBorderColor: true; focusShadow: true; filledBackground: true; invalidBorderColor: true; disabledOpacity: true };
@@ -806,6 +806,7 @@ export type AuraComponentShapes = {
             focusShadow: true;
             transitionDuration: true;
             filledFocusBackground: true;
+            invalidFocusShadow: true;
         };
         button: {
             background: true;
@@ -4065,6 +4066,7 @@ export type AuraTokenPath =
     | 'inputnumber.input.focusShadow'
     | 'inputnumber.input.hoverBorderColor'
     | 'inputnumber.input.invalidBorderColor'
+    | 'inputnumber.input.invalidFocusShadow'
     | 'inputnumber.input.paddingX'
     | 'inputnumber.input.paddingY'
     | 'inputnumber.input.placeholderColor'
@@ -4096,6 +4098,7 @@ export type AuraTokenPath =
     | 'inputswitch.handle.checkedTravelAdjustment'
     | 'inputswitch.handle.offset'
     | 'inputswitch.handle.size'
+    | 'inputswitch.handle.transitionDuration'
     | 'inputswitch.root.background'
     | 'inputswitch.root.borderColor'
     | 'inputswitch.root.borderRadius'

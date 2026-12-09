@@ -123,8 +123,18 @@ const legacyPresetOverrides = {
                 icon: { size: '8px' }
             },
             inputswitch: {
-                root: { height: '1.155rem', width: '2rem', background: '#a5acb3', borderRadius: '30px', handleBackground: '#ffffff', checkedBackground: '#1174c0', checkedHandleBackground: '#ffffff', checkedHoverBackground: '#0f68ad' },
-                handle: { size: '0.825rem', offset: '0.165rem', borderRadius: '50%', checkedTravelAdjustment: '-0.02rem' }
+                root: {
+                    height: '1.155rem',
+                    width: '2rem',
+                    background: '#a5acb3',
+                    borderRadius: '30px',
+                    handleBackground: '#ffffff',
+                    checkedBackground: '#1174c0',
+                    checkedHandleBackground: '#ffffff',
+                    checkedHoverBackground: '#0f68ad',
+                    invalidBorderColor: '#d8222f'
+                },
+                handle: { size: '0.825rem', offset: '0.165rem', borderRadius: '50%', transitionDuration: '0.2s', checkedTravelAdjustment: '-0.02rem' }
             },
             dialog: {
                 root: {
@@ -431,7 +441,7 @@ const legacyPresetOverrides = {
             iconfield: { root: { iconOffset: '0.25rem', inputPadding: '1.5rem' } },
             colorpicker: { panel: { background: '#323232' }, handle: { borderColor: '#ffffff' }, alpha: { color: '#fff' } },
             fileupload: { buttonbar: { background: '#f2f4f8', color: '#343a3f', padding: '0.75rem', gap: '0.5rem' }, content: { background: '#ffffff', color: '#343a3f', padding: '2rem 1rem' } },
-            inputnumber: { input: { focusShadow: '0 0 0 0.2rem #90c9f5', filledFocusBackground: '#ffffff' } },
+            inputnumber: { input: { focusShadow: '0 0 0 0.2rem #90c9f5', invalidBorderColor: '#d8222f', invalidFocusShadow: '0 0 0 0.2rem #90c9f5', filledFocusBackground: '#ffffff' } },
             inputmask: { root: { filledFocusBackground: '#ffffff' } },
             inputgroup: { addon: { minWidth: '2.357rem', paddingX: '0.25rem', paddingY: '0.25rem' } },
             mobilenav: { item: { activeBackground: 'transparent', hoverBackground: 'transparent' }, mask: { unstyledBackground: 'rgba(0, 0, 0, 0.4)' } },

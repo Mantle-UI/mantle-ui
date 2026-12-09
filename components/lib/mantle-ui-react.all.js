@@ -88,6 +88,7 @@ export * from './icons/windowminimize';
 export * from './image/Image';
 export * from './inplace/Inplace';
 export * from './inputmask/InputMask';
+export * from './inputgroup/InputGroup';
 export * from './inputicon/InputIcon';
 export * from './inputotp/InputOtp';
 export * from './inputnumber/InputNumber';

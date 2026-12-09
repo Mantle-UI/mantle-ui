@@ -107,8 +107,18 @@ const legacyPresetOverrides = {
                 icon: { size: '12px' }
             },
             inputswitch: {
-                root: { height: '1.75rem', width: '3rem', background: '#4b4b4b', borderRadius: '30px', handleBackground: '#323232', checkedBackground: '#f48fb1', checkedHandleBackground: '#323232', checkedHoverBackground: '#f06292' },
-                handle: { size: '1.25rem', offset: '0.25rem', borderRadius: '50%' }
+                root: {
+                    height: '1.75rem',
+                    width: '3rem',
+                    background: '#4b4b4b',
+                    borderRadius: '30px',
+                    handleBackground: '#323232',
+                    checkedBackground: '#f48fb1',
+                    checkedHandleBackground: '#323232',
+                    checkedHoverBackground: '#f06292',
+                    invalidBorderColor: '#e57373'
+                },
+                handle: { size: '1.25rem', offset: '0.25rem', borderRadius: '50%', transitionDuration: '0.2s' }
             },
             dialog: {
                 root: { borderRadius: '3px', shadow: '0 0 6px 0 rgba(0, 0, 0, 0.16)', borderWidth: '1px', borderStyle: 'solid', borderColor: '#191919', background: '#323232', color: '#dedede' },
@@ -402,7 +412,7 @@ const legacyPresetOverrides = {
             iconfield: { root: { iconOffset: '0.429rem', inputPadding: '1.858rem' } },
             colorpicker: { panel: { background: '#323232' }, handle: { borderColor: '#ffffff' } },
             fileupload: { buttonbar: { background: '#191919', color: '#dedede', padding: '0.857rem 1rem', gap: '0.5rem' }, content: { background: '#323232', color: '#dedede', padding: '0.571rem 1rem' } },
-            inputnumber: { input: { focusShadow: '0 0 0 0.1rem white', placeholderColor: '#9b9b9b' } },
+            inputnumber: { input: { focusShadow: '0 0 0 0.1rem white', invalidBorderColor: '#e57373', invalidFocusShadow: '0 0 0 0.1rem white', placeholderColor: '#9b9b9b' } },
             inputmask: { root: { placeholderColor: '#9b9b9b' } },
             inputgroup: { addon: { minWidth: '2.357rem', paddingX: '0.429rem', paddingY: '0.429rem' } },
             image: { indicator: { color: '#f8f9fa' }, action: { color: '#f8f9fa', hoverColor: '#f8f9fa', activeColor: '#f8f9fa' }, mask: { color: '#fff' } },

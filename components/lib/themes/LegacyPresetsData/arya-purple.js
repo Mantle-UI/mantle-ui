@@ -140,9 +140,10 @@ const legacyPresetOverrides = {
                     handleBackground: 'rgba(255, 255, 255, 0.6)',
                     checkedBackground: '#ba68c8',
                     checkedHandleBackground: 'rgba(255, 255, 255, 0.87)',
-                    checkedHoverBackground: '#b052c0'
+                    checkedHoverBackground: '#b052c0',
+                    invalidBorderColor: '#ef9a9a'
                 },
-                handle: { size: '1.25rem', offset: '0.25rem', borderRadius: '50%' }
+                handle: { size: '1.25rem', offset: '0.25rem', borderRadius: '50%', transitionDuration: '0.2s' }
             },
             dialog: {
                 root: {
@@ -469,7 +470,7 @@ const legacyPresetOverrides = {
             iconfield: { root: { iconOffset: '0.5rem', inputPadding: '2rem' } },
             colorpicker: { panel: { background: '#1e1e1e' }, handle: { borderColor: 'rgba(255, 255, 255, 0.87)' } },
             fileupload: { buttonbar: { background: '#1e1e1e', color: 'rgba(255, 255, 255, 0.87)', padding: '1rem', gap: '0.5rem' }, content: { background: '#1e1e1e', color: 'rgba(255, 255, 255, 0.87)', padding: '2rem 1rem' } },
-            inputnumber: { input: { focusShadow: '0 0 0 1px #cf95d9', placeholderColor: 'rgba(255, 255, 255, 0.6)' } },
+            inputnumber: { input: { focusShadow: '0 0 0 1px #cf95d9', invalidBorderColor: '#ef9a9a', invalidFocusShadow: '0 0 0 1px #cf95d9', placeholderColor: 'rgba(255, 255, 255, 0.6)' } },
             inputmask: { root: { placeholderColor: 'rgba(255, 255, 255, 0.6)' } },
             inputgroup: { addon: { minWidth: '2.357rem', paddingX: '0.5rem', paddingY: '0.5rem' } },
             image: { indicator: { color: '#f8f9fa' }, action: { color: '#f8f9fa', hoverColor: '#f8f9fa', activeColor: '#f8f9fa' }, mask: { color: '#fff' } },

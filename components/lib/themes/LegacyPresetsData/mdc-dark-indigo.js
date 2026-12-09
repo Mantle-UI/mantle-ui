@@ -203,9 +203,10 @@ const legacyPresetOverrides = {
                     checkedBackground: 'rgba(159, 168, 218, 0.5)',
                     checkedHandleBackground: '#9FA8DA',
                     checkedHoverBackground: 'rgba(159, 168, 218, 0.5)',
+                    invalidBorderColor: '#f44435',
                     hoverBackground: 'hsla(0, 0%, 100%, 0.3)'
                 },
-                handle: { size: '1.5rem', offset: '-1px', borderRadius: '50%', checkedTravelAdjustment: 'calc(0.25rem - 2px)' }
+                handle: { size: '1.5rem', offset: '-1px', borderRadius: '50%', transitionDuration: '0.2s', checkedTravelAdjustment: 'calc(0.25rem - 2px)' }
             },
             dialog: {
                 root: {
@@ -519,7 +520,15 @@ const legacyPresetOverrides = {
             iconfield: { root: { iconOffset: '0.75rem', inputPadding: '2.5rem' } },
             colorpicker: { panel: { background: '#2b2b2b' }, handle: { borderColor: '#ffffff' } },
             fileupload: { buttonbar: { background: '#1e1e1e', color: 'rgba(255, 255, 255, 0.87)', padding: '0.75rem', gap: '0.5rem' }, content: { background: '#1e1e1e', color: 'rgba(255, 255, 255, 0.87)', padding: '2rem 1rem' } },
-            inputnumber: { input: { focusShadow: 'inset 0 0 0 1px #9FA8DA, inset 0 0 0 1px #9FA8DA, inset 0 0 0 1px #9FA8DA, inset 0 0 0 1px #9FA8DA', filledFocusBackground: 'hsla(0, 0%, 100%, 0.1)', placeholderColor: 'rgba(255, 255, 255, 0.6)' } },
+            inputnumber: {
+                input: {
+                    focusShadow: 'inset 0 0 0 1px #9FA8DA, inset 0 0 0 1px #9FA8DA, inset 0 0 0 1px #9FA8DA, inset 0 0 0 1px #9FA8DA',
+                    invalidBorderColor: '#f44435',
+                    invalidFocusShadow: 'inset 0 0 0 1px #f44435, inset 0 0 0 1px #f44435, inset 0 0 0 1px #f44435, inset 0 0 0 1px #f44435',
+                    filledFocusBackground: 'hsla(0, 0%, 100%, 0.1)',
+                    placeholderColor: 'rgba(255, 255, 255, 0.6)'
+                }
+            },
             inputmask: { root: { placeholderColor: 'rgba(255, 255, 255, 0.6)' } },
             inputgroup: { addon: { minWidth: '2.357rem', paddingX: '0.75rem', paddingY: '0.75rem' } },
             image: { indicator: { color: '#f8f9fa' }, action: { color: '#f8f9fa', hoverColor: '#f8f9fa', activeColor: '#f8f9fa' }, mask: { color: '#fff' } },

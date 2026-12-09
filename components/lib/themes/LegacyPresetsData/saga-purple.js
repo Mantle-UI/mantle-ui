@@ -123,8 +123,18 @@ const legacyPresetOverrides = {
                 icon: { size: '12px' }
             },
             inputswitch: {
-                root: { height: '1.75rem', width: '3rem', background: '#ced4da', borderRadius: '30px', handleBackground: '#ffffff', checkedBackground: '#9c27b0', checkedHandleBackground: '#ffffff', checkedHoverBackground: '#8c239e' },
-                handle: { size: '1.25rem', offset: '0.25rem', borderRadius: '50%' }
+                root: {
+                    height: '1.75rem',
+                    width: '3rem',
+                    background: '#ced4da',
+                    borderRadius: '30px',
+                    handleBackground: '#ffffff',
+                    checkedBackground: '#9c27b0',
+                    checkedHandleBackground: '#ffffff',
+                    checkedHoverBackground: '#8c239e',
+                    invalidBorderColor: '#f44336'
+                },
+                handle: { size: '1.25rem', offset: '0.25rem', borderRadius: '50%', transitionDuration: '0.2s' }
             },
             dialog: {
                 root: {
@@ -417,7 +427,7 @@ const legacyPresetOverrides = {
             iconfield: { root: { iconOffset: '0.5rem', inputPadding: '2rem' } },
             colorpicker: { panel: { background: '#323232' }, handle: { borderColor: '#ffffff' }, alpha: { color: '#fff' } },
             fileupload: { buttonbar: { background: '#f8f9fa', color: '#495057', padding: '1rem', gap: '0.5rem' }, content: { background: '#ffffff', color: '#495057', padding: '2rem 1rem' } },
-            inputnumber: { input: { focusShadow: '0 0 0 0.2rem #df9eea', filledFocusBackground: '#ffffff', placeholderColor: '#6c757d' } },
+            inputnumber: { input: { focusShadow: '0 0 0 0.2rem #df9eea', invalidBorderColor: '#f44336', invalidFocusShadow: '0 0 0 0.2rem #df9eea', filledFocusBackground: '#ffffff', placeholderColor: '#6c757d' } },
             inputmask: { root: { placeholderColor: '#6c757d', filledFocusBackground: '#ffffff' } },
             inputgroup: { addon: { minWidth: '2.357rem', paddingX: '0.5rem', paddingY: '0.5rem' } },
             mobilenav: { mask: { unstyledBackground: 'rgba(0, 0, 0, 0.4)' } },

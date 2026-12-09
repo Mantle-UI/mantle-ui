@@ -229,9 +229,10 @@ const legacyPresetOverrides = {
                     handleBackground: '#ffffff',
                     checkedBackground: 'rgba(103, 58, 183, 0.5)',
                     checkedHandleBackground: '#673AB7',
-                    checkedHoverBackground: 'rgba(103, 58, 183, 0.5)'
+                    checkedHoverBackground: 'rgba(103, 58, 183, 0.5)',
+                    invalidBorderColor: '#b00020'
                 },
-                handle: { size: '1.5rem', offset: '-1px', borderRadius: '50%', checkedTravelAdjustment: 'calc(0.25rem - 2px)' }
+                handle: { size: '1.5rem', offset: '-1px', borderRadius: '50%', transitionDuration: '0.2s', checkedTravelAdjustment: 'calc(0.25rem - 2px)' }
             },
             dialog: {
                 root: {
@@ -538,7 +539,15 @@ const legacyPresetOverrides = {
             iconfield: { root: { iconOffset: '1rem', inputPadding: '3rem' } },
             colorpicker: { panel: { background: '#323232' }, handle: { borderColor: '#ffffff' }, alpha: { color: '#fff' } },
             fileupload: { buttonbar: { background: '#ffffff', color: 'rgba(0, 0, 0, 0.87)', padding: '1rem', gap: '0.5rem' }, content: { background: '#ffffff', color: 'rgba(0, 0, 0, 0.87)', padding: '2rem 1rem' } },
-            inputnumber: { input: { focusShadow: 'inset 0 0 0 1px #673AB7, inset 0 0 0 1px #673AB7, inset 0 0 0 1px #673AB7, inset 0 0 0 1px #673AB7', filledFocusBackground: '#dcdcdc', placeholderColor: 'rgba(0, 0, 0, 0.6)' } },
+            inputnumber: {
+                input: {
+                    focusShadow: 'inset 0 0 0 1px #673AB7, inset 0 0 0 1px #673AB7, inset 0 0 0 1px #673AB7, inset 0 0 0 1px #673AB7',
+                    invalidBorderColor: '#b00020',
+                    invalidFocusShadow: 'inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020',
+                    filledFocusBackground: '#dcdcdc',
+                    placeholderColor: 'rgba(0, 0, 0, 0.6)'
+                }
+            },
             inputmask: { root: { placeholderColor: 'rgba(0, 0, 0, 0.6)' } },
             inputgroup: { addon: { minWidth: '2.357rem', paddingX: '1rem', paddingY: '1rem' } },
             accordion: { header: { focusShadow: 'inset 0 0 0 2px {accordion.header.color}' } },

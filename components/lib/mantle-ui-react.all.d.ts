@@ -446,6 +446,8 @@ export { Inplace, InplaceDisplay, InplaceContent } from './inplace/inplace';
 export type { InplacePassThroughType, InplacePassThroughMethodOptions, InplacePassThroughOptions, InplaceState, InplaceToggleEvent, InplaceProps, InplaceDisplayProps, InplaceContentProps } from './inplace/inplace';
 export { InputMask } from './inputmask/inputmask';
 export type { InputMaskCompleteEvent, InputMaskChangeEvent, InputMaskProps } from './inputmask/inputmask';
+export { InputGroup, InputGroupAddon } from './inputgroup/inputgroup';
+export type { InputGroupPassThroughOptions, InputGroupAddonPassThroughOptions, InputGroupProps, InputGroupAddonProps } from './inputgroup/inputgroup';
 export { InputIcon } from './inputicon/InputIcon';
 export type { InputIconPassThroughType, InputIconPassThroughMethodOptions, InputIconPassThroughOptions, InputIconProps } from './inputicon/InputIcon';
 export { InputOtp } from './inputotp/inputotp';

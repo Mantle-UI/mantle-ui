@@ -31503,6 +31503,146 @@
             }
         }
     },
+    "inputgroup": {
+        "description": "InputGroup combines form controls with adjoining elements, such as currency labels or buttons.",
+        "components": {
+            "InputGroup": {
+                "description": "Joins inputs, add-ons and buttons while providing their shared theme scope.",
+                "methods": {
+                    "description": "Defines methods that can be accessed by the component's reference.",
+                    "values": []
+                },
+                "props": {
+                    "description": "Properties accepted by InputGroup, in addition to the attributes of its div.",
+                    "values": [
+                        {
+                            "name": "dt",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "AuraLocalOverrides<{ addon: { background: true; color: true; borderColor: true; minWidth: true; paddingX: true; paddingY: true } }>",
+                            "default": "",
+                            "description": "Component-only token overrides, scoped to this instance and its portal parts. Requires a token preset."
+                        },
+                        {
+                            "name": "pt",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "InputGroupPassThroughOptions",
+                            "default": "",
+                            "description": "Attributes or callbacks for the wrapper."
+                        },
+                        {
+                            "name": "ptOptions",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "PassThroughOptions",
+                            "default": "",
+                            "description": "Configuration for merging passthrough attributes."
+                        },
+                        {
+                            "name": "unstyled",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "boolean",
+                            "default": "",
+                            "description": "When enabled, the wrapper is rendered without Mantle classes."
+                        }
+                    ]
+                },
+                "callbacks": {
+                    "description": "Defines callbacks that determine the behavior of the component based on a given condition or report the actions that the component takes.",
+                    "values": []
+                }
+            },
+            "InputGroupAddon": {
+                "description": "Displays adjoining content, styled by its InputGroup.",
+                "methods": {
+                    "description": "Defines methods that can be accessed by the component's reference.",
+                    "values": []
+                },
+                "props": {
+                    "description": "Properties accepted by InputGroupAddon, in addition to the attributes of its span.",
+                    "values": [
+                        {
+                            "name": "pt",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "InputGroupAddonPassThroughOptions",
+                            "default": "",
+                            "description": "Attributes or callbacks for the add-on."
+                        },
+                        {
+                            "name": "ptOptions",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "PassThroughOptions",
+                            "default": "",
+                            "description": "Configuration for merging passthrough attributes."
+                        },
+                        {
+                            "name": "unstyled",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "boolean",
+                            "default": "",
+                            "description": "When enabled, the add-on is rendered without Mantle classes."
+                        }
+                    ]
+                },
+                "callbacks": {
+                    "description": "Defines callbacks that determine the behavior of the component based on a given condition or report the actions that the component takes.",
+                    "values": []
+                }
+            }
+        },
+        "interfaces": {
+            "description": "Defines the custom interfaces used by the module.",
+            "values": {
+                "InputGroupPassThroughOptions": {
+                    "description": "Passthrough properties for the group wrapper.",
+                    "relatedProp": "",
+                    "props": [
+                        {
+                            "name": "root",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "PassThroughType<HTMLAttributes<HTMLDivElement>, { props: InputGroupProps }>",
+                            "description": "Attributes passed to the group's div."
+                        },
+                        {
+                            "name": "hooks",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "ComponentHooks",
+                            "description": "Component lifecycle hooks."
+                        }
+                    ],
+                    "callbacks": []
+                },
+                "InputGroupAddonPassThroughOptions": {
+                    "description": "Passthrough properties for an add-on.",
+                    "relatedProp": "",
+                    "props": [
+                        {
+                            "name": "root",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "PassThroughType<HTMLAttributes<HTMLSpanElement>, { props: InputGroupAddonProps }>",
+                            "description": "Attributes passed to the add-on's span."
+                        },
+                        {
+                            "name": "hooks",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "ComponentHooks",
+                            "description": "Component lifecycle hooks."
+                        }
+                    ],
+                    "callbacks": []
+                }
+            }
+        }
+    },
     "inputmask": {
         "description": "InputMask component is used to enter input in a certain format such as numeric, date, currency, email and phone.\n\n[Live Demo](https://www.primereact.org/inputmask/)",
         "components": {

@@ -119,8 +119,18 @@ const legacyPresetOverrides = {
                 icon: { size: '12px' }
             },
             inputswitch: {
-                root: { height: '1.75rem', width: '3rem', background: '#d1d5db', borderRadius: '30px', handleBackground: '#ffffff', checkedBackground: '#f59e0b', checkedHandleBackground: '#ffffff', checkedHoverBackground: '#d97706' },
-                handle: { size: '1.25rem', offset: '0.25rem', borderRadius: '50%' }
+                root: {
+                    height: '1.75rem',
+                    width: '3rem',
+                    background: '#d1d5db',
+                    borderRadius: '30px',
+                    handleBackground: '#ffffff',
+                    checkedBackground: '#f59e0b',
+                    checkedHandleBackground: '#ffffff',
+                    checkedHoverBackground: '#d97706',
+                    invalidBorderColor: '#e24c4c'
+                },
+                handle: { size: '1.25rem', offset: '0.25rem', borderRadius: '50%', transitionDuration: '0.2s' }
             },
             dialog: {
                 root: { borderRadius: '6px', shadow: '0 1px 3px rgba(0, 0, 0, 0.3)', borderWidth: '0', borderStyle: 'none', borderColor: 'currentColor', background: '#ffffff', color: '#4b5563' },
@@ -405,7 +415,7 @@ const legacyPresetOverrides = {
             iconfield: { root: { iconOffset: '0.75rem', inputPadding: '2.5rem' } },
             colorpicker: { panel: { background: '#323232' }, handle: { borderColor: '#ffffff' }, alpha: { color: '#fff' } },
             fileupload: { buttonbar: { background: '#f9fafb', color: '#374151', padding: '1.25rem', gap: '0.5rem' }, content: { background: '#ffffff', color: '#4b5563', padding: '2rem 1rem' } },
-            inputnumber: { input: { focusShadow: '0 0 0 0.2rem #fef08a', filledFocusBackground: '#ffffff' } },
+            inputnumber: { input: { focusShadow: '0 0 0 0.2rem #fef08a', invalidBorderColor: '#e24c4c', invalidFocusShadow: '0 0 0 0.2rem #fef08a', filledFocusBackground: '#ffffff' } },
             inputmask: { root: { filledFocusBackground: '#ffffff' } },
             inputgroup: { addon: { minWidth: '3rem', paddingX: '0.75rem', paddingY: '0.75rem' } },
             multistatecheckbox: { icon: { customSelectedColor: '#4b5563' } },

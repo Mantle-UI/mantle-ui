@@ -55,6 +55,23 @@ for (const name of legacyThemeNames) {
     assert.equal(light['inputnumber.input.focusShadow'], legacyInputFocusShadow === undefined ? 'none' : light['inputtext.root.focusShadow'], report('historical InputNumber focus shadow'));
     assert.ok(colorScheme === 'light' || colorScheme === 'dark', report('fixed visual scheme'));
     const declared = postcss.parse(await fs.readFile(path.join(source, name, 'theme.css'), 'utf8'));
+    const historicalValue = (selector, property) => {
+        const values = [];
+
+        declared.walkRules(selector, (rule) => {
+            rule.walkDecls(property, ({ value }) => values.push(value.trim()));
+        });
+
+        return values.at(-1);
+    };
+    const legacySwitchDuration = historicalValue('.p-inputswitch .p-inputswitch-slider:before', 'transition-duration');
+    const legacySwitchInvalid = historicalValue('.p-inputswitch.p-invalid > .p-inputswitch-slider', 'border-color');
+    const legacyNumberInvalid = historicalValue('.p-inputnumber.p-invalid.p-component > .p-inputtext', 'border-color');
+
+    assert.ok(legacySwitchDuration && legacySwitchInvalid && legacyNumberInvalid, report('original legacy switch and number state values exist'));
+    assert.equal(light['inputswitch.handle.transitionDuration'], legacySwitchDuration, report('historical InputSwitch knob duration'));
+    assert.equal(light['inputswitch.root.invalidBorderColor'], legacySwitchInvalid, report('historical InputSwitch invalid border'));
+    assert.equal(light['inputnumber.root.invalidBorderColor'], legacyNumberInvalid, report('historical InputNumber invalid border'));
     const radioSizes = [];
 
     declared.walkRules('.p-radiobutton .p-radiobutton-box .p-radiobutton-icon', (rule) => {

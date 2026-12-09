@@ -589,6 +589,11 @@ function migrateControls(tokens, theme, presetName) {
     set(tokens, 'components.inputtext.root.focusShadow', inputFocusShadow);
     // The legacy InputNumber field used the same .p-inputtext focus paint.
     set(tokens, 'components.inputnumber.input.focusShadow', inputFocusShadow ?? 'none');
+    const invalidNumber = '.p-inputnumber.p-invalid.p-component > .p-inputtext';
+    const invalidNumberFocus = '.p-inputnumber.p-invalid .p-inputtext';
+
+    set(tokens, 'components.inputnumber.input.invalidBorderColor', theme.get(invalidNumber, 'border-color'));
+    set(tokens, 'components.inputnumber.input.invalidFocusShadow', getState(theme, invalidNumberFocus, 'focus', 'box-shadow') ?? inputFocusShadow ?? 'none');
 
     if (standaloneInputTextFilledFocusRegressions.has(presetName)) {
         const background = theme.get('.p-input-filled .p-inputtext:enabled:focus', 'background-color', 'background');
@@ -2409,6 +2414,15 @@ const terminalResponseContrastRegressions = new Set(['luna-amber', 'luna-blue', 
 
 const terminalPlaceholderContrastRegressions = new Set(['luna-amber', 'luna-blue', 'luna-green', 'luna-pink', 'mira', 'nova', 'nova-accent', 'nova-alt']);
 
+function migrateLegacyInputSwitchStates(tokens, name, theme) {
+    const duration = theme.get('.p-inputswitch .p-inputswitch-slider:before', 'transition-duration');
+    const invalidBorder = theme.get('.p-inputswitch.p-invalid > .p-inputswitch-slider', 'border-color');
+
+    assert.ok(duration && invalidBorder, 'Missing legacy InputSwitch state values for ' + name);
+    set(tokens, 'components.inputswitch.handle.transitionDuration', duration);
+    set(tokens, 'components.inputswitch.root.invalidBorderColor', invalidBorder);
+}
+
 function migrateLegacyInputSwitchContrast(tokens, name, theme) {
     // The generic mapper cannot match legacy unchecked hover selectors that lacked :not(.p-highlight).
     if (!['fluent-light', 'mira'].includes(name) && !/^mdc?-dark-(?:indigo|deeppurple)$/.test(name)) {
@@ -3541,6 +3555,7 @@ export async function generateLegacyPresets({ check = false } = {}) {
         migrateLegacyPaginatorSelectionContrast(tokens, name);
         migrateLegacyScrollTopActionFills(tokens, name, theme);
         migrateLegacyRadioCheckedIcon(tokens, name, theme);
+        migrateLegacyInputSwitchStates(tokens, name, theme);
         migrateLegacyInputSwitchContrast(tokens, name, theme);
         migrateLegacyInputSwitchTravel(tokens, name);
         migrateLegacyTerminalContrast(tokens, name, theme);

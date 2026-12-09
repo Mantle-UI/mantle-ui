@@ -34,6 +34,7 @@ const fixture = [
     "  return h('section',{id:name+'-cases'},",
     "    group(name+'-number-group',[addon(name+'-start','USD',legacy),h(InputNumber,{inputId:name+'-number','aria-label':name+' price',value:number,onValueChange:e=>setNumber(e.value),useGrouping:false,locale:'en-US'}),addon(name+'-end','per item',true)]),",
     "    group(name+'-text-group',[h(InputText,{id:name+'-text','aria-label':name+' text',value:text,onChange:e=>setText(e.target.value)}),h(Button,{id:name+'-apply',label:'Apply',onClick:record})]),",
+    "    group(name+'-multiple-group',[addon(name+'-multiple-start','A',legacy),addon(name+'-multiple-next','B',legacy),h(InputNumber,{inputId:name+'-multiple-number','aria-label':name+' multiple price'}),addon(name+'-multiple-end','$',legacy),addon(name+'-multiple-last','.00',legacy)]),",
     "    h('output',{id:name+'-summary'},[text,number??''].join('|')));",
     '}',
     "const nested=themeConfig&&{...selector,theme:{preset:definePreset(themeConfig.preset,{components:{inputgroup:{addon:{background:'#17456a',color:'#ffffff'}}}})}};",
@@ -124,6 +125,36 @@ const rows = await runPackedAuraBrowser({
 
         assert.deepEqual(await sample('bare'), base, 'Legacy markup still works with a document stylesheet or document-wide preset.');
 
+        const multiple = {};
+
+        for (const name of ['new', 'legacy', 'bare']) {
+            const g = byId(name + '-multiple-group');
+            const input = byId(name + '-multiple-number');
+            const seams = await g.evaluate((node) =>
+                [...node.querySelectorAll(':scope > .p-inputgroup-addon')].map((addon) => {
+                    const style = getComputedStyle(addon);
+
+                    return [style.borderInlineStartWidth, style.borderInlineEndWidth];
+                })
+            );
+            const width = seams[0][0];
+
+            assert.notEqual(width, '0px', 'Add-on edge must be visible.');
+            assert.deepEqual(
+                seams,
+                [
+                    [width, '0px'],
+                    [width, '0px'],
+                    ['0px', '0px'],
+                    [width, width]
+                ],
+                'Keep a divider between add-ons without doubling the input border.'
+            );
+            await input.click();
+            assert.equal((await appearance(input)).zIndex, '1');
+            multiple[name] = seams;
+        }
+
         const focus = {};
         const images = {};
 
@@ -158,7 +189,7 @@ const rows = await runPackedAuraBrowser({
         assert.deepEqual(focus.new, focus.bare);
         assert.deepEqual(errors, []);
 
-        return { appearance: base, focus, images };
+        return { appearance: base, focus, images, multiple };
     }
 });
 
@@ -170,6 +201,7 @@ const pairs = rows
         if (peer) {
             assert.deepEqual(entry.appearance, peer.appearance, entry.theme + ' paint differs by delivery path');
             assert.deepEqual(entry.focus, peer.focus, entry.theme + ' focus differs by delivery path');
+            assert.deepEqual(entry.multiple, peer.multiple, entry.theme + ' add-on seams differ by delivery path');
         }
 
         return peer;

@@ -599,7 +599,8 @@ ${buttonCss({ prefix, token: 'autocomplete-dropdown', selector: '.p-autocomplete
     padding: var(--${prefix}-inputgroup-addon-padding-y) var(--${prefix}-inputgroup-addon-padding-x);
 }
 
-.p-inputgroup > .p-inputgroup-addon:not(:first-child) {
+/* Adjacent add-ons share one divider; a preceding control already owns the seam. */
+.p-inputgroup > :not(.p-inputgroup-addon) + .p-inputgroup-addon {
     border-inline-start: 0;
 }
 

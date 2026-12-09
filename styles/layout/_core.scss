@@ -32,8 +32,8 @@ a {
 }
 
 ::selection {
-    background-color: var(--highlight-bg);
-    color: var(--highlight-text-color);
+    background-color: var(--highlight-bg, Highlight);
+    color: var(--highlight-text-color, HighlightText);
 } 
 
 h1, h2, h3, h4, h5, h6 {

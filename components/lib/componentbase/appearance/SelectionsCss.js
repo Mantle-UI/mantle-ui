@@ -165,6 +165,9 @@ export const SelectionsCss = ({ prefix = 'mantle' } = {}) => {
 
     return [
         ...['multiselect', 'treeselect', 'cascadeselect'].map(selectCss),
+        rule('.p-cascadeselect', `border-width: var(--${prefix}-cascadeselect-root-border-width, ${variable('border.width')});`),
+        rule('.p-cascadeselect:not(.p-disabled):not(:disabled).p-focus', `box-shadow: var(--${prefix}-cascadeselect-root-focus-shadow, none);`),
+        rule(['div.p-cascadeselect-panel', 'ul.p-cascadeselect-panel.p-cascadeselect-sublist'], `border-width: var(--${prefix}-cascadeselect-panel-border-width, ${variable('border.width')});`),
         fieldCss({ name: 'listbox', selector: '.p-listbox', focus: ':focus-within' }),
         rule('.p-listbox', 'box-shadow: none;'),
         optionsCss({ name: 'multiselect', selector: '.p-multiselect-panel .p-multiselect-item' }),

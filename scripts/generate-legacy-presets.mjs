@@ -18,6 +18,15 @@ export const getFixedAuraPresetOverrides = (colorScheme) => ({
     tokens: {
         components: {
             button: { label: { fontWeight: '700' } },
+            calendar: {
+                input: {
+                    // The published fields kept their normal border and drew the legacy halo after focus entered the popup.
+                    openFocusBorderColor: '{calendar.input.borderColor}',
+                    focusHoverBorderColor: '{calendar.input.hoverBorderColor}',
+                    openFocusHoverBorderColor: '{calendar.input.hoverBorderColor}',
+                    openFocusShadow: colorScheme === 'dark' ? '0 0 0 0.2rem rgba(34, 211, 238, 0.2)' : '0 0 0 0.2rem #a7f3d0'
+                }
+            },
             ...(colorScheme === 'dark'
                 ? {
                       dropdown: {
@@ -25,10 +34,12 @@ export const getFixedAuraPresetOverrides = (colorScheme) => ({
                               borderWidth: '1px',
                               shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)'
                           },
-                          option: { disabledOpacity: '0.4' }
+                          option: { disabledOpacity: '0.4' },
+                          header: { filterPadding: '0.75rem', filterMarginInlineEnd: '-1.75rem' },
+                          optionGroup: { color: 'rgba(255, 255, 255, 0.87)', background: '#374151' }
                       }
                   }
-                : {})
+                : { dropdown: { header: { filterPadding: '0.75rem', filterMarginInlineEnd: '-1.75rem' }, optionGroup: { color: '#374151', background: '#ffffff' } } })
         }
     }
 });
@@ -473,6 +484,8 @@ function migrateControls(tokens, theme, presetName) {
         borderRadius: theme.get(buttonSelector, 'border-radius'),
         fontSize: theme.get(buttonSelector, 'font-size'),
         fontWeight: theme.get('.p-button .p-button-label', 'font-weight') ?? theme.get(buttonSelector, 'font-weight') ?? theme.get('.p-component', 'font-weight'),
+        // Classic themes space icons with their margins. Do not also inherit Aura's flex gap.
+        gap: theme.get(buttonSelector, 'gap') ?? '0px',
         iconGap: theme.get('.p-button .p-button-icon-left', 'margin-inline-end', 'margin-right'),
         iconOnlyWidth: theme.get('.p-button.p-button-icon-only', 'width'),
         iconOnlyPadding: theme.get('.p-button.p-button-icon-only', 'padding'),
@@ -2124,6 +2137,99 @@ const dropdownLegacySelectedOptionInk = {
     'viva-light': ['selectedColor', 'selectedFocusColor']
 };
 
+function migrateLegacyAutoCompleteFrame(tokens, theme, name) {
+    const focusShadow = theme.get('.p-inputtext:enabled:focus', 'box-shadow');
+    const invalidFocusShadow = theme.get('.p-autocomplete.p-invalid > .p-inputtext:enabled:focus', 'box-shadow');
+    const invalidBorderColor = theme.get('.p-autocomplete.p-invalid.p-component > .p-inputtext', 'border-color');
+    const buttonBorder = getBorder(theme, '.p-button');
+
+    set(tokens, 'components.autocomplete.input.focusShadow', focusShadow);
+    set(tokens, 'components.autocomplete.input.invalidBorderColor', invalidBorderColor);
+    set(tokens, 'components.autocomplete.input.invalidFocusShadow', invalidFocusShadow ?? '{autocomplete.input.focusShadow}');
+    // The published legacy themes put the focus ring on the input, not around the arrow button.
+    set(tokens, 'components.autocomplete.root.joinedBorderWidth', '0px');
+    set(tokens, 'components.autocomplete.root.joinedFocusShadow', 'none');
+    set(tokens, 'components.autocomplete.input.joinedBorderWidth', '{autocomplete.input.borderWidth}');
+    set(tokens, 'components.autocomplete.input.joinedFocusShadow', '{autocomplete.input.focusShadow}');
+    set(tokens, 'components.autocomplete.input.joinedInvalidFocusShadow', '{autocomplete.input.invalidFocusShadow}');
+    if (buttonBorder.borderWidth && buttonBorder.borderStyle !== 'none') {
+        set(tokens, 'components.autocomplete.dropdown.joinedBorderWidth', buttonBorder.borderWidth);
+    }
+    if (name === 'mira') {
+        // This legacy trigger used a darker border than its hover fill.
+        set(tokens, 'components.autocomplete.dropdown.hoverBorderColor', getState(theme, '.p-button', 'hover', 'border-color'));
+        set(tokens, 'components.autocomplete.dropdown.activeBorderColor', getState(theme, '.p-button', 'active', 'border-color'));
+    }
+}
+
+function migrateLegacyCalendarInputFrame(tokens, theme, name) {
+    const focusSelector = '.p-calendar:not(.p-calendar-disabled).p-focus > .p-inputtext';
+    const invalidSelector = '.p-calendar.p-invalid.p-component > .p-inputtext';
+    const nativeFocusShadow = getState(theme, '.p-inputtext', 'focus', 'box-shadow');
+    const openFocusShadow = theme.get(focusSelector, 'box-shadow');
+    const openFocusBorderColor = theme.get(focusSelector, 'border-color');
+    const inputBorder = getBorder(theme, '.p-inputtext');
+    const buttonBorder = getBorder(theme, '.p-button');
+
+    // Calendar's public .p-focus state overrides generic InputText focus in both popup and time-only flows.
+    set(tokens, 'components.calendar.input.focusShadow', openFocusShadow ?? nativeFocusShadow);
+    set(tokens, 'components.calendar.input.focusBorderColor', openFocusBorderColor);
+    if (name === 'tailwind-light') {
+        set(tokens, 'components.calendar.input.restShadow', theme.get('.p-inputtext', 'box-shadow'));
+    }
+    if (inputBorder.borderWidth && inputBorder.borderWidth !== '1px') {
+        set(tokens, 'components.calendar.input.borderWidth', inputBorder.borderWidth);
+    }
+    set(tokens, 'components.calendar.input.invalidBorderColor', theme.get(invalidSelector, 'border-color'));
+    set(tokens, 'components.calendar.input.invalidOpenFocusShadow', openFocusShadow);
+    set(tokens, 'components.calendar.input.invalidOpenFocusBorderColor', openFocusBorderColor);
+
+    const joinedSelector = '.p-calendar-w-btn';
+    const joinedBorder = getBorder(theme, joinedSelector);
+
+    if (joinedBorder.borderWidth) {
+        const joinedFocusSelector = joinedSelector + ':not(.p-disabled).p-inputwrapper-focus';
+
+        // Material joins the trigger and input, but only paints its inset ring while the field itself has focus.
+        set(tokens, 'components.calendar.input.joinedFrameFocusShadow', theme.get(joinedFocusSelector, 'box-shadow'));
+        set(tokens, 'components.calendar.input.joinedFrameOpenFocusShadow', 'none');
+        set(tokens, 'components.calendar.input.joinedFrameOpenFocusBorderColor', joinedBorder.borderColor);
+        set(tokens, 'components.calendar.input.joinedFrameOpenFocusHoverBorderColor', theme.get(joinedSelector + ':not(.p-disabled):hover', 'border-color'));
+
+        return;
+    }
+
+    // Classic themes outline the field itself, not the field and the trigger as one control.
+    set(tokens, 'components.calendar.input.joinedFrameWidth', '0px');
+    set(tokens, 'components.calendar.input.joinedFrameFocusShadow', 'none');
+    set(tokens, 'components.calendar.input.joinedFrameInvalidFocusShadow', 'none');
+    set(tokens, 'components.calendar.input.joinedBorderWidth', inputBorder.borderWidth ?? '{border.width}');
+    set(tokens, 'components.calendar.input.joinedFocusShadow', '{calendar.input.focusShadow}');
+    set(tokens, 'components.calendar.input.joinedOpenFocusShadow', '{calendar.input.openFocusShadow}');
+    set(tokens, 'components.calendar.input.joinedInvalidOpenFocusShadow', '{calendar.input.openFocusShadow}');
+    if (buttonBorder.borderWidth && buttonBorder.borderStyle !== 'none') {
+        set(tokens, 'components.calendar.dropdown.joinedBorderWidth', buttonBorder.borderWidth);
+    }
+}
+
+function migrateLegacyCheckboxInvalidShade(tokens, theme, name) {
+    const invalidBorderColor = theme.get('.p-checkbox.p-invalid > .p-checkbox-box', 'border-color');
+
+    if (!invalidBorderColor) {
+        return;
+    }
+
+    // Keep v11's red checked fill, but source its shade from the published invalid border.
+    set(tokens, 'components.checkbox.root.invalidBorderColor', invalidBorderColor);
+    set(tokens, 'components.checkbox.root.invalidHoverBorderColor', 'color-mix(in srgb, {checkbox.root.invalidBorderColor} 92%, black)');
+    set(tokens, 'components.checkbox.root.invalidCheckedHoverBackground', '{checkbox.root.invalidHoverBorderColor}');
+
+    // These light legacy reds cannot support a white tick once the fill uses the historical red.
+    if (['rhea', 'soho-light', 'tailwind-light', 'viva-light'].includes(name)) {
+        set(tokens, 'components.checkbox.root.invalidCheckedColor', '#18181b');
+    }
+}
+
 function migrateLegacyDropdownFrame(tokens, theme) {
     const focusSelector = '.p-dropdown:not(.p-disabled).p-focus';
     const focusShadow = theme.get(focusSelector, 'box-shadow');
@@ -2138,11 +2244,36 @@ function migrateLegacyDropdownFrame(tokens, theme) {
         set(tokens, 'components.dropdown.root.borderWidth', borderWidth);
     }
 
+    const clearPadding = theme.get('.p-dropdown.p-dropdown-clearable .p-dropdown-label', 'padding-right');
+    const group = '.p-dropdown-panel .p-dropdown-items .p-dropdown-item-group';
+    const header = '.p-dropdown-panel .p-dropdown-header';
+    const headerBorder = words(theme.get(header, 'border-bottom'));
+    const headerBorderWidth = theme.get(header, 'border-bottom-width') ?? headerBorder[0];
+    const filterPadding = theme.get(header + ' .p-dropdown-filter', 'padding-right');
+    const filterIconOffset = theme.get(header + ' .p-dropdown-filter-icon', 'right');
+
+    if (headerBorderWidth && headerBorderWidth !== '1px') {
+        set(tokens, 'components.dropdown.header.borderWidth', headerBorderWidth);
+    }
+    if (filterPadding && filterPadding !== '1.75rem') {
+        set(tokens, 'components.dropdown.header.filterPadding', filterPadding);
+    }
+    if (filterIconOffset && filterIconOffset !== '0.75rem') {
+        set(tokens, 'components.dropdown.header.filterIconOffset', filterIconOffset);
+    }
+
+    set(tokens, 'components.dropdown.optionGroup.padding', theme.get(group, 'padding'));
+    set(tokens, 'components.dropdown.optionGroup.color', theme.get(group, 'color'));
+    set(tokens, 'components.dropdown.optionGroup.background', theme.get(group, 'background-color', 'background'));
+    set(tokens, 'components.dropdown.optionGroup.fontWeight', theme.get(group, 'font-weight'));
+
+    if (clearPadding && clearPadding !== '1.75rem') {
+        set(tokens, 'components.dropdown.label.clearPadding', clearPadding);
+    }
+
     const panelBorder = getBorder(theme, '.p-dropdown-panel');
     if (panelBorder.borderWidth && !/^0(?:px|rem|em)?$/.test(panelBorder.borderWidth) && panelBorder.borderStyle !== 'none') {
-        const headerSelector = '.p-dropdown-panel .p-dropdown-header';
-        const headerBorder = words(theme.get(headerSelector, 'border-bottom'));
-        const headerBorderColor = theme.get(headerSelector, 'border-bottom-color', 'border-color') ?? headerBorder[2];
+        const headerBorderColor = theme.get(header, 'border-bottom-color', 'border-color') ?? headerBorder[2];
 
         set(tokens, 'components.dropdown.panel.borderWidth', panelBorder.borderWidth);
         set(tokens, 'components.dropdown.panel.borderColor', panelBorder.borderColor);
@@ -2291,6 +2422,41 @@ function migrateLegacyInputSwitchContrast(tokens, name, theme) {
         set(tokens, 'components.inputswitch.root.borderColor', border);
         set(tokens, 'components.inputswitch.root.hoverBorderColor', hoverBorder);
         set(tokens, 'components.inputswitch.root.hoverHandleBackground', hoverHandle);
+    }
+}
+
+function migrateLegacyFloatLabelColors(tokens, theme) {
+    const focusedColor = theme.get('.p-float-label .p-inputwrapper-focus ~ label', 'color') ?? theme.get('.p-float-label input:focus ~ label', 'color');
+
+    // Neutral labels stay neutral on focus. Material keeps its theme accent overridable.
+    if (!focusedColor) {
+        set(tokens, 'components.floatlabel.label.activeColor', '{floatlabel.label.color}');
+    } else if (!theme.get('.p-float-label textarea:focus ~ label', 'color')) {
+        // Material accent rules covered input and wrapper focus, but not a plain textarea.
+        set(tokens, 'components.floatlabel.label.activeTextareaColor', '{floatlabel.label.color}');
+    }
+}
+
+function migrateLegacyCascadeSelectFrame(tokens, theme) {
+    const focusSelector = '.p-cascadeselect:not(.p-disabled).p-focus';
+    const focusShadow = theme.get(focusSelector, 'box-shadow');
+    const { borderWidth } = getBorder(theme, '.p-cascadeselect');
+    const panelBorder = getBorder(theme, '.p-cascadeselect-panel');
+
+    // Classic themes draw the focus halo with a shadow, not an outer outline.
+    if (focusShadow !== undefined) {
+        set(tokens, 'components.cascadeselect.root.focusShadow', focusShadow);
+        set(tokens, 'components.cascadeselect.root.focusRing.width', '0px');
+        set(tokens, 'components.cascadeselect.root.focusRing.offset', '0px');
+    }
+    if (borderWidth && borderWidth !== '1px') {
+        set(tokens, 'components.cascadeselect.root.borderWidth', borderWidth);
+    }
+    if (panelBorder.borderWidth !== undefined || panelBorder.borderStyle === 'none') {
+        set(tokens, 'components.cascadeselect.panel.borderWidth', panelBorder.borderStyle === 'none' ? '0px' : panelBorder.borderWidth);
+        if (panelBorder.borderStyle !== 'none' && panelBorder.borderColor) {
+            set(tokens, 'components.cascadeselect.panel.borderColor', panelBorder.borderColor);
+        }
     }
 }
 
@@ -2759,6 +2925,24 @@ function migrateLegacyTimelineContrast(tokens, name) {
 }
 
 const chipsPlaceholderContrastRegressions = new Set(['bootstrap4-light-blue', 'bootstrap4-light-purple', 'md-light-deeppurple', 'md-light-indigo', 'mdc-light-deeppurple', 'mdc-light-indigo', 'saga-blue', 'saga-green', 'saga-orange', 'saga-purple']);
+
+function migrateLegacyChipsMinimumHeight(tokens, name, theme) {
+    const selector = '.p-chips .p-chips-multiple-container .p-chips-input-token';
+    const { paddingY } = getPadding(theme, selector);
+    const innerHeightByPadding = {
+        '0.125rem': 26,
+        '0.2145rem': 31,
+        '0.25rem': 33,
+        '0.375rem': 38,
+        '0.5rem': 45
+    };
+    const viva = name.startsWith('viva-');
+    const innerHeight = viva ? 35 : name === 'mira' ? 31 : innerHeightByPadding[paddingY];
+
+    assert.ok(innerHeight, 'Missing legacy Chips row geometry for ' + name);
+    // Reference size at the 14px docs root, preserving font-relative space and the original frame independently.
+    set(tokens, 'components.chips.multipleContainer.minHeight', 'calc(' + innerHeight + 'rem / 14 + ' + (viva ? 4 : 2) + 'px)');
+}
 
 function migrateLegacyChipsPlaceholderContrast(tokens, name, theme) {
     // Restore the authored input placeholder only on the affected Chips presets.
@@ -3352,11 +3536,15 @@ export async function generateLegacyPresets({ check = false } = {}) {
         migrateLegacyTerminalContrast(tokens, name, theme);
         migrateLegacyPasswordMeterContrast(tokens, name, theme);
         migrateLegacyTimelineContrast(tokens, name);
+        migrateLegacyChipsMinimumHeight(tokens, name, theme);
         migrateLegacyChipsPlaceholderContrast(tokens, name, theme);
         migrateLegacyMultiSelectRestHoverContrast(tokens, name, theme);
         migrateLegacyMultiSelectContrast(tokens, name, theme);
         migrateLegacyDropdownSelectedOptionContrast(tokens, name, theme);
+        migrateLegacyCheckboxInvalidShade(tokens, theme, name);
         migrateLegacyDropdownFrame(tokens, theme);
+        migrateLegacyAutoCompleteFrame(tokens, theme, name);
+        migrateLegacyCalendarInputFrame(tokens, theme, name);
         if (name === 'fluent-light') {
             // Its disabled control uses its own fill rather than dimming, but the list option still dims.
             const opacity = theme.get('.p-disabled', 'opacity');
@@ -3371,6 +3559,10 @@ export async function generateLegacyPresets({ check = false } = {}) {
         }
         migrateLegacyToastClosePaint(tokens, name, theme);
         migrateLegacyMessagesClosePaint(tokens, name, theme);
+        migrateLegacyFloatLabelColors(tokens, theme);
+        // Legacy FloatLabelBase fixed the raised label at 12px, independent of the document root.
+        set(tokens, 'components.floatlabel.label.activeFontSize', '12px');
+        migrateLegacyCascadeSelectFrame(tokens, theme);
         migrateLegacyCascadeSelectContrast(tokens, name);
 
         if (name === 'fluent-light' || name === 'viva-light') {
@@ -3509,6 +3701,27 @@ export async function generateLegacyPresets({ check = false } = {}) {
             }
         }
 
+        const dayHoverSelector = '.p-datepicker:not(.p-disabled) table td span:not(.p-highlight):not(.p-disabled):hover';
+        const legacyTodaySelector = '.p-datepicker table td.p-datepicker-today > span';
+        const selectedDayHoverSelector = '.p-datepicker table td > span.p-highlight:hover';
+        const dayHoverColor = theme.get(dayHoverSelector, 'color');
+
+        if (name === 'rhea') {
+            // Rhea's date cells inherit their ink from its Calendar panel, not the page text.
+            set(tokens, 'components.calendar.day.color', theme.get('.p-datepicker', 'color'));
+        }
+
+        set(tokens, 'components.calendar.day.hoverBackground', theme.get(dayHoverSelector, 'background', 'background-color'));
+        set(tokens, 'components.calendar.day.hoverColor', dayHoverColor ?? '{calendar.day.color}');
+        set(tokens, 'components.calendar.day.todayHoverColor', dayHoverColor ?? theme.get(legacyTodaySelector, 'color'));
+        set(tokens, 'components.calendar.day.selectedHoverBackground', theme.get(selectedDayHoverSelector, 'background', 'background-color'));
+        set(tokens, 'components.calendar.day.selectedHoverBorder', theme.get(selectedDayHoverSelector, 'border'));
+
+        if (name === 'mira') {
+            // Mira's later selected-today rule retains its fill even when the ordinary selected-day hover applies a border.
+            set(tokens, 'components.calendar.day.todaySelectedHoverBackground', theme.get(legacyTodaySelector + '.p-highlight', 'background', 'background-color'));
+        }
+
         if (theme.colorScheme === 'dark' || name === 'soho-light') {
             // Fixed presets keep their original current-date paint rather than Aura's neutral fill.
             const today = '.p-datepicker table td.p-datepicker-today > span';
@@ -3540,6 +3753,16 @@ export async function generateLegacyPresets({ check = false } = {}) {
                 set(tokens, token + '.hoverColor', theme.get(hover, 'color'));
                 set(tokens, token + '.hoverBackground', theme.get(hover, 'background-color', 'background'));
             }
+        }
+
+        // In the shipped classic themes, a held Calendar header arrow kept its hover paint.
+        set(tokens, 'components.calendar.navigationButton.overlayActiveColor', '{calendar.navigationButton.hoverColor}');
+        set(tokens, 'components.calendar.navigationButton.overlayActiveBackground', '{calendar.navigationButton.hoverBackground}');
+        if (name === 'mira') {
+            const arrow = '.p-datepicker .p-datepicker-header .p-datepicker-prev';
+
+            set(tokens, 'components.calendar.navigationButton.overlayBorderWidth', getBorder(theme, arrow).borderWidth);
+            set(tokens, 'components.calendar.navigationButton.overlayHoverBorderColor', getState(theme, arrow, 'hover', 'border-color'));
         }
 
         const calendarCompact = parseStyles(css, 'screen and (max-width: 769px)');

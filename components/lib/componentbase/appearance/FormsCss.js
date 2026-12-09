@@ -19,6 +19,9 @@ const fieldCss = ({ prefix, token, invalidToken = token, selector, hoverSelector
         return token === 'inputtext-root' ? `var(--${prefix}-inputtext-size-padding-${axis}, ${value})` : value;
     };
 
+    const invalidRing = `0 0 0 var(--${prefix}-focus-ring-width) var(--${prefix}-${invalidToken}-invalid-border-color)`;
+    const invalidFocusShadow = token === 'autocomplete-input' ? `var(--${prefix}-autocomplete-input-invalid-focus-shadow, ${invalidRing})` : invalidRing;
+
     return `
 ${selector} {
     background: ${fieldValue('background')};
@@ -51,7 +54,7 @@ ${placeholderSelector} {
 ${invalidSelector.replaceAll('.p-invalid', '.p-invalid.p-invalid.p-invalid').replaceAll('[aria-invalid="true"]', '[aria-invalid="true"][aria-invalid="true"][aria-invalid="true"]')} {
     border-color: ${fieldValue('border-color', 'invalid-border-color', invalidToken)};
     --${prefix}-${token}-focus-border-color: var(--${prefix}-${invalidToken}-invalid-border-color);
-    --${prefix}-${token}-focus-shadow: 0 0 0 var(--${prefix}-focus-ring-width) var(--${prefix}-${invalidToken}-invalid-border-color);
+    --${prefix}-${token}-focus-shadow: ${invalidFocusShadow};
 }
 
 ${disabledSelector} {
@@ -354,6 +357,8 @@ ${fieldCss({
 }
 
 .p-chips .p-chips-multiple-container {
+    box-sizing: border-box;
+    min-block-size: var(--${prefix}-chips-multiple-container-min-height);
     gap: var(--${prefix}-chips-multiple-container-gap);
 }
 
@@ -501,8 +506,33 @@ ${buttonCss({ prefix, token: 'autocomplete-dropdown', selector: '.p-autocomplete
     box-shadow: 0 0 0 1px var(--${prefix}-autocomplete-root-invalid-border-color);
 }
 
-.p-autocomplete.p-autocomplete-dd > .p-autocomplete-input.p-inputtext,
-.p-autocomplete.p-autocomplete-dd > .p-autocomplete-input.p-inputtext:enabled:focus,
+.p-autocomplete.p-autocomplete-dd:not(.p-autocomplete-multiple) {
+    border-width: var(--${prefix}-autocomplete-root-joined-border-width, var(--${prefix}-border-width));
+}
+
+.p-autocomplete.p-autocomplete-dd:not(.p-autocomplete-multiple):not(:has(:disabled)):not(.p-invalid):focus-within {
+    box-shadow: var(--${prefix}-autocomplete-root-joined-focus-shadow, var(--${prefix}-autocomplete-input-focus-shadow));
+}
+
+.p-autocomplete.p-autocomplete-dd:not(.p-autocomplete-multiple).p-invalid:focus-within {
+    box-shadow: var(--${prefix}-autocomplete-root-joined-focus-shadow, 0 0 0 1px var(--${prefix}-autocomplete-root-invalid-border-color));
+}
+
+.p-autocomplete.p-autocomplete-dd > .p-autocomplete-input.p-inputtext {
+    border-width: var(--${prefix}-autocomplete-input-joined-border-width);
+    box-shadow: none;
+}
+
+.p-autocomplete.p-autocomplete-dd > .p-autocomplete-input.p-inputtext:enabled:focus {
+    box-shadow: var(--${prefix}-autocomplete-input-joined-focus-shadow);
+}
+
+.p-autocomplete.p-autocomplete-dd.p-invalid > .p-autocomplete-input.p-inputtext:enabled:focus,
+.p-autocomplete.p-autocomplete-dd > .p-autocomplete-input.p-invalid.p-inputtext:enabled:focus,
+.p-autocomplete.p-autocomplete-dd > .p-autocomplete-input.p-inputtext[aria-invalid="true"]:enabled:focus {
+    box-shadow: var(--${prefix}-autocomplete-input-joined-invalid-focus-shadow);
+}
+
 .p-autocomplete.p-autocomplete-dd > .p-autocomplete-multiple-container.p-inputtext,
 .p-autocomplete.p-autocomplete-dd > .p-autocomplete-multiple-container.p-inputtext:focus-within,
 .p-autocomplete.p-autocomplete-dd > .p-autocomplete-multiple-container.p-inputtext.p-focus {
@@ -510,14 +540,19 @@ ${buttonCss({ prefix, token: 'autocomplete-dropdown', selector: '.p-autocomplete
     box-shadow: none;
 }
 
-.p-autocomplete.p-autocomplete-dd > .p-autocomplete-dropdown.p-button.p-button.p-button {
+.p-autocomplete.p-autocomplete-dd.p-autocomplete-multiple > .p-autocomplete-dropdown.p-button.p-button.p-button {
     border: 0;
     box-shadow: none;
 }
 
+.p-autocomplete.p-autocomplete-dd:not(.p-autocomplete-multiple) > .p-autocomplete-dropdown.p-button.p-button.p-button {
+    border-width: var(--${prefix}-autocomplete-dropdown-joined-border-width, 0px);
+    box-shadow: none;
+}
+
 .p-autocomplete.p-autocomplete-dd > .p-autocomplete-input.p-inputtext {
-    border-top-left-radius: max(0px, calc(var(--${prefix}-autocomplete-input-border-radius) - var(--${prefix}-autocomplete-input-border-width)));
-    border-bottom-left-radius: max(0px, calc(var(--${prefix}-autocomplete-input-border-radius) - var(--${prefix}-border-width)));
+    border-top-left-radius: max(0px, calc(var(--${prefix}-autocomplete-input-border-radius) - var(--${prefix}-autocomplete-root-joined-border-width, var(--${prefix}-autocomplete-input-border-width))));
+    border-bottom-left-radius: max(0px, calc(var(--${prefix}-autocomplete-input-border-radius) - var(--${prefix}-autocomplete-root-joined-border-width, var(--${prefix}-border-width))));
 }
 
 .p-autocomplete.p-autocomplete-dd > .p-autocomplete-multiple-container.p-inputtext {
@@ -525,9 +560,9 @@ ${buttonCss({ prefix, token: 'autocomplete-dropdown', selector: '.p-autocomplete
     border-bottom-left-radius: max(0px, calc(var(--${prefix}-autocomplete-multiple-container-border-radius) - var(--${prefix}-border-width)));
 }
 
-.p-autocomplete.p-autocomplete-dd > .p-autocomplete-dropdown.p-button.p-button.p-button {
-    border-top-right-radius: max(0px, calc(var(--${prefix}-autocomplete-input-border-radius) - var(--${prefix}-border-width)));
-    border-bottom-right-radius: max(0px, calc(var(--${prefix}-autocomplete-input-border-radius) - var(--${prefix}-border-width)));
+.p-autocomplete.p-autocomplete-dd:not(.p-autocomplete-multiple) > .p-autocomplete-dropdown.p-button.p-button.p-button {
+    border-top-right-radius: max(0px, calc(var(--${prefix}-autocomplete-input-border-radius) - var(--${prefix}-autocomplete-root-joined-border-width, var(--${prefix}-border-width))));
+    border-bottom-right-radius: max(0px, calc(var(--${prefix}-autocomplete-input-border-radius) - var(--${prefix}-autocomplete-root-joined-border-width, var(--${prefix}-border-width))));
 }
 
 .p-autocomplete.p-autocomplete-dd.p-autocomplete-multiple > .p-autocomplete-dropdown.p-button.p-button.p-button {

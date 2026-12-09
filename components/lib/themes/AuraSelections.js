@@ -102,7 +102,13 @@ export const auraSelectionComponents = {
         checkbox: checkbox(),
         emptyMessage: emptyMessage()
     },
-    cascadeselect: { ...select('cascadeselect'), option: { ...option(), paddingY: '{cascadeselect.label.paddingY}' }, groupIcon: { color: '{text.mutedColor}', selectedColor: '{primary.color}', size: '1rem' } },
+    cascadeselect: {
+        ...select('cascadeselect'),
+        root: { ...formField(), borderWidth: 'initial', focusShadow: 'initial' },
+        panel: { ...panel(), borderWidth: 'initial' },
+        option: { ...option(), paddingY: '{cascadeselect.label.paddingY}' },
+        groupIcon: { color: '{text.mutedColor}', selectedColor: '{primary.color}', size: '1rem' }
+    },
     slider: {
         root: { background: '{surface.200}', hoverBackground: '{surface.300}', borderRadius: '{borderRadius.md}', size: '0.25rem', disabledOpacity: '{disabledOpacity}', transitionDuration: '{transitionDuration}' },
         range: { background: '{primary.color}', hoverBackground: '{primary.hoverColor}' },

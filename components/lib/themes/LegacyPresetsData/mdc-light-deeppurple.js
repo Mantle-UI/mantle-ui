@@ -23,6 +23,7 @@ const legacyPresetOverrides = {
                     hoverColor: '#ffffff',
                     activeBackground: '{primary.activeColor}',
                     activeColor: '#ffffff',
+                    gap: '0px',
                     iconOnlyWidth: '2.25rem',
                     iconOnlyPadding: '0.571rem',
                     focusShadow: 'none',
@@ -168,14 +169,24 @@ const legacyPresetOverrides = {
                 trigger: { color: 'rgba(0, 0, 0, 0.6)', width: '2.357rem' },
                 panel: { background: '#ffffff', color: 'rgba(0, 0, 0, 0.87)', borderRadius: '4px', shadow: '0 5px 5px -3px rgba(0, 0, 0, 0.2), 0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12)', listPadding: '0' },
                 header: { padding: '0.75rem' },
-                option: { color: 'rgba(0, 0, 0, 0.87)', padding: '0.75rem 0.75rem', focusBackground: 'rgba(0, 0, 0, 0.04)', selectedBackground: 'rgba(103, 58, 183, 0.12)', selectedFocusBackground: 'rgba(103, 58, 183, 0.24)' }
+                option: { color: 'rgba(0, 0, 0, 0.87)', padding: '0.75rem 0.75rem', focusBackground: 'rgba(0, 0, 0, 0.04)', selectedBackground: 'rgba(103, 58, 183, 0.12)', selectedFocusBackground: 'rgba(103, 58, 183, 0.24)' },
+                optionGroup: { padding: '0.75rem', color: 'rgba(0, 0, 0, 0.6)', background: '#ffffff', fontWeight: '400' }
             },
             autocomplete: {
                 panel: { background: '#ffffff', borderRadius: '4px', color: 'rgba(0, 0, 0, 0.87)', shadow: '0 5px 5px -3px rgba(0, 0, 0, 0.2), 0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12)' },
                 option: { color: 'rgba(0, 0, 0, 0.87)', background: 'transparent', borderRadius: '0', groupColor: 'rgba(0, 0, 0, 0.6)', groupBackground: '#ffffff', selectedBackground: 'rgba(103, 58, 183, 0.12)', selectedColor: '#673AB7' },
                 multipleContainer: { gap: '0.5rem', hoverBorderColor: 'rgba(0, 0, 0, 0.87)', focusBorderColor: '#673AB7', focusShadow: 'none' },
                 multipleInput: { color: 'rgba(0, 0, 0, 0.87)' },
-                token: { background: 'rgba(103, 58, 183, 0.12)', borderRadius: '4px', color: '#673AB7' }
+                token: { background: 'rgba(103, 58, 183, 0.12)', borderRadius: '4px', color: '#673AB7' },
+                input: {
+                    focusShadow: 'inset 0 0 0 1px #673AB7, inset 0 0 0 1px #673AB7, inset 0 0 0 1px #673AB7, inset 0 0 0 1px #673AB7',
+                    invalidBorderColor: '#b00020',
+                    invalidFocusShadow: 'inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020',
+                    joinedBorderWidth: '{autocomplete.input.borderWidth}',
+                    joinedFocusShadow: '{autocomplete.input.focusShadow}',
+                    joinedInvalidFocusShadow: '{autocomplete.input.invalidFocusShadow}'
+                },
+                root: { joinedBorderWidth: '0px', joinedFocusShadow: 'none' }
             },
             checkbox: {
                 root: {
@@ -188,7 +199,10 @@ const legacyPresetOverrides = {
                     checkedBorderColor: '#673AB7',
                     checkedHoverBackground: '#673AB7',
                     checkedHoverBorderColor: '#673AB7',
-                    focusBorderColor: '#757575'
+                    focusBorderColor: '#757575',
+                    invalidBorderColor: '#b00020',
+                    invalidHoverBorderColor: 'color-mix(in srgb, {checkbox.root.invalidBorderColor} 92%, black)',
+                    invalidCheckedHoverBackground: '{checkbox.root.invalidHoverBorderColor}'
                 }
             },
             radiobutton: {
@@ -292,11 +306,39 @@ const legacyPresetOverrides = {
             calendar: {
                 panel: { background: '#ffffff', borderRadius: '4px', color: 'rgba(0, 0, 0, 0.87)', padding: '0.5rem' },
                 header: { background: '#ffffff', color: 'rgba(0, 0, 0, 0.87)', padding: '0.5rem', fontWeight: '500' },
-                navigationButton: { color: 'rgba(0, 0, 0, 0.6)', size: '2rem', borderRadius: '50%', hoverColor: 'rgba(0, 0, 0, 0.6)', hoverBackground: 'rgba(0, 0, 0, 0.04)' },
+                navigationButton: {
+                    color: 'rgba(0, 0, 0, 0.6)',
+                    size: '2rem',
+                    borderRadius: '50%',
+                    hoverColor: 'rgba(0, 0, 0, 0.6)',
+                    hoverBackground: 'rgba(0, 0, 0, 0.04)',
+                    overlayActiveColor: '{calendar.navigationButton.hoverColor}',
+                    overlayActiveBackground: '{calendar.navigationButton.hoverBackground}'
+                },
                 grid: { headerPadding: '0.5rem', cellPadding: '0.5rem', compactHeaderPadding: '0', compactCellPadding: '0' },
-                day: { size: '2.25rem', borderRadius: '50%', todayShadow: '0 0 0 1px rgba(0, 0, 0, 0.38)', selectedBackground: 'rgba(103, 58, 183, 0.12)', selectedColor: '#673AB7' },
+                day: {
+                    size: '2.25rem',
+                    borderRadius: '50%',
+                    todayShadow: '0 0 0 1px rgba(0, 0, 0, 0.38)',
+                    selectedBackground: 'rgba(103, 58, 183, 0.12)',
+                    selectedColor: '#673AB7',
+                    hoverBackground: 'rgba(0, 0, 0, 0.04)',
+                    hoverColor: '{calendar.day.color}',
+                    todayHoverColor: 'rgba(0, 0, 0, 0.87)'
+                },
                 timePicker: { padding: '0.5rem' },
-                buttonbar: { padding: '0.75rem 0' }
+                buttonbar: { padding: '0.75rem 0' },
+                input: {
+                    focusShadow: 'none',
+                    focusBorderColor: '#673AB7',
+                    invalidBorderColor: '#b00020',
+                    invalidOpenFocusShadow: 'none',
+                    invalidOpenFocusBorderColor: '#673AB7',
+                    joinedFrameFocusShadow: 'inset 0 0 0 1px #673AB7, inset 0 0 0 1px #673AB7, inset 0 0 0 1px #673AB7, inset 0 0 0 1px #673AB7',
+                    joinedFrameOpenFocusShadow: 'none',
+                    joinedFrameOpenFocusBorderColor: 'rgba(0, 0, 0, 0.38)',
+                    joinedFrameOpenFocusHoverBorderColor: 'rgba(0, 0, 0, 0.87)'
+                }
             },
             panel: { root: { borderRadius: '4px', background: '#ffffff', color: 'rgba(0, 0, 0, 0.87)' }, toggler: { focusShadow: 'inset 0 0 0 999px rgba(0, 0, 0, 0.12)' } },
             card: { root: { background: '#ffffff', color: 'rgba(0, 0, 0, 0.87)', borderRadius: '4px', shadow: '0 2px 1px -1px rgba(0, 0, 0, 0.2), 0 1px 1px 0 rgba(0, 0, 0, 0.14), 0 1px 3px 0 rgba(0, 0, 0, 0.12)' } },
@@ -314,7 +356,7 @@ const legacyPresetOverrides = {
                 dragSelection: { background: 'rgba(103, 58, 183, 0.16)' }
             },
             chips: {
-                multipleContainer: { focusBorderColor: '#673AB7', focusShadow: 'none' },
+                multipleContainer: { focusBorderColor: '#673AB7', focusShadow: 'none', minHeight: 'calc(38rem / 14 + 2px)' },
                 input: { color: 'rgba(0, 0, 0, 0.87)', placeholderColor: 'rgba(0, 0, 0, 0.6)' },
                 token: { background: 'rgba(0, 0, 0, 0.12)', borderRadius: '16px', color: 'rgba(0, 0, 0, 0.87)' }
             },
@@ -336,9 +378,16 @@ const legacyPresetOverrides = {
                 header: { background: '#ffffff', color: 'rgba(0, 0, 0, 0.87)', padding: '0.75rem' }
             },
             cascadeselect: {
-                root: { background: '#ffffff', borderRadius: '4px', filledBackground: '#f5f5f5' },
+                root: {
+                    background: '#ffffff',
+                    borderRadius: '4px',
+                    filledBackground: '#f5f5f5',
+                    focusShadow: 'inset 0 0 0 1px #673AB7, inset 0 0 0 1px #673AB7, inset 0 0 0 1px #673AB7, inset 0 0 0 1px #673AB7',
+                    focusRing: { width: '0px', offset: '0px' }
+                },
                 label: { placeholderColor: 'rgba(0, 0, 0, 0.6)' },
                 trigger: { color: 'rgba(0, 0, 0, 0.6)', width: '2.357rem' },
+                panel: { borderWidth: '0px' },
                 option: { selectedColor: '{cascadeselect.option.color}' }
             },
             slider: {
@@ -484,7 +533,7 @@ const legacyPresetOverrides = {
                 panels: { background: '#ffffff', color: 'rgba(0, 0, 0, 0.87)', padding: '0.75rem' },
                 content: { background: '#ffffff', color: 'rgba(0, 0, 0, 0.87)' }
             },
-            floatlabel: { label: { color: 'rgba(0, 0, 0, 0.6)', offsetX: '0.75rem', transitionDuration: '0.2s' } },
+            floatlabel: { label: { color: 'rgba(0, 0, 0, 0.6)', offsetX: '0.75rem', transitionDuration: '0.2s', activeTextareaColor: '{floatlabel.label.color}', activeFontSize: '12px' } },
             iconfield: { root: { iconOffset: '0.75rem', inputPadding: '2.5rem' } },
             colorpicker: { panel: { background: '#323232' }, handle: { borderColor: '#ffffff' }, alpha: { color: '#fff' } },
             fileupload: { buttonbar: { background: '#ffffff', color: 'rgba(0, 0, 0, 0.87)', padding: '0.75rem', gap: '0.5rem' }, content: { background: '#ffffff', color: 'rgba(0, 0, 0, 0.87)', padding: '2rem 1rem' } },

@@ -476,7 +476,8 @@ const basePreset = {
                 color: '{formField.color}',
                 placeholderColor: '{formField.placeholderColor}',
                 paddingX: '{formField.paddingX}',
-                paddingY: '{formField.paddingY}'
+                paddingY: '{formField.paddingY}',
+                clearPadding: '1.75rem'
             },
             trigger: {
                 color: '{text.mutedColor}',
@@ -491,7 +492,8 @@ const basePreset = {
                 shadow: '0 2px 12px rgb(0 0 0 / 10%)',
                 listPadding: '0.75rem 0'
             },
-            header: { padding: '0.75rem 1.25rem', borderColor: 'initial', filterPadding: '1.75rem', filterIconOffset: '0.75rem' },
+            header: { padding: '0.75rem 1.25rem', borderWidth: 'initial', borderColor: 'initial', filterPadding: '1.75rem', filterIconOffset: '0.75rem', filterMarginInlineEnd: 'initial' },
+            optionGroup: { padding: '0.75rem 1.25rem', color: '{overlay.color}', background: '{selectionSurface.subtle}', fontWeight: '700' },
             option: {
                 padding: '0.75rem 1.25rem',
                 color: '{overlay.color}',
@@ -500,7 +502,8 @@ const basePreset = {
                 selectedFocusBackground: 'color-mix(in srgb, {primary.color}, transparent 76%)',
                 selectedColor: 'initial',
                 selectedFocusColor: 'initial',
-                disabledOpacity: 'initial'
+                disabledOpacity: 'initial',
+                checkIconGap: '0.5rem'
             }
         },
         autocomplete: {

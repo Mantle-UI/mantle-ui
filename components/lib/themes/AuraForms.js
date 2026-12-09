@@ -141,16 +141,25 @@ export const auraFormComponents = {
     autocomplete: {
         root: {
             invalidBorderColor: '{red.500}',
-            disabledOpacity: '{disabledOpacity}'
+            disabledOpacity: '{disabledOpacity}',
+            joinedBorderWidth: 'initial',
+            joinedFocusShadow: 'initial'
         },
-        input: fieldTokens({ disabledOpacity: '1', invalidBorderColor: '{autocomplete.root.invalidBorderColor}' }),
+        input: fieldTokens({
+            disabledOpacity: '1',
+            invalidBorderColor: '{autocomplete.root.invalidBorderColor}',
+            invalidFocusShadow: 'initial',
+            joinedBorderWidth: '0',
+            joinedFocusShadow: 'none',
+            joinedInvalidFocusShadow: 'none'
+        }),
         multipleContainer: fieldTokens({ disabledOpacity: '1', paddingY: '0.375rem', invalidBorderColor: '{autocomplete.root.invalidBorderColor}', gap: '0.25rem' }),
         multipleInput: {
             background: 'transparent',
             color: '{autocomplete.multipleContainer.color}',
             placeholderColor: '{autocomplete.multipleContainer.placeholderColor}'
         },
-        dropdown: buttonTokens(),
+        dropdown: { ...buttonTokens(), joinedBorderWidth: '0px' },
         token: tokenTokens(),
         tokenIcon: {
             color: '{autocomplete.token.color}',
@@ -177,7 +186,7 @@ export const auraFormComponents = {
             disabledOpacity: '{disabledOpacity}',
             invalidBorderColor: '{chips.multipleContainer.invalidBorderColor}'
         },
-        multipleContainer: fieldTokens({ disabledOpacity: '1', paddingY: '0.375rem', gap: '0.25rem' }),
+        multipleContainer: fieldTokens({ disabledOpacity: '1', paddingY: '0.375rem', gap: '0.25rem', minHeight: 'calc(37rem / 14 + 2px)' }),
         input: {
             background: 'transparent',
             color: '{chips.multipleContainer.color}',

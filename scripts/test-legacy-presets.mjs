@@ -71,6 +71,7 @@ for (const name of legacyThemeNames) {
         assert.match(light[token], /^[^{}]+$/, report(token));
     }
 
+    assert.equal(light['floatlabel.label.activeFontSize'], '12px', report('raised FloatLabel size'));
     await assertFlexPalette(name, light);
 
     const fontRules = readLegacyFontFaceRules(name);
@@ -97,10 +98,42 @@ assert.equal(lara['button.root.paddingX'], '1.25rem');
 assert.equal(lara['button.label.fontWeight'], '700');
 assert.equal(laraDark['button.label.fontWeight'], '700');
 assert.equal(fluent['button.label.fontWeight'], '600');
+assert.equal(laraDark['chips.multipleContainer.minHeight'], 'calc(38rem / 14 + 2px)');
+assert.equal(bootstrap['chips.multipleContainer.minHeight'], 'calc(33rem / 14 + 2px)');
+assert.equal(resolvePreset(createLegacyPreset('mira'), 'light')['chips.multipleContainer.minHeight'], 'calc(31rem / 14 + 2px)');
+assert.equal(resolvePreset(createLegacyPreset('viva-dark'), 'dark')['chips.multipleContainer.minHeight'], 'calc(35rem / 14 + 4px)');
+assert.equal(resolvePreset(Aura, 'dark')['chips.multipleContainer.minHeight'], 'calc(37rem / 14 + 2px)');
 assert.equal(bootstrap['button.root.paddingX'], '0.75rem');
+assert.equal(laraDark['button.root.gap'], '0px');
+assert.equal(laraDark['button.root.iconGap'], '0.5rem');
+assert.equal(bootstrap['button.root.gap'], '0px');
+assert.equal(resolvePreset(Aura, 'dark')['button.root.gap'], '0.5rem');
 assert.match(lara['button.root.focusShadow'], /0 0 0 2px.*0 0 0 4px/);
 assert.match(lara['dropdown.root.focusShadow'], /^0 0 0 0\.2rem /);
 assert.match(laraDark['dropdown.root.focusShadow'], /^0 0 0 0\.2rem rgba\(/);
+const laraDarkCyanCascade = resolvePreset(createLegacyPreset('lara-dark-cyan'), 'dark');
+const materialLightCascade = resolvePreset(createLegacyPreset('md-light-indigo'), 'light');
+
+assert.equal(laraDarkCyanCascade['cascadeselect.root.focusShadow'], '0 0 0 0.2rem rgba(34, 211, 238, 0.2)');
+assert.equal(laraDarkCyanCascade['cascadeselect.root.focusRing.width'], '0px');
+assert.equal(laraDarkCyanCascade['cascadeselect.panel.borderWidth'], '1px');
+assert.equal(laraDarkCyanCascade['cascadeselect.panel.borderColor'], '#424b57');
+assert.equal(laraDarkCyanCascade['checkbox.root.invalidBorderColor'], '#fca5a5');
+assert.equal(laraDarkCyanCascade['checkbox.root.invalidCheckedBackground'], '#fca5a5');
+assert.equal(bootstrap['checkbox.root.invalidBorderColor'], '#dc3545');
+assert.equal(resolvePreset(createLegacyPreset('tailwind-light'), 'light')['checkbox.root.invalidCheckedColor'], '#18181b');
+assert.equal(resolvePreset(Aura, 'dark')['checkbox.root.invalidBorderColor'], '#ef4444');
+assert.equal(laraDarkCyanCascade['floatlabel.label.color'], 'rgba(255, 255, 255, 0.6)');
+assert.equal(laraDarkCyanCascade['floatlabel.label.activeColor'], laraDarkCyanCascade['floatlabel.label.color']);
+assert.equal(materialLightCascade['floatlabel.label.color'], 'rgba(0, 0, 0, 0.6)');
+assert.equal(materialLightCascade['floatlabel.label.activeColor'].toLowerCase(), '#3f51b5');
+assert.equal(materialLightCascade['floatlabel.label.activeTextareaColor'], materialLightCascade['floatlabel.label.color']);
+assert.equal(resolvePreset(Aura, 'dark')['floatlabel.label.activeTextareaColor'], 'initial');
+assert.equal(resolvePreset(Aura, 'dark')['floatlabel.label.activeColor'], resolvePreset(Aura, 'dark')['primary.color']);
+assert.match(materialLightCascade['cascadeselect.root.focusShadow'], /^inset /);
+assert.equal(materialLightCascade['cascadeselect.panel.borderWidth'], '0px');
+assert.equal(resolvePreset(createLegacyPreset('viva-dark'), 'dark')['cascadeselect.root.borderWidth'], '2px');
+assert.equal(resolvePreset(Aura, 'dark')['cascadeselect.root.focusShadow'], 'initial');
 assert.equal(bootstrap['dropdown.root.focusShadow'], '0 0 0 0.2rem rgba(38, 143, 255, 0.5)');
 assert.equal(bootstrap['dropdown.panel.borderColor'], 'rgba(0, 0, 0, 0.15)');
 assert.equal(bootstrap['dropdown.header.borderColor'], '#dee2e6');
@@ -108,8 +141,31 @@ assert.equal(laraDark['dropdown.panel.borderWidth'], '1px');
 assert.equal(lara['dropdown.panel.borderWidth'], '0');
 const vivaDropdownTokens = resolvePreset(createLegacyPreset('viva-dark'), 'dark');
 
+assert.equal(bootstrap['autocomplete.input.focusShadow'], '0 0 0 0.2rem rgba(38, 143, 255, 0.5)');
+assert.equal(bootstrap['autocomplete.input.joinedFocusShadow'], bootstrap['autocomplete.input.focusShadow']);
+assert.equal(bootstrap['autocomplete.root.joinedFocusShadow'], 'none');
+assert.equal(resolvePreset(Aura, 'light')['autocomplete.input.joinedFocusShadow'], 'none');
+const miraTokens = resolvePreset(createLegacyPreset('mira'), 'light');
+
+assert.equal(miraTokens['autocomplete.dropdown.hoverBorderColor'], '#51749e');
+assert.equal(miraTokens['calendar.navigationButton.overlayBorderWidth'], '2px');
+assert.equal(miraTokens['calendar.navigationButton.overlayHoverBorderColor'], '#5e81ac');
+assert.equal(miraTokens['calendar.day.selectedHoverBackground'], '#81a1c1');
+assert.equal(miraTokens['calendar.day.selectedHoverBorder'], '2px solid #5e81ac');
+assert.equal(miraTokens['calendar.day.todaySelectedHoverBackground'], '#5e81ac');
+assert.equal(laraDark['calendar.day.hoverBackground'], 'rgba(255, 255, 255, 0.03)');
+assert.equal(laraDark['calendar.day.todayHoverColor'], '#60a5fa');
+assert.equal(resolvePreset(createLegacyPreset('rhea'), 'light')['calendar.day.hoverColor'], '#666666');
+assert.equal(laraDark['calendar.navigationButton.overlayActiveBackground'], laraDark['calendar.navigationButton.hoverBackground']);
+assert.equal(laraDark['calendar.navigationButton.overlayActiveColor'], laraDark['calendar.navigationButton.hoverColor']);
+assert.equal(resolvePreset(Aura, 'dark')['calendar.navigationButton.overlayActiveBackground'], 'initial');
+
 assert.equal(vivaDropdownTokens['dropdown.root.focusShadow'], 'none');
 assert.equal(vivaDropdownTokens['dropdown.root.borderWidth'], '2px');
+assert.equal(vivaDropdownTokens['calendar.input.borderWidth'], '2px');
+assert.equal(bootstrap['calendar.input.joinedFrameFocusShadow'], 'none');
+assert.equal(bootstrap['calendar.input.focusShadow'], '0 0 0 0.2rem rgba(38, 143, 255, 0.5)');
+assert.match(laraDark['calendar.input.focusShadow'], /^0 0 0 0\.2rem rgba\(/);
 assert.match(fluent['button.root.focusShadow'], /^inset/);
 assert.equal(fluent['inputtext.root.disabledBackground'], '#f3f2f1');
 assert.equal(fluent['inputtext.root.disabledBorderColor'], '#f3f2f1');
@@ -136,7 +192,15 @@ if (process.argv.includes('--browser')) {
         '<input id="sample-input" type="text" class="p-inputtext p-component" value="Docs">' +
         '<div id="sample-dropdown-rest" class="p-dropdown p-component"><span class="p-dropdown-label p-inputtext">Docs</span></div>' +
         '<div id="sample-dropdown-focus" class="p-dropdown p-component p-focus"><span class="p-dropdown-label p-inputtext">Docs</span></div>' +
-        '<div id="sample-dropdown-panel" class="p-dropdown-panel p-component"></div>' +
+        '<div class="p-dropdown p-dropdown-clearable p-component"><span id="sample-dropdown-clear-label" class="p-dropdown-label p-inputtext">Docs</span><svg id="sample-dropdown-clear-icon" class="p-dropdown-clear-icon"></svg></div>' +
+        '<div id="sample-dropdown-panel" class="p-dropdown-panel p-component">' +
+        '<div id="sample-dropdown-header" class="p-dropdown-header"><input id="sample-dropdown-filter" class="p-dropdown-filter p-inputtext p-component"><svg id="sample-dropdown-search-icon" class="p-dropdown-filter-icon"></svg></div>' +
+        '<ul class="p-dropdown-items"><li id="sample-dropdown-group" class="p-dropdown-item-group">Heading</li>' +
+        '<li class="p-dropdown-item"><svg id="sample-dropdown-check" class="p-dropdown-check-icon"></svg><span class="p-dropdown-item-label">Option</span></li></ul></div>' +
+        '<span class="p-autocomplete p-component"><input id="sample-autocomplete-single" class="p-autocomplete-input p-inputtext p-component"></span>' +
+        '<span class="p-autocomplete p-component"><input id="sample-autocomplete-filled" class="p-autocomplete-input p-inputtext p-component p-variant-filled"></span>' +
+        '<span class="p-autocomplete p-component p-invalid"><input id="sample-autocomplete-invalid" aria-invalid="true" class="p-autocomplete-input p-inputtext p-component"></span>' +
+        '<span id="sample-autocomplete-joined" class="p-autocomplete p-component p-autocomplete-dd"><input id="sample-autocomplete-joined-input" class="p-autocomplete-input p-inputtext p-component"><button class="p-autocomplete-dropdown p-button p-component">Open</button></span>' +
         '<div class="p-dialog-mask p-component-overlay"><div id="sample-dialog" class="p-dialog p-component"><div id="sample-header" class="p-dialog-header"><span class="p-dialog-title">Dialog</span><div class="p-dialog-header-icons"><button class="p-dialog-header-icon">Close</button></div></div><div id="sample-content" class="p-dialog-content">Preview</div><div id="sample-footer" class="p-dialog-footer">Save</div></div></div>';
     const properties = {
         'sample-button': ['backgroundColor', 'color', 'fontFamily', 'fontSize', 'borderTopWidth', 'borderTopStyle', 'borderTopColor', 'borderRadius', 'paddingLeft', 'paddingTop', 'boxShadow'],
@@ -145,6 +209,18 @@ if (process.argv.includes('--browser')) {
         'sample-dropdown-rest': ['borderTopWidth', 'boxShadow'],
         'sample-dropdown-focus': ['borderTopColor', 'borderTopWidth', 'boxShadow'],
         'sample-dropdown-panel': ['borderTopColor', 'borderTopWidth', 'borderTopStyle'],
+        'sample-dropdown-clear-label': ['paddingRight'],
+        'sample-dropdown-clear-icon': ['right', 'color'],
+        'sample-dropdown-group': ['paddingTop', 'paddingLeft', 'backgroundColor', 'color', 'fontWeight', 'cursor'],
+        'sample-dropdown-check': ['marginLeft', 'marginRight'],
+        'sample-dropdown-filter': ['paddingRight', 'marginRight'],
+        'sample-dropdown-header': ['borderBottomWidth'],
+        'sample-dropdown-search-icon': ['right'],
+        'sample-autocomplete-single': ['borderTopColor', 'borderTopWidth', 'boxShadow'],
+        'sample-autocomplete-filled': ['borderTopColor', 'borderTopWidth', 'boxShadow'],
+        'sample-autocomplete-invalid': ['borderTopColor', 'borderTopWidth', 'boxShadow'],
+        'sample-autocomplete-joined': ['borderTopWidth', 'boxShadow'],
+        'sample-autocomplete-joined-input': ['borderTopColor', 'borderTopWidth', 'borderTopLeftRadius', 'boxShadow'],
         'sample-dialog': ['borderTopWidth', 'borderTopStyle', 'borderRadius', 'boxShadow'],
         'sample-header': ['backgroundColor', 'color', 'paddingLeft', 'paddingTop'],
         'sample-content': ['backgroundColor', 'color', 'paddingBottom'],
@@ -165,7 +241,12 @@ if (process.argv.includes('--browser')) {
                 (properties) =>
                     Object.fromEntries(
                         Object.entries(properties).map(([id, names]) => {
-                            const style = window.getComputedStyle(document.getElementById(id));
+                            const element = document.getElementById(id);
+
+                            if (id.startsWith('sample-autocomplete-')) {
+                                (element.querySelector('input') ?? element).focus();
+                            }
+                            const style = window.getComputedStyle(element);
 
                             return [id, Object.fromEntries(names.map((name) => [name, style[name]]))];
                         })
@@ -181,7 +262,7 @@ if (process.argv.includes('--browser')) {
             const runtime = await read(createPresetCssWithStyles(preset, { darkModeSelector: false }, createRuntimeAppearance));
 
             for (const [part, styles] of Object.entries(baseline)) {
-                if (part.startsWith('sample-dropdown-')) {
+                if (part.startsWith('sample-dropdown-') || part.startsWith('sample-autocomplete-')) {
                     assert.deepEqual(runtime[part], next[part], name + ' CSS/runtime ' + part);
                 }
 
@@ -197,7 +278,7 @@ if (process.argv.includes('--browser')) {
                 }
             }
         }
-        process.stdout.write('Browser checked ' + compared + ' legacy Button/InputText/Dropdown/Dialog properties across ' + fixtures.length + ' variants.\n');
+        process.stdout.write('Browser checked ' + compared + ' legacy Button/InputText/Dropdown/AutoComplete/Dialog properties across ' + fixtures.length + ' variants.\n');
 
         if (regressions.length) {
             console.table(regressions);

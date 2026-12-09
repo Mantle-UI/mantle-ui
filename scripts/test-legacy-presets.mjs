@@ -55,6 +55,13 @@ for (const name of legacyThemeNames) {
     assert.equal(light['inputnumber.input.focusShadow'], legacyInputFocusShadow === undefined ? 'none' : light['inputtext.root.focusShadow'], report('historical InputNumber focus shadow'));
     assert.ok(colorScheme === 'light' || colorScheme === 'dark', report('fixed visual scheme'));
     const declared = postcss.parse(await fs.readFile(path.join(source, name, 'theme.css'), 'utf8'));
+    const radioSizes = [];
+
+    declared.walkRules('.p-radiobutton .p-radiobutton-box .p-radiobutton-icon', (rule) => {
+        rule.walkDecls('width', ({ value }) => radioSizes.push(value.trim()));
+    });
+    assert.equal(radioSizes.length, 1, report('original RadioButton checked icon size exists'));
+    assert.equal(light['radiobutton.icon.size'], radioSizes[0], report('historical RadioButton checked icon size'));
     const shades = [];
     declared.walkDecls('color-scheme', (declaration) => {
         if (declaration.parent.selector === ':root') {

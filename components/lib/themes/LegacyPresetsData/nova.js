@@ -113,7 +113,8 @@ const legacyPresetOverrides = {
                     checkedHoverBackground: '#005b9f',
                     checkedHoverBorderColor: '#005b9f',
                     focusBorderColor: '#007ad9'
-                }
+                },
+                icon: { size: '12px' }
             },
             inputswitch: {
                 root: { height: '1.75rem', width: '3rem', background: '#cccccc', borderRadius: '30px', handleBackground: '#ffffff', checkedBackground: '#007ad9', checkedHandleBackground: '#cccccc', checkedHoverBackground: '#116fbf' },

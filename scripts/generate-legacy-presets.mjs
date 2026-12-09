@@ -2369,8 +2369,14 @@ const breadcrumbCurrentContrastRegressions = new Set([
 const legacyRadioDotPalettes = new Set(['fluent-light', 'md-dark-deeppurple', 'md-dark-indigo', 'md-light-deeppurple', 'md-light-indigo', 'mdc-dark-deeppurple', 'mdc-dark-indigo', 'mdc-light-deeppurple', 'mdc-light-indigo']);
 
 function migrateLegacyRadioCheckedIcon(tokens, name, theme) {
+    const selector = '.p-radiobutton .p-radiobutton-box .p-radiobutton-icon';
+    const size = theme.get(selector, 'width');
+
+    assert.ok(size, 'The preset needs its historical RadioButton checked icon size: ' + name);
+    set(tokens, 'components.radiobutton.icon.size', size);
+
     if (legacyRadioDotPalettes.has(name)) {
-        const color = theme.get('.p-radiobutton .p-radiobutton-box .p-radiobutton-icon', 'background-color', 'background');
+        const color = theme.get(selector, 'background-color', 'background');
 
         assert.ok(color, 'The preset needs its historical RadioButton checked icon color: ' + name);
         set(tokens, 'components.radiobutton.icon.color', color);

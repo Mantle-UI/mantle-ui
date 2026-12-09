@@ -1,6 +1,27 @@
 @use './mixins' as *;
 
 .layout-sidebar {
+    --docs-sidebar-heading-color: var(--surface-900, var(--text-color));
+    --docs-sidebar-entry-color: var(--surface-700, var(--text-color-secondary));
+
+    // Aura numbers surfaces by shade; retain the docs navigation neutrals.
+    :where([data-p-theme|='aura']) & {
+        --docs-sidebar-heading-color: #111827;
+        --docs-sidebar-entry-color: #374151;
+    }
+
+    :where([data-p-theme^='aura-dark-']) & {
+        --docs-sidebar-heading-color: #fff;
+        --docs-sidebar-entry-color: #f3f4f6;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        :where([data-p-theme='aura']) & {
+            --docs-sidebar-heading-color: #fff;
+            --docs-sidebar-entry-color: #f3f4f6;
+        }
+    }
+
     position: sticky;
     left: 0;
     top: 6rem;
@@ -39,7 +60,7 @@
                 width: 100%;
                 align-items: center;
                 padding: .5rem 0;
-                color: var(--text-color);
+                color: var(--docs-sidebar-heading-color);
                 font-weight: 600;
                 transition: all .2s;
                 border-radius: var(--border-radius);
@@ -56,13 +77,13 @@
                     transition: all .2s;
     
                     i {
-                        color: var(--text-color-secondary);
+                        color: var(--docs-sidebar-entry-color);
                         transition: all .2s;
                     }
                 }
     
                 .menu-toggle-icon {
-                    color: var(--text-color-secondary);
+                    color: var(--docs-sidebar-entry-color);
                     margin-left: auto;
                 }
 
@@ -74,7 +95,7 @@
                     }
 
                     .menu-toggle-icon {
-                        color: var(--text-color);
+                        color: var(--docs-sidebar-heading-color);
                     }
                 }
 
@@ -99,7 +120,7 @@
 
                     li {
                         a {
-                            color: var(--text-color-secondary);
+                            color: var(--docs-sidebar-entry-color);
                             border-left: 1px solid var(--surface-border);
                             transition: all .2s;
                             font-weight: 450;
@@ -113,7 +134,7 @@
                             }
             
                             &:hover {
-                                color: var(--text-color);
+                                color: var(--docs-sidebar-heading-color);
                                 border-left-color: var(--surface-500);
                             }
 
@@ -148,7 +169,7 @@
             font-size: .875rem;
             font-weight: 600;
             letter-spacing: 1px;
-            color: var(--text-color);
+            color: var(--docs-sidebar-heading-color);
             margin-bottom: .25rem;
         }
     }

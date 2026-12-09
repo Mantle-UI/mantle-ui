@@ -7,7 +7,6 @@ const legacyPresetOverrides = {
                 root: {
                     borderRadius: '6px',
                     fontSize: '1rem',
-                    fontWeight: '600',
                     iconGap: '0.5rem',
                     roundedRadius: '2rem',
                     raisedShadow: '0px 3px 1px -2px rgba(0, 0, 0, 0.2), 0px 2px 2px 0px rgba(0, 0, 0, 0.14), 0px 1px 5px 0px rgba(0, 0, 0, 0.12)',
@@ -22,6 +21,7 @@ const legacyPresetOverrides = {
                     hoverColor: '#121212',
                     activeBackground: '{primary.activeColor}',
                     activeColor: '#121212',
+                    fontWeight: '600',
                     iconOnlyWidth: '2.857rem',
                     iconOnlyPadding: '0.5rem 0',
                     focusShadow: '0 0 0 1px #9eade6',
@@ -57,10 +57,18 @@ const legacyPresetOverrides = {
                 large: { paddingX: '0.9375rem', paddingY: '0.625rem', fontSize: '1.25rem' }
             },
             dropdown: {
-                root: { background: '#0e1315', borderRadius: '6px', hoverBorderColor: '#2d3e44', focusBorderColor: '#9eade6', filledBackground: '#263238' },
+                root: { background: '#0e1315', borderRadius: '6px', hoverBorderColor: '#2d3e44', focusBorderColor: '#9eade6', filledBackground: '#263238', focusShadow: 'none', borderWidth: '2px' },
                 label: { placeholderColor: 'rgba(255, 255, 255, 0.6)' },
                 trigger: { color: 'rgba(255, 255, 255, 0.6)', width: '2.857rem' },
-                panel: { background: '#161d21', color: 'rgba(255, 255, 255, 0.87)', borderRadius: '6px', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)', listPadding: '0.5rem 0.5rem' },
+                panel: {
+                    background: '#161d21',
+                    color: 'rgba(255, 255, 255, 0.87)',
+                    borderRadius: '6px',
+                    shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)',
+                    listPadding: '0.5rem 0.5rem',
+                    borderWidth: '1px',
+                    borderColor: '#263238'
+                },
                 header: { padding: '0.5rem 1.5rem' },
                 option: { color: 'rgba(255, 255, 255, 0.87)', padding: '0.5rem 1rem', focusBackground: 'rgba(158, 173, 230, 0.08)', selectedBackground: 'rgba(158, 173, 230, 0.16)', selectedFocusBackground: 'rgba(158, 173, 230, 0.24)' }
             },

@@ -14,6 +14,7 @@ const load = (reference) => loadModule(path.join(modules, reference));
 const { createLegacyPreset, getLegacyPresetOverrides, legacyThemeNames } = load('themes/LegacyPresets.js');
 const { definePreset, createPresetCssWithStyles, resolvePreset } = load('themeinternals/themeinternals.js');
 const { createComponentStyles } = load('componentbase/appearance/ComponentStyles.js');
+const { createRuntimeAppearance } = load('themes/RuntimeAppearance.js');
 const { legacyFlexAliases } = load('componentbase/appearance/LegacyFlexAliasesCss.js');
 const { Aura } = load('themes/Aura.js');
 const assertFlexPalette = async (name, tokens) => {
@@ -93,8 +94,22 @@ assert.equal(lara['button.root.borderRadius'], '6px');
 assert.equal(bootstrap['button.root.borderRadius'], '4px');
 assert.equal(fluent['button.root.borderRadius'], '2px');
 assert.equal(lara['button.root.paddingX'], '1.25rem');
+assert.equal(lara['button.label.fontWeight'], '700');
+assert.equal(laraDark['button.label.fontWeight'], '700');
+assert.equal(fluent['button.label.fontWeight'], '600');
 assert.equal(bootstrap['button.root.paddingX'], '0.75rem');
 assert.match(lara['button.root.focusShadow'], /0 0 0 2px.*0 0 0 4px/);
+assert.match(lara['dropdown.root.focusShadow'], /^0 0 0 0\.2rem /);
+assert.match(laraDark['dropdown.root.focusShadow'], /^0 0 0 0\.2rem rgba\(/);
+assert.equal(bootstrap['dropdown.root.focusShadow'], '0 0 0 0.2rem rgba(38, 143, 255, 0.5)');
+assert.equal(bootstrap['dropdown.panel.borderColor'], 'rgba(0, 0, 0, 0.15)');
+assert.equal(bootstrap['dropdown.header.borderColor'], '#dee2e6');
+assert.equal(laraDark['dropdown.panel.borderWidth'], '1px');
+assert.equal(lara['dropdown.panel.borderWidth'], '0');
+const vivaDropdownTokens = resolvePreset(createLegacyPreset('viva-dark'), 'dark');
+
+assert.equal(vivaDropdownTokens['dropdown.root.focusShadow'], 'none');
+assert.equal(vivaDropdownTokens['dropdown.root.borderWidth'], '2px');
 assert.match(fluent['button.root.focusShadow'], /^inset/);
 assert.equal(fluent['inputtext.root.disabledBackground'], '#f3f2f1');
 assert.equal(fluent['inputtext.root.disabledBorderColor'], '#f3f2f1');
@@ -117,12 +132,19 @@ if (process.argv.includes('--browser')) {
     const executablePath = [process.env.MANTLE_TEST_BROWSER, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/usr/bin/chromium'].find((name) => name && existsSync(name));
     const browser = await chromium.launch({ executablePath });
     const markup =
-        '<button id="sample-button" class="p-button p-component"><span class="p-button-label">Save</span></button>' +
+        '<button id="sample-button" class="p-button p-component"><span id="sample-button-label" class="p-button-label">Save</span></button>' +
         '<input id="sample-input" type="text" class="p-inputtext p-component" value="Docs">' +
+        '<div id="sample-dropdown-rest" class="p-dropdown p-component"><span class="p-dropdown-label p-inputtext">Docs</span></div>' +
+        '<div id="sample-dropdown-focus" class="p-dropdown p-component p-focus"><span class="p-dropdown-label p-inputtext">Docs</span></div>' +
+        '<div id="sample-dropdown-panel" class="p-dropdown-panel p-component"></div>' +
         '<div class="p-dialog-mask p-component-overlay"><div id="sample-dialog" class="p-dialog p-component"><div id="sample-header" class="p-dialog-header"><span class="p-dialog-title">Dialog</span><div class="p-dialog-header-icons"><button class="p-dialog-header-icon">Close</button></div></div><div id="sample-content" class="p-dialog-content">Preview</div><div id="sample-footer" class="p-dialog-footer">Save</div></div></div>';
     const properties = {
         'sample-button': ['backgroundColor', 'color', 'fontFamily', 'fontSize', 'borderTopWidth', 'borderTopStyle', 'borderTopColor', 'borderRadius', 'paddingLeft', 'paddingTop', 'boxShadow'],
+        'sample-button-label': ['fontWeight'],
         'sample-input': ['backgroundColor', 'color', 'fontFamily', 'borderRadius', 'paddingLeft', 'paddingTop'],
+        'sample-dropdown-rest': ['borderTopWidth', 'boxShadow'],
+        'sample-dropdown-focus': ['borderTopColor', 'borderTopWidth', 'boxShadow'],
+        'sample-dropdown-panel': ['borderTopColor', 'borderTopWidth', 'borderTopStyle'],
         'sample-dialog': ['borderTopWidth', 'borderTopStyle', 'borderRadius', 'boxShadow'],
         'sample-header': ['backgroundColor', 'color', 'paddingLeft', 'paddingTop'],
         'sample-content': ['backgroundColor', 'color', 'paddingBottom'],
@@ -154,10 +176,19 @@ if (process.argv.includes('--browser')) {
 
         for (const name of fixtures) {
             const baseline = await read(await fs.readFile(path.join(source, name, 'theme.css'), 'utf8'));
-            const next = await read(createPresetCssWithStyles(createLegacyPreset(name), { darkModeSelector: false }, createComponentStyles));
+            const preset = createLegacyPreset(name);
+            const next = await read(createPresetCssWithStyles(preset, { darkModeSelector: false }, createComponentStyles));
+            const runtime = await read(createPresetCssWithStyles(preset, { darkModeSelector: false }, createRuntimeAppearance));
 
             for (const [part, styles] of Object.entries(baseline)) {
+                if (part.startsWith('sample-dropdown-')) {
+                    assert.deepEqual(runtime[part], next[part], name + ' CSS/runtime ' + part);
+                }
+
                 for (const [property, value] of Object.entries(styles)) {
+                    if (part === 'sample-dropdown-panel' && styles.borderTopWidth === '0px' && property !== 'borderTopWidth') {
+                        continue;
+                    }
                     compared++;
 
                     if (next[part][property] !== value) {
@@ -166,7 +197,7 @@ if (process.argv.includes('--browser')) {
                 }
             }
         }
-        process.stdout.write('Browser checked ' + compared + ' legacy Button/InputText/Dialog properties across ' + fixtures.length + ' variants.\n');
+        process.stdout.write('Browser checked ' + compared + ' legacy Button/InputText/Dropdown/Dialog properties across ' + fixtures.length + ' variants.\n');
 
         if (regressions.length) {
             console.table(regressions);

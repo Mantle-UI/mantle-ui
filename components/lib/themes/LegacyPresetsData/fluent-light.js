@@ -38,6 +38,7 @@ const legacyPresetOverrides = {
                 warning: { quietHoverBackground: 'rgba(255, 170, 68, 0.04)', background: '#ffaa44', color: '#323130', hoverBackground: '#ff9b24', hoverColor: '#323130', activeBackground: '#ff8d03', activeColor: '#323130', quietColor: '#ffaa44' },
                 danger: { quietHoverBackground: 'rgba(209, 52, 56, 0.04)', background: '#d13438', color: '#ffffff', hoverBackground: '#c02b2f', hoverColor: '#ffffff', activeBackground: '#aa272a', activeColor: '#ffffff', quietColor: '#d13438' },
                 help: { quietHoverBackground: 'rgba(131, 120, 222, 0.04)', background: '#8378de', color: '#ffffff', hoverBackground: '#6a5dd7', hoverColor: '#ffffff', activeBackground: '#5141d1', activeColor: '#ffffff', quietColor: '#8378de' },
+                label: { fontWeight: '600' },
                 link: {
                     color: '#0078d4',
                     background: 'transparent',
@@ -76,7 +77,7 @@ const legacyPresetOverrides = {
                 large: { paddingX: '0.625rem', paddingY: '0.625rem', fontSize: '1.25rem' }
             },
             dropdown: {
-                root: { background: '#ffffff', borderRadius: '2px', hoverBorderColor: '#323130', focusBorderColor: '#0078d4', filledBackground: '#faf9f8', disabledOpacity: '1' },
+                root: { background: '#ffffff', borderRadius: '2px', hoverBorderColor: '#323130', focusBorderColor: '#0078d4', filledBackground: '#faf9f8', disabledOpacity: '1', focusShadow: 'inset 0 0 0 1px #0078d4' },
                 label: { placeholderColor: '#605e5c' },
                 trigger: { color: '#605e5c', width: '2.357rem' },
                 panel: { background: '#ffffff', color: '#323130', borderRadius: '2px', shadow: 'rgba(0, 0, 0, 0.133) 0px 3.2px 7.2px 0px, rgba(0, 0, 0, 0.11) 0px 0.6px 1.8px 0px', listPadding: '0' },

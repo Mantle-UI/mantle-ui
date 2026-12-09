@@ -12,10 +12,25 @@ const source = path.join(root, 'public/themes');
 const modules = path.join(root, 'components/lib');
 const generated = path.join(modules, 'themes/LegacyPresetsData');
 
-// Fixed Aura Dark's published dropdown options use 40% opacity independently of its control.
+// Fixed Aura Dark keeps its published Dropdown popup frame and option opacity.
 export const getFixedAuraPresetOverrides = (colorScheme) => ({
     colorScheme,
-    tokens: colorScheme === 'dark' ? { components: { dropdown: { option: { disabledOpacity: '0.4' } } } } : {}
+    tokens: {
+        components: {
+            button: { label: { fontWeight: '700' } },
+            ...(colorScheme === 'dark'
+                ? {
+                      dropdown: {
+                          panel: {
+                              borderWidth: '1px',
+                              shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)'
+                          },
+                          option: { disabledOpacity: '0.4' }
+                      }
+                  }
+                : {})
+        }
+    }
 });
 
 const reference = /^var\(--mantle-([a-z0-9-]+)\)$/;
@@ -445,6 +460,7 @@ function migrateControls(tokens, theme, presetName) {
     const buttonSelector = '.p-button';
     const isLegacyMaterialButton = /^mdc?-(?:light|dark)-(?:deeppurple|indigo)$/.test(presetName);
     const inputSelector = '.p-inputtext';
+    const buttonLabelFontWeight = theme.get('.p-button .p-button-label', 'font-weight') ?? theme.get('.p-button-label', 'font-weight');
     const root = {
         ...getPadding(theme, buttonSelector),
         background: '{primary.color}',
@@ -478,6 +494,10 @@ function migrateControls(tokens, theme, presetName) {
 
     for (const [token, value] of Object.entries(root)) {
         set(tokens, 'components.button.root.' + token, value);
+    }
+
+    if (buttonLabelFontWeight && buttonLabelFontWeight !== root.fontWeight) {
+        set(tokens, 'components.button.label.fontWeight', buttonLabelFontWeight);
     }
 
     for (const [name, legacy] of Object.entries({ secondary: 'secondary', success: 'success', info: 'info', warning: 'warning', danger: 'danger', help: 'help', contrast: 'contrast' })) {
@@ -2104,6 +2124,34 @@ const dropdownLegacySelectedOptionInk = {
     'viva-light': ['selectedColor', 'selectedFocusColor']
 };
 
+function migrateLegacyDropdownFrame(tokens, theme) {
+    const focusSelector = '.p-dropdown:not(.p-disabled).p-focus';
+    const focusShadow = theme.get(focusSelector, 'box-shadow');
+    const focusBorderColor = theme.get(focusSelector, 'border-color');
+    const { borderWidth } = getBorder(theme, '.p-dropdown');
+
+    // Keep the shared dynamic focus ring when it already matches the published theme.
+    if (focusShadow && focusShadow !== '0 0 0 1px ' + focusBorderColor) {
+        set(tokens, 'components.dropdown.root.focusShadow', focusShadow);
+    }
+    if (borderWidth && borderWidth !== '1px') {
+        set(tokens, 'components.dropdown.root.borderWidth', borderWidth);
+    }
+
+    const panelBorder = getBorder(theme, '.p-dropdown-panel');
+    if (panelBorder.borderWidth && !/^0(?:px|rem|em)?$/.test(panelBorder.borderWidth) && panelBorder.borderStyle !== 'none') {
+        const headerSelector = '.p-dropdown-panel .p-dropdown-header';
+        const headerBorder = words(theme.get(headerSelector, 'border-bottom'));
+        const headerBorderColor = theme.get(headerSelector, 'border-bottom-color', 'border-color') ?? headerBorder[2];
+
+        set(tokens, 'components.dropdown.panel.borderWidth', panelBorder.borderWidth);
+        set(tokens, 'components.dropdown.panel.borderColor', panelBorder.borderColor);
+        if (headerBorderColor && headerBorderColor !== panelBorder.borderColor) {
+            set(tokens, 'components.dropdown.header.borderColor', headerBorderColor);
+        }
+    }
+}
+
 function migrateLegacyDropdownSelectedOptionContrast(tokens, name, theme) {
     const states = dropdownLegacySelectedOptionInk[name];
 
@@ -3308,6 +3356,7 @@ export async function generateLegacyPresets({ check = false } = {}) {
         migrateLegacyMultiSelectRestHoverContrast(tokens, name, theme);
         migrateLegacyMultiSelectContrast(tokens, name, theme);
         migrateLegacyDropdownSelectedOptionContrast(tokens, name, theme);
+        migrateLegacyDropdownFrame(tokens, theme);
         if (name === 'fluent-light') {
             // Its disabled control uses its own fill rather than dimming, but the list option still dims.
             const opacity = theme.get('.p-disabled', 'opacity');

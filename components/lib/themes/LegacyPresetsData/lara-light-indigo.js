@@ -38,6 +38,7 @@ const legacyPresetOverrides = {
                 warning: { quietHoverBackground: 'rgba(249, 115, 22, 0.04)', background: '#f97316', color: '#ffffff', hoverBackground: '#ea580c', hoverColor: '#ffffff', activeBackground: '#c2410c', activeColor: '#ffffff', quietColor: '#f97316' },
                 danger: { quietHoverBackground: 'rgba(239, 68, 68, 0.04)', background: '#ef4444', color: '#ffffff', hoverBackground: '#dc2626', hoverColor: '#ffffff', activeBackground: '#b91c1c', activeColor: '#ffffff', quietColor: '#ef4444' },
                 help: { quietHoverBackground: 'rgba(168, 85, 247, 0.04)', background: '#a855f7', color: '#ffffff', hoverBackground: '#9333ea', hoverColor: '#ffffff', activeBackground: '#7e22ce', activeColor: '#ffffff', quietColor: '#a855f7' },
+                label: { fontWeight: '700' },
                 contrast: { background: '#1f2937', color: '#ffffff', hoverBackground: '#374151', hoverColor: '#ffffff', activeBackground: '#4b5563', activeColor: '#ffffff', quietColor: '#1f2937', quietHoverBackground: 'rgba(31, 41, 55, 0.04)' }
             },
             selectButton: { button: { invalidBorderColor: '#e24c4c', selectedHoverBackground: '#4f46e5', selectedHoverBorderColor: '#4f46e5' }, label: { selectedHoverColor: '#ffffff' } },
@@ -48,7 +49,7 @@ const legacyPresetOverrides = {
                 large: { paddingX: '0.9375rem', paddingY: '0.9375rem', fontSize: '1.25rem' }
             },
             dropdown: {
-                root: { background: '#ffffff', borderRadius: '6px', hoverBorderColor: '#6366f1', focusBorderColor: '#6366f1', filledBackground: '#f3f4f6' },
+                root: { background: '#ffffff', borderRadius: '6px', hoverBorderColor: '#6366f1', focusBorderColor: '#6366f1', filledBackground: '#f3f4f6', focusShadow: '0 0 0 0.2rem #c7d2fe' },
                 label: { placeholderColor: '#6b7280' },
                 trigger: { color: '#6b7280', width: '3rem' },
                 panel: { borderRadius: '6px', shadow: '0 2px 12px 0 rgba(0, 0, 0, 0.1)', listPadding: '0.75rem 0' },

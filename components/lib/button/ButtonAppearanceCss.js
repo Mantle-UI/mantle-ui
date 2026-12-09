@@ -45,7 +45,7 @@ ${
     padding: var(--${prefix}-button-root-padding-y) var(--${prefix}-button-root-padding-x);
 }
 
-.p-button .p-button-label { font-weight: var(--${prefix}-button-root-font-weight); }
+.p-button .p-button-label { font-weight: var(--${prefix}-button-label-font-weight, var(--${prefix}-button-root-font-weight)); }
 .p-button .p-button-icon-left { margin-inline-end: var(--${prefix}-button-root-icon-gap); }
 .p-button .p-button-icon-right { margin-inline-start: var(--${prefix}-button-root-icon-gap); }
 .p-button .p-button-icon-top { margin-bottom: var(--${prefix}-button-root-icon-gap); }

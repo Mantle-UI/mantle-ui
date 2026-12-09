@@ -58,11 +58,11 @@ const legacyPresetOverrides = {
                 large: { paddingX: '0.53625rem', paddingY: '0.53625rem', fontSize: '1.25rem' }
             },
             dropdown: {
-                root: { background: '#ffffff', borderRadius: '3px', hoverBorderColor: '#212121', focusBorderColor: '#007ad9', filledBackground: '#f4f4f4' },
+                root: { background: '#ffffff', borderRadius: '3px', hoverBorderColor: '#212121', focusBorderColor: '#007ad9', filledBackground: '#f4f4f4', focusShadow: '0 0 0 0.2rem #8dcdff' },
                 label: { placeholderColor: '#666666' },
                 trigger: { color: '#848484', width: '2.357rem' },
-                panel: { background: '#ffffff', color: '#333333', borderRadius: '3px', shadow: '0 3px 6px 0 rgba(0, 0, 0, 0.16)', listPadding: '0' },
-                header: { padding: '0.429rem 0.857rem' },
+                panel: { background: '#ffffff', color: '#333333', borderRadius: '3px', shadow: '0 3px 6px 0 rgba(0, 0, 0, 0.16)', listPadding: '0', borderWidth: '1px', borderColor: '#c8c8c8' },
+                header: { padding: '0.429rem 0.857rem', borderColor: '#eaeaea' },
                 option: { color: '#333333', padding: '0.429rem 0.857rem', focusBackground: '#eaeaea', selectedBackground: '#007ad9', selectedFocusBackground: '#007ad9', selectedColor: '#ffffff', selectedFocusColor: '#ffffff' }
             },
             autocomplete: {

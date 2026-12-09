@@ -1,6 +1,6 @@
 export const DropdownAppearanceCss = ({ prefix, legacyStatic }) => `.p-dropdown {
     background: var(--${prefix}-dropdown-root-background);
-    border: var(--${prefix}-border-width) var(--${prefix}-border-style) var(--${prefix}-dropdown-root-border-color);
+    border: var(--${prefix}-dropdown-root-border-width, var(--${prefix}-border-width)) var(--${prefix}-border-style) var(--${prefix}-dropdown-root-border-color);
     border-radius: var(--${prefix}-dropdown-root-border-radius);
     color: var(--${prefix}-dropdown-root-color);
 }
@@ -11,7 +11,7 @@ export const DropdownAppearanceCss = ({ prefix, legacyStatic }) => `.p-dropdown 
 
 .p-dropdown:not(.p-disabled).p-focus {
     border-color: var(--${prefix}-dropdown-root-focus-border-color);
-    box-shadow: 0 0 0 1px var(--${prefix}-dropdown-root-focus-border-color);
+    box-shadow: var(--${prefix}-dropdown-root-focus-shadow, 0 0 0 1px var(--${prefix}-dropdown-root-focus-border-color));
     outline: 0;
 }
 
@@ -30,6 +30,7 @@ export const DropdownAppearanceCss = ({ prefix, legacyStatic }) => `.p-dropdown 
 .p-dropdown.p-invalid.p-invalid.p-invalid {
     border-color: var(--${prefix}-dropdown-root-invalid-border-color);
     --${prefix}-dropdown-root-focus-border-color: var(--${prefix}-dropdown-root-invalid-border-color);
+    --${prefix}-dropdown-root-focus-shadow: initial;
 }
 
 .p-dropdown.p-disabled {
@@ -68,7 +69,7 @@ export const DropdownAppearanceCss = ({ prefix, legacyStatic }) => `.p-dropdown 
 
 .p-dropdown-panel .p-dropdown-header {
     background: var(--${prefix}-dropdown-panel-background);
-    border-color: var(--${prefix}-dropdown-panel-border-color);
+    border-color: var(--${prefix}-dropdown-header-border-color, var(--${prefix}-dropdown-panel-border-color));
     color: var(--${prefix}-dropdown-panel-color);
 }
 
@@ -114,7 +115,7 @@ ${
 
 .p-dropdown-panel .p-dropdown-header {
     padding: var(--${prefix}-dropdown-header-padding);
-    border-bottom: var(--${prefix}-border-width) var(--${prefix}-border-style) var(--${prefix}-dropdown-panel-border-color);
+    border-bottom: var(--${prefix}-border-width) var(--${prefix}-border-style) var(--${prefix}-dropdown-header-border-color, var(--${prefix}-dropdown-panel-border-color));
     border-radius: var(--${prefix}-dropdown-panel-border-radius) var(--${prefix}-dropdown-panel-border-radius) 0 0;
 }
 

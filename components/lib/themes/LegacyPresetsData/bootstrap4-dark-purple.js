@@ -57,10 +57,10 @@ const legacyPresetOverrides = {
                 large: { paddingX: '0.9375rem', paddingY: '0.625rem', fontSize: '1.25rem' }
             },
             dropdown: {
-                root: { background: '#20262e', borderRadius: '4px', hoverBorderColor: '#3f4b5b', focusBorderColor: '#c298d8', filledBackground: '#3f4b5b' },
+                root: { background: '#20262e', borderRadius: '4px', hoverBorderColor: '#3f4b5b', focusBorderColor: '#c298d8', filledBackground: '#3f4b5b', focusShadow: '0 0 0 1px #f0e6f5' },
                 label: { placeholderColor: 'rgba(255, 255, 255, 0.6)' },
                 trigger: { color: 'rgba(255, 255, 255, 0.6)', width: '2.357rem' },
-                panel: { background: '#2a323d', color: 'rgba(255, 255, 255, 0.87)', borderRadius: '4px', shadow: 'none', listPadding: '0.5rem 0' },
+                panel: { background: '#2a323d', color: 'rgba(255, 255, 255, 0.87)', borderRadius: '4px', shadow: 'none', listPadding: '0.5rem 0', borderWidth: '1px', borderColor: '#3f4b5b' },
                 header: { padding: '0.75rem 1.5rem' },
                 option: {
                     color: 'rgba(255, 255, 255, 0.87)',

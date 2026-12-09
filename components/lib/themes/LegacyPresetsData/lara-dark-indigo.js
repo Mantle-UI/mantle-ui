@@ -38,6 +38,7 @@ const legacyPresetOverrides = {
                 warning: { quietHoverBackground: 'rgba(251, 146, 60, 0.04)', background: '#fb923c', color: '#431407', hoverBackground: '#fdba74', hoverColor: '#431407', activeBackground: '#fed7aa', activeColor: '#431407', quietColor: '#fb923c' },
                 danger: { quietHoverBackground: 'rgba(248, 113, 113, 0.04)', background: '#f87171', color: '#450a0a', hoverBackground: '#fca5a5', hoverColor: '#450a0a', activeBackground: '#fecaca', activeColor: '#450a0a', quietColor: '#f87171' },
                 help: { quietHoverBackground: 'rgba(192, 132, 252, 0.04)', background: '#c084fc', color: '#3b0764', hoverBackground: '#d8b4fe', hoverColor: '#3b0764', activeBackground: '#e9d5ff', activeColor: '#3b0764', quietColor: '#c084fc' },
+                label: { fontWeight: '700' },
                 contrast: { background: '#ffffff', color: '#111827', hoverBackground: '#f3f4f6', hoverColor: '#111827', activeBackground: '#e5e7eb', activeColor: '#111827', quietColor: '#ffffff', quietHoverBackground: 'rgba(255, 255, 255, 0.04)' }
             },
             selectButton: { button: { invalidBorderColor: '#fca5a5' } },
@@ -57,10 +58,18 @@ const legacyPresetOverrides = {
                 large: { paddingX: '0.9375rem', paddingY: '0.9375rem', fontSize: '1.25rem' }
             },
             dropdown: {
-                root: { background: '#111827', borderRadius: '6px', hoverBorderColor: '#818cf8', focusBorderColor: '#818cf8', filledBackground: '#424b57' },
+                root: { background: '#111827', borderRadius: '6px', hoverBorderColor: '#818cf8', focusBorderColor: '#818cf8', filledBackground: '#424b57', focusShadow: '0 0 0 0.2rem rgba(129, 140, 248, 0.2)' },
                 label: { placeholderColor: 'rgba(255, 255, 255, 0.6)' },
                 trigger: { color: 'rgba(255, 255, 255, 0.6)', width: '3rem' },
-                panel: { background: '#1f2937', color: 'rgba(255, 255, 255, 0.87)', borderRadius: '6px', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)', listPadding: '0.75rem 0' },
+                panel: {
+                    background: '#1f2937',
+                    color: 'rgba(255, 255, 255, 0.87)',
+                    borderRadius: '6px',
+                    shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)',
+                    listPadding: '0.75rem 0',
+                    borderWidth: '1px',
+                    borderColor: '#424b57'
+                },
                 header: { padding: '0.75rem 1.25rem' },
                 option: { color: 'rgba(255, 255, 255, 0.87)', padding: '0.75rem 1.25rem', focusBackground: 'rgba(255, 255, 255, 0.03)', selectedBackground: 'rgba(129, 140, 248, 0.16)', selectedFocusBackground: 'rgba(129, 140, 248, 0.24)' }
             },

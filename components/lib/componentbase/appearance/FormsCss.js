@@ -397,14 +397,6 @@ ${fieldCss({
     inset-inline-end: var(--${prefix}-autocomplete-multiple-container-padding-x, .75rem);
 }
 
-.p-autocomplete:has(> .p-autocomplete-loader) > .p-autocomplete-input {
-    padding-inline-end: calc(var(--${prefix}-autocomplete-input-padding-x, .75rem) + 1.5rem);
-}
-
-.p-autocomplete:has(> .p-autocomplete-loader) > .p-autocomplete-multiple-container {
-    padding-inline-end: calc(var(--${prefix}-autocomplete-multiple-container-padding-x, .75rem) + 1.5rem);
-}
-
 ${buttonCss({ prefix, token: 'inputnumber-button', selector: '.p-inputnumber .p-inputnumber-button.p-button.p-button.p-button' })}
 ${inputNumberButtonSeverityCss({ prefix, selector: '.p-inputnumber .p-inputnumber-button.p-button.p-button.p-button' })}
 ${buttonCss({ prefix, token: 'autocomplete-dropdown', selector: '.p-autocomplete .p-autocomplete-dropdown.p-button.p-button.p-button' })}

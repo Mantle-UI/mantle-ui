@@ -47,6 +47,7 @@ export const auraSpecialFormComponents = {
             focusTextColor: 'initial',
             focusBorderColor: 'initial'
         },
+        label: { fontWeight: '{button.root.fontWeight}' },
         icon: { size: '1rem' },
         small: { fontSize: '0.875rem', paddingX: '1rem', paddingY: '0.625rem' },
         large: { fontSize: '1.25rem', paddingX: '1.5rem', paddingY: '0.875rem' }

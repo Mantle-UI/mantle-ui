@@ -461,11 +461,13 @@ const basePreset = {
         dropdown: {
             root: {
                 background: '{formField.background}',
+                borderWidth: 'initial',
                 borderColor: '{formField.borderColor}',
                 borderRadius: '{formField.borderRadius}',
                 color: '{formField.color}',
                 hoverBorderColor: '{formField.hoverBorderColor}',
                 focusBorderColor: '{formField.focusBorderColor}',
+                focusShadow: 'initial',
                 filledBackground: '{formField.filledBackground}',
                 invalidBorderColor: '{red.500}',
                 disabledOpacity: '{disabledOpacity}'
@@ -489,7 +491,7 @@ const basePreset = {
                 shadow: '0 2px 12px rgb(0 0 0 / 10%)',
                 listPadding: '0.75rem 0'
             },
-            header: { padding: '0.75rem 1.25rem', filterPadding: '1.75rem', filterIconOffset: '0.75rem' },
+            header: { padding: '0.75rem 1.25rem', borderColor: 'initial', filterPadding: '1.75rem', filterIconOffset: '0.75rem' },
             option: {
                 padding: '0.75rem 1.25rem',
                 color: '{overlay.color}',

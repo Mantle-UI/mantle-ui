@@ -7,7 +7,6 @@ const legacyPresetOverrides = {
                 root: {
                     borderRadius: '6px',
                     fontSize: '1rem',
-                    fontWeight: '700',
                     iconGap: '0.5rem',
                     roundedRadius: '2rem',
                     raisedShadow: '0 3px 1px -2px rgba(0, 0, 0, 0.2), 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 1px 5px 0 rgba(0, 0, 0, 0.12)',
@@ -22,6 +21,7 @@ const legacyPresetOverrides = {
                     hoverColor: '#ffffff',
                     activeBackground: '{primary.activeColor}',
                     activeColor: '#ffffff',
+                    fontWeight: '700',
                     iconOnlyWidth: '3rem',
                     iconOnlyPadding: '0.75rem 0',
                     focusShadow: '0 0 0 1px #c7bbfa',
@@ -65,7 +65,7 @@ const legacyPresetOverrides = {
                 large: { paddingX: '0.9375rem', paddingY: '0.9375rem', fontSize: '1.25rem' }
             },
             dropdown: {
-                root: { background: '#ffffff', borderRadius: '6px', hoverBorderColor: '#7254f3', focusBorderColor: '#7254f3', filledBackground: '#f6f9fc' },
+                root: { background: '#ffffff', borderRadius: '6px', hoverBorderColor: '#7254f3', focusBorderColor: '#7254f3', filledBackground: '#f6f9fc', focusShadow: '0 0 0 1px #c7bbfa' },
                 label: { placeholderColor: '#708da9' },
                 trigger: { color: '#708da9', width: '3rem' },
                 panel: { borderRadius: '6px', shadow: '0 2px 12px 0 rgba(0, 0, 0, 0.1)', listPadding: '0.75rem 0' },

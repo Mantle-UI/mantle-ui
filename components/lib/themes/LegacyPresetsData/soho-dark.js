@@ -57,10 +57,18 @@ const legacyPresetOverrides = {
                 large: { paddingX: '0.9375rem', paddingY: '0.9375rem', fontSize: '1.25rem' }
             },
             dropdown: {
-                root: { background: '#1d1e27', borderRadius: '6px', hoverBorderColor: '#b19df7', focusBorderColor: '#b19df7', filledBackground: '#3e4053' },
+                root: { background: '#1d1e27', borderRadius: '6px', hoverBorderColor: '#b19df7', focusBorderColor: '#b19df7', filledBackground: '#3e4053', focusShadow: '0 0 0 1px #e0d8fc' },
                 label: { placeholderColor: 'rgba(255, 255, 255, 0.6)' },
                 trigger: { color: 'rgba(255, 255, 255, 0.6)', width: '3rem' },
-                panel: { background: '#282936', color: 'rgba(255, 255, 255, 0.87)', borderRadius: '6px', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)', listPadding: '0.75rem 0' },
+                panel: {
+                    background: '#282936',
+                    color: 'rgba(255, 255, 255, 0.87)',
+                    borderRadius: '6px',
+                    shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)',
+                    listPadding: '0.75rem 0',
+                    borderWidth: '1px',
+                    borderColor: '#3e4053'
+                },
                 header: { padding: '0.75rem 1.25rem' },
                 option: { color: 'rgba(255, 255, 255, 0.87)', padding: '0.75rem 1.25rem', focusBackground: 'rgba(255, 255, 255, 0.03)', selectedBackground: 'rgba(177, 157, 247, 0.16)', selectedFocusBackground: 'rgba(177, 157, 247, 0.24)' }
             },

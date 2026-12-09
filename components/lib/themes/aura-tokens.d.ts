@@ -387,6 +387,7 @@ export type AuraComponentShapes = {
         danger: { background: true; hoverBackground: true; activeBackground: true; color: true; hoverColor: true; activeColor: true; quietColor: true; quietHoverBackground: true };
         help: { background: true; hoverBackground: true; activeBackground: true; color: true; hoverColor: true; activeColor: true; quietColor: true; quietHoverBackground: true };
         contrast: { background: true; hoverBackground: true; activeBackground: true; color: true; hoverColor: true; activeColor: true; quietColor: true; quietHoverBackground: true };
+        label: { fontWeight: true };
         icon: { size: true };
     };
     inputtext: {
@@ -487,11 +488,11 @@ export type AuraComponentShapes = {
         handle: { size: true; offset: true; borderRadius: true; checkedTravelAdjustment: true };
     };
     dropdown: {
-        root: { background: true; borderColor: true; borderRadius: true; color: true; hoverBorderColor: true; focusBorderColor: true; filledBackground: true; invalidBorderColor: true; disabledOpacity: true };
+        root: { background: true; borderWidth: true; borderColor: true; borderRadius: true; color: true; hoverBorderColor: true; focusBorderColor: true; focusShadow: true; filledBackground: true; invalidBorderColor: true; disabledOpacity: true };
         label: { color: true; placeholderColor: true; paddingX: true; paddingY: true };
         trigger: { color: true; width: true };
         panel: { background: true; borderColor: true; color: true; borderWidth: true; borderRadius: true; shadow: true; listPadding: true };
-        header: { padding: true; filterPadding: true; filterIconOffset: true };
+        header: { padding: true; borderColor: true; filterPadding: true; filterIconOffset: true };
         option: { padding: true; color: true; focusBackground: true; selectedBackground: true; selectedFocusBackground: true; selectedColor: true; selectedFocusColor: true; disabledOpacity: true };
     };
     autocomplete: {
@@ -2721,6 +2722,7 @@ export type AuraTokenPath =
     | 'button.info.hoverColor'
     | 'button.info.quietColor'
     | 'button.info.quietHoverBackground'
+    | 'button.label.fontWeight'
     | 'button.large.fontSize'
     | 'button.large.paddingX'
     | 'button.large.paddingY'
@@ -3615,6 +3617,7 @@ export type AuraTokenPath =
     | 'dock.item.transitionDuration'
     | 'dock.menu.gap'
     | 'dock.root.color'
+    | 'dropdown.header.borderColor'
     | 'dropdown.header.filterIconOffset'
     | 'dropdown.header.filterPadding'
     | 'dropdown.header.padding'
@@ -3640,10 +3643,12 @@ export type AuraTokenPath =
     | 'dropdown.root.background'
     | 'dropdown.root.borderColor'
     | 'dropdown.root.borderRadius'
+    | 'dropdown.root.borderWidth'
     | 'dropdown.root.color'
     | 'dropdown.root.disabledOpacity'
     | 'dropdown.root.filledBackground'
     | 'dropdown.root.focusBorderColor'
+    | 'dropdown.root.focusShadow'
     | 'dropdown.root.hoverBorderColor'
     | 'dropdown.root.invalidBorderColor'
     | 'dropdown.trigger.color'

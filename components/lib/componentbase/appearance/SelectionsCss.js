@@ -8,6 +8,16 @@ export const SelectionsCss = ({ prefix = 'mantle' } = {}) => {
     const rule = (selectors, declarations) => `${Array.isArray(selectors) ? selectors.join(',\n') : selectors} {\n${declarations}\n}\n`;
     const property = (path) => variable(path).slice(4, -1);
     const ring = (path) => `outline: ${variable(`${path}.width`)} ${variable(`${path}.style`)} ${variable(`${path}.color`)}; outline-offset: ${variable(`${path}.offset`)}; box-shadow: none;`;
+    const shadowedSelectionRoots = ['multiselect', 'treeselect'];
+    const selectionRoots = [...shadowedSelectionRoots, 'cascadeselect'];
+    const rootFocusSelector = (name) => `.p-${name}:not(.p-disabled):not(:disabled).p-focus`;
+    const keyboardFocus = ':is(:focus-visible, :has(:focus-visible))';
+    const invalidRootFocus = (name) => `${rootFocusSelector(name)}.p-invalid`;
+    const filledInvalidRootFocus = (name) => [`.p-input-filled ${invalidRootFocus(name)}`, `${invalidRootFocus(name)}.p-variant-filled`];
+    const rootFocusShadow = (name) => `var(${property(`${name}.root.focusShadow`)}, none)`;
+    const invalidRootFocusShadow = (name) => `var(${property(`${name}.root.invalidFocusShadow`)}, ${rootFocusShadow(name)})`;
+    const rootOutline = (name) => [`${name}.root.focusRing.width`, `${name}.root.focusRing.style`, `${name}.root.focusRing.color`].map(variable).join(' ');
+    const invalidKeyboardOutline = (name) => `var(${property(`${name}.root.invalidKeyboardOutline`)}, ${rootOutline(name)})`;
 
     const fieldCss = ({ name, selector, part = 'root', focus = ':focus-visible' }) => {
         const path = `${name}.${part}`;
@@ -165,6 +175,20 @@ export const SelectionsCss = ({ prefix = 'mantle' } = {}) => {
 
     return [
         ...['multiselect', 'treeselect', 'cascadeselect'].map(selectCss),
+        ...shadowedSelectionRoots.map((name) => rule(rootFocusSelector(name), `box-shadow: ${rootFocusShadow(name)};`)),
+        ...selectionRoots.flatMap((name) => [
+            rule(invalidRootFocus(name), `box-shadow: ${invalidRootFocusShadow(name)};`),
+            rule(filledInvalidRootFocus(name), `box-shadow: var(${property(`${name}.root.filledInvalidFocusShadow`)}, ${invalidRootFocusShadow(name)});`),
+            rule(`${invalidRootFocus(name)}${keyboardFocus}`, `outline: ${invalidKeyboardOutline(name)};`),
+            rule(
+                filledInvalidRootFocus(name).map((selector) => selector + keyboardFocus),
+                `outline: var(${property(`${name}.root.filledInvalidKeyboardOutline`)}, ${invalidKeyboardOutline(name)});`
+            )
+        ]),
+        `@media (forced-colors: active) {\n${rule(
+            selectionRoots.flatMap((name) => [rootFocusSelector(name), invalidRootFocus(name), ...filledInvalidRootFocus(name)].map((selector) => selector + keyboardFocus)),
+            'outline: 2px solid Highlight; outline-offset: 2px;'
+        )}\n}`,
         rule('.p-cascadeselect', `border-width: var(--${prefix}-cascadeselect-root-border-width, ${variable('border.width')});`),
         rule('.p-cascadeselect:not(.p-disabled):not(:disabled).p-focus', `box-shadow: var(--${prefix}-cascadeselect-root-focus-shadow, none);`),
         rule(['div.p-cascadeselect-panel', 'ul.p-cascadeselect-panel.p-cascadeselect-sublist'], `border-width: var(--${prefix}-cascadeselect-panel-border-width, ${variable('border.width')});`),

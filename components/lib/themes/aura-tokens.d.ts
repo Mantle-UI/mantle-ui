@@ -489,7 +489,23 @@ export type AuraComponentShapes = {
         handle: { size: true; offset: true; borderRadius: true; checkedTravelAdjustment: true; transitionDuration: true };
     };
     dropdown: {
-        root: { background: true; borderWidth: true; borderColor: true; borderRadius: true; color: true; hoverBorderColor: true; focusBorderColor: true; focusShadow: true; filledBackground: true; invalidBorderColor: true; disabledOpacity: true };
+        root: {
+            background: true;
+            borderWidth: true;
+            borderColor: true;
+            borderRadius: true;
+            color: true;
+            hoverBorderColor: true;
+            focusBorderColor: true;
+            focusShadow: true;
+            invalidFocusShadow: true;
+            filledInvalidFocusShadow: true;
+            invalidKeyboardOutline: true;
+            filledInvalidKeyboardOutline: true;
+            filledBackground: true;
+            invalidBorderColor: true;
+            disabledOpacity: true;
+        };
         label: { color: true; placeholderColor: true; paddingX: true; paddingY: true; clearPadding: true };
         trigger: { color: true; width: true };
         panel: { background: true; borderColor: true; color: true; borderWidth: true; borderRadius: true; shadow: true; listPadding: true };
@@ -967,6 +983,11 @@ export type AuraComponentShapes = {
             disabledOpacity: true;
             transitionDuration: true;
             focusRing: { width: true; style: true; color: true; offset: true };
+            focusShadow: true;
+            invalidFocusShadow: true;
+            filledInvalidFocusShadow: true;
+            invalidKeyboardOutline: true;
+            filledInvalidKeyboardOutline: true;
         };
         label: { color: true; placeholderColor: true; paddingX: true; paddingY: true };
         trigger: { color: true; width: true };
@@ -1096,6 +1117,11 @@ export type AuraComponentShapes = {
             disabledOpacity: true;
             transitionDuration: true;
             focusRing: { width: true; style: true; color: true; offset: true };
+            focusShadow: true;
+            invalidFocusShadow: true;
+            filledInvalidFocusShadow: true;
+            invalidKeyboardOutline: true;
+            filledInvalidKeyboardOutline: true;
             filledFocusBackground: true;
         };
         label: { color: true; placeholderColor: true; paddingX: true; paddingY: true; clearance: true };
@@ -1179,8 +1205,12 @@ export type AuraComponentShapes = {
             disabledOpacity: true;
             transitionDuration: true;
             focusRing: { width: true; style: true; color: true; offset: true };
-            borderWidth: true;
             focusShadow: true;
+            invalidFocusShadow: true;
+            filledInvalidFocusShadow: true;
+            invalidKeyboardOutline: true;
+            filledInvalidKeyboardOutline: true;
+            borderWidth: true;
         };
         label: { color: true; placeholderColor: true; paddingX: true; paddingY: true };
         trigger: { color: true; width: true };
@@ -3082,6 +3112,8 @@ export type AuraTokenPath =
     | 'cascadeselect.root.color'
     | 'cascadeselect.root.disabledOpacity'
     | 'cascadeselect.root.filledBackground'
+    | 'cascadeselect.root.filledInvalidFocusShadow'
+    | 'cascadeselect.root.filledInvalidKeyboardOutline'
     | 'cascadeselect.root.focusBorderColor'
     | 'cascadeselect.root.focusRing.color'
     | 'cascadeselect.root.focusRing.offset'
@@ -3090,6 +3122,8 @@ export type AuraTokenPath =
     | 'cascadeselect.root.focusShadow'
     | 'cascadeselect.root.hoverBorderColor'
     | 'cascadeselect.root.invalidBorderColor'
+    | 'cascadeselect.root.invalidFocusShadow'
+    | 'cascadeselect.root.invalidKeyboardOutline'
     | 'cascadeselect.root.transitionDuration'
     | 'cascadeselect.trigger.color'
     | 'cascadeselect.trigger.width'
@@ -3749,10 +3783,14 @@ export type AuraTokenPath =
     | 'dropdown.root.color'
     | 'dropdown.root.disabledOpacity'
     | 'dropdown.root.filledBackground'
+    | 'dropdown.root.filledInvalidFocusShadow'
+    | 'dropdown.root.filledInvalidKeyboardOutline'
     | 'dropdown.root.focusBorderColor'
     | 'dropdown.root.focusShadow'
     | 'dropdown.root.hoverBorderColor'
     | 'dropdown.root.invalidBorderColor'
+    | 'dropdown.root.invalidFocusShadow'
+    | 'dropdown.root.invalidKeyboardOutline'
     | 'dropdown.trigger.color'
     | 'dropdown.trigger.width'
     | 'editor.content.background'
@@ -4828,13 +4866,18 @@ export type AuraTokenPath =
     | 'multiselect.root.color'
     | 'multiselect.root.disabledOpacity'
     | 'multiselect.root.filledBackground'
+    | 'multiselect.root.filledInvalidFocusShadow'
+    | 'multiselect.root.filledInvalidKeyboardOutline'
     | 'multiselect.root.focusBorderColor'
     | 'multiselect.root.focusRing.color'
     | 'multiselect.root.focusRing.offset'
     | 'multiselect.root.focusRing.style'
     | 'multiselect.root.focusRing.width'
+    | 'multiselect.root.focusShadow'
     | 'multiselect.root.hoverBorderColor'
     | 'multiselect.root.invalidBorderColor'
+    | 'multiselect.root.invalidFocusShadow'
+    | 'multiselect.root.invalidKeyboardOutline'
     | 'multiselect.root.transitionDuration'
     | 'multiselect.token.background'
     | 'multiselect.token.borderRadius'
@@ -6274,13 +6317,18 @@ export type AuraTokenPath =
     | 'treeselect.root.disabledOpacity'
     | 'treeselect.root.filledBackground'
     | 'treeselect.root.filledFocusBackground'
+    | 'treeselect.root.filledInvalidFocusShadow'
+    | 'treeselect.root.filledInvalidKeyboardOutline'
     | 'treeselect.root.focusBorderColor'
     | 'treeselect.root.focusRing.color'
     | 'treeselect.root.focusRing.offset'
     | 'treeselect.root.focusRing.style'
     | 'treeselect.root.focusRing.width'
+    | 'treeselect.root.focusShadow'
     | 'treeselect.root.hoverBorderColor'
     | 'treeselect.root.invalidBorderColor'
+    | 'treeselect.root.invalidFocusShadow'
+    | 'treeselect.root.invalidKeyboardOutline'
     | 'treeselect.root.transitionDuration'
     | 'treeselect.toggler.borderRadius'
     | 'treeselect.toggler.color'

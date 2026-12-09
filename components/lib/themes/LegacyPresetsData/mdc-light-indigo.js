@@ -165,7 +165,11 @@ const legacyPresetOverrides = {
                     hoverBorderColor: 'rgba(0, 0, 0, 0.87)',
                     focusBorderColor: '#3F51B5',
                     filledBackground: '#f5f5f5',
-                    focusShadow: 'inset 0 0 0 1px #3F51B5, inset 0 0 0 1px #3F51B5, inset 0 0 0 1px #3F51B5, inset 0 0 0 1px #3F51B5'
+                    focusShadow: 'inset 0 0 0 1px #3F51B5, inset 0 0 0 1px #3F51B5, inset 0 0 0 1px #3F51B5, inset 0 0 0 1px #3F51B5',
+                    invalidBorderColor: '#b00020',
+                    invalidFocusShadow: 'inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020',
+                    filledInvalidFocusShadow: 'none',
+                    filledInvalidKeyboardOutline: '2px solid {formField.focusBorderColor}'
                 },
                 label: { placeholderColor: 'rgba(0, 0, 0, 0.6)' },
                 trigger: { color: 'rgba(0, 0, 0, 0.6)', width: '2.357rem' },
@@ -218,7 +222,8 @@ const legacyPresetOverrides = {
                     checkedBorderColor: '#3F51B5',
                     checkedHoverBackground: '#ffffff',
                     checkedHoverBorderColor: '#3F51B5',
-                    focusBorderColor: '#3F51B5'
+                    focusBorderColor: '#3F51B5',
+                    invalidBorderColor: '#b00020'
                 },
                 icon: { size: '10px', color: '#3F51B5' }
             },
@@ -292,14 +297,24 @@ const legacyPresetOverrides = {
                 panel: { background: '#ffffff', color: 'rgba(0, 0, 0, 0.87)', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)' }
             },
             listbox: {
-                root: { background: '#ffffff', borderRadius: '4px', color: 'rgba(0, 0, 0, 0.87)' },
+                root: { background: '#ffffff', borderRadius: '4px', color: 'rgba(0, 0, 0, 0.87)', invalidBorderColor: '#b00020' },
                 option: { hoverBackground: 'rgba(0, 0, 0, 0.04)', hoverColor: 'rgba(0, 0, 0, 0.87)', selectedFocusBackground: 'rgba(63, 81, 181, 0.24)' },
                 list: { padding: '0' },
                 header: { background: '#ffffff', color: 'rgba(0, 0, 0, 0.87)', padding: '0.75rem' }
             },
             multiselect: {
                 panel: { background: '#ffffff', borderRadius: '4px', shadow: '0 5px 5px -3px rgba(0, 0, 0, 0.2), 0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12)', color: 'rgba(0, 0, 0, 0.87)' },
-                root: { background: '#ffffff', borderRadius: '4px', filledBackground: '#f5f5f5' },
+                root: {
+                    background: '#ffffff',
+                    borderRadius: '4px',
+                    filledBackground: '#f5f5f5',
+                    invalidBorderColor: '#b00020',
+                    invalidFocusShadow: 'inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020',
+                    filledInvalidFocusShadow: 'none',
+                    filledInvalidKeyboardOutline: '2px solid {formField.focusBorderColor}',
+                    focusShadow: 'inset 0 0 0 1px #3F51B5, inset 0 0 0 1px #3F51B5, inset 0 0 0 1px #3F51B5, inset 0 0 0 1px #3F51B5',
+                    focusRing: { width: '0px', offset: '0px' }
+                },
                 label: { placeholderColor: 'rgba(0, 0, 0, 0.6)' },
                 trigger: { color: 'rgba(0, 0, 0, 0.6)', width: '2.357rem' },
                 list: { padding: '0' },
@@ -391,7 +406,17 @@ const legacyPresetOverrides = {
                 root: { invalidBorderColor: '#b00020' }
             },
             treeselect: {
-                root: { background: '#ffffff', borderRadius: '4px', filledBackground: '#f5f5f5' },
+                root: {
+                    background: '#ffffff',
+                    borderRadius: '4px',
+                    filledBackground: '#f5f5f5',
+                    invalidBorderColor: '#b00020',
+                    invalidFocusShadow: 'inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020',
+                    filledInvalidFocusShadow: 'none',
+                    filledInvalidKeyboardOutline: '2px solid {formField.focusBorderColor}',
+                    focusShadow: 'inset 0 0 0 1px #3F51B5, inset 0 0 0 1px #3F51B5, inset 0 0 0 1px #3F51B5, inset 0 0 0 1px #3F51B5',
+                    focusRing: { width: '0px', offset: '0px' }
+                },
                 label: { placeholderColor: 'rgba(0, 0, 0, 0.6)', clearance: '1rem' },
                 trigger: { color: 'rgba(0, 0, 0, 0.6)', width: '2.357rem' },
                 panel: { background: '#ffffff', borderRadius: '4px', color: 'rgba(0, 0, 0, 0.87)', shadow: '0 5px 5px -3px rgba(0, 0, 0, 0.2), 0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12)' },
@@ -403,7 +428,11 @@ const legacyPresetOverrides = {
                     borderRadius: '4px',
                     filledBackground: '#f5f5f5',
                     focusShadow: 'inset 0 0 0 1px #3F51B5, inset 0 0 0 1px #3F51B5, inset 0 0 0 1px #3F51B5, inset 0 0 0 1px #3F51B5',
-                    focusRing: { width: '0px', offset: '0px' }
+                    focusRing: { width: '0px', offset: '0px' },
+                    invalidBorderColor: '#b00020',
+                    invalidFocusShadow: 'inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020, inset 0 0 0 1px #b00020',
+                    filledInvalidFocusShadow: 'none',
+                    filledInvalidKeyboardOutline: '2px solid {formField.focusBorderColor}'
                 },
                 label: { placeholderColor: 'rgba(0, 0, 0, 0.6)' },
                 trigger: { color: 'rgba(0, 0, 0, 0.6)', width: '2.357rem' },
@@ -582,6 +611,8 @@ const legacyPresetOverrides = {
                 }
             },
             inputgroup: { addon: { minWidth: '2.357rem', paddingX: '0.75rem', paddingY: '0.75rem' } },
+            multistatecheckbox: { root: { invalidBorderColor: '#b00020' } },
+            tristatecheckbox: { root: { invalidBorderColor: '#b00020' } },
             accordion: { header: { focusShadow: 'inset 0 0 0 2px {accordion.header.color}' } },
             knob: { root: { focusRing: { width: '2px', style: 'solid', color: '{text.color}', offset: '2px' } } },
             tabmenu: { item: { focusRing: { width: '2px', style: 'solid', color: '{tabmenu.root.color}', offset: '-3px' } } },

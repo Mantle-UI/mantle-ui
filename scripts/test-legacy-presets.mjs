@@ -66,6 +66,41 @@ for (const name of legacyThemeNames) {
 
         return values.at(-1);
     };
+    const historicalPickerValue = (selector, property) => {
+        let picked;
+
+        declared.walkRules((rule) => {
+            if (rule.selectors.includes(selector)) {
+                rule.walkDecls(property, ({ value }) => (picked = value.trim()));
+            }
+        });
+
+        return picked;
+    };
+    for (const component of ['cascadeselect', 'dropdown', 'multiselect', 'treeselect']) {
+        const path = component + '.root';
+        const selector = '.p-' + component;
+        const normalFocus = selector + ':not(.p-disabled).p-focus';
+        const invalidFocus = selector + '.p-invalid:not(.p-disabled).p-focus';
+        const invalidBorder = historicalPickerValue(selector + '.p-invalid.p-component', 'border-color');
+        const normalShadow = historicalPickerValue(normalFocus, 'box-shadow');
+        const invalidShadow = historicalPickerValue(invalidFocus, 'box-shadow');
+        const filledShadow = historicalPickerValue('.p-input-filled ' + invalidFocus, 'box-shadow');
+
+        assert.ok(invalidBorder && normalShadow, report(component + ' original focus and invalid styles exist'));
+        assert.equal(light[path + '.invalidBorderColor'], invalidBorder, report(component + ' historical invalid border'));
+        assert.equal(light[path + '.invalidFocusShadow'], component === 'dropdown' ? (invalidShadow ?? normalShadow) : (invalidShadow ?? 'initial'), report(component + ' historical invalid halo'));
+        assert.equal(light[path + '.filledInvalidFocusShadow'], filledShadow ?? 'initial', report(component + ' historical filled invalid halo'));
+        const keyboardOutline = '2px solid ' + light['formField.focusBorderColor'];
+
+        assert.notEqual(keyboardOutline, '2px solid none', report(component + ' visible keyboard outline color'));
+        assert.equal(light[path + '.invalidKeyboardOutline'], (invalidShadow ?? normalShadow) === 'none' ? keyboardOutline : 'initial', report(component + ' keyboard cue if invalid halo is absent'));
+        assert.equal(light[path + '.filledInvalidKeyboardOutline'], filledShadow === 'none' ? keyboardOutline : 'initial', report(component + ' keyboard cue if filled invalid halo is absent'));
+        if (component === 'multiselect' || component === 'treeselect') {
+            assert.equal(light[path + '.focusShadow'], normalShadow, report(component + ' historical focus halo'));
+            assert.equal(light[path + '.focusRing.width'], '0px', report(component + ' no duplicate outline'));
+        }
+    }
     const legacySwitchDuration = historicalValue('.p-inputswitch .p-inputswitch-slider:before', 'transition-duration');
     const legacySwitchInvalid = historicalValue('.p-inputswitch.p-invalid > .p-inputswitch-slider', 'border-color');
     const legacyNumberInvalid = historicalValue('.p-inputnumber.p-invalid.p-component > .p-inputtext', 'border-color');
@@ -105,6 +140,22 @@ for (const name of legacyThemeNames) {
     });
     assert.equal(radioSizes.length, 1, report('original RadioButton checked icon size exists'));
     assert.equal(light['radiobutton.icon.size'], radioSizes[0], report('historical RadioButton checked icon size'));
+
+    const legacyChoiceInvalidSelectors = {
+        checkbox: '.p-checkbox.p-invalid > .p-checkbox-box',
+        multistatecheckbox: '.p-checkbox.p-invalid > .p-checkbox-box',
+        tristatecheckbox: '.p-checkbox.p-invalid > .p-checkbox-box',
+        radiobutton: '.p-radiobutton.p-invalid > .p-radiobutton-box',
+        listbox: '.p-listbox.p-invalid'
+    };
+
+    for (const [component, selector] of Object.entries(legacyChoiceInvalidSelectors)) {
+        const original = historicalValue(selector, 'border-color');
+
+        assert.ok(original, report(component + ' original invalid border exists'));
+        assert.equal(light[component + '.root.invalidBorderColor'], original, report(component + ' historical invalid border'));
+    }
+
     const shades = [];
     declared.walkDecls('color-scheme', (declaration) => {
         if (declaration.parent.selector === ':root') {

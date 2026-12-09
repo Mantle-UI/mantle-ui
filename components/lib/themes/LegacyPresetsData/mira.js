@@ -59,7 +59,16 @@ const legacyPresetOverrides = {
                 large: { paddingX: '0.625rem', paddingY: '0.625rem', fontSize: '1.25rem' }
             },
             dropdown: {
-                root: { background: '#ffffff', borderRadius: '4px', hoverBorderColor: '#81a1c1', focusBorderColor: '#81a1c1', filledBackground: '#eceff4', focusShadow: '0 0 0 0.2rem #c0d0e0' },
+                root: {
+                    background: '#ffffff',
+                    borderRadius: '4px',
+                    hoverBorderColor: '#81a1c1',
+                    focusBorderColor: '#81a1c1',
+                    filledBackground: '#eceff4',
+                    focusShadow: '0 0 0 0.2rem #c0d0e0',
+                    invalidBorderColor: '#bf616a',
+                    invalidFocusShadow: '0 0 0 0.2rem #c0d0e0'
+                },
                 label: { placeholderColor: '#4c566a', clearPadding: '1.5rem' },
                 trigger: { color: '#81a1c1', width: '2.357rem' },
                 panel: { color: '#4c566a', borderRadius: '4px', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)', listPadding: '0.5rem 0' },
@@ -112,7 +121,8 @@ const legacyPresetOverrides = {
                     checkedBorderColor: '#5e81ac',
                     checkedHoverBackground: '#81a1c1',
                     checkedHoverBorderColor: '#5e81ac',
-                    focusBorderColor: '#81a1c1'
+                    focusBorderColor: '#81a1c1',
+                    invalidBorderColor: '#bf616a'
                 },
                 icon: { size: '10px' }
             },
@@ -196,7 +206,7 @@ const legacyPresetOverrides = {
                 panel: { background: '#ffffff', color: '#4c566a', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)' }
             },
             listbox: {
-                root: { background: '#ffffff', borderRadius: '4px', color: '#4c566a' },
+                root: { background: '#ffffff', borderRadius: '4px', color: '#4c566a', invalidBorderColor: '#bf616a' },
                 option: { hoverBackground: 'transparent', hoverColor: '#4c566a' },
                 list: { padding: '0.5rem 0' },
                 header: { background: '#eceff4', color: '#4c566a', padding: '0.5rem 1rem' },
@@ -204,7 +214,7 @@ const legacyPresetOverrides = {
             },
             multiselect: {
                 panel: { background: '#ffffff', borderRadius: '4px', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)', color: '#4c566a' },
-                root: { background: '#ffffff', borderRadius: '4px', filledBackground: '#eceff4' },
+                root: { background: '#ffffff', borderRadius: '4px', filledBackground: '#eceff4', invalidBorderColor: '#bf616a', focusShadow: '0 0 0 0.2rem #c0d0e0', focusRing: { width: '0px', offset: '0px' } },
                 label: { placeholderColor: '#4c566a' },
                 trigger: { color: '#81a1c1', width: '2.357rem' },
                 list: { padding: '0.5rem 0' },
@@ -290,7 +300,7 @@ const legacyPresetOverrides = {
                 root: { invalidBorderColor: '#bf616a' }
             },
             treeselect: {
-                root: { background: '#ffffff', borderRadius: '4px', filledBackground: '#eceff4', filledFocusBackground: '#ffffff' },
+                root: { background: '#ffffff', borderRadius: '4px', filledBackground: '#eceff4', filledFocusBackground: '#ffffff', invalidBorderColor: '#bf616a', focusShadow: '0 0 0 0.2rem #c0d0e0', focusRing: { width: '0px', offset: '0px' } },
                 label: { placeholderColor: '#4c566a', clearance: '1rem' },
                 trigger: { color: '#81a1c1', width: '2.357rem' },
                 panel: { background: '#ffffff', borderRadius: '4px', color: '#4c566a', shadow: '0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12)' },
@@ -298,7 +308,7 @@ const legacyPresetOverrides = {
                 emptyMessage: { color: '#4c566a' }
             },
             cascadeselect: {
-                root: { background: '#ffffff', borderRadius: '4px', filledBackground: '#eceff4', focusShadow: '0 0 0 0.2rem #c0d0e0', focusRing: { width: '0px', offset: '0px' } },
+                root: { background: '#ffffff', borderRadius: '4px', filledBackground: '#eceff4', focusShadow: '0 0 0 0.2rem #c0d0e0', focusRing: { width: '0px', offset: '0px' }, invalidBorderColor: '#bf616a' },
                 label: { placeholderColor: '#4c566a' },
                 trigger: { color: '#81a1c1', width: '2.357rem' },
                 panel: { borderWidth: '0px' }
@@ -468,6 +478,8 @@ const legacyPresetOverrides = {
             inputtextarea: { root: { focusShadow: '0 0 0 0.2rem #c0d0e0', invalidBorderColor: '#bf616a', invalidFocusShadow: '0 0 0 0.2rem #c0d0e0' } },
             inputnumber: { input: { focusShadow: '0 0 0 0.2rem #c0d0e0', invalidBorderColor: '#bf616a', invalidFocusShadow: '0 0 0 0.2rem #c0d0e0', filledFocusBackground: '#ffffff' } },
             inputgroup: { addon: { minWidth: '2.357rem', paddingX: '0.5rem', paddingY: '0.5rem' } },
+            multistatecheckbox: { root: { invalidBorderColor: '#bf616a' } },
+            tristatecheckbox: { root: { invalidBorderColor: '#bf616a' } },
             mobilenav: { mask: { unstyledBackground: 'rgba(0, 0, 0, 0.4)' } },
             tabmenu: {
                 item: {

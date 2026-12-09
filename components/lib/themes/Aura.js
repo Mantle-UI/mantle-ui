@@ -468,6 +468,10 @@ const basePreset = {
                 hoverBorderColor: '{formField.hoverBorderColor}',
                 focusBorderColor: '{formField.focusBorderColor}',
                 focusShadow: 'initial',
+                invalidFocusShadow: 'initial',
+                filledInvalidFocusShadow: 'initial',
+                invalidKeyboardOutline: 'initial',
+                filledInvalidKeyboardOutline: 'initial',
                 filledBackground: '{formField.filledBackground}',
                 invalidBorderColor: '{red.500}',
                 disabledOpacity: '{disabledOpacity}'

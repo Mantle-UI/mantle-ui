@@ -61,8 +61,17 @@ const checkbox = () => ({
     focusRing: focusRing()
 });
 
+const selectField = () => ({
+    ...formField(),
+    focusShadow: 'initial',
+    invalidFocusShadow: 'initial',
+    filledInvalidFocusShadow: 'initial',
+    invalidKeyboardOutline: 'initial',
+    filledInvalidKeyboardOutline: 'initial'
+});
+
 const select = (name) => ({
-    root: formField(),
+    root: selectField(),
     label: { color: `{${name}.root.color}`, placeholderColor: '{formField.placeholderColor}', paddingX: '{formField.paddingX}', paddingY: '{formField.paddingY}' },
     trigger: { color: '{text.mutedColor}', width: '3rem' },
     panel: panel()
@@ -90,7 +99,7 @@ export const auraSelectionComponents = {
     treeselect: {
         ...select('treeselect'),
         label: { ...select('treeselect').label, clearance: 'initial' },
-        root: { ...formField(), filledFocusBackground: 'initial' },
+        root: { ...selectField(), filledFocusBackground: 'initial' },
         header: header(),
         filter: filter(),
         closeButton: closeButton(),
@@ -104,7 +113,7 @@ export const auraSelectionComponents = {
     },
     cascadeselect: {
         ...select('cascadeselect'),
-        root: { ...formField(), borderWidth: 'initial', focusShadow: 'initial' },
+        root: { ...selectField(), borderWidth: 'initial' },
         panel: { ...panel(), borderWidth: 'initial' },
         option: { ...option(), paddingY: '{cascadeselect.label.paddingY}' },
         groupIcon: { color: '{text.mutedColor}', selectedColor: '{primary.color}', size: '1rem' }

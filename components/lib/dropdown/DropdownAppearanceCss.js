@@ -15,14 +15,6 @@ export const DropdownAppearanceCss = ({ prefix, legacyStatic }) => `.p-dropdown 
     outline: 0;
 }
 
-/* The keyboard input may be visually hidden; the visible frame owns the focus ring. */
-@media (forced-colors: active) {
-    .p-dropdown:not(.p-disabled):has(> input:focus-visible, > .p-hidden-accessible > input:focus-visible) {
-        outline: 2px solid Highlight;
-        outline-offset: 2px;
-    }
-}
-
 .p-dropdown.p-variant-filled {
     background: var(--${prefix}-dropdown-root-filled-background);
 }
@@ -30,7 +22,32 @@ export const DropdownAppearanceCss = ({ prefix, legacyStatic }) => `.p-dropdown 
 .p-dropdown.p-invalid.p-invalid.p-invalid {
     border-color: var(--${prefix}-dropdown-root-invalid-border-color);
     --${prefix}-dropdown-root-focus-border-color: var(--${prefix}-dropdown-root-invalid-border-color);
-    --${prefix}-dropdown-root-focus-shadow: initial;
+    --${prefix}-dropdown-root-focus-shadow: var(--${prefix}-dropdown-root-invalid-focus-shadow, 0 0 0 1px var(--${prefix}-dropdown-root-invalid-border-color));
+}
+
+.p-dropdown.p-invalid:not(.p-disabled).p-focus:has(:focus-visible) {
+    outline: var(--${prefix}-dropdown-root-invalid-keyboard-outline, 0);
+}
+
+.p-input-filled .p-dropdown.p-invalid:not(.p-disabled).p-focus,
+.p-dropdown.p-variant-filled.p-invalid:not(.p-disabled).p-focus {
+    box-shadow: var(--${prefix}-dropdown-root-filled-invalid-focus-shadow, var(--${prefix}-dropdown-root-focus-shadow));
+}
+
+.p-input-filled .p-dropdown.p-invalid:not(.p-disabled).p-focus:has(:focus-visible),
+.p-dropdown.p-variant-filled.p-invalid:not(.p-disabled).p-focus:has(:focus-visible) {
+    outline: var(--${prefix}-dropdown-root-filled-invalid-keyboard-outline, var(--${prefix}-dropdown-root-invalid-keyboard-outline, 0));
+}
+
+/* The keyboard input may be visually hidden; the visible frame owns the focus ring. */
+@media (forced-colors: active) {
+    .p-dropdown:not(.p-disabled):has(:focus-visible),
+    .p-dropdown.p-invalid:not(.p-disabled).p-focus:has(:focus-visible),
+    .p-input-filled .p-dropdown.p-invalid:not(.p-disabled).p-focus:has(:focus-visible),
+    .p-dropdown.p-variant-filled.p-invalid:not(.p-disabled).p-focus:has(:focus-visible) {
+        outline: 2px solid Highlight;
+        outline-offset: 2px;
+    }
 }
 
 .p-dropdown.p-disabled {

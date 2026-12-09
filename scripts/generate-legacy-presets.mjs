@@ -2259,7 +2259,7 @@ function migrateLegacyCalendarInputFrame(tokens, theme, name) {
     }
 }
 
-function migrateLegacyCheckboxInvalidShade(tokens, theme, name) {
+function migrateLegacyChoiceInvalidShade(tokens, theme, name) {
     const invalidBorderColor = theme.get('.p-checkbox.p-invalid > .p-checkbox-box', 'border-color');
 
     if (!invalidBorderColor) {
@@ -2268,12 +2268,55 @@ function migrateLegacyCheckboxInvalidShade(tokens, theme, name) {
 
     // Keep v11's red checked fill, but source its shade from the published invalid border.
     set(tokens, 'components.checkbox.root.invalidBorderColor', invalidBorderColor);
+
+    // Both choice variants rendered the v10 Checkbox box. Preserve independent v11 tokens.
+    set(tokens, 'components.multistatecheckbox.root.invalidBorderColor', invalidBorderColor);
+    set(tokens, 'components.tristatecheckbox.root.invalidBorderColor', invalidBorderColor);
+    set(tokens, 'components.radiobutton.root.invalidBorderColor', theme.get('.p-radiobutton.p-invalid > .p-radiobutton-box', 'border-color'));
+    set(tokens, 'components.listbox.root.invalidBorderColor', theme.get('.p-listbox.p-invalid', 'border-color'));
+
     set(tokens, 'components.checkbox.root.invalidHoverBorderColor', 'color-mix(in srgb, {checkbox.root.invalidBorderColor} 92%, black)');
     set(tokens, 'components.checkbox.root.invalidCheckedHoverBackground', '{checkbox.root.invalidHoverBorderColor}');
 
     // These light legacy reds cannot support a white tick once the fill uses the historical red.
     if (['rhea', 'soho-light', 'tailwind-light', 'viva-light'].includes(name)) {
         set(tokens, 'components.checkbox.root.invalidCheckedColor', '#18181b');
+    }
+}
+
+function migrateLegacyPickerFieldPaint(tokens, theme, name) {
+    for (const component of ['cascadeselect', 'dropdown', 'multiselect', 'treeselect']) {
+        const path = 'components.' + component + '.root';
+        const selector = '.p-' + component;
+        const normalFocus = selector + ':not(.p-disabled).p-focus';
+        const invalidFocus = selector + '.p-invalid:not(.p-disabled).p-focus';
+        const invalidBorder = theme.get(selector + '.p-invalid.p-component', 'border-color');
+        const normalShadow = theme.get(normalFocus, 'box-shadow');
+        const invalidShadow = theme.get(invalidFocus, 'box-shadow');
+        const filledInvalidShadow = theme.get('.p-input-filled ' + invalidFocus, 'box-shadow');
+
+        assert.ok(invalidBorder && normalShadow, 'Missing legacy ' + component + ' field paint for ' + name);
+        set(tokens, path + '.invalidBorderColor', invalidBorder);
+        set(tokens, path + '.invalidFocusShadow', component === 'dropdown' ? (invalidShadow ?? normalShadow) : invalidShadow);
+        set(tokens, path + '.filledInvalidFocusShadow', filledInvalidShadow);
+
+        // A red border that stays unchanged on focus needs a keyboard cue even in
+        // legacy states which did not draw a box shadow. MD/MDC's generic ring
+        // color is "none", so use their actual field focus accent instead.
+        const keyboardOutline = '2px solid {formField.focusBorderColor}';
+
+        if ((invalidShadow ?? normalShadow) === 'none') {
+            set(tokens, path + '.invalidKeyboardOutline', keyboardOutline);
+        }
+        if (filledInvalidShadow === 'none') {
+            set(tokens, path + '.filledInvalidKeyboardOutline', keyboardOutline);
+        }
+
+        if (component === 'multiselect' || component === 'treeselect') {
+            set(tokens, path + '.focusShadow', normalShadow);
+            set(tokens, path + '.focusRing.width', '0px');
+            set(tokens, path + '.focusRing.offset', '0px');
+        }
     }
 }
 
@@ -3604,7 +3647,7 @@ export async function generateLegacyPresets({ check = false } = {}) {
         migrateLegacyMultiSelectRestHoverContrast(tokens, name, theme);
         migrateLegacyMultiSelectContrast(tokens, name, theme);
         migrateLegacyDropdownSelectedOptionContrast(tokens, name, theme);
-        migrateLegacyCheckboxInvalidShade(tokens, theme, name);
+        migrateLegacyChoiceInvalidShade(tokens, theme, name);
         migrateLegacyDropdownFrame(tokens, theme);
         migrateLegacyAutoCompleteFrame(tokens, theme, name);
         migrateLegacyCalendarInputFrame(tokens, theme, name);
@@ -3626,6 +3669,7 @@ export async function generateLegacyPresets({ check = false } = {}) {
         // Legacy FloatLabelBase fixed the raised label at 12px, independent of the document root.
         set(tokens, 'components.floatlabel.label.activeFontSize', '12px');
         migrateLegacyCascadeSelectFrame(tokens, theme);
+        migrateLegacyPickerFieldPaint(tokens, theme, name);
         migrateLegacyCascadeSelectContrast(tokens, name);
 
         if (name === 'fluent-light' || name === 'viva-light') {

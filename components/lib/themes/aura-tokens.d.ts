@@ -407,13 +407,13 @@ export type AuraComponentShapes = {
             borderWidth: true;
             borderStyle: true;
             placeholderOpacity: true;
+            invalidFocusShadow: true;
             focusShadow: true;
             transitionDuration: true;
             disabledBackground: true;
             disabledBorderColor: true;
             disabledColor: true;
             filledFocusBackground: true;
-            invalidFocusShadow: true;
         };
         small: { fontSize: true; paddingX: true; paddingY: true };
         large: { fontSize: true; paddingX: true; paddingY: true };
@@ -514,6 +514,7 @@ export type AuraComponentShapes = {
             borderStyle: true;
             placeholderColor: true;
             placeholderOpacity: true;
+            invalidFocusShadow: true;
             disabledOpacity: true;
             focusShadow: true;
             transitionDuration: true;
@@ -552,10 +553,10 @@ export type AuraComponentShapes = {
             placeholderOpacity: true;
             filledBackground: true;
             invalidBorderColor: true;
+            invalidFocusShadow: true;
             disabledOpacity: true;
             focusShadow: true;
             transitionDuration: true;
-            invalidFocusShadow: true;
             joinedBorderWidth: true;
             joinedFocusShadow: true;
             joinedInvalidFocusShadow: true;
@@ -780,6 +781,7 @@ export type AuraComponentShapes = {
             placeholderOpacity: true;
             filledBackground: true;
             invalidBorderColor: true;
+            invalidFocusShadow: true;
             disabledOpacity: true;
             focusShadow: true;
             transitionDuration: true;
@@ -803,11 +805,11 @@ export type AuraComponentShapes = {
             placeholderOpacity: true;
             filledBackground: true;
             invalidBorderColor: true;
+            invalidFocusShadow: true;
             disabledOpacity: true;
             focusShadow: true;
             transitionDuration: true;
             filledFocusBackground: true;
-            invalidFocusShadow: true;
         };
         button: {
             background: true;
@@ -841,10 +843,10 @@ export type AuraComponentShapes = {
             placeholderOpacity: true;
             filledBackground: true;
             invalidBorderColor: true;
+            invalidFocusShadow: true;
             disabledOpacity: true;
             focusShadow: true;
             transitionDuration: true;
-            invalidFocusShadow: true;
         };
     };
     inputotp: {
@@ -864,6 +866,7 @@ export type AuraComponentShapes = {
             placeholderOpacity: true;
             filledBackground: true;
             invalidBorderColor: true;
+            invalidFocusShadow: true;
             disabledOpacity: true;
             focusShadow: true;
             transitionDuration: true;
@@ -887,6 +890,7 @@ export type AuraComponentShapes = {
             placeholderOpacity: true;
             filledBackground: true;
             invalidBorderColor: true;
+            invalidFocusShadow: true;
             disabledOpacity: true;
             focusShadow: true;
             transitionDuration: true;
@@ -914,6 +918,7 @@ export type AuraComponentShapes = {
             placeholderOpacity: true;
             filledBackground: true;
             invalidBorderColor: true;
+            invalidFocusShadow: true;
             disabledOpacity: true;
             focusShadow: true;
             transitionDuration: true;
@@ -941,6 +946,7 @@ export type AuraComponentShapes = {
             placeholderOpacity: true;
             filledBackground: true;
             invalidBorderColor: true;
+            invalidFocusShadow: true;
             disabledOpacity: true;
             focusShadow: true;
             transitionDuration: true;
@@ -2590,6 +2596,7 @@ export type AuraTokenPath =
     | 'autocomplete.multipleContainer.gap'
     | 'autocomplete.multipleContainer.hoverBorderColor'
     | 'autocomplete.multipleContainer.invalidBorderColor'
+    | 'autocomplete.multipleContainer.invalidFocusShadow'
     | 'autocomplete.multipleContainer.paddingX'
     | 'autocomplete.multipleContainer.paddingY'
     | 'autocomplete.multipleContainer.placeholderColor'
@@ -3175,6 +3182,7 @@ export type AuraTokenPath =
     | 'chips.multipleContainer.gap'
     | 'chips.multipleContainer.hoverBorderColor'
     | 'chips.multipleContainer.invalidBorderColor'
+    | 'chips.multipleContainer.invalidFocusShadow'
     | 'chips.multipleContainer.minHeight'
     | 'chips.multipleContainer.paddingX'
     | 'chips.multipleContainer.paddingY'
@@ -4037,6 +4045,7 @@ export type AuraTokenPath =
     | 'inputmask.root.focusShadow'
     | 'inputmask.root.hoverBorderColor'
     | 'inputmask.root.invalidBorderColor'
+    | 'inputmask.root.invalidFocusShadow'
     | 'inputmask.root.paddingX'
     | 'inputmask.root.paddingY'
     | 'inputmask.root.placeholderColor'
@@ -4088,6 +4097,7 @@ export type AuraTokenPath =
     | 'inputotp.input.focusShadow'
     | 'inputotp.input.hoverBorderColor'
     | 'inputotp.input.invalidBorderColor'
+    | 'inputotp.input.invalidFocusShadow'
     | 'inputotp.input.paddingX'
     | 'inputotp.input.paddingY'
     | 'inputotp.input.placeholderColor'
@@ -4457,6 +4467,7 @@ export type AuraTokenPath =
     | 'mention.input.focusShadow'
     | 'mention.input.hoverBorderColor'
     | 'mention.input.invalidBorderColor'
+    | 'mention.input.invalidFocusShadow'
     | 'mention.input.paddingX'
     | 'mention.input.paddingY'
     | 'mention.input.placeholderColor'
@@ -5206,6 +5217,7 @@ export type AuraTokenPath =
     | 'password.input.hoverBorderColor'
     | 'password.input.iconPadding'
     | 'password.input.invalidBorderColor'
+    | 'password.input.invalidFocusShadow'
     | 'password.input.paddingX'
     | 'password.input.paddingY'
     | 'password.input.placeholderColor'

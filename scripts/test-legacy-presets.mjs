@@ -55,7 +55,6 @@ for (const name of legacyThemeNames) {
     const historicalFocusShadow = legacyInputFocusShadow === undefined ? 'none' : light['inputtext.root.focusShadow'];
 
     assert.equal(light['inputnumber.input.focusShadow'], historicalFocusShadow, report('historical InputNumber focus shadow'));
-    assert.equal(light['inputotp.input.focusShadow'], historicalFocusShadow, report('historical InputOtp focus shadow'));
     assert.ok(colorScheme === 'light' || colorScheme === 'dark', report('fixed visual scheme'));
     const declared = postcss.parse(await fs.readFile(path.join(source, name, 'theme.css'), 'utf8'));
     const historicalValue = (selector, property) => {
@@ -79,6 +78,21 @@ for (const name of legacyThemeNames) {
     assert.equal(light['inputtextarea.root.focusShadow'], historicalFocusShadow, report('historical InputTextarea focus shadow'));
     assert.equal(light['inputtextarea.root.invalidBorderColor'], legacyTextInvalid, report('historical InputTextarea invalid border'));
     assert.equal(light['inputtextarea.root.invalidFocusShadow'], legacyTextInvalidShadow, report('historical InputTextarea invalid focus shadow'));
+
+    const legacyPasswordInvalidSelector = '.p-password.p-invalid.p-component > .p-inputtext';
+    const legacyPasswordInvalid = historicalValue(legacyPasswordInvalidSelector, 'border-color') ?? legacyTextInvalid;
+    const legacyPasswordInvalidShadow = historicalValue(legacyPasswordInvalidSelector + ':enabled:focus', 'box-shadow') ?? legacyTextInvalidShadow;
+    const legacyChipsInvalid = historicalValue('.p-chips.p-invalid.p-component > .p-inputtext', 'border-color') ?? legacyTextInvalid;
+    const legacyChipsInvalidShadow = historicalValue('.p-chips:not(.p-disabled).p-focus .p-chips-multiple-container', 'box-shadow') ?? 'none';
+
+    for (const component of ['inputmask.root', 'password.input', 'inputotp.input', 'mention.input']) {
+        assert.equal(light[component + '.focusShadow'], historicalFocusShadow, report(component + ' historical focus shadow'));
+        assert.equal(light[component + '.invalidBorderColor'], component === 'password.input' ? legacyPasswordInvalid : legacyTextInvalid, report(component + ' historical invalid border'));
+        assert.equal(light[component + '.invalidFocusShadow'], component === 'password.input' ? legacyPasswordInvalidShadow : legacyTextInvalidShadow, report(component + ' historical invalid focus shadow'));
+    }
+
+    assert.equal(light['chips.root.invalidBorderColor'], legacyChipsInvalid, report('historical Chips invalid border'));
+    assert.equal(light['chips.multipleContainer.invalidFocusShadow'], legacyChipsInvalidShadow, report('historical Chips invalid focus shadow'));
 
     assert.ok(legacySwitchDuration && legacySwitchInvalid && legacyNumberInvalid, report('original legacy switch and number state values exist'));
     assert.equal(light['inputswitch.handle.transitionDuration'], legacySwitchDuration, report('historical InputSwitch knob duration'));

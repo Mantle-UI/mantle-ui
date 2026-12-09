@@ -257,19 +257,22 @@ const legacyPresetOverrides = {
                 reorderIndicator: { rowColor: '#e02365' }
             },
             chips: {
-                multipleContainer: { focusBorderColor: '#007ad9', focusShadow: '0 0 0 0.2rem #8dcdff', minHeight: 'calc(31rem / 14 + 2px)' },
+                multipleContainer: { focusBorderColor: '#007ad9', focusShadow: '0 0 0 0.2rem #8dcdff', invalidBorderColor: '#a80000', invalidFocusShadow: '0 0 0 0.2rem #8dcdff', minHeight: 'calc(31rem / 14 + 2px)' },
                 input: { color: '#333333' },
                 token: { background: '#c8c8c8', borderRadius: '16px', color: '#333333' }
             },
-            inputotp: { root: { gap: '0.5rem' }, input: { focusShadow: '0 0 0 0.2rem #8dcdff' } },
+            inputotp: { root: { gap: '0.5rem' }, input: { focusShadow: '0 0 0 0.2rem #8dcdff', invalidBorderColor: '#a80000', invalidFocusShadow: '0 0 0 0.2rem #8dcdff' } },
             password: {
                 panel: { background: '#ffffff', borderRadius: '3px', shadow: '0 3px 6px 0 rgba(0, 0, 0, 0.16)', color: '#333333', padding: '0.571rem 1rem' },
                 meter: { background: '#eaeaea', marginBottom: '0.5rem' },
+                input: { focusShadow: '0 0 0 0.2rem #8dcdff', invalidBorderColor: '#a80000', invalidFocusShadow: '0 0 0 0.2rem #8dcdff' },
                 info: { color: 'currentColor', weakColor: 'currentColor', mediumColor: 'currentColor', strongColor: 'currentColor' }
             },
             mention: {
                 panel: { background: '#ffffff', borderRadius: '3px', shadow: '0 3px 6px 0 rgba(0, 0, 0, 0.16)', color: '#333333' },
-                option: { background: 'transparent', borderRadius: '0', color: '#333333', selectedBackground: '#e02365', selectedColor: '#ffffff' }
+                option: { background: 'transparent', borderRadius: '0', color: '#333333', selectedBackground: '#e02365', selectedColor: '#ffffff' },
+                input: { focusShadow: '0 0 0 0.2rem #8dcdff', invalidFocusShadow: '0 0 0 0.2rem #8dcdff' },
+                root: { invalidBorderColor: '#a80000' }
             },
             treeselect: {
                 root: { background: '#ffffff', borderRadius: '3px', filledBackground: '#f4f4f4' },
@@ -441,6 +444,7 @@ const legacyPresetOverrides = {
             iconfield: { root: { iconOffset: '0.429rem', inputPadding: '1.858rem' } },
             colorpicker: { panel: { background: '#323232' }, handle: { borderColor: '#ffffff' }, alpha: { color: '#fff' } },
             fileupload: { buttonbar: { background: '#007ad9', color: '#ffffff', padding: '0.857rem 1rem', gap: '0.5rem' }, content: { background: '#ffffff', color: '#333333', padding: '0.571rem 1rem' } },
+            inputmask: { root: { focusShadow: '0 0 0 0.2rem #8dcdff', invalidBorderColor: '#a80000', invalidFocusShadow: '0 0 0 0.2rem #8dcdff' } },
             inputtextarea: { root: { focusShadow: '0 0 0 0.2rem #8dcdff', invalidBorderColor: '#a80000', invalidFocusShadow: '0 0 0 0.2rem #8dcdff' } },
             inputnumber: { input: { focusShadow: '0 0 0 0.2rem #8dcdff', invalidBorderColor: '#a80000', invalidFocusShadow: '0 0 0 0.2rem #8dcdff' } },
             inputgroup: { addon: { minWidth: '2.357rem', paddingX: '0.429rem', paddingY: '0.429rem' } },

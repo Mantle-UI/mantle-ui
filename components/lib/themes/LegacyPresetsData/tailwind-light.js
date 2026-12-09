@@ -257,16 +257,23 @@ const legacyPresetOverrides = {
                 filterPanel: { background: '#ffffff', color: '#3f3f46', borderRadius: '0.375rem', shadow: '0 0 rgba(0, 0, 0, 0), 0 0 rgba(0, 0, 0, 0), 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)' },
                 dragSelection: { background: 'rgba(79, 70, 229, 0.16)' }
             },
-            chips: { multipleContainer: { focusBorderColor: '#4f46e5', focusShadow: '0 0 0 1px #6366f1', minHeight: 'calc(38rem / 14 + 2px)' }, input: { color: '#3f3f46' }, token: { background: '#e5e7eb', borderRadius: '16px', color: '#3f3f46' } },
-            inputotp: { root: { gap: '0.5rem' }, input: { focusShadow: '0 0 0 1px #6366f1' } },
+            chips: {
+                multipleContainer: { focusBorderColor: '#4f46e5', focusShadow: '0 0 0 1px #6366f1', invalidBorderColor: '#f0a9a7', invalidFocusShadow: '0 0 0 1px #6366f1', minHeight: 'calc(38rem / 14 + 2px)' },
+                input: { color: '#3f3f46' },
+                token: { background: '#e5e7eb', borderRadius: '16px', color: '#3f3f46' }
+            },
+            inputotp: { root: { gap: '0.5rem' }, input: { focusShadow: '0 0 0 1px #6366f1', invalidBorderColor: '#f0a9a7', invalidFocusShadow: '0 0 0 1px #f0a9a7' } },
             password: {
                 panel: { background: '#ffffff', borderRadius: '0.375rem', shadow: '0 0 rgba(0, 0, 0, 0), 0 0 rgba(0, 0, 0, 0), 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)', color: '#3f3f46', padding: '1.25rem' },
                 meter: { background: '#e5e7eb', marginBottom: '0.5rem' },
+                input: { focusShadow: '0 0 0 1px #6366f1', invalidBorderColor: '#f0a9a7', invalidFocusShadow: '0 0 0 1px #f0a9a7' },
                 info: { weakColor: 'currentColor', mediumColor: 'currentColor' }
             },
             mention: {
                 panel: { background: '#ffffff', borderRadius: '0.375rem', shadow: '0 0 rgba(0, 0, 0, 0), 0 0 rgba(0, 0, 0, 0), 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)', color: '#3f3f46' },
-                option: { background: 'transparent', borderRadius: '0', color: '#3f3f46', selectedBackground: '#eef2ff', selectedColor: '#312e81' }
+                option: { background: 'transparent', borderRadius: '0', color: '#3f3f46', selectedBackground: '#eef2ff', selectedColor: '#312e81' },
+                input: { focusShadow: '0 0 0 1px #6366f1', invalidFocusShadow: '0 0 0 1px #f0a9a7' },
+                root: { invalidBorderColor: '#f0a9a7' }
             },
             treeselect: {
                 root: { background: '#ffffff', borderRadius: '0.375rem', filledBackground: '#fafafa' },
@@ -425,9 +432,9 @@ const legacyPresetOverrides = {
             iconfield: { root: { iconOffset: '0.75rem', inputPadding: '2.5rem' } },
             colorpicker: { panel: { background: '#27272a' }, handle: { borderColor: '#ffffff' }, alpha: { color: '#fff' } },
             fileupload: { buttonbar: { background: '#fafafa', color: '#3f3f46', padding: '1.25rem', gap: '0.5rem' }, content: { background: '#ffffff', color: '#3f3f46', padding: '2rem 1rem' } },
+            inputmask: { root: { focusShadow: '0 0 0 1px #6366f1', invalidBorderColor: '#f0a9a7', invalidFocusShadow: '0 0 0 1px #f0a9a7', filledFocusBackground: '#ffffff' } },
             inputtextarea: { root: { focusShadow: '0 0 0 1px #6366f1', invalidBorderColor: '#f0a9a7', invalidFocusShadow: '0 0 0 1px #f0a9a7' } },
             inputnumber: { input: { focusShadow: '0 0 0 1px #6366f1', invalidBorderColor: '#f0a9a7', invalidFocusShadow: '0 0 0 1px #6366f1', filledFocusBackground: '#ffffff' } },
-            inputmask: { root: { filledFocusBackground: '#ffffff' } },
             inputgroup: { addon: { minWidth: '3rem', paddingX: '0.75rem', paddingY: '0.75rem' } },
             mobilenav: { mask: { unstyledBackground: 'rgba(0, 0, 0, 0.4)' } },
             tabmenu: { item: { hoverColor: 'rgb(113, 113, 122)', hoverBackground: 'rgb(255, 255, 255)', focusColor: 'rgb(113, 113, 122)', focusBackground: 'rgb(255, 255, 255)' } },

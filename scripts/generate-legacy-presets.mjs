@@ -596,14 +596,37 @@ function migrateControls(tokens, theme, presetName) {
     set(tokens, 'components.inputtext.root.invalidBorderColor', invalidInputTextBorderColor);
     set(tokens, 'components.inputtext.root.invalidFocusShadow', invalidInputTextFocusShadow);
 
+    const invalidPassword = '.p-password.p-invalid.p-component > .p-inputtext';
+    const invalidPasswordBorder = theme.get(invalidPassword, 'border-color') ?? invalidInputTextBorderColor;
+
+    // These controls rendered their historical focus paints through InputText,
+    // but v11 allows each control to override them independently.
+    for (const [component, invalidBorder, invalidShadow] of [
+        ['inputmask.root', invalidInputTextBorderColor, invalidInputTextFocusShadow],
+        ['password.input', invalidPasswordBorder, getState(theme, invalidPassword, 'focus', 'box-shadow') ?? invalidInputTextFocusShadow],
+        ['inputotp.input', invalidInputTextBorderColor, invalidInputTextFocusShadow],
+        ['mention.input', invalidInputTextBorderColor, invalidInputTextFocusShadow]
+    ]) {
+        set(tokens, 'components.' + component + '.focusShadow', inputFocusShadow ?? 'none');
+        const borderOwner = component === 'mention.input' ? 'mention.root' : component;
+
+        set(tokens, 'components.' + borderOwner + '.invalidBorderColor', invalidBorder);
+        set(tokens, 'components.' + component + '.invalidFocusShadow', invalidShadow);
+    }
+
+    // Chips paints the container when the wrapper carries .p-focus.
+    const chipsShadow = theme.get('.p-chips:not(.p-disabled).p-focus .p-chips-multiple-container', 'box-shadow') ?? 'none';
+    const chipsInvalidBorder = theme.get('.p-chips.p-invalid.p-component > .p-inputtext', 'border-color') ?? invalidInputTextBorderColor;
+
+    set(tokens, 'components.chips.multipleContainer.invalidBorderColor', chipsInvalidBorder);
+    set(tokens, 'components.chips.multipleContainer.invalidFocusShadow', chipsShadow);
+
     // InputTextarea used the same legacy .p-inputtext paints but now owns independent tokens.
     set(tokens, 'components.inputtextarea.root.focusShadow', inputFocusShadow ?? 'none');
     set(tokens, 'components.inputtextarea.root.invalidBorderColor', invalidInputTextBorderColor);
     set(tokens, 'components.inputtextarea.root.invalidFocusShadow', invalidInputTextFocusShadow);
-    // InputNumber and InputOtp rendered their focus paint through the legacy .p-inputtext rule.
-    // Preserve that appearance while keeping each component's token independently overridable.
+    // InputNumber also rendered its focus paint through the legacy .p-inputtext rule.
     set(tokens, 'components.inputnumber.input.focusShadow', inputFocusShadow ?? 'none');
-    set(tokens, 'components.inputotp.input.focusShadow', inputFocusShadow ?? 'none');
     const invalidNumber = '.p-inputnumber.p-invalid.p-component > .p-inputtext';
     const invalidNumberFocus = '.p-inputnumber.p-invalid .p-inputtext';
 

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { assertPackedFrames } from './fixtures/packed-browser-coverage.mjs';
 import { runPackedAuraBrowser } from './fixtures/run-packed-aura-browser.mjs';
 
 const output = process.env.MANTLE_TEST_SCREENSHOTS;
@@ -24,6 +25,7 @@ const testStyles = document.createElement('style');
 testStyles.textContent='html,body{margin:0;min-height:1800px;background:var(--audit-root,#fff);color:var(--audit-text,#161616);font:16px Arial,sans-serif}'
 +'#trigger{position:fixed;left:8px;top:8px}#after{position:fixed;left:8px;top:50px}'
 +'#local-portal{position:relative}'
++'#trigger,#after{appearance:none;color:#181818;background:#fff;border:1px solid #888;font:13px Arial,sans-serif;padding:2px 6px}'
 +'.audit-glyph{display:inline-block;width:12px;height:12px;background:currentColor}'
 +'.native-root{position:fixed;left:0;top:0;width:220px;background:#224466;color:white;z-index:1102}'
 +'.native-root a{color:inherit}';
@@ -104,15 +106,21 @@ async function verify(page, url, mode, scheme, theme) {
     await page.goto(url, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => window.audit?.open);
     assert((await page.evaluate(() => window.audit.versions)).every((v) => v.startsWith('19.')));
-    const surfaces = await page.evaluate((scheme) => {
-        const el = document.querySelector('[data-mantle-theme-scope]') ?? document.documentElement;
+    const paintedSurfaces = () => page.evaluate((scheme) => {
+        const el = document.querySelector('#audit-nav') ?? document.documentElement;
         const css = getComputedStyle(el);
         const get = (name, backup) => css.getPropertyValue('--mantle-' + name).trim() || css.getPropertyValue('--' + name).trim() || backup;
         document.documentElement.style.setProperty('--audit-root', get('surface-ground', scheme === 'dark' ? '#181818' : '#fff'));
         document.documentElement.style.setProperty('--audit-text', get('text-color', scheme === 'dark' ? '#fff' : '#181818'));
-        return [getComputedStyle(document.body).backgroundColor, getComputedStyle(document.body).color];
+        return { background: getComputedStyle(document.body).backgroundColor, text: getComputedStyle(document.body).color, primary: get('primary-color', '') };
     }, scheme);
-    const [surface] = surfaces;
+    if (historical) {
+        const stylesheet = await page.request.get(new URL('/' + theme + '.css', url).href);
+        assert.ok(stylesheet.ok(), 'Historical named stylesheet was not served: ' + theme);
+        const expected = await readFile(path.join(process.argv[2], 'resources', 'themes', theme, 'theme.css'));
+        assert.ok((await stylesheet.body()).equals(expected), 'Historical stylesheet must match installed theme bytes: ' + theme);
+    }
+    let surfaces;
     const check = (name, condition, data) => {
         if (!condition) findings.push({ name, data });
     };
@@ -157,7 +165,7 @@ async function verify(page, url, mode, scheme, theme) {
                 state: { focus: el.matches(':focus-visible'), hover: el.matches(':hover'), press: el.matches(':active'), nativeDisabled: el.matches(':disabled'), ariaDisabled: el.getAttribute('aria-disabled') }
             };
         });
-        const base = [p.mask, p.root, p.action].filter(Boolean).reduce((bg, x) => compose(parseColor(x.background), bg), parseColor(surface));
+        const base = [p.mask, p.root, p.action].filter(Boolean).reduce((bg, x) => compose(parseColor(x.background), bg), parseColor(surfaces.background));
         p.textContrast = ratio(compose(parseColor(p.action.color), base), base);
         p.arrowContrast = p.arrow ? ratio(compose(parseColor(p.arrow.color), base), base) : null;
         paintings[state] = p;
@@ -171,6 +179,7 @@ async function verify(page, url, mode, scheme, theme) {
     };
     const open = async (options) => {
         await page.evaluate((o) => {
+            document.documentElement.dir = o.rtl ? 'rtl' : 'ltr';
             window.audit.options = o;
             window.audit.events.length = 0;
         }, options);
@@ -179,10 +188,11 @@ async function verify(page, url, mode, scheme, theme) {
         if (!options.native) await page.waitForFunction(() => getComputedStyle(document.querySelector('#audit-nav')).opacity === '1');
         await pause();
     };
-    const close = async () => {
+    const close = async (stage) => {
         await menu.waitFor({ state: 'hidden', timeout: 4500 });
         await root.waitFor({ state: 'detached', timeout: 4500 });
-        check('focus restored after close', (await focus()).id === 'trigger', await focus());
+        const focused = await focus();
+        check('focus restored after close', focused.id === 'trigger', { stage, ...focused });
     };
     const arrowGeometry = async (branch, rtl) => {
         const dims = await branch.evaluate((el, rtl) => {
@@ -194,14 +204,17 @@ async function verify(page, url, mode, scheme, theme) {
                 gap: rtl ? l.left - i.right : i.left - l.right,
                 visible: i.left >= 0 && i.right <= innerWidth,
                 viewport: innerWidth,
+                direction: getComputedStyle(el).direction,
                 labelWidth: l.width
             };
         }, rtl);
-        check('direction-aware arrow fits and avoids label', dims.inset >= -1 && dims.inset < 34 && dims.width >= 7 && dims.centered < 2 && dims.gap >= -1 && dims.visible, dims);
+        check('direction-aware arrow fits and avoids label', dims.direction === (rtl ? 'rtl' : 'ltr') && dims.inset >= -1 && dims.inset < 34 && dims.width >= 7 && dims.centered < 2 && dims.gap >= -1 && dims.visible, dims);
         return dims;
     };
 
     await open({ match: 'url' });
+    surfaces = await paintedSurfaces();
+    assert.ok(surfaces.primary, 'Expected a painted primary color in ' + theme + ' / ' + mode);
     const engineering = toggle(label.engineering),
         deep = toggle(label.deep),
         settings = toggle(label.settings);
@@ -224,7 +237,7 @@ async function verify(page, url, mode, scheme, theme) {
     check('reverse Tab wraps to last item', (await focus()).item === 'final', await focus());
     await page.keyboard.press('Tab');
     check('Tab wraps to first item', (await focus()).item === 'tools', await focus());
-    await paint(engineering, 'focus');
+    check('keyboard paints focus on the active tab stop', (await paint(engineering, 'focus')).state.focus);
     await capture('focus');
     await engineering.press('Space');
     check('Space collapses an expanded branch', (await attr(engineering, 'aria-expanded')) === 'false' && (await route.count()) === 0);
@@ -240,15 +253,15 @@ async function verify(page, url, mode, scheme, theme) {
     check('disabled aria and command suppressed', (await attr(disabled, 'aria-disabled')) === 'true' && !(await events()).some(([n]) => n === 'command' || n === 'select'));
     await paint(disabled, 'disabled');
     await apply.hover();
-    await paint(apply, 'hover');
+    check('pointer paints the hovered action', (await paint(apply, 'hover')).state.hover);
     await capture('hover-disabled');
     await page.mouse.down();
-    await paint(apply, 'press');
+    check('held pointer paints the pressed action', (await paint(apply, 'press')).state.press);
     await capture('pressed');
     await page.mouse.move(370, 670);
     await page.mouse.up();
     await apply.press('Enter');
-    await close();
+    await close('keyboard selection');
     check('keyboard select propagates once then closes', JSON.stringify((await events()).map((e) => e[0])) === JSON.stringify(['command', 'select', 'hide']), await events());
     check('document unlocks after keyboard close', !(await isLocked()));
 
@@ -271,7 +284,7 @@ async function verify(page, url, mode, scheme, theme) {
     await apply.click();
     check('closeOnSelect=false retains drawer after one selection', (await menu.isVisible()) && JSON.stringify((await events()).map((e) => e[0])) === JSON.stringify(['command', 'select']), await events());
     await page.keyboard.press('Escape');
-    await close();
+    await close('Escape in RTL drawer');
     check(
         'Keyboard still dismisses locked mask',
         (await events()).some(([n]) => n === 'hide')
@@ -281,36 +294,50 @@ async function verify(page, url, mode, scheme, theme) {
     await open({ match: 'id' });
     check('id active match', (await attr(route, 'aria-current')) === 'page');
     await page.mouse.click(375, 510);
-    await close();
+    await close('pointer mask');
     check(
         'mask click dismisses real drawer',
         (await events()).some(([n]) => n === 'hide')
     );
 
+    const matchingRootTint = async (painting, expected) => {
+        const dark = await root.evaluate((el) => {
+            const swatch = document.createElement('span');
+            swatch.style.color = 'light-dark(rgb(1, 1, 1), rgb(2, 2, 2))';
+            el.append(swatch);
+            const color = getComputedStyle(swatch).color;
+            swatch.remove();
+            return color === 'rgb(2, 2, 2)';
+        });
+        const tint = parseColor(painting.root.background);
+        return expected.every((channel, index) => Math.abs(tint[index] - channel) < 0.01) && tint[3] === (dark ? 0.3 : 1);
+    };
     await open({ scope: 'css' });
     const css = await paint(route, 'css-override');
-    if (!historical) check('public CSS token overrides drawer and active label', css.root.background === 'rgb(22, 33, 44)' && css.action.color === 'rgb(230, 235, 240)', css);
+    if (!historical) check('public CSS token overrides drawer and active label', (await matchingRootTint(css, [22, 33, 44])) && css.action.color === 'rgb(230, 235, 240)', css);
     await page.keyboard.press('Escape');
-    await close();
+    await close('CSS override');
     if (mode === 'runtime') {
         await open({ scope: 'dt' });
         const dt = await paint(route, 'dt-override');
-        check('public DT survives lazy portal and styling cascade', dt.root.background === 'rgb(29, 40, 52)' && dt.action.color === 'rgb(216, 225, 230)', dt);
+        check('public DT survives lazy portal and styling cascade', (await matchingRootTint(dt, [29, 40, 52])) && dt.action.color === 'rgb(216, 225, 230)', dt);
         await page.keyboard.press('Escape');
-        await close();
+        await close('DT override');
     }
 
     await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' });
     await open({ self: true });
     check('self portal does not use document.body', await root.evaluate((n) => n.parentElement?.parentElement !== document.body));
     await page.keyboard.press('Tab');
-    const frame = await paint(engineering, 'forced-focus');
     flows.forcedFocus = await focus();
     check('forced/reduced focus remains in drawer', flows.forcedFocus.inside, flows.forcedFocus);
-    flows.forcedMarker = (frame.action.outline[0] !== 'none' && parseFloat(frame.action.outline[1]) > 0) || frame.action.boxShadow !== 'none';
+    if (flows.forcedFocus.inside) {
+        const frame = await paint(menu.locator(':focus'), 'forced-focus');
+        flows.forcedMarker = (frame.action.outline[0] !== 'none' && parseFloat(frame.action.outline[1]) > 0) || frame.action.boxShadow !== 'none';
+    }
     await capture('forced-colors');
     await page.keyboard.press('Escape');
-    await close();
+    await close('forced colors');
     await page.emulateMedia({ forcedColors: 'none', reducedMotion: 'no-preference' });
 
     await open({ native: true });
@@ -318,15 +345,14 @@ async function verify(page, url, mode, scheme, theme) {
     check('unstyled public PT overrides', await root.evaluate((n) => !n.classList.contains('p-mobilenav') && getComputedStyle(n).backgroundColor === 'rgb(34, 68, 102)'));
     await capture('unstyled');
     await page.keyboard.press('Escape');
-    await close();
+    await close('unstyled');
 
     await open({ empty: true });
     check('empty model remains mountable', (await menu.getByRole('list').count()) === 0);
     await page.keyboard.press('Escape');
-    await close();
+    await close('empty model');
     check('page emitted no runtime exceptions', errors.length === 0, errors);
-    if (process.env.MANTLE_TEST_STRICT_MOBILENAV === '1') assert.deepEqual(findings, []);
-    return { findings, paintings, screenshots, flows, scheme, theme, mode };
+    return { findings, paintings, screenshots, flows, surfaces, scheme, theme, mode };
 }
 await mkdir(output, { recursive: true });
 const named = historical
@@ -340,10 +366,12 @@ const rows = await runPackedAuraBrowser({
     fixture,
     verify,
     useInstalledPackage: true,
-    presetNames: process.env.MANTLE_TEST_THEMES?.split(',') ?? ['aura', ...named],
+    presetNames: process.env.MANTLE_TEST_THEMES?.split(',').map((theme) => theme.trim()) ?? (historical ? ['aura-light-emerald'] : ['aura', ...named]),
     pageOptions: { viewport: { width: 390, height: 740 }, deviceScaleFactor: 1 },
     v10CssPath: 'resources/themes/{theme}/theme.css'
 });
+assertPackedFrames(rows, ['initial', 'focus', 'hover-disabled', 'pressed', 'rtl-compact', 'forced-colors', 'unstyled'], (row) => row.screenshots);
+const findings = rows.flatMap((row) => row.findings.map((issue) => ({ theme: row.theme, mode: row.mode, scheme: row.scheme, ...issue })));
 const pairs = rows
     .filter((r) => r.mode === 'static')
     .map((r) => {
@@ -362,10 +390,12 @@ await writeFile(
             archiveSha256: process.env.MANTLE_TEST_ARCHIVE_SHA256,
             contexts: rows.length,
             captures: rows.reduce((n, r) => n + Object.keys(r.screenshots).length, 0),
-            findings: rows.flatMap((r) => r.findings.map((issue) => ({ theme: r.theme, mode: r.mode, scheme: r.scheme, ...issue }))),
+            findings,
             pairs
         },
         null,
         2
     )
 );
+
+if (process.env.MANTLE_TEST_STRICT_MOBILENAV === '1') assert.deepEqual(findings, []);

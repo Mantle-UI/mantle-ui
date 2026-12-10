@@ -79,7 +79,7 @@ export async function runPackedAuraBrowser({
             const entryAsset = output.find((item) => item.isEntry).fileName;
             const stylesheet = new Map(runtime || v10Static ? [] : await Promise.all([theme + '.css', 'components.css', ...extraCss].map(async (file) => ['/' + file, await readFile(path.join(packageRoot, 'themes', file))])));
             if (v10Static) {
-                stylesheet.set('/' + theme + '.css', await readFile(path.join(packageRoot, v10CssPath)));
+                stylesheet.set('/' + theme + '.css', await readFile(path.join(packageRoot, v10CssPath.replaceAll('{theme}', theme))));
             }
             const companion = theme + '.fonts.css';
             if (existsSync(path.join(packageRoot, 'themes', companion))) {

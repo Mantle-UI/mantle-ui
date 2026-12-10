@@ -14,7 +14,7 @@ import {TieredMenu} from '@mantle-ui/react/tieredmenu';
 import {ContextMenu} from '@mantle-ui/react/contextmenu';
 IMPORT_PRESET
 const shim = document.createElement('style');
-shim.textContent = 'body{margin:0} .fixture{max-width:680px;margin:20px auto;padding:10px} section{margin-bottom:20px} #surface,#outside{padding:10px;border:1px solid gray} #target{margin-inline:72px} #mega,#menubar{width:600px;max-width:100%}';
+shim.textContent = 'body{margin:0} .fixture{max-width:680px;margin:20px auto;padding:10px} section{margin-bottom:20px} #surface,#outside{padding:10px;border:1px solid gray} #tier-trigger,#outside{color-scheme:light} #target{margin-inline:72px} #mega,#menubar{width:600px;max-width:100%}';
 document.head.append(shim);
 document.documentElement.dir = new URLSearchParams(location.hash.slice(1)).get('dir') || 'ltr';
 function App() {
@@ -85,6 +85,34 @@ async function pressAndRead(page, key, menu) {
         const id = element.getAttribute('aria-activedescendant');
         return { label: id && document.getElementById(id)?.getAttribute('aria-label'), focused: document.activeElement === element };
     });
+}
+
+async function pressAndWaitForActiveMenuItem(page, key, menu, label) {
+    await page.keyboard.press(key);
+    const root = await menu.elementHandle();
+
+    try {
+        const settled = await page.waitForFunction(({ root, label }) => {
+            const id = root.getAttribute('aria-activedescendant');
+            const realTarget = id ? document.getElementById(id) : null;
+            const ariaTarget = realTarget && root.contains(realTarget) ? realTarget : null;
+            // Keep the unresolved ARIA target visible in the receipt even when the browser paints the matching menu item.
+            const activeItem = ariaTarget ?? [...root.querySelectorAll('[data-id]')].find((item) => item.dataset.id === id);
+            const focused = document.activeElement === root;
+            const labelMatches = activeItem?.getAttribute('aria-label') === label;
+            const visiblyActive = labelMatches && activeItem.dataset.pFocused === 'true' && activeItem.getClientRects().length > 0;
+
+            return focused && visiblyActive ? { label, focused, ariaTargetPresent: Boolean(ariaTarget) } : false;
+        }, { root, label });
+
+        try {
+            return await settled.jsonValue();
+        } finally {
+            await settled.dispose();
+        }
+    } finally {
+        await root.dispose();
+    }
 }
 
 async function verify(page, url, mode, scheme, theme) {
@@ -206,9 +234,13 @@ async function verify(page, url, mode, scheme, theme) {
         await page.mouse.move(1, 1);
         const menu = top(root);
         await menu.focus();
-        const home = await pressAndRead(page, 'Home', menu);
+        const requiresSettledFocus = inline || label === 'context';
+        const readKey = (key, activeLabel) => {
+            return requiresSettledFocus ? pressAndWaitForActiveMenuItem(page, key, menu, activeLabel) : pressAndRead(page, key, menu);
+        };
+        const home = await readKey('Home', 'Files');
         const intended = inline ? 'ArrowDown' : dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
-        const first = await pressAndRead(page, intended, menu);
+        const first = await readKey(intended, 'Open ' + label);
         const acceptedLogicalKey = await child.isVisible();
         if (strictRtl) assert.ok(acceptedLogicalKey, label + ' logical arrow must open');
         const alternateKey = intended === 'ArrowLeft' ? 'ArrowRight' : 'ArrowLeft';
@@ -216,7 +248,7 @@ async function verify(page, url, mode, scheme, theme) {
             await pressAndRead(page, alternateKey, menu);
         }
         if (await child.isVisible()) {
-            const end = await pressAndRead(page, 'End', menu);
+            const end = await readKey('End', 'Open ' + label);
             await portrait(label + '-keyboard-open', page);
             observations[label] = { geometry, active: await paint(files), disabled: await paint(disabled), keyboardChild: await paint(child), end, home, first, acceptedLogicalKey };
             if (!inline && acceptedLogicalKey) {

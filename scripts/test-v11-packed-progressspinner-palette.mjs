@@ -80,7 +80,7 @@ const report = await runPackedAuraBrowser({
     verify,
     name: 'progressspinner-palette',
     useInstalledPackage: true,
-    presetNames: ['aura', 'aura-light-emerald', 'aura-dark-emerald', 'lara-light-indigo', 'lara-dark-cyan', 'soho-light'],
+    presetNames: process.env.MANTLE_TEST_THEMES ? undefined : ['aura', 'aura-light-emerald', 'aura-dark-emerald', 'lara-light-indigo', 'lara-dark-cyan', 'soho-light'],
     pageOptions: { viewport: { width: 520, height: 175 } }
 });
 await writeFile(output, JSON.stringify(report, null, 2));

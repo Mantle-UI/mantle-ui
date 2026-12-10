@@ -187,7 +187,7 @@ export const auraDataComponents = {
     },
     datascroller: { root: frame(), header: section(), footer: section(), content: content(), list: { gap: '0' }, item: { color: '{text.color}', borderColor: '{surface.border}', paddingX: '0', paddingY: '0' }, emptyMessage: emptyMessage() },
     tree: {
-        root: { ...frame(), borderWidth: '1px', padding: '0.75rem', disabledOpacity: '{disabledOpacity}' },
+        root: { ...frame(), borderWidth: '1px', padding: '0.75rem', disabledOpacity: '{disabledOpacity}', emptySectionScale: '1' },
         header: section(),
         footer: section(),
         node: { ...item(), selectedColor: '{tree.node.color}', gap: '0.5rem', disabledColor: '{text.mutedColor}', dragoverBackground: 'color-mix(in srgb, {primary.color}, transparent 76%)', dragoverColor: '{primary.color}' },

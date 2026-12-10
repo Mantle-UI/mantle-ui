@@ -41,6 +41,7 @@ const VirtualScrollerView = React.memo(
         });
 
         useStyle(VirtualScrollerBase.css.styles, { name: 'virtualscroller' });
+        useStyle(VirtualScrollerBase.css.styledSizing, { name: 'virtualscroller-sizing', manual: isUnstyled() });
         useHandleStyle('', isUnstyled, { name: 'virtualscroller', styled: true });
         const elementRef = React.useRef(null);
         const contentRef = React.useRef(null);
@@ -846,6 +847,7 @@ const VirtualScrollerView = React.memo(
         const className = classNames(
             'p-virtualscroller',
             {
+                'p-virtualscroller-sizing': !isUnstyled(),
                 'p-virtualscroller-inline': props.inline,
                 'p-virtualscroller-both p-both-scroll': both,
                 'p-virtualscroller-horizontal p-horizontal-scroll': horizontal

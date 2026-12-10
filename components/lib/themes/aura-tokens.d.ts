@@ -1707,7 +1707,7 @@ export type AuraComponentShapes = {
         emptyMessage: { color: true; paddingX: true; paddingY: true };
     };
     tree: {
-        root: { background: true; color: true; borderColor: true; borderWidth: true; borderRadius: true; padding: true; disabledOpacity: true };
+        root: { background: true; color: true; borderColor: true; borderWidth: true; borderRadius: true; padding: true; disabledOpacity: true; emptySectionScale: true };
         header: { background: true; color: true; borderColor: true; paddingX: true; paddingY: true; fontWeight: true };
         footer: { background: true; color: true; borderColor: true; paddingX: true; paddingY: true; fontWeight: true };
         node: {
@@ -6238,6 +6238,7 @@ export type AuraTokenPath =
     | 'tree.root.borderWidth'
     | 'tree.root.color'
     | 'tree.root.disabledOpacity'
+    | 'tree.root.emptySectionScale'
     | 'tree.root.padding'
     | 'tree.toggler.background'
     | 'tree.toggler.borderRadius'

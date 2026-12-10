@@ -281,7 +281,14 @@ const legacyPresetOverrides = {
                 },
                 dropdown: { joinedBorderWidth: '1px' }
             },
-            card: { root: { background: '#ffffff', color: '#3f3f46', borderRadius: '0.375rem', shadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)' } },
+            card: {
+                root: { background: '#ffffff', color: '#3f3f46', borderRadius: '0.375rem', shadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)', borderWidth: '0px' },
+                body: { padding: '1.25rem' },
+                title: { fontSize: '1.5rem', fontWeight: '700', marginBottom: '0.5rem' },
+                subtitle: { fontSize: '1em', fontWeight: '400', marginBottom: '0.5rem' },
+                content: { paddingY: '1.25rem' },
+                footer: { paddingTop: '1.25rem' }
+            },
             panel: { root: { color: '#3f3f46' } },
             paginator: { root: { background: '#ffffff', color: '#71717a', borderRadius: '0.375rem' }, current: { color: '#71717a' } },
             datatable: {

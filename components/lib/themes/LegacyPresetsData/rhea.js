@@ -259,7 +259,14 @@ const legacyPresetOverrides = {
                 },
                 dropdown: { joinedBorderWidth: '1px' }
             },
-            card: { root: { background: '#ffffff', color: '#666666', borderRadius: '2px', shadow: '0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24)' } },
+            card: {
+                root: { background: '#ffffff', color: '#666666', borderRadius: '2px', shadow: '0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24)', borderWidth: '0px' },
+                body: { padding: '1rem' },
+                title: { fontSize: '1.5rem', fontWeight: '700', marginBottom: '0.5rem' },
+                subtitle: { fontSize: '1em', fontWeight: '700', marginBottom: '0.5rem' },
+                content: { paddingY: '1rem' },
+                footer: { paddingTop: '1rem' }
+            },
             paginator: { root: { background: '#ffffff', color: '#666666', borderRadius: '2px' }, current: { color: '#666666' } },
             datatable: {
                 columnHeader: { background: '#ffffff', color: '#666666', fontWeight: '700' },
@@ -342,7 +349,11 @@ const legacyPresetOverrides = {
                 loading: { iconSize: '2rem' }
             },
             datascroller: { header: { background: '#7b95a3', color: '#ffffff', fontWeight: '700' }, footer: { background: '#ffffff', color: '#666666', fontWeight: 'normal' }, content: { background: '#ffffff', color: '#666666' } },
-            tree: { root: { background: '#ffffff', color: '#666666', borderRadius: '2px', padding: '0.571rem 1rem' }, loading: { iconSize: '2rem' }, node: { dragoverColor: '#666666', dragoverBackground: '#f4f4f4' } },
+            tree: {
+                root: { background: '#ffffff', color: '#666666', borderRadius: '2px', padding: '0.571rem 1rem' },
+                loading: { iconSize: '2rem' },
+                node: { color: '#666666', focusColor: '#666666', hoverColor: '#666666', selectedColor: '{text.color}', dragoverColor: '#666666', dragoverBackground: '#f4f4f4' }
+            },
             orderlist: {
                 header: { background: '#7b95a3', color: '#ffffff', fontWeight: '700', borderRadius: '2px' },
                 list: { background: '#ffffff', color: '#666666', padding: '0' },

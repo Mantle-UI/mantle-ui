@@ -17,6 +17,17 @@ export const DataCss = ({ prefix = 'mantle' } = {}) => {
             selector,
             `background: ${variable(`${name}.${part}.background`)}; color: ${variable(`${name}.${part}.color`)}; border: ${variable('border.style')} ${variable(`${name}.${part}.borderColor`)}; border-width: ${part === 'footer' ? `${variable('border.width')} 0 0` : `0 0 ${variable('border.width')}`}; padding: ${variable(`${name}.${part}.paddingY`)} ${variable(`${name}.${part}.paddingX`)}; font-weight: ${variable(`${name}.${part}.fontWeight`)};`
         );
+
+    const treeEmptySectionCss = (part) => {
+        const scale = variable('tree.root.emptySectionScale');
+        const edge = part === 'header' ? 'bottom' : 'top';
+
+        return rule(
+            `:where(.p-tree) .p-tree-${part}:where(:empty)`,
+            [`padding: calc(${variable(`tree.${part}.paddingY`)} * ${scale}) calc(${variable(`tree.${part}.paddingX`)} * ${scale});`, `border-${edge}-width: calc(${variable('border.width')} * ${scale});`].join(' ')
+        );
+    };
+
     const contentCss = (name) =>
         rule(`.p-${name} .p-${name}-content`, `background: ${variable(`${name}.content.background`)}; color: ${variable(`${name}.content.color`)}; padding: ${variable(`${name}.content.paddingY`)} ${variable(`${name}.content.paddingX`)};`);
     const emptyCss = (name, selector) => rule(selector, `color: ${variable(`${name}.emptyMessage.color`)}; padding: ${variable(`${name}.emptyMessage.paddingY`)} ${variable(`${name}.emptyMessage.paddingX`)};`);
@@ -293,6 +304,8 @@ export const DataCss = ({ prefix = 'mantle' } = {}) => {
         rule('.p-tree', `padding: ${variable('tree.root.padding')};`),
         sectionCss('tree', 'header', ':where(.p-tree) .p-tree-header'),
         sectionCss('tree', 'footer', ':where(.p-tree) .p-tree-footer'),
+        treeEmptySectionCss('header'),
+        treeEmptySectionCss('footer'),
         // :where() keeps embedded TreeSelect part overrides more specific than
         // the standalone Tree defaults, regardless of module ordering.
         itemCss({

@@ -28,7 +28,14 @@ function AsyncTree() {
    h('output',{id:'tree-state'},state),
    h('output',{id:'tree-value'},JSON.stringify(value)));
 }
-createRoot(document.getElementById('app')).render(h(MantleProvider,{themeMode:'controlled',value:{theme:PRESET,cssTransition:false}},h(AsyncTree)));
+function PlainTree(){
+ const [value,setValue] = useState({});
+ const options = [{key:'start',label:'Start'},{key:'available',label:'Available'}];
+ return h('section',{id:'plain-tree'},
+   h(TreeSelect,{id:'plain-select',inputId:'plain-select-input',selectionMode:'checkbox',value,options,onChange:event=>setValue(event.value),placeholder:'Select unfiltered item'}),
+   h('output',{id:'plain-value'},JSON.stringify(value)));
+}
+createRoot(document.getElementById('app')).render(h(MantleProvider,{themeMode:'controlled',value:{theme:PRESET,cssTransition:false}},h(AsyncTree),h(PlainTree)));
 `;
 async function run(page, url, mode, scheme) {
     const errors = [];
@@ -78,6 +85,18 @@ async function run(page, url, mode, scheme) {
     selected = await value();
     assert.equal(selected.remote.checked, true);
     assert.equal(selected.lazy.checked, true);
+    await trigger.click();
+    await panel.waitFor({ state: 'hidden' });
+    await page.locator('#plain-select .p-treeselect-trigger').click();
+    await panel.waitFor();
+    assert.ok(await tree.evaluate((el) => el.contains(document.activeElement)), 'An unfiltered popup moves focus into the tree.');
+    await page.keyboard.press('ArrowDown');
+    assert.ok(await node('Available').evaluate((el) => el === document.activeElement));
+    await page.keyboard.press('Space');
+    assert.equal(JSON.parse(await page.locator('#plain-value').textContent()).available?.checked, true);
+    await page.keyboard.press('Escape');
+    await panel.waitFor({ state: 'hidden' });
+    assert.ok(await page.locator('#plain-select-input').evaluate((el) => el === document.activeElement));
     assert.deepEqual(errors, []);
     return {
         mode,
@@ -85,7 +104,8 @@ async function run(page, url, mode, scheme) {
         checks: [
             'portaled tree; child selection marks parent partially then fully checked, parent uncheck cascades',
             'filter hides siblings, ArrowDown focuses results, Space toggles; Escape restores focus and filter resets',
-            'lazy expand callback loads child; selecting loaded child updates controlled parent state'
+            'lazy expand callback loads child; selecting loaded child updates controlled parent state',
+            'unfiltered pointer-open supports ArrowDown/Space selection and Escape restores trigger focus'
         ]
     };
 }

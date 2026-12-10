@@ -2560,6 +2560,25 @@ function migrateLegacyInputSwitchContrast(tokens, name, theme) {
     }
 }
 
+function migrateLegacyCardSlots(tokens, name, theme) {
+    // The old styles used descendant selectors; composed Card slots now use direct-child selectors.
+    const get = (slot, property) => theme.get('.p-card .p-card-' + slot, property);
+    const content = words(get('content', 'padding'));
+    const footer = words(get('footer', 'padding'));
+
+    assert.ok(content.length === 2 && content[1] === '0' && footer.length === 4 && footer.slice(1).every((side) => side === '0'), 'Unsupported legacy Card padding for ' + name);
+    set(tokens, 'components.card.root.borderWidth', getBorder(theme, '.p-card').borderWidth ?? '0px');
+    set(tokens, 'components.card.body.padding', get('body', 'padding'));
+    set(tokens, 'components.card.title.fontSize', get('title', 'font-size'));
+    set(tokens, 'components.card.title.fontWeight', get('title', 'font-weight'));
+    set(tokens, 'components.card.title.marginBottom', get('title', 'margin-bottom'));
+    set(tokens, 'components.card.subtitle.fontSize', get('subtitle', 'font-size') ?? '1em');
+    set(tokens, 'components.card.subtitle.fontWeight', get('subtitle', 'font-weight'));
+    set(tokens, 'components.card.subtitle.marginBottom', get('subtitle', 'margin-bottom'));
+    set(tokens, 'components.card.content.paddingY', content[0]);
+    set(tokens, 'components.card.footer.paddingTop', footer[0]);
+}
+
 function migrateLegacyFloatLabelColors(tokens, theme) {
     const invalidColor = theme.get('.p-float-label > .p-invalid + label', 'color');
     const focusedColor = theme.get('.p-float-label .p-inputwrapper-focus ~ label', 'color') ?? theme.get('.p-float-label input:focus ~ label', 'color');
@@ -2744,6 +2763,21 @@ function migrateLegacyDataScrollerEmptyContrast(tokens, name) {
 
 function migrateLegacyTieredMenuActiveContrast(tokens, name, theme) {
     const token = 'components.tieredmenu.item.activeColor';
+
+    // Keep the five Lara Light accent hues, but use shades readable against their active tint.
+    const readableLaraLightAccents = {
+        'lara-light-amber': '#92400e',
+        'lara-light-cyan': '#0e7490',
+        'lara-light-green': '#047857',
+        'lara-light-pink': '#be185d',
+        'lara-light-teal': '#0f766e'
+    };
+
+    if (readableLaraLightAccents[name]) {
+        set(tokens, token, readableLaraLightAccents[name]);
+        return;
+    }
+
     if (name === 'viva-light') {
         // Its old foreground is too faint against the current active tint.
         set(tokens, token, '{surface.900}');
@@ -3098,7 +3132,7 @@ function migrateLegacyChipsPlaceholderContrast(tokens, name, theme) {
 }
 
 function migrateLegacyToastClosePaint(tokens, name, theme) {
-    // Restore only the legacy-qualified hover/pressed regressions, without changing the other severities.
+    // Restore published close paint where v11 reduced icon contrast, without changing message or focus colors.
     const states = /^lara-light-(?:amber|blue|cyan|green|indigo|pink|purple|teal)$/.test(name)
         ? { info: ['hover', 'active'] }
         : name === 'tailwind-light'
@@ -3106,6 +3140,12 @@ function migrateLegacyToastClosePaint(tokens, name, theme) {
           : name === 'soho-light' || name === 'soho-dark'
             ? { info: ['active'] }
             : {};
+    if (/^lara-light-(?:amber|blue|cyan|green|indigo|pink|purple|teal)$/.test(name) || name === 'soho-light' || name === 'soho-dark') {
+        for (const severity of ['success', 'warn', 'error']) {
+            states[severity] = ['hover', 'active'];
+        }
+    }
+
     applyLegacyNoticeClosePaint(tokens, name, theme, { component: 'toast', button: '.p-toast .p-toast-message .p-toast-icon-close', states });
 }
 
@@ -3287,6 +3327,21 @@ const legacyTreeDragContrastPalettes = new Set([
 const legacyTreeEmptyContrastPalettes = new Set(['luna-amber', 'luna-blue', 'luna-green', 'luna-pink', 'mira', 'nova', 'nova-accent', 'nova-alt', 'soho-light', 'viva-light']);
 
 function migrateLegacyTreeDragAndEmptyContrast(tokens, name, theme) {
+    if (name === 'rhea') {
+        const color = theme.get('.p-tree', 'color');
+        const hoverColor = theme.get(
+            '.p-tree .p-tree-container .p-treenode .p-treenode-content.p-treenode-selectable:not(.p-highlight):hover',
+            'color'
+        );
+
+        assert.ok(color && hoverColor, 'Missing legacy Rhea Tree foreground');
+        set(tokens, 'components.tree.node.color', color);
+        set(tokens, 'components.tree.node.focusColor', color);
+        set(tokens, 'components.tree.node.hoverColor', hoverColor);
+        // Keep v11's contrast-safe selected label when migrating the ordinary row color.
+        set(tokens, 'components.tree.node.selectedColor', '{text.color}');
+    }
+
     if (legacyTreeDragContrastPalettes.has(name)) {
         const selector = '.p-tree .p-tree-container .p-treenode .p-treenode-content.p-treenode-dragover';
         const foreground = theme.get(selector, 'color');
@@ -3703,6 +3758,7 @@ export async function generateLegacyPresets({ check = false } = {}) {
         }
         migrateLegacyToastClosePaint(tokens, name, theme);
         migrateLegacyMessagesClosePaint(tokens, name, theme);
+        migrateLegacyCardSlots(tokens, name, theme);
         migrateLegacyFloatLabelColors(tokens, theme);
         // Legacy FloatLabelBase fixed the raised label at 12px, independent of the document root.
         set(tokens, 'components.floatlabel.label.activeFontSize', '12px');

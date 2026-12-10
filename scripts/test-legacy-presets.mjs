@@ -225,6 +225,24 @@ assert.equal(laraDarkCyanCascade['cascadeselect.panel.borderColor'], '#424b57');
 assert.equal(laraDarkCyanCascade['checkbox.root.invalidBorderColor'], '#fca5a5');
 assert.equal(laraDarkCyanCascade['checkbox.root.invalidCheckedBackground'], '#fca5a5');
 assert.equal(bootstrap['checkbox.root.invalidBorderColor'], '#dc3545');
+const legacyCard = (name, scheme = 'light') => resolvePreset(createLegacyPreset(name), scheme);
+const aryaCard = legacyCard('arya-blue', 'dark');
+const mdcCard = legacyCard('mdc-light-indigo');
+
+assert.equal(bootstrap['card.root.borderWidth'], '0px');
+assert.equal(bootstrap['card.body.padding'], '1.5rem');
+assert.equal(bootstrap['card.content.paddingY'], '1rem');
+assert.equal(bootstrap['card.footer.paddingTop'], '1rem');
+assert.equal(aryaCard['card.title.fontWeight'], '700');
+assert.equal(aryaCard['card.subtitle.fontWeight'], '700');
+assert.equal(aryaCard['card.subtitle.fontSize'], '1em');
+assert.equal(mdcCard['card.body.padding'], '0.75rem');
+assert.equal(mdcCard['card.content.paddingY'], '0.75rem');
+assert.equal(mdcCard['card.footer.paddingTop'], '0.75rem');
+assert.equal(legacyCard('viva-light')['card.title.fontWeight'], '600');
+assert.equal(resolvePreset(Aura, 'light')['card.root.borderWidth'], '1px');
+assert.equal(resolvePreset(Aura, 'light')['card.body.padding'], '1.25rem');
+assert.equal(resolvePreset(Aura, 'light')['card.title.fontWeight'], '600');
 const tailwindLight = resolvePreset(createLegacyPreset('tailwind-light'), 'light');
 
 assert.equal(tailwindLight['checkbox.root.invalidCheckedColor'], '#18181b');

@@ -174,7 +174,7 @@ const legacyPresetOverrides = {
             },
             tieredmenu: {
                 root: { background: '#ffffff', borderRadius: '6px', color: '#4b5563', padding: '0.5rem 0', width: '12.5rem' },
-                item: { color: '#4b5563', borderRadius: '0' },
+                item: { color: '#4b5563', borderRadius: '0', activeColor: '#047857' },
                 submenu: { background: '#ffffff', shadow: '0 2px 12px 0 rgba(0, 0, 0, 0.1)', padding: '0.5rem 0' },
                 submenuIcon: { size: '0.875rem' },
                 separator: { margin: '0.25rem 0' }
@@ -250,7 +250,14 @@ const legacyPresetOverrides = {
                 },
                 dropdown: { joinedBorderWidth: '1px' }
             },
-            card: { root: { background: '#ffffff', color: '#4b5563', borderRadius: '6px', shadow: '0 2px 1px -1px rgba(0, 0, 0, 0.2), 0 1px 1px 0 rgba(0, 0, 0, 0.14), 0 1px 3px 0 rgba(0, 0, 0, 0.12)' } },
+            card: {
+                root: { background: '#ffffff', color: '#4b5563', borderRadius: '6px', shadow: '0 2px 1px -1px rgba(0, 0, 0, 0.2), 0 1px 1px 0 rgba(0, 0, 0, 0.14), 0 1px 3px 0 rgba(0, 0, 0, 0.12)', borderWidth: '0px' },
+                body: { padding: '1.25rem' },
+                title: { fontSize: '1.5rem', fontWeight: '700', marginBottom: '0.5rem' },
+                subtitle: { fontSize: '1em', fontWeight: '400', marginBottom: '0.5rem' },
+                content: { paddingY: '1.25rem' },
+                footer: { paddingTop: '1.25rem' }
+            },
             paginator: { root: { background: '#ffffff', color: '#6b7280', borderRadius: '6px' }, current: { color: '#6b7280' }, pageButton: { selectedHoverBackground: 'rgb(240, 253, 250)' } },
             datatable: {
                 columnHeader: { background: '#f9fafb', color: '#374151', fontWeight: '700' },
@@ -387,10 +394,10 @@ const legacyPresetOverrides = {
             },
             toast: {
                 message: { borderRadius: '6px', margin: '0 0 1rem 0', shadow: '0 2px 12px 0 rgba(0, 0, 0, 0.1)' },
-                success: { background: 'rgba(228, 248, 240, 0.7)', color: '#1ea97c' },
+                success: { background: 'rgba(228, 248, 240, 0.7)', color: '#1ea97c', closeButton: { hoverBackground: 'rgba(255, 255, 255, 0.5)', activeBackground: 'rgba(255, 255, 255, 0.5)' } },
                 info: { background: 'rgba(219, 234, 254, 0.7)', color: '#3b82f6', closeButton: { hoverBackground: 'rgba(255, 255, 255, 0.5)', activeBackground: 'rgba(255, 255, 255, 0.5)' } },
-                warn: { background: 'rgba(255, 242, 226, 0.7)', color: '#cc8925' },
-                error: { background: 'rgba(255, 231, 230, 0.7)', color: '#ff5757' },
+                warn: { background: 'rgba(255, 242, 226, 0.7)', color: '#cc8925', closeButton: { hoverBackground: 'rgba(255, 255, 255, 0.5)', activeBackground: 'rgba(255, 255, 255, 0.5)' } },
+                error: { background: 'rgba(255, 231, 230, 0.7)', color: '#ff5757', closeButton: { hoverBackground: 'rgba(255, 255, 255, 0.5)', activeBackground: 'rgba(255, 255, 255, 0.5)' } },
                 closeButton: { hoverBackground: 'initial', activeBackground: 'initial' }
             },
             progressbar: { root: { background: '#e5e7eb', borderRadius: '6px', height: '1.5rem' }, value: { background: '#10b981' }, label: { color: '#000000' } },

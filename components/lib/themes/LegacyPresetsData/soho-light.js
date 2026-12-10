@@ -283,7 +283,14 @@ const legacyPresetOverrides = {
                 month: { color: '#ffffff' },
                 year: { color: '#ffffff' }
             },
-            card: { root: { background: '#ffffff', color: '#043d75', borderRadius: '6px', shadow: '0 2px 1px -1px rgba(0, 0, 0, 0.2), 0 1px 1px 0 rgba(0, 0, 0, 0.14), 0 1px 3px 0 rgba(0, 0, 0, 0.12)' } },
+            card: {
+                root: { background: '#ffffff', color: '#043d75', borderRadius: '6px', shadow: '0 2px 1px -1px rgba(0, 0, 0, 0.2), 0 1px 1px 0 rgba(0, 0, 0, 0.14), 0 1px 3px 0 rgba(0, 0, 0, 0.12)', borderWidth: '0px' },
+                body: { padding: '1.25rem' },
+                title: { fontSize: '1.5rem', fontWeight: '700', marginBottom: '0.5rem' },
+                subtitle: { fontSize: '1em', fontWeight: '400', marginBottom: '0.5rem' },
+                content: { paddingY: '1.25rem' },
+                footer: { paddingTop: '1.25rem' }
+            },
             paginator: { root: { background: '#ffffff', color: '#708da9', borderRadius: '6px' }, current: { color: '#708da9' }, pageButton: { selectedHoverColor: 'rgb(100, 74, 214)', selectedHoverBackground: 'rgb(226, 220, 252)' } },
             datatable: {
                 columnHeader: { background: '#eff3f8', color: '#708da9', fontWeight: '700' },
@@ -425,11 +432,11 @@ const legacyPresetOverrides = {
             },
             toast: {
                 message: { borderRadius: '6px', margin: '0 0 1rem 0', shadow: '0 2px 12px 0 rgba(0, 0, 0, 0.1)' },
-                success: { background: '#e4f8f0', color: '#1ea97c' },
+                success: { background: '#e4f8f0', color: '#1ea97c', closeButton: { hoverBackground: 'rgba(255, 255, 255, 0.5)', activeBackground: 'rgba(255, 255, 255, 0.5)' } },
                 info: { background: '#e9e9ff', color: '#696cff', closeButton: { activeBackground: 'rgba(255, 255, 255, 0.5)' } },
-                warn: { background: '#fff2e2', color: '#cc8925' },
-                error: { background: '#ffe7e6', color: '#ff5757' },
-                closeButton: { activeBackground: 'initial' }
+                warn: { background: '#fff2e2', color: '#cc8925', closeButton: { hoverBackground: 'rgba(255, 255, 255, 0.5)', activeBackground: 'rgba(255, 255, 255, 0.5)' } },
+                error: { background: '#ffe7e6', color: '#ff5757', closeButton: { hoverBackground: 'rgba(255, 255, 255, 0.5)', activeBackground: 'rgba(255, 255, 255, 0.5)' } },
+                closeButton: { activeBackground: 'initial', hoverBackground: 'initial' }
             },
             progressbar: { root: { background: '#dfe7ef', borderRadius: '6px', height: '1.5rem' }, value: { background: '#7254f3' }, label: { color: '#ffffff' } },
             skeleton: { root: { background: '#dfe7ef', borderRadius: '6px' }, wave: { background: 'linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0))' } },

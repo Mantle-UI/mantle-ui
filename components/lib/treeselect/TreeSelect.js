@@ -328,6 +328,11 @@ export const TreeSelect = React.memo(
         const onOverlayEnter = () => {
             ZIndexUtils.set('overlay', overlayRef.current, (context && context.autoZIndex) || MantleUI.autoZIndex, (context && context.zIndex.overlay) || MantleUI.zIndex.overlay);
             DomHandler.addStyles(overlayRef.current, { position: 'absolute', top: '0', left: '0' });
+
+            if (!props.filter) {
+                setFocusToFocusableFirstNode();
+            }
+
             alignOverlay();
             scrollInView();
         };

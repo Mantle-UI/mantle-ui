@@ -196,6 +196,17 @@ export const auraSpecialFormComponents = {
         toolbar: { background: '{selectionSurface.subtle}', color: '{text.color}', borderColor: '{surface.border}', padding: '0.5rem' },
         content: { background: '{formField.background}', color: '{formField.color}', padding: '0.75rem', placeholderColor: '{formField.placeholderColor}', fontFamily: 'inherit', fontSize: '1rem' },
         tool: { color: '{text.mutedColor}', hoverColor: '{primary.color}', activeColor: '{primary.color}', hoverBackground: '{selectionSurface.hover}' },
+        picker: {
+            background: '{overlay.background}',
+            color: '{overlay.color}',
+            borderColor: '{overlay.borderColor}',
+            borderRadius: '{borderRadius.md}',
+            shadow: '{overlay.root.shadow}',
+            hoverBackground: 'color-mix(in srgb, {overlay.color}, transparent 94%)',
+            hoverColor: '{overlay.color}',
+            selectedBackground: 'color-mix(in srgb, {overlay.color}, transparent 88%)',
+            selectedColor: '{overlay.color}'
+        },
         tooltip: { background: '{overlay.background}', color: '{overlay.color}', borderColor: '{overlay.borderColor}', borderRadius: '{borderRadius.md}' }
     }
 };

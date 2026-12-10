@@ -242,6 +242,11 @@ export const SpecialFormsCss = ({ prefix = 'mantle' } = {}) => {
     [data-pc-name="editor"] .ql-toolbar button.ql-active, [data-pc-name="editor"] .ql-picker-label.ql-active { color: ${variable('editor-tool-active-color')}; }
     [data-pc-name="editor"] .ql-toolbar button.ql-active .ql-stroke { stroke: ${variable('editor-tool-active-color')}; }
     [data-pc-name="editor"] .ql-toolbar button.ql-active .ql-fill { fill: ${variable('editor-tool-active-color')}; }
+    [data-pc-name="editor"]:has(> .ql-toolbar .ql-picker.ql-expanded) { overflow: visible; position: relative; z-index: 2; }
+    [data-pc-name="editor"] .ql-picker.ql-expanded .ql-picker-options { background: ${variable('editor-picker-background')}; color: ${variable('editor-picker-color')}; border: ${variable('border-width')} ${variable('border-style')} ${variable('editor-picker-border-color')}; border-radius: ${variable('editor-picker-border-radius')}; box-shadow: ${variable('editor-picker-shadow')}; }
+    [data-pc-name="editor"] .ql-picker.ql-expanded:not(.ql-color-picker) .ql-picker-item { color: ${variable('editor-picker-color')}; }
+    [data-pc-name="editor"] .ql-picker.ql-expanded:not(.ql-color-picker) .ql-picker-item.ql-selected { background: ${variable('editor-picker-selected-background')}; color: ${variable('editor-picker-selected-color')}; }
+    [data-pc-name="editor"] .ql-picker.ql-expanded:not(.ql-color-picker) .ql-picker-item:hover { background: ${variable('editor-picker-hover-background')}; color: ${variable('editor-picker-hover-color')}; }
     [data-pc-name="editor"] .ql-tooltip { background: ${variable('editor-tooltip-background')}; color: ${variable('editor-tooltip-color')}; border: ${variable('border-width')} ${variable('border-style')} ${variable('editor-tooltip-border-color')}; border-radius: ${variable('editor-tooltip-border-radius')}; }`;
 
     return [buttons, splitButtons, utilities, fields, periods, picker, upload, editor].join('\n');

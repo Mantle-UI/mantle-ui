@@ -783,6 +783,7 @@ export type AuraComponentShapes = {
         toolbar: { background: true; color: true; borderColor: true; padding: true };
         content: { background: true; color: true; padding: true; placeholderColor: true; fontFamily: true; fontSize: true };
         tool: { color: true; hoverColor: true; activeColor: true; hoverBackground: true };
+        picker: { background: true; color: true; borderColor: true; borderRadius: true; shadow: true; hoverBackground: true; hoverColor: true; selectedBackground: true; selectedColor: true };
         tooltip: { background: true; color: true; borderColor: true; borderRadius: true };
     };
     inputgroup: { addon: { background: true; color: true; borderColor: true; minWidth: true; paddingX: true; paddingY: true } };
@@ -3809,6 +3810,15 @@ export type AuraTokenPath =
     | 'editor.content.fontSize'
     | 'editor.content.padding'
     | 'editor.content.placeholderColor'
+    | 'editor.picker.background'
+    | 'editor.picker.borderColor'
+    | 'editor.picker.borderRadius'
+    | 'editor.picker.color'
+    | 'editor.picker.hoverBackground'
+    | 'editor.picker.hoverColor'
+    | 'editor.picker.selectedBackground'
+    | 'editor.picker.selectedColor'
+    | 'editor.picker.shadow'
     | 'editor.root.borderColor'
     | 'editor.root.borderRadius'
     | 'editor.root.disabledOpacity'

@@ -651,7 +651,7 @@ export type AuraComponentShapes = {
         menuButton: { width: true };
         panel: { background: true; color: true; borderColor: true; borderRadius: true; padding: true; shadow: true };
     };
-    floatlabel: { label: { color: true; activeColor: true; activeTextareaColor: true; invalidColor: true; offsetX: true; activeTop: true; activeFontSize: true; transitionDuration: true } };
+    floatlabel: { label: { color: true; activeColor: true; activeTextareaColor: true; invalidColor: true; invalidFocusColor: true; offsetX: true; activeTop: true; activeFontSize: true; transitionDuration: true } };
     iconfield: { root: { iconOffset: true; inputPadding: true } };
     inputicon: { root: { color: true; size: true } };
     calendar: {
@@ -3889,6 +3889,7 @@ export type AuraTokenPath =
     | 'floatlabel.label.activeTop'
     | 'floatlabel.label.color'
     | 'floatlabel.label.invalidColor'
+    | 'floatlabel.label.invalidFocusColor'
     | 'floatlabel.label.offsetX'
     | 'floatlabel.label.transitionDuration'
     | 'focusRing.color'

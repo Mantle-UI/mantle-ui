@@ -2560,14 +2560,22 @@ function migrateLegacyInputSwitchContrast(tokens, name, theme) {
 }
 
 function migrateLegacyFloatLabelColors(tokens, theme) {
+    const invalidColor = theme.get('.p-float-label > .p-invalid + label', 'color');
     const focusedColor = theme.get('.p-float-label .p-inputwrapper-focus ~ label', 'color') ?? theme.get('.p-float-label input:focus ~ label', 'color');
+
+    assert.ok(invalidColor, 'Missing the legacy FloatLabel invalid color');
+    set(tokens, 'components.floatlabel.label.invalidColor', invalidColor);
 
     // Neutral labels stay neutral on focus. Material keeps its theme accent overridable.
     if (!focusedColor) {
         set(tokens, 'components.floatlabel.label.activeColor', '{floatlabel.label.color}');
-    } else if (!theme.get('.p-float-label textarea:focus ~ label', 'color')) {
-        // Material accent rules covered input and wrapper focus, but not a plain textarea.
-        set(tokens, 'components.floatlabel.label.activeTextareaColor', '{floatlabel.label.color}');
+    } else {
+        // The later legacy focus rule replaced invalid label ink for input and wrapper focus.
+        set(tokens, 'components.floatlabel.label.invalidFocusColor', '{floatlabel.label.activeColor}');
+
+        if (!theme.get('.p-float-label textarea:focus ~ label', 'color')) {
+            set(tokens, 'components.floatlabel.label.activeTextareaColor', '{floatlabel.label.color}');
+        }
     }
 }
 

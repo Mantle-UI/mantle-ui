@@ -242,6 +242,13 @@ assert.equal(materialLightCascade['floatlabel.label.activeColor'].toLowerCase(),
 assert.equal(materialLightCascade['floatlabel.label.activeTextareaColor'], materialLightCascade['floatlabel.label.color']);
 assert.equal(resolvePreset(Aura, 'dark')['floatlabel.label.activeTextareaColor'], 'initial');
 assert.equal(resolvePreset(Aura, 'dark')['floatlabel.label.activeColor'], resolvePreset(Aura, 'dark')['primary.color']);
+assert.equal(resolvePreset(Aura, 'dark')['floatlabel.label.invalidColor'], '#ef4444');
+assert.equal(resolvePreset(Aura, 'dark')['floatlabel.label.invalidFocusColor'], 'initial');
+assert.equal(laraDarkCyanCascade['floatlabel.label.invalidColor'], '#fca5a5');
+assert.equal(laraDarkCyanCascade['floatlabel.label.invalidFocusColor'], 'initial');
+assert.equal(materialLightCascade['floatlabel.label.invalidColor'].toLowerCase(), '#b00020');
+assert.equal(materialLightCascade['floatlabel.label.invalidFocusColor'], materialLightCascade['floatlabel.label.activeColor']);
+assert.equal(tailwindLight['floatlabel.label.invalidColor'], '#f0a9a7');
 assert.match(materialLightCascade['cascadeselect.root.focusShadow'], /^inset /);
 assert.equal(materialLightCascade['cascadeselect.panel.borderWidth'], '0px');
 assert.equal(resolvePreset(createLegacyPreset('viva-dark'), 'dark')['cascadeselect.root.borderWidth'], '2px');

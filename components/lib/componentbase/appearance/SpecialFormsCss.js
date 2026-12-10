@@ -48,6 +48,7 @@ export const SpecialFormsCss = ({ prefix = 'mantle' } = {}) => {
     .p-float-label:focus-within:where(:has(> textarea)) > label { color: var(--${prefix}-floatlabel-label-active-textarea-color, ${variable('floatlabel-label-active-color')}); }
     .p-float-label:has(.p-filled) > label, .p-float-label:focus-within > label, .p-float-label:has(.p-inputwrapper-filled) > label { top: ${variable('floatlabel-label-active-top')}; font-size: ${variable('floatlabel-label-active-font-size')}; }
     .p-float-label:has(.p-invalid) > label { color: ${variable('floatlabel-label-invalid-color')}; }
+    .p-float-label:has(.p-invalid):where(:has(> input:focus, > .p-inputwrapper-focus)) > label { color: var(--${prefix}-floatlabel-label-invalid-focus-color, ${variable('floatlabel-label-invalid-color')}); }
     .p-icon-field { position: relative; }
     .p-icon-field > .p-input-icon { position: absolute; top: 50%; margin-top: calc(${variable('inputicon-root-size')} / -2); }
     .p-icon-field-left > .p-input-icon { left: ${variable('iconfield-root-icon-offset')}; }

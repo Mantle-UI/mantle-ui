@@ -457,7 +457,7 @@ const legacyPresetOverrides = {
                 panels: { background: '#ffffff', color: '#323130', padding: '1rem' },
                 content: { background: '#ffffff', color: '#323130' }
             },
-            floatlabel: { label: { color: '#605e5c', offsetX: '0.5rem', transitionDuration: '0.2s', activeColor: '{floatlabel.label.color}', activeFontSize: '12px' } },
+            floatlabel: { label: { color: '#605e5c', offsetX: '0.5rem', transitionDuration: '0.2s', invalidColor: '#a4252c', activeColor: '{floatlabel.label.color}', activeFontSize: '12px' } },
             iconfield: { root: { iconOffset: '0.5rem', inputPadding: '2rem' } },
             colorpicker: { panel: { background: '#323232' }, handle: { borderColor: '#ffffff' }, alpha: { color: '#fff' } },
             fileupload: { buttonbar: { background: '#faf9f8', color: '#323130', padding: '1rem', gap: '0.5rem' }, content: { background: '#ffffff', color: '#323130', padding: '2rem 1rem' } },

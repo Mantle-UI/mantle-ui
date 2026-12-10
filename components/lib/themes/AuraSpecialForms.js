@@ -64,6 +64,7 @@ export const auraSpecialFormComponents = {
             activeColor: '{primary.color}',
             activeTextareaColor: 'initial',
             invalidColor: '{red.500}',
+            invalidFocusColor: 'initial',
             offsetX: '{formField.paddingX}',
             activeTop: '-0.75rem',
             activeFontSize: '0.75rem',

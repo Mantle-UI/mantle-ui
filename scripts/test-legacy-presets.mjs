@@ -196,6 +196,8 @@ for (const scheme of ['light', 'dark']) {
     const fixedAura = createLegacyPresetFromOverrides(getFixedAuraPresetOverrides(scheme));
     const adaptive = resolvePreset(Aura, scheme);
 
+    assert.equal(adaptive['tooltip.root.borderWidth'], 'initial', 'Aura Tooltip inherits the live semantic border width');
+
     for (const os of ['light', 'dark']) {
         const fixed = resolvePreset(fixedAura, os);
 

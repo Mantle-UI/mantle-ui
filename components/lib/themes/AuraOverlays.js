@@ -113,7 +113,7 @@ export const auraOverlayComponents = {
         arrow: { color: '{overlaypanel.root.background}', borderColor: '{overlaypanel.root.borderColor}', size: '8px', outerSize: '10px', inset: '1.25rem', gap: '10px' }
     },
     tooltip: {
-        root: { ...surfaceTokens(), borderWidth: '{border.width}' },
+        root: { ...surfaceTokens(), borderWidth: 'initial' },
         text: { padding: '0.5rem 0.75rem', fontSize: 'inherit' },
         arrow: { display: 'block', color: '{tooltip.root.background}', thickness: '0.25em', depth: '0.25rem', offset: '0.25rem' }
     },

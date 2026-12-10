@@ -20,7 +20,7 @@ export const getFixedAuraPresetOverrides = (colorScheme) => ({
             button: { label: { fontWeight: '700' } },
             progressspinner: { circle: { color: '{primary.color}', animationName: 'none' } },
             tree: { root: { emptySectionScale: '1' } },
-            tooltip: { root: { borderWidth: '{border.width}' } },
+            tooltip: { root: { borderWidth: 'initial' } },
             calendar: {
                 input: {
                     // The published fields kept their normal border and drew the legacy halo after focus entered the popup.

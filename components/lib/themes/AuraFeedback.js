@@ -122,7 +122,14 @@ export const auraFeedbackComponents = {
     },
     progressspinner: {
         root: { size: '100px', margin: '0 auto' },
-        circle: { color: '{primary.color}' }
+        circle: {
+            color: '{primary.color}',
+            animationName: 'none',
+            cycleRed: '#d62d20',
+            cycleBlue: '#0057e7',
+            cycleGreen: '#008744',
+            cycleAmber: '#ffa700'
+        }
     },
     skeleton: {
         root: { background: '{surface.200}', borderRadius: '{borderRadius.md}' },

@@ -2199,7 +2199,7 @@ export type AuraComponentShapes = {
         contrast: { background: true; borderColor: true; color: true; closeButton: { hoverBackground: true; activeBackground: true } };
     };
     progressbar: { root: { background: true; borderRadius: true; height: true }; value: { background: true; borderRadius: true; indeterminateBackground: true }; label: { color: true; fontSize: true; fontWeight: true } };
-    progressspinner: { root: { size: true; margin: true }; circle: { color: true } };
+    progressspinner: { root: { size: true; margin: true }; circle: { color: true; animationName: true; cycleRed: true; cycleBlue: true; cycleGreen: true; cycleAmber: true } };
     skeleton: { root: { background: true; borderRadius: true }; circle: { borderRadius: true }; wave: { background: true }; colorScheme: { dark: { root: { background: true }; wave: { background: true } } } };
     avatar: {
         root: {
@@ -5404,7 +5404,12 @@ export type AuraTokenPath =
     | 'progressbar.value.background'
     | 'progressbar.value.borderRadius'
     | 'progressbar.value.indeterminateBackground'
+    | 'progressspinner.circle.animationName'
     | 'progressspinner.circle.color'
+    | 'progressspinner.circle.cycleAmber'
+    | 'progressspinner.circle.cycleBlue'
+    | 'progressspinner.circle.cycleGreen'
+    | 'progressspinner.circle.cycleRed'
     | 'progressspinner.root.margin'
     | 'progressspinner.root.size'
     | 'purple.500'

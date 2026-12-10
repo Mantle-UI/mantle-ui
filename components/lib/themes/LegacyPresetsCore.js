@@ -2,6 +2,13 @@ import { Aura } from './Aura';
 import { getPresetStyles, mergePreset as definePreset, withPresetStyles } from '../themecompiler/themecompiler';
 
 const fixedAura = new Map();
+const classicSpinnerDefaults = {
+    components: {
+        progressspinner: {
+            circle: { color: 'initial', animationName: 'mantle-progress-spinner-legacy-palette' }
+        }
+    }
+};
 
 // Legacy names represent fixed colors, even when the OS scheme changes.
 // Project the shared Aura defaults into that single scheme; a later ordinary
@@ -19,7 +26,7 @@ const projectScheme = (value, scheme) => {
 
 export const createLegacyPresetFromOverrides = ({ colorScheme, tokens }) => {
     if (!fixedAura.has(colorScheme)) {
-        fixedAura.set(colorScheme, withPresetStyles(projectScheme(Aura, colorScheme), getPresetStyles(Aura)));
+        fixedAura.set(colorScheme, withPresetStyles(definePreset(projectScheme(Aura, colorScheme), classicSpinnerDefaults), getPresetStyles(Aura)));
     }
 
     return definePreset(fixedAura.get(colorScheme), tokens);

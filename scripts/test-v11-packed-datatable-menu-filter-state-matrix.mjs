@@ -86,31 +86,51 @@ const verify = async (page, url, mode, scheme, theme) => {
         trigger = root.getByRole('button', { name: 'Name filter menu' }),
         overlay = page.locator('[data-slot=overlay]');
     const rows = () => root.locator('tbody td').allTextContents();
-    const selector = () => overlay.locator('[data-slot=operator]').getByRole('combobox');
+    const styleReady = () => page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    const filterCellsMatch = (expected) => page.waitForFunction((wanted) => {
+        const rendered = [...document.querySelectorAll('#audit tbody td')].map((cell) => cell.textContent);
+
+        return JSON.stringify(rendered) === JSON.stringify(wanted);
+    }, expected);
+    const waitForCommittedRows = async (expected) => {
+        await filterCellsMatch(expected);
+        await styleReady();
+        await filterCellsMatch(expected);
+    };
+    const operator = () => overlay.locator('[data-slot=operator]');
+    // The historical native select is not the focus owner of the actual dropdown.
+    const selector = () => mode === 'v10-static' ? operator().locator('input[tabindex="0"]') : operator().getByRole('combobox');
+    const clauses = () => overlay.getByRole('textbox', { name: /^Clause / });
+    const filterEvents = async () => Number(await root.locator('output[data-events]').textContent());
     const add = () => overlay.locator('[data-slot=add]').getByRole('button');
     await caseRun('advanced filter portal, two draft constraints, operator and applied result', async () => {
         await trigger.press('Enter');
         await overlay.waitFor();
+        await styleReady();
         await skin('advanced-open', overlay);
         await screenshot('advanced-open', overlay);
         assert.equal(await trigger.getAttribute('aria-expanded'), 'true');
         assert.equal(await trigger.getAttribute('aria-controls'), await overlay.getAttribute('id'));
-        const first = overlay.getByRole('textbox').first();
+        const initialEvents = await filterEvents();
+        const first = clauses().first();
         await first.fill('A');
         assert.deepEqual(await rows(), ['Alpha', 'Beta', 'Gamma', 'Delta']);
         await add().click();
-        assert.equal(await overlay.getByRole('textbox').count(), 2);
-        await overlay.getByRole('textbox').nth(1).fill('G');
+        assert.equal(await clauses().count(), 2);
+        await clauses().nth(1).fill('G');
         await selector().press('ArrowDown');
         const any = page.getByRole('option', { name: 'Match Any', exact: true });
         await any.waitFor();
         await screenshot('advanced-operator-popup', page.getByRole('listbox'));
         await any.click();
+        await styleReady();
         assert.deepEqual(await rows(), ['Alpha', 'Beta', 'Gamma', 'Delta']);
+        assert.equal(await filterEvents(), initialEvents, 'changing draft filters must not apply them');
         await screenshot('advanced-two-draft-rules', overlay);
         await overlay.getByRole('button', { name: 'Apply', exact: true }).click();
         await overlay.waitFor({ state: 'hidden' });
-        assert.deepEqual(await rows(), ['Alpha', 'Gamma']);
+        await waitForCommittedRows(['Alpha', 'Gamma']);
+        assert.equal(await filterEvents(), initialEvents + 1);
         await skin('advanced-filter-applied', trigger);
         await screenshot('advanced-applied', root);
     });
@@ -126,22 +146,22 @@ const verify = async (page, url, mode, scheme, theme) => {
         await page.evaluate(() => document.fonts.ready);
         await trigger.click();
         await overlay.waitFor();
-        await overlay.getByRole('textbox').first().fill('A');
+        await clauses().first().fill('A');
         await overlay.getByRole('button', { name: 'Apply', exact: true }).click();
         await overlay.waitFor({ state: 'hidden' });
-        assert.deepEqual(await rows(), ['Alpha']);
+        await waitForCommittedRows(['Alpha']);
         await trigger.click();
         await overlay.waitFor();
         await overlay.getByRole('button', { name: 'Clear', exact: true }).click();
         await overlay.waitFor({ state: 'hidden' });
-        assert.deepEqual(await rows(), ['Alpha', 'Beta', 'Gamma', 'Delta']);
+        await waitForCommittedRows(['Alpha', 'Beta', 'Gamma', 'Delta']);
         await trigger.press('Enter');
         await overlay.waitFor();
-        const first = overlay.getByRole('textbox').first();
+        const first = clauses().first();
         await first.fill('X');
         await first.press('Escape');
         await overlay.waitFor({ state: 'hidden' });
-        assert.deepEqual(await rows(), ['Alpha', 'Beta', 'Gamma', 'Delta']);
+        await waitForCommittedRows(['Alpha', 'Beta', 'Gamma', 'Delta']);
         assert.equal(await trigger.getAttribute('aria-expanded'), 'false');
         await screenshot('advanced-escape', root);
     });
@@ -152,7 +172,7 @@ const results = await runPackedAuraBrowser({
     verify,
     name: 'datatable-menu-filter-state-matrix',
     useInstalledPackage: process.env.MANTLE_TEST_V10_STATIC !== '1',
-    v10CssPath: 'resources/themes/' + process.env.MANTLE_TEST_THEMES + '/theme.css',
+    v10CssPath: 'resources/themes/{theme}/theme.css',
     pageOptions: { viewport: { width: 1040, height: 940 } }
 });
 if (process.env.MANTLE_TEST_V10_STATIC !== '1') {

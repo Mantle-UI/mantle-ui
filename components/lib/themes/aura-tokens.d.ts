@@ -1376,7 +1376,11 @@ export type AuraComponentShapes = {
         closeIcon: { size: true; color: true };
         arrow: { color: true; borderColor: true; size: true; outerSize: true; inset: true; gap: true };
     };
-    tooltip: { root: { background: true; borderColor: true; color: true; borderRadius: true; shadow: true }; text: { padding: true; fontSize: true }; arrow: { display: true; color: true; thickness: true; depth: true; offset: true } };
+    tooltip: {
+        root: { background: true; borderColor: true; color: true; borderRadius: true; shadow: true; borderWidth: true };
+        text: { padding: true; fontSize: true };
+        arrow: { display: true; color: true; thickness: true; depth: true; offset: true };
+    };
     confirmpopup: {
         root: { background: true; borderColor: true; color: true; borderRadius: true; shadow: true };
         content: { background: true; color: true; padding: true; gap: true };
@@ -6145,6 +6149,7 @@ export type AuraTokenPath =
     | 'tooltip.root.background'
     | 'tooltip.root.borderColor'
     | 'tooltip.root.borderRadius'
+    | 'tooltip.root.borderWidth'
     | 'tooltip.root.color'
     | 'tooltip.root.shadow'
     | 'tooltip.text.fontSize'

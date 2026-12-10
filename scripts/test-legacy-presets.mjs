@@ -52,6 +52,7 @@ for (const name of legacyThemeNames) {
 
     assert.deepEqual(light, dark, report('legacy variant must not switch when the system scheme changes'));
     assert.equal(light['tree.root.emptySectionScale'], '0', report('empty Tree wrappers do not add classic decoration'));
+    assert.equal(light['tooltip.root.borderWidth'], '0px', report('classic Tooltip does not get the Aura text border'));
     assert.equal(light['progressspinner.circle.animationName'], 'mantle-progress-spinner-legacy-palette', report('classic spinner palette animation'));
     const legacyInputFocusShadow = legacyTokens.components?.inputtext?.root?.focusShadow;
 
@@ -199,6 +200,7 @@ for (const scheme of ['light', 'dark']) {
         const fixed = resolvePreset(fixedAura, os);
 
         assert.equal(fixed['tree.root.emptySectionScale'], '1', 'Keep fixed Aura empty Tree wrapper decoration');
+        assert.equal(fixed['tooltip.root.borderWidth'], adaptive['tooltip.root.borderWidth'], 'Keep the published Aura tooltip border');
         assert.equal(fixed['progressspinner.circle.animationName'], 'none', 'Keep fixed Aura spinner solid');
         assert.equal(fixed['progressspinner.circle.color'], adaptive['progressspinner.circle.color'], 'Keep the fixed Aura stroke for its named scheme');
     }

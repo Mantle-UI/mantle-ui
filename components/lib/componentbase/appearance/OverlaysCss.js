@@ -240,7 +240,7 @@ export const OverlaysCss = ({ prefix = 'mantle' } = {}) => {
         closeButtonCss({ selector: '.p-overlaypanel .p-overlaypanel-close', name: 'overlaypanel', iconSelector: '.p-overlaypanel .p-overlaypanel-close-icon', variable }),
         arrowCss({ selector: '.p-overlaypanel', name: 'overlaypanel', variable }),
         surfaceCss({ selector: '.p-tooltip .p-tooltip-text', name: 'tooltip.root', variable }),
-        rule('.p-tooltip .p-tooltip-text', `    padding: ${variable('tooltip.text.padding')}; font-size: ${variable('tooltip.text.fontSize')};`),
+        rule('.p-tooltip .p-tooltip-text', `    padding: ${variable('tooltip.text.padding')}; font-size: ${variable('tooltip.text.fontSize')}; border-width: ${variable('tooltip.root.borderWidth', variable('border.width'))};`),
         rule('.p-tooltip .p-tooltip-arrow', `    display: ${variable('tooltip.arrow.display')};`),
         rule(
             '.p-tooltip.p-tooltip-right .p-tooltip-arrow',

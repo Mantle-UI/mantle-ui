@@ -5,6 +5,8 @@ const fixedAura = new Map();
 const classicDefaults = {
     components: {
         tree: { root: { emptySectionScale: '0' } },
+        // Published classic tooltip surfaces had no border; fixed Aura opts back into its authored width.
+        tooltip: { root: { borderWidth: '0px' } },
         progressspinner: {
             circle: { color: 'initial', animationName: 'mantle-progress-spinner-legacy-palette' }
         }

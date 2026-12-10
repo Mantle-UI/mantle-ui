@@ -4,7 +4,7 @@ import { existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import postcss from 'postcss';
-import { generateLegacyPresets, readLegacyFontFaceRules } from './generate-legacy-presets.mjs';
+import { generateLegacyPresets, getFixedAuraPresetOverrides, readLegacyFontFaceRules } from './generate-legacy-presets.mjs';
 import { loadModule } from './load-theme-source.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -17,6 +17,7 @@ const { createComponentStyles } = load('componentbase/appearance/ComponentStyles
 const { createRuntimeAppearance } = load('themes/RuntimeAppearance.js');
 const { legacyFlexAliases } = load('componentbase/appearance/LegacyFlexAliasesCss.js');
 const { Aura } = load('themes/Aura.js');
+const { createLegacyPresetFromOverrides } = load('themes/LegacyPresetsCore.js');
 const assertFlexPalette = async (name, tokens) => {
     const expected = new Map();
 
@@ -50,6 +51,8 @@ for (const name of legacyThemeNames) {
     const report = (token) => name + ': ' + token;
 
     assert.deepEqual(light, dark, report('legacy variant must not switch when the system scheme changes'));
+    assert.equal(light['tree.root.emptySectionScale'], '0', report('empty Tree wrappers do not add classic decoration'));
+    assert.equal(light['progressspinner.circle.animationName'], 'mantle-progress-spinner-legacy-palette', report('classic spinner palette animation'));
     const legacyInputFocusShadow = legacyTokens.components?.inputtext?.root?.focusShadow;
 
     const historicalFocusShadow = legacyInputFocusShadow === undefined ? 'none' : light['inputtext.root.focusShadow'];
@@ -185,6 +188,19 @@ for (const name of legacyThemeNames) {
         for (const [, localPath] of css.matchAll(/url\(['"]?(\.\/[^'")]+)['"]?\)/g)) {
             assert.ok(existsSync(path.resolve(source, sourceTheme, localPath)), name + ': ' + localPath);
         }
+    }
+}
+
+for (const scheme of ['light', 'dark']) {
+    const fixedAura = createLegacyPresetFromOverrides(getFixedAuraPresetOverrides(scheme));
+    const adaptive = resolvePreset(Aura, scheme);
+
+    for (const os of ['light', 'dark']) {
+        const fixed = resolvePreset(fixedAura, os);
+
+        assert.equal(fixed['tree.root.emptySectionScale'], '1', 'Keep fixed Aura empty Tree wrapper decoration');
+        assert.equal(fixed['progressspinner.circle.animationName'], 'none', 'Keep fixed Aura spinner solid');
+        assert.equal(fixed['progressspinner.circle.color'], adaptive['progressspinner.circle.color'], 'Keep the fixed Aura stroke for its named scheme');
     }
 }
 

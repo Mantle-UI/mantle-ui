@@ -2,15 +2,32 @@ export const SpecialFormsCss = ({ prefix = 'mantle' } = {}) => {
     const variable = (path) => `var(--${prefix}-${path})`;
     const buttons = `.p-button { font-size: ${variable('button-root-font-size')}; font-weight: ${variable('button-root-font-weight')}; gap: ${variable('button-root-gap')}; }
     .p-button:disabled, .p-button.p-disabled { opacity: ${variable('button-root-disabled-opacity')}; }
-    .p-button:focus-visible, .p-button.p-focus { outline: ${variable('button-root-focus-width')} ${variable('button-root-focus-style')} ${variable('button-root-focus-color')}; outline-offset: ${variable('button-root-focus-offset')}; }
+    .p-button:focus-visible, .p-button.p-focus {
+        outline: var(--${prefix}-button-root-focus-outline, ${variable('button-root-focus-width')} ${variable('button-root-focus-style')} ${variable('button-root-focus-color')});
+        outline-offset: ${variable('button-root-focus-offset')};
+        box-shadow: var(--${prefix}-button-root-focus-shadow, none);
+    }
+    .p-button.p-button-raised:focus-visible, .p-button.p-button-raised.p-focus {
+        box-shadow: var(--${prefix}-button-root-focus-shadow, ${variable('button-root-raised-shadow')});
+    }
     .p-button .p-button-icon { width: ${variable('button-icon-size')}; height: ${variable('button-icon-size')}; font-size: ${variable('button-icon-size')}; }
     .p-button.p-button-sm { font-size: ${variable('button-small-font-size')}; padding: ${variable('button-small-padding-y')} ${variable('button-small-padding-x')}; }
     .p-button.p-button-lg { font-size: ${variable('button-large-font-size')}; padding: ${variable('button-large-padding-y')} ${variable('button-large-padding-x')}; }
     .p-splitbutton.p-disabled { opacity: ${variable('splitbutton-root-disabled-opacity')}; }
     .p-splitbutton.p-disabled > .p-button { opacity: 1; }
     .p-splitbutton > .p-splitbutton-defaultbutton.p-button.p-button { border-inline-end-width: 0; }
-    .p-splitbutton > .p-button.p-button:first-child { border-radius: ${variable('splitbutton-root-border-radius')} 0 0 ${variable('splitbutton-root-border-radius')}; }
-    .p-splitbutton > .p-button.p-button:last-child { border-radius: 0 ${variable('splitbutton-root-border-radius')} ${variable('splitbutton-root-border-radius')} 0; }
+    .p-splitbutton > .p-splitbutton-defaultbutton.p-button.p-button {
+        border-start-start-radius: ${variable('splitbutton-root-border-radius')};
+        border-end-start-radius: ${variable('splitbutton-root-border-radius')};
+        border-start-end-radius: 0;
+        border-end-end-radius: 0;
+    }
+    .p-splitbutton > .p-splitbutton-menubutton.p-button.p-button {
+        border-start-end-radius: ${variable('splitbutton-root-border-radius')};
+        border-end-end-radius: ${variable('splitbutton-root-border-radius')};
+        border-start-start-radius: 0;
+        border-end-start-radius: 0;
+    }
     .p-splitbutton .p-splitbutton-menubutton { width: ${variable('splitbutton-menu-button-width')}; }
     .p-splitbutton-menu.p-tieredmenu { background: ${variable('splitbutton-panel-background')}; color: ${variable('splitbutton-panel-color')}; border-color: ${variable('splitbutton-panel-border-color')}; border-radius: ${variable('splitbutton-panel-border-radius')}; padding: ${variable('splitbutton-panel-padding')}; box-shadow: ${variable('splitbutton-panel-shadow')}; }`;
     const split = '.p-splitbutton:not(.p-button-secondary):not(.p-button-success):not(.p-button-info):not(.p-button-warning):not(.p-button-danger):not(.p-button-help):not(.p-button-text):not(.p-button-outlined) > .p-button';
@@ -63,6 +80,12 @@ export const SpecialFormsCss = ({ prefix = 'mantle' } = {}) => {
     .p-datepicker .p-datepicker-prev:not(:disabled):active, .p-datepicker .p-datepicker-next:not(:disabled):active, .p-datepicker .p-timepicker button:not(:disabled):active { color: ${variable('calendar-navigation-button-active-color')}; background: ${variable('calendar-navigation-button-active-background')}; }
     .p-datepicker .p-datepicker-prev:disabled, .p-datepicker .p-datepicker-next:disabled, .p-datepicker .p-timepicker button:disabled { opacity: ${variable('calendar-navigation-button-disabled-opacity')}; }
     .p-datepicker button:focus-visible { outline: ${variable('focus-ring-width')} ${variable('focus-ring-style')} ${variable('calendar-navigation-button-focus-color')}; outline-offset: ${variable('focus-ring-offset')}; }
+    .p-datepicker table th { padding: ${variable('calendar-grid-header-padding')}; }
+    .p-datepicker table td { padding: ${variable('calendar-grid-cell-padding')}; }
+    @media screen and (max-width: 769px) {
+        .p-datepicker table th { padding: ${variable('calendar-grid-compact-header-padding')}; }
+        .p-datepicker table td { padding: ${variable('calendar-grid-compact-cell-padding')}; }
+    }
     .p-datepicker table td > span { color: ${variable('calendar-day-color')}; width: ${variable('calendar-day-size')}; height: ${variable('calendar-day-size')}; border-radius: ${variable('calendar-day-border-radius')}; }
     .p-datepicker table td > span:not(.p-disabled):not(.p-highlight):hover { background: ${variable('calendar-day-hover-background')}; color: ${variable('calendar-day-hover-color')}; }
     .p-datepicker table td.p-datepicker-today > span:not(.p-highlight) { background: ${variable('calendar-day-today-background')}; color: ${variable('calendar-day-today-color')}; }
@@ -104,15 +127,16 @@ export const SpecialFormsCss = ({ prefix = 'mantle' } = {}) => {
     .p-colorpicker-panel .p-colorpicker-color { width: 100%; height: 100%; }
     .p-colorpicker-panel .p-colorpicker-hue { position: relative; top: auto; left: auto; flex: none; width: ${variable('colorpicker-hue-width')}; height: ${variable('colorpicker-hue-height')}; }
     .p-colorpicker-panel .p-colorpicker-color-handle, .p-colorpicker-panel .p-colorpicker-hue-handle { border-color: ${variable('colorpicker-handle-border-color')}; box-shadow: ${variable('colorpicker-handle-shadow')}; }`;
+    const uploadButton = '.p-fileupload .p-button:not(:where(.p-fileupload-row .p-button-text))';
     const upload = `.p-fileupload { border-radius: ${variable('fileupload-root-border-radius')}; }
     .p-fileupload:has(input[type="file"]:disabled) { opacity: ${variable('fileupload-root-disabled-opacity')}; }
     .p-fileupload .p-fileupload-buttonbar { background: ${variable('fileupload-buttonbar-background')}; color: ${variable('fileupload-buttonbar-color')}; border: ${variable('border-width')} ${variable('border-style')} ${variable('fileupload-buttonbar-border-color')}; padding: ${variable('fileupload-buttonbar-padding')}; gap: ${variable('fileupload-buttonbar-gap')}; border-radius: ${variable('fileupload-root-border-radius')} ${variable('fileupload-root-border-radius')} 0 0; }
     .p-fileupload .p-fileupload-content { background: ${variable('fileupload-content-background')}; color: ${variable('fileupload-content-color')}; border: ${variable('border-width')} ${variable('border-style')} ${variable('fileupload-content-border-color')}; padding: ${variable('fileupload-content-padding')}; border-radius: 0 0 ${variable('fileupload-root-border-radius')} ${variable('fileupload-root-border-radius')}; }
     .p-fileupload .p-fileupload-content.p-fileupload-highlight { background: ${variable('fileupload-content-highlight-background')}; border-color: ${variable('fileupload-content-highlight-border-color')}; }
     .p-fileupload .p-fileupload-row { color: ${variable('fileupload-file-color')}; border-bottom: ${variable('border-width')} ${variable('border-style')} ${variable('fileupload-file-border-color')}; padding: ${variable('fileupload-file-padding')}; gap: ${variable('fileupload-file-gap')}; }
-    .p-fileupload .p-button { background: ${variable('fileupload-button-background')}; color: ${variable('fileupload-button-color')}; border-color: ${variable('fileupload-button-background')}; border-radius: ${variable('fileupload-button-border-radius')}; padding: ${variable('fileupload-button-padding')}; }
-    .p-fileupload .p-button:not(:disabled):not(.p-disabled):hover { background: ${variable('fileupload-button-hover-background')}; border-color: ${variable('fileupload-button-hover-background')}; }
-    .p-fileupload .p-button:focus-visible, .p-fileupload .p-button.p-focus { outline: ${variable('focus-ring-width')} ${variable('focus-ring-style')} ${variable('fileupload-button-focus-color')}; outline-offset: ${variable('focus-ring-offset')}; }`;
+    ${uploadButton} { background: ${variable('fileupload-button-background')}; color: ${variable('fileupload-button-color')}; border-color: ${variable('fileupload-button-background')}; border-radius: ${variable('fileupload-button-border-radius')}; padding: ${variable('fileupload-button-padding')}; }
+    ${uploadButton}:not(:disabled):not(.p-disabled):hover { background: ${variable('fileupload-button-hover-background')}; border-color: ${variable('fileupload-button-hover-background')}; }
+    ${uploadButton}:focus-visible, ${uploadButton}.p-focus { outline: ${variable('focus-ring-width')} ${variable('focus-ring-style')} ${variable('fileupload-button-focus-color')}; outline-offset: ${variable('focus-ring-offset')}; }`;
     const editor = `[data-pc-name="editor"] { border: ${variable('border-width')} ${variable('border-style')} ${variable('editor-root-border-color')}; border-radius: ${variable('editor-root-border-radius')}; overflow: hidden; }
     [data-pc-name="editor"]:focus-within { border-color: ${variable('editor-root-focus-border-color')}; }
     [data-pc-name="editor"].p-invalid.p-invalid { border-color: ${variable('editor-root-invalid-border-color')}; }

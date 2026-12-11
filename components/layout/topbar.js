@@ -99,7 +99,7 @@ export default function Topbar(props) {
                             rel="noopener noreferrer"
                             className="flex flex-shrink-0 px-link border-1 border-solid w-2rem h-2rem surface-border border-round surface-card align-items-center justify-content-center transition-all transition-duration-300 hover:border-primary"
                         >
-                            <i className="pi pi-github text-700" />
+                            <i className="pi pi-github text-color-secondary" />
                         </a>
                     </li>
                     <li>
@@ -109,16 +109,17 @@ export default function Topbar(props) {
                             rel="noopener noreferrer"
                             className="flex flex-shrink-0 px-link border-1 border-solid w-2rem h-2rem surface-border border-round surface-card align-items-center justify-content-center transition-all transition-duration-300 hover:border-primary"
                         >
-                            <i className="pi pi-discord text-700" />
+                            <i className="pi pi-discord text-color-secondary" />
                         </a>
                     </li>
                     <li>
                         <button
                             type="button"
                             className="flex flex-shrink-0 px-link border-1 border-solid w-2rem h-2rem surface-border border-round surface-card align-items-center justify-content-center transition-all transition-duration-300 hover:border-primary"
+                            aria-label={props.dark ? 'Switch to light mode' : 'Switch to dark mode'}
                             onClick={toggleDarkMode}
                         >
-                            <i className={classNames('pi text-700', { 'pi-moon': props.dark, 'pi-sun': !props.dark })} />
+                            <i className={classNames('pi text-color-secondary', { 'pi-moon': props.dark, 'pi-sun': !props.dark })} />
                         </button>
                     </li>
                     {props.showConfigurator && (
@@ -137,8 +138,8 @@ export default function Topbar(props) {
                                 style={{ maxWidth: '8rem' }}
                                 className="px-link flex align-items-center surface-card h-2rem px-2 border-1 border-solid surface-border transition-all transition-duration-300 hover:border-primary"
                             >
-                                <span className="text-900 block white-space-nowrap overflow-hidden">{versions && versions.length ? versions[0].version : ''}</span>
-                                <span className="ml-2 pi pi-angle-down text-600" />
+                                <span className="text-color block white-space-nowrap overflow-hidden">{versions && versions.length ? versions[0].version : ''}</span>
+                                <span className="ml-2 pi pi-angle-down text-color-secondary" />
                             </button>
                         </StyleClass>
                         <div className="p-3 surface-overlay hidden absolute right-0 top-auto border-round shadow-2 origin-top w-8rem">
@@ -147,8 +148,8 @@ export default function Topbar(props) {
                                     return (
                                         <li role="none" key={version.version}>
                                             <a href={version.url} className="inline-flex p-2 border-round hover:surface-hover w-full">
-                                                <span className="font-bold text-900">{version.name}</span>
-                                                <span className="ml-2 text-700 white-space-nowrap block overflow-hidden text-overflow-ellipsis">({version.version})</span>
+                                                <span className="font-bold text-color">{version.name}</span>
+                                                <span className="ml-2 text-color-secondary white-space-nowrap block overflow-hidden text-overflow-ellipsis">({version.version})</span>
                                             </a>
                                         </li>
                                     );
@@ -165,7 +166,7 @@ export default function Topbar(props) {
                                 aria-haspopup
                                 aria-label="Menu"
                             >
-                                <i className="pi pi-bars text-700" />
+                                <i className="pi pi-bars text-color-secondary" />
                             </button>
                         </li>
                     )}

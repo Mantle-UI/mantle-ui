@@ -9,13 +9,14 @@ import { auraNavigationComponents } from './AuraNavigation';
 import { auraOverlayComponents } from './AuraOverlays';
 import { auraSelectionComponents } from './AuraSelections';
 import { auraSpecialFormComponents } from './AuraSpecialForms';
-import { createRuntimeAppearance } from './RuntimeAppearance';
-import { definePreset, withPresetStyles } from '../themeinternals/themeinternals';
+import { auraLegacyFlexTokens } from './AuraLegacyFlexTokens';
+import { createRuntimeAppearance, mergePreset as definePreset, withPresetStyles } from '../themecompiler/themecompiler';
 
 /**
  * Mantle's Aura preset supplies values for the styled component token contract.
  */
 const basePreset = {
+    extend: { legacyFlex: auraLegacyFlexTokens },
     primitive: {
         borderRadius: {
             sm: '4px',
@@ -103,13 +104,14 @@ const basePreset = {
     semantic: {
         transitionDuration: '0.2s',
         spacing: { inline: '0.5rem', content: '1.25rem' },
-        typography: { fontFamily: 'system-ui, sans-serif', fontSize: '1rem' },
+        typography: { fontFamily: 'system-ui, sans-serif', fontSize: '1rem', componentFontSize: 'initial', featureSettings: 'initial', variationSettings: 'initial' },
         border: { width: '1px', strongWidth: '2px', style: 'solid' },
         focusRing: {
             width: '1px',
             style: 'solid',
             color: '{primary.color}',
-            offset: '2px'
+            offset: '2px',
+            shadow: 'initial'
         },
         primary: {
             50: '{emerald.50}',

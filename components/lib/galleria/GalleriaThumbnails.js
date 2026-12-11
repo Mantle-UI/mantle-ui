@@ -131,7 +131,9 @@ const GalleriaThumbnailItem = React.memo((props) => {
     const thumbnailItemProps = mergeProps(
         {
             className: classNames(props.className, cx('thumbnailItem', { subProps: props })),
+            id: props.containerId + '_thumbnail_' + props.index,
             role: 'tab',
+            'aria-label': ariaPageLabel(props.index + 1),
             'data-p-active': props.current,
             'aria-selected': props.current,
             'aria-controls': props.containerId + '_item_' + props.index,

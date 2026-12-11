@@ -70,6 +70,7 @@ const styles = `
 
     .p-datepicker-header .p-datepicker-title {
         margin: 0 auto;
+        column-gap: 0.25em;
     }
 
     .p-datepicker-prev,
@@ -152,6 +153,30 @@ const styles = `
         flex-direction: column;
     }
 
+    .p-timepicker > .p-hour-picker,
+    .p-timepicker > .p-minute-picker {
+        row-gap: 0.1875rem;
+    }
+
+    .p-timepicker .p-timepicker-input {
+        box-sizing: border-box;
+        inline-size: 4em;
+        min-block-size: 2.5em;
+        padding: var(--mantle-form-field-padding-y, 0.5em) 0.5em;
+        border: 1px solid var(--mantle-form-field-border-color, currentColor);
+        border-radius: var(--mantle-form-field-border-radius, var(--border-radius, 0.375em));
+        background: var(--mantle-form-field-background, var(--surface-ground, transparent));
+        color: var(--mantle-form-field-color, inherit);
+        font: inherit;
+        font-variant-numeric: tabular-nums;
+        text-align: center;
+    }
+
+    .p-timepicker .p-timepicker-input:focus-visible {
+        outline: 1px solid var(--mantle-form-field-focus-border-color, currentColor);
+        outline-offset: 2px;
+    }
+
     /* Touch UI */
     .p-datepicker-touch-ui,
     .p-calendar .p-datepicker-touch-ui {
@@ -216,6 +241,7 @@ const classes = {
     decrementButton: 'p-link',
     title: 'p-datepicker-title',
     timePicker: 'p-timepicker',
+    timeInput: 'p-timepicker-input',
     monthTitle: 'p-datepicker-month p-link',
     yearTitle: 'p-datepicker-year p-link',
     decadeTitle: 'p-datepicker-decade',

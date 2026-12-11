@@ -254,11 +254,16 @@ export const SelectionsCss = ({ prefix = 'mantle' } = {}) => {
         rule('.p-knob:not(.p-disabled) > svg:focus-visible', ring('knob.root.focusRing')),
         // CSS wins SVG presentation attributes; !important also makes token
         // overrides work when passthrough supplies inline stroke/fill styles.
-        rule('.p-knob .p-knob-range', `stroke: ${variable('knob.range.color')} !important; stroke-linecap: ${variable('knob.range.strokeLinecap')};`),
-        rule('.p-knob .p-knob-value', `stroke: ${variable('knob.value.color')} !important; stroke-linecap: ${variable('knob.value.strokeLinecap')};`),
-        rule('.p-knob:not(.p-disabled):hover .p-knob-range', `stroke: ${variable('knob.range.hoverColor')} !important;`),
-        rule('.p-knob:not(.p-disabled):hover .p-knob-value', `stroke: ${variable('knob.value.hoverColor')} !important;`),
-        rule('.p-knob .p-knob-text', `fill: ${variable('knob.text.color')} !important; font-size: ${variable('knob.text.fontSize')};`),
+        // Apply theme colors only to the SVG attributes used by the legacy defaults.
+        // Explicit color props and pass-through attributes keep their own SVG paint.
+        rule('.p-knob .p-knob-range', `stroke-linecap: ${variable('knob.range.strokeLinecap')};`),
+        rule('.p-knob .p-knob-value', `stroke-linecap: ${variable('knob.value.strokeLinecap')};`),
+        rule('.p-knob .p-knob-text', `font-size: ${variable('knob.text.fontSize')};`),
+        rule('.p-knob .p-knob-range:where([stroke="var(--surface-border, LightGray)"])', `stroke: ${variable('knob.range.color')} !important;`),
+        rule('.p-knob .p-knob-value:where([stroke="var(--primary-color, Black)"])', `stroke: ${variable('knob.value.color')} !important;`),
+        rule('.p-knob:not(.p-disabled):hover .p-knob-range:where([stroke="var(--surface-border, LightGray)"])', `stroke: ${variable('knob.range.hoverColor')} !important;`),
+        rule('.p-knob:not(.p-disabled):hover .p-knob-value:where([stroke="var(--primary-color, Black)"])', `stroke: ${variable('knob.value.hoverColor')} !important;`),
+        rule('.p-knob .p-knob-text:where([fill="var(--text-color-secondary, Black)"])', `fill: ${variable('knob.text.color')} !important;`),
         rule('.p-knob.p-disabled', `opacity: ${variable('knob.root.disabledOpacity')};`),
         checkboxCss({
             name: 'tristatecheckbox',

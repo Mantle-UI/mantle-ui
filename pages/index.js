@@ -17,7 +17,7 @@ export default function Home() {
         let newTheme;
 
         if (darkMode) {
-            newTheme = theme.replace('dark', 'light');
+            newTheme = theme.includes('dark') ? theme.replace('dark', 'light') : 'lara-light-cyan';
         } else if (theme.includes('light') && theme !== 'fluent-light') {
             newTheme = theme.replace('light', 'dark');
         } else {
@@ -46,7 +46,7 @@ export default function Home() {
                 <meta property="og:ttl" content="604800" />
             </Head>
             {/* <NewsSection /> */}
-            <Topbar onDarkSwitchClick={toggleDarkMode} />
+            <Topbar dark={darkMode} onDarkSwitchClick={toggleDarkMode} />
             <HeroSection />
             <FeaturesSection />
             <ThemeSection />

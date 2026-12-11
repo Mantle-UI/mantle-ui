@@ -28,7 +28,25 @@ const action = () => ({
 
 export const auraSpecialFormComponents = {
     button: {
-        root: { fontSize: '1rem', fontWeight: '600', gap: '0.5rem', disabledOpacity: '{disabledOpacity}', focusColor: '{focusRing.color}', focusWidth: '{focusRing.width}', focusStyle: '{focusRing.style}', focusOffset: '{focusRing.offset}' },
+        root: {
+            fontSize: '1rem',
+            fontWeight: '600',
+            gap: '0.5rem',
+            disabledOpacity: '{disabledOpacity}',
+            borderWidth: '{border.width}',
+            borderStyle: '{border.style}',
+            borderColor: '{button.root.background}',
+            hoverColor: '{button.root.color}',
+            focusColor: '{focusRing.color}',
+            focusWidth: '{focusRing.width}',
+            focusStyle: '{focusRing.style}',
+            focusOffset: '{focusRing.offset}',
+            focusOutline: 'initial',
+            focusShadow: 'initial',
+            focusBackground: 'initial',
+            focusTextColor: 'initial',
+            focusBorderColor: 'initial'
+        },
         icon: { size: '1rem' },
         small: { fontSize: '0.875rem', paddingX: '1rem', paddingY: '0.625rem' },
         large: { fontSize: '1.25rem', paddingX: '1.5rem', paddingY: '0.875rem' }
@@ -46,6 +64,7 @@ export const auraSpecialFormComponents = {
         input: { ...field(), focusShadow: '0 0 0 {focusRing.width} {formField.focusBorderColor}', transitionDuration: '{formField.transitionDuration}' },
         panel: panel(),
         header: { background: '{overlay.background}', color: '{text.color}', borderColor: '{surface.border}', padding: '0.5rem', fontWeight: '600' },
+        grid: { headerPadding: '0.5rem', cellPadding: '0.5rem', compactHeaderPadding: '0', compactCellPadding: '0' },
         navigationButton: action(),
         dropdown: { background: '{primary.color}', color: '{primary.contrastColor}', hoverBackground: '{primary.hoverColor}', width: '3rem' },
         day: {

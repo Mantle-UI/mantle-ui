@@ -43,6 +43,7 @@ export const AutoComplete = React.memo(
         const virtualScrollerRef = React.useRef(null);
         const timeout = React.useRef(null);
         const selectedItem = React.useRef(null);
+        const virtualHighlightObserver = React.useRef(null);
         const [bindOverlayListener, unbindOverlayListener] = useOverlayListener({
             target: elementRef,
             overlay: overlayRef,
@@ -66,11 +67,16 @@ export const AutoComplete = React.memo(
             return props.multiple ? event.target === multiContainerRef.current || multiContainerRef.current.contains(event.target) : event.target === inputRef.current;
         };
 
-        const onInputChange = (event) => {
-            //Cancel the search request if user types within the timeout
-            if (timeout.current) {
+        const clearSearchTimeout = () => {
+            if (timeout.current !== null) {
                 clearTimeout(timeout.current);
+                timeout.current = null;
             }
+        };
+
+        const onInputChange = (event) => {
+            stopVirtualHighlight();
+            clearSearchTimeout();
 
             const query = event.target.value;
 
@@ -83,6 +89,7 @@ export const AutoComplete = React.memo(
                 props.onClear && props.onClear(event);
             } else if (query.length >= props.minLength) {
                 timeout.current = setTimeout(() => {
+                    timeout.current = null;
                     search(event, query, 'input');
                 }, props.delay);
             } else {
@@ -187,6 +194,7 @@ export const AutoComplete = React.memo(
         };
 
         const hide = () => {
+            stopVirtualHighlight();
             setOverlayVisibleState(false);
             setSearchingState(false);
         };
@@ -199,17 +207,55 @@ export const AutoComplete = React.memo(
 
         const onOverlayEntering = () => {
             if (props.autoHighlight && props.suggestions && props.suggestions.length) {
-                autoHighlightFirstOption();
+                if (props.virtualScrollerOptions) {
+                    highlightFirstVirtualOption();
+                } else {
+                    autoHighlightFirstOption();
+                }
             }
         };
 
         const autoHighlightFirstOption = () => {
-            const element = getScrollableElement()?.firstChild?.firstChild;
+            const container = getScrollableElement();
+            const element = container?.querySelector('li[role="option"]:not([data-p-disabled="true"])');
 
             if (element) {
                 !isUnstyled() && DomHandler.addClass(element, 'p-highlight');
                 element.setAttribute('data-p-highlight', true);
+
+                if (props.optionGroupLabel) {
+                    DomHandler.scrollInView(container, element);
+                }
             }
+
+            return Boolean(element);
+        };
+
+        const stopVirtualHighlight = () => {
+            virtualHighlightObserver.current?.disconnect();
+            virtualHighlightObserver.current = null;
+        };
+
+        const highlightFirstVirtualOption = () => {
+            stopVirtualHighlight();
+
+            const overlay = overlayRef.current;
+            const Observer = overlay?.ownerDocument.defaultView?.MutationObserver;
+            const applyHighlight = () => Boolean(overlay.querySelector('li[data-p-highlight="true"]')) || autoHighlightFirstOption();
+
+            if (!overlay || applyHighlight() || !Observer) {
+                return;
+            }
+
+            // The virtual window can commit after the overlay's enter callback, including lazy rows.
+            const observer = new Observer(() => {
+                if (virtualHighlightObserver.current === observer && (!overlay.isConnected || applyHighlight())) {
+                    stopVirtualHighlight();
+                }
+            });
+
+            observer.observe(overlay, { childList: true, subtree: true });
+            virtualHighlightObserver.current = observer;
         };
 
         const onOverlayEntered = () => {
@@ -218,6 +264,7 @@ export const AutoComplete = React.memo(
         };
 
         const onOverlayExit = () => {
+            stopVirtualHighlight();
             unbindOverlayListener();
         };
 
@@ -234,6 +281,7 @@ export const AutoComplete = React.memo(
         };
 
         const onPanelClick = (event) => {
+            stopVirtualHighlight();
             OverlayService.emit('overlay-click', {
                 originalEvent: event,
                 target: elementRef.current
@@ -241,6 +289,9 @@ export const AutoComplete = React.memo(
         };
 
         const onDropdownClick = (event) => {
+            stopVirtualHighlight();
+            clearSearchTimeout();
+
             if (props.dropdownAutoFocus) {
                 DomHandler.focus(inputRef.current, props.dropdownAutoFocus);
             }
@@ -279,6 +330,10 @@ export const AutoComplete = React.memo(
 
         const onInputKeyDown = (event) => {
             if (overlayVisibleState) {
+                if (event.which === 40 || event.which === 38 || event.which === 13 || event.which === 27 || event.which === 9) {
+                    stopVirtualHighlight();
+                }
+
                 let highlightItem = DomHandler.findSingle(overlayRef.current, 'li[data-p-highlight="true"]');
 
                 switch (event.which) {
@@ -440,7 +495,16 @@ export const AutoComplete = React.memo(
         };
 
         const onInputBlur = (event) => {
+            const next = event.relatedTarget;
+
             setFocusedState(false);
+
+            if (!next?.nodeType || (!elementRef.current?.contains(next) && !overlayRef.current?.contains(next))) {
+                // A completion that arrives after leaving the control must not open the panel.
+                stopVirtualHighlight();
+                clearSearchTimeout();
+                setSearchingState(false);
+            }
 
             if (props.forceSelection) {
                 forceItemSelection(event);
@@ -532,11 +596,15 @@ export const AutoComplete = React.memo(
             }
         });
 
-        useUnmountEffect(() => {
-            if (timeout.current) {
-                clearTimeout(timeout.current);
+        React.useEffect(() => {
+            if (!props.autoHighlight || !props.virtualScrollerOptions) {
+                stopVirtualHighlight();
             }
+        }, [props.autoHighlight, props.virtualScrollerOptions]);
 
+        useUnmountEffect(() => {
+            stopVirtualHighlight();
+            clearSearchTimeout();
             ZIndexUtils.clear(overlayRef.current);
         });
 

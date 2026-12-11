@@ -466,6 +466,8 @@ export const TableBody = React.memo(
             if (props.dragSelection && !dragSelectionHelper.current) {
                 dragSelectionOrigin.current = event.target;
                 dragSelectionHelper.current = document.createElement('div');
+                // The visual marquee must not intercept mouseup on the row or cell beneath its border.
+                dragSelectionHelper.current.style.pointerEvents = 'none';
                 dragSelectionHelper.current.setAttribute('p-datatable-drag-selection-helper', 'true');
                 !isUnstyled() && DomHandler.addClass(dragSelectionHelper.current, 'p-datatable-drag-selection-helper');
 
@@ -960,6 +962,7 @@ export const TableBody = React.memo(
                         hostName={props.hostName}
                         onClick={onRowToggle}
                         rowData={rowData}
+                        groupValue={ObjectUtils.resolveFieldData(rowData, props.groupRowsBy)}
                         expanded={expanded}
                         expandedRowIcon={props.expandedRowIcon}
                         collapsedRowIcon={props.collapsedRowIcon}
@@ -1158,7 +1161,8 @@ export const TableBody = React.memo(
                 props.value &&
                 props.value.map((rowData, index) => {
                     const rowIndex = getVirtualScrollerOption('getItemOptions') ? getVirtualScrollerOption('getItemOptions')(index).index : props.first + index;
-                    const key = getRowKey(rowData, rowIndex);
+                    // Virtual loading rows have no data key. Give them distinct keys so React can remove them when the records arrive.
+                    const key = !props.frozenRow && getVirtualScrollerOption('loading') ? `virtual-loader-${index}` : getRowKey(rowData, rowIndex);
                     const expanded = isRowExpanded(rowData);
                     const colSpan = getColumnsLength();
 

@@ -1,8 +1,7 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import postcss from 'postcss';
 import { skinCases } from '../../../scripts/fixtures/skin-cases';
 import { createComponentStyles } from '../componentbase/appearance/ComponentStyles';
+import { createPresetCssWithStyles } from '../themeinternals/themeinternals';
 import { auraAdvancedComponents } from './AuraAdvanced';
 import { auraChartComponents } from './AuraChart';
 import { auraContainerComponents } from './AuraContainers';
@@ -14,7 +13,8 @@ import { auraNavigationComponents } from './AuraNavigation';
 import { auraOverlayComponents } from './AuraOverlays';
 import { auraSelectionComponents } from './AuraSelections';
 import { auraSpecialFormComponents } from './AuraSpecialForms';
-import { Aura, createPresetCss, createThemeCss, definePreset, resolvePreset } from './themes';
+import { createLegacyPresetFromOverrides } from './LegacyPresetsCore';
+import { Aura, createPresetCss, definePreset, resolvePreset } from './themes';
 
 const kebab = (path) =>
     path
@@ -65,13 +65,14 @@ describe('Aura component skins', () => {
         expect(createPresetCss(independent)).toBe(createPresetCss(Aura));
     });
 
-    it.each(['light', 'dark'])('keeps the legacy %s CSS fallback before tokenized Mantle styles', (colorScheme) => {
-        const file = path.resolve(__dirname, '../../../public/themes/aura-' + colorScheme + '-emerald/theme.css');
-        const asset = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
-        const overrides = createThemeCss(Aura, { colorScheme }) + '\n\n' + createComponentStyles({ legacyStatic: true });
+    it.each(['light', 'dark'])('uses the same rules and fixed Aura %s tokens for static CSS and runtime', (colorScheme) => {
+        const preset = createLegacyPresetFromOverrides({ colorScheme, tokens: {} });
+        const values = createPresetCssWithStyles(preset, { darkModeSelector: false });
+        const runtime = createPresetCss(preset, { darkModeSelector: false });
 
-        expect(asset.endsWith(overrides)).toBe(true);
-        expect(asset.slice(0, -overrides.length)).toContain('--font-feature-settings:');
+        expect(values).not.toContain('.p-button');
+        expect(values).toContain('--mantle-button-root-background: ' + resolvePreset(Aura, colorScheme)['button.root.background']);
+        expect(runtime).toBe(values + '\n\n' + createComponentStyles());
     });
 
     it.each(['light', 'dark'])('maps neutral and interactive surfaces to the %s scheme', (scheme) => {
@@ -131,24 +132,52 @@ describe('Aura component skins', () => {
         expect(unresolved).toEqual([]);
     });
 
-    it('provides variables for every consuming declaration with a custom prefix', () => {
-        const tokens = new Set(Object.keys(resolvePreset(Aura)).map((path) => `--probe-${kebab(path)}`));
+    it('provides preset or component-local declarations for every variable used with a custom prefix', () => {
+        const declared = new Set(Object.keys(resolvePreset(Aura)).map((path) => `--probe-${kebab(path)}`));
         const css = createComponentStyles({ prefix: 'probe' });
+        const parsed = postcss.parse(css);
+
+        parsed.walkDecls(/^--probe-/, (declaration) => {
+            declared.add(declaration.prop);
+        });
+
         const consumed = [...css.matchAll(/var\((--probe-[\w-]+)/g)].map((match) => match[1]);
 
-        expect([...new Set(consumed)].filter((token) => !tokens.has(token))).toEqual([]);
+        expect([...new Set(consumed)].filter((token) => !declared.has(token))).toEqual([]);
+    });
+
+    it('keeps input text state variables local while resolving the disabled paint from preset tokens', () => {
+        const css = postcss.parse(createComponentStyles({ components: ['inputtext'], prefix: 'probe' }));
+        const defaults = new Map();
+        const disabled = new Map();
+
+        css.walkRules((rule) => {
+            const variables = rule.selector === '.p-inputtext' ? defaults : rule.selectors.includes('.p-inputtext:disabled') ? disabled : null;
+
+            if (variables) {
+                rule.walkDecls(/^--probe-inputtext-state-/, (declaration) => {
+                    variables.set(declaration.prop, declaration.value);
+                });
+            }
+        });
+
+        for (const property of ['background', 'border-color', 'color']) {
+            expect(defaults.get(`--probe-inputtext-state-${property}`)).toBe('initial');
+            expect(disabled.get(`--probe-inputtext-state-${property}`)).toBe(`var(--probe-inputtext-root-disabled-${property})`);
+        }
     });
 
     it('consumes every new component token instead of adding unused declarations', () => {
         const css = createComponentStyles({ prefix: 'probe' });
         const values = flatValues(Aura.components);
+        const consumingVariables = new Set([...css.matchAll(/var\(\s*(--probe-[\w-]+)/g)].map((match) => match[1]));
 
         const consumed = (path, seen = []) => {
             if (seen.includes(path)) {
                 return false;
             }
 
-            return css.includes(`var(--probe-${kebab(path)})`) || Object.entries(values).some(([alias, value]) => typeof value === 'string' && value.includes(`{${path}}`) && consumed(alias, [...seen, path]));
+            return consumingVariables.has(`--probe-${kebab(path)}`) || Object.entries(values).some(([alias, value]) => typeof value === 'string' && value.includes(`{${path}}`) && consumed(alias, [...seen, path]));
         };
 
         expect(leaves(completedTokens).filter((path) => !consumed(canonical(path)))).toEqual([]);

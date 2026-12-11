@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { MantleContext } from '../api/Api';
+import { ariaLabel, localeOption, MantleContext } from '../api/Api';
 import { useHandleStyle } from '../componentbase/ComponentBase';
 import { useMergeProps } from '../hooks/Hooks';
 import { BanIcon } from '../icons/ban';
@@ -16,9 +16,9 @@ export const Rating = React.memo(
         const props = RatingBase.getProps(inProps, context);
 
         const [focusedOptionIndex, setFocusedOptionIndex] = React.useState(-1);
-        const [isFocusVisibleItem, setFocusVisibleItem] = React.useState(true);
 
         const elementRef = React.useRef(null);
+        const starsRef = React.useRef([]);
 
         const { ptm, cx, isUnstyled } = RatingBase.setMetaData({
             props
@@ -35,7 +35,9 @@ export const Rating = React.memo(
         };
 
         const enabled = !props.disabled && !props.readOnly;
-        const tabIndex = enabled ? 0 : null;
+        const score = Number(props.value);
+        const tabStop = Number.isFinite(score) && score >= 1 && score <= props.stars ? Math.floor(score) : 1;
+        const focusStar = (value) => starsRef.current[value]?.focus();
 
         const rate = (event, i) => {
             if (enabled && props.onChange) {
@@ -55,8 +57,6 @@ export const Rating = React.memo(
                     }
                 });
             }
-
-            setFocusedOptionIndex(i);
 
             event.preventDefault();
         };
@@ -84,40 +84,44 @@ export const Rating = React.memo(
         };
 
         const onStarKeyDown = (event, value) => {
+            if (!enabled) {
+                return;
+            }
+
+            let step;
+
             switch (event.key) {
                 case 'Enter':
-                case 'Space':
+                case ' ':
                     rate(event, value);
-                    event.preventDefault();
-                    break;
+
+                    return;
                 case 'ArrowLeft':
-                case 'ArrowUp':
-                    event.preventDefault();
-                    rate(event, props.value - 1 < 1 ? props.stars : props.value - 1);
+                    step = getComputedStyle(event.currentTarget).direction === 'rtl' ? 1 : -1;
                     break;
-
                 case 'ArrowRight':
+                    step = getComputedStyle(event.currentTarget).direction === 'rtl' ? -1 : 1;
+                    break;
+                case 'ArrowUp':
+                    step = -1;
+                    break;
                 case 'ArrowDown':
-                    event.preventDefault();
-                    rate(event, props.value + 1 > props.stars ? 1 : props.value + 1);
+                    step = 1;
                     break;
-
                 default:
-                    break;
+                    return;
             }
-        };
 
-        const onFocus = (event, value) => {
-            setFocusedOptionIndex(value);
-        };
+            const next = ((value - 1 + step + props.stars) % props.stars) + 1;
 
-        const onBlur = (event) => {
-            setFocusedOptionIndex(-1);
+            rate(event, next);
+            focusStar(next);
         };
 
         const onCancelKeyDown = (event) => {
-            if (event.key === 'Enter') {
+            if (enabled && (event.key === 'Enter' || event.key === ' ')) {
                 clear(event);
+                focusStar(1);
             }
         };
 
@@ -141,13 +145,25 @@ export const Rating = React.memo(
 
                 const itemProps = mergeProps(
                     {
-                        className: cx('item', { active, focusedOptionIndex, isFocusVisibleItem, value }),
+                        className: cx('item', { active, focusedOptionIndex, value }),
+                        ref: (element) => {
+                            starsRef.current[value] = element;
+                        },
+                        role: 'radio',
+                        'aria-checked': value === score,
+                        'aria-label': ariaLabel(value === 1 ? 'star' : 'stars', { star: value }),
+                        'aria-disabled': props.disabled || undefined,
                         'data-p-focused': value === focusedOptionIndex,
-                        tabIndex: tabIndex,
-                        onClick: (e) => rate(e, value),
-                        onKeyDown: (e) => onStarKeyDown(e, value),
-                        onFocus: (e) => onFocus(e, value),
-                        onBlur: (e) => onBlur(e)
+                        tabIndex: enabled ? (value === tabStop ? 0 : -1) : undefined,
+                        onClick: (event) => {
+                            if (enabled) {
+                                rate(event, value);
+                                focusStar(value);
+                            }
+                        },
+                        onKeyDown: (event) => onStarKeyDown(event, value),
+                        onFocus: () => setFocusedOptionIndex(value),
+                        onBlur: () => setFocusedOptionIndex(-1)
                     },
                     getPTOptions(props.value, 'item')
                 );
@@ -174,8 +190,11 @@ export const Rating = React.memo(
                 const cancelItemProps = mergeProps(
                     {
                         className: cx('cancelItem'),
+                        role: 'button',
+                        'aria-label': localeOption('clear'),
+                        'aria-disabled': !enabled || undefined,
                         onClick: clear,
-                        tabIndex: tabIndex,
+                        tabIndex: enabled ? 0 : undefined,
                         onKeyDown: onCancelKeyDown
                     },
                     ptm('cancelItem')
@@ -204,15 +223,29 @@ export const Rating = React.memo(
             RatingBase.getOtherProps(props)
         );
 
+        const { 'aria-label': label, 'aria-labelledby': labelledBy, 'aria-describedby': describedBy, ...containerProps } = rootProps;
+        const groupProps = {
+            role: 'radiogroup',
+            'aria-label': label ?? (labelledBy ? undefined : ariaLabel(props.stars === 1 ? 'star' : 'stars', { star: props.stars })),
+            'aria-labelledby': labelledBy,
+            'aria-describedby': describedBy,
+            'aria-disabled': props.disabled || undefined,
+            'aria-readonly': props.readOnly || undefined
+        };
         const cancelIcon = createCancelIcon();
         const icons = createIcons();
+        const group = cancelIcon ? (
+            <div {...containerProps}>
+                {cancelIcon}
+                <div {...mergeProps({ className: cx('group'), ...groupProps }, ptm('group'))}>{icons}</div>
+            </div>
+        ) : (
+            <div {...mergeProps(groupProps, containerProps, ptm('group'))}>{icons}</div>
+        );
 
         return (
             <>
-                <div {...rootProps}>
-                    {cancelIcon}
-                    {icons}
-                </div>
+                {group}
                 {hasTooltip && <Tooltip target={elementRef} content={props.tooltip} pt={ptm('tooltip')} {...props.tooltipOptions} />}
             </>
         );

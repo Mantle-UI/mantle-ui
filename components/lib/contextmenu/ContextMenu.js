@@ -190,32 +190,25 @@ export const ContextMenu = React.memo(
             if (event) {
                 let left = event.pageX + 1;
                 let top = event.pageY + 1;
-                let width = menuRef.current.offsetParent ? menuRef.current.offsetWidth : DomHandler.getHiddenElementOuterWidth(menuRef.current);
-                let height = menuRef.current.offsetParent ? menuRef.current.offsetHeight : DomHandler.getHiddenElementOuterHeight(menuRef.current);
-                let viewport = DomHandler.getViewport();
+                const menu = menuRef.current;
+                const { defaultView, documentElement, body } = menu.ownerDocument;
+                const viewportWidth = defaultView?.innerWidth || documentElement.clientWidth || body.clientWidth;
+                const viewportHeight = defaultView?.innerHeight || documentElement.clientHeight || body.clientHeight;
+                const scrollLeft = defaultView?.pageXOffset ?? documentElement.scrollLeft ?? body.scrollLeft;
+                const scrollTop = defaultView?.pageYOffset ?? documentElement.scrollTop ?? body.scrollTop;
+                const width = menu.offsetParent ? menu.offsetWidth : DomHandler.getHiddenElementOuterWidth(menu);
+                const height = menu.offsetParent ? menu.offsetHeight : DomHandler.getHiddenElementOuterHeight(menu);
 
-                //flip
-                if (left + width - document.body.scrollLeft > viewport.width) {
-                    left = left - width;
+                if (left + width - scrollLeft > viewportWidth) {
+                    left -= width;
                 }
 
-                //flip
-                if (top + height - document.body.scrollTop > viewport.height) {
-                    top = top - height;
+                if (top + height - scrollTop > viewportHeight) {
+                    top -= height;
                 }
 
-                //fit
-                if (left < document.body.scrollLeft) {
-                    left = document.body.scrollLeft;
-                }
-
-                //fit
-                if (top < document.body.scrollTop) {
-                    top = document.body.scrollTop;
-                }
-
-                menuRef.current.style.left = left + 'px';
-                menuRef.current.style.top = top + 'px';
+                menu.style.left = Math.max(left, scrollLeft) + 'px';
+                menu.style.top = Math.max(top, scrollTop) + 'px';
             }
         };
 
@@ -359,6 +352,8 @@ export const ContextMenu = React.memo(
 
         const onKeyDown = (event) => {
             const metaKey = event.metaKey || event.ctrlKey;
+            const target = event.currentTarget;
+            const rtl = target.ownerDocument.defaultView.getComputedStyle(target).direction === 'rtl';
 
             switch (event.code) {
                 case 'ArrowDown':
@@ -370,11 +365,11 @@ export const ContextMenu = React.memo(
                     break;
 
                 case 'ArrowLeft':
-                    onArrowLeftKey(event);
+                    (rtl ? onArrowRightKey : onArrowLeftKey)(event);
                     break;
 
                 case 'ArrowRight':
-                    onArrowRightKey(event);
+                    (rtl ? onArrowLeftKey : onArrowRightKey)(event);
                     break;
 
                 case 'Home':
@@ -488,14 +483,14 @@ export const ContextMenu = React.memo(
         };
 
         const onArrowLeftKey = (event) => {
-            const processedItem = visibleItems[focusedItemInfo.index];
-            const parentItem = activeItemPath.find((p) => p.key === processedItem.parentKey);
-            const root = ObjectUtils.isEmpty(processedItem.parent);
+            const parentIndex = activeItemPath.findIndex((item) => item.key === focusedItemInfo.parentKey);
 
-            if (!root) {
-                setFocusedItemInfo({ index: -1, parentKey: parentItem ? parentItem.parentKey : '' });
+            if (parentIndex >= 0) {
+                const { index, level, parentKey } = activeItemPath[parentIndex];
+
+                setActiveItemPath(activeItemPath.slice(0, parentIndex));
+                setFocusedItemInfo({ index, level, parentKey });
                 searchValue.current = '';
-                setTimeout(() => setFocusTrigger(true), 0);
             }
 
             event.preventDefault();

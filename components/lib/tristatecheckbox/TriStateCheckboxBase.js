@@ -22,6 +22,7 @@ export const TriStateCheckboxBase = ComponentBase.extend({
         className: null,
         disabled: false,
         id: null,
+        inputId: null,
         invalid: false,
         variant: null,
         onChange: null,

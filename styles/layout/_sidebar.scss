@@ -39,7 +39,7 @@
                 width: 100%;
                 align-items: center;
                 padding: .5rem 0;
-                color: var(--surface-900);
+                color: var(--text-color);
                 font-weight: 600;
                 transition: all .2s;
                 border-radius: var(--border-radius);
@@ -56,13 +56,13 @@
                     transition: all .2s;
     
                     i {
-                        color: var(--surface-700);
+                        color: var(--text-color-secondary);
                         transition: all .2s;
                     }
                 }
     
                 .menu-toggle-icon {
-                    color: var(--surface-700);
+                    color: var(--text-color-secondary);
                     margin-left: auto;
                 }
 
@@ -74,7 +74,7 @@
                     }
 
                     .menu-toggle-icon {
-                        color: var(--surface-900);
+                        color: var(--text-color);
                     }
                 }
 
@@ -99,13 +99,12 @@
 
                     li {
                         a {
-                            color: var(--surface-700);
+                            color: var(--text-color-secondary);
                             border-left: 1px solid var(--surface-border);
                             transition: all .2s;
                             font-weight: 450;
                             display: flex;
                             padding: .5rem .5rem .5rem 1rem;
-                            color: var(--surface-700);
                             transition: all .2s;
 
                             &:focus-visible {
@@ -114,7 +113,7 @@
                             }
             
                             &:hover {
-                                color: var(--surface-900);
+                                color: var(--text-color);
                                 border-left-color: var(--surface-500);
                             }
 
@@ -149,7 +148,7 @@
             font-size: .875rem;
             font-weight: 600;
             letter-spacing: 1px;
-            color: var(--surface-900);
+            color: var(--text-color);
             margin-bottom: .25rem;
         }
     }

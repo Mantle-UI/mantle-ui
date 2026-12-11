@@ -5,6 +5,7 @@ const classes = {
     root: ({ props }) => (props.mode === 'indeterminate' ? classNames('p-progressbar p-component p-progressbar-indeterminate') : classNames('p-progressbar p-component p-progressbar-determinate')),
     value: 'p-progressbar-value p-progressbar-value-animate',
     label: 'p-progressbar-label',
+    labelOverlay: ({ labelPlacement }) => classNames('p-progressbar-label-overlay', 'p-progressbar-label-overlay-' + labelPlacement),
     container: 'p-progressbar-indeterminate-container'
 };
 
@@ -31,6 +32,47 @@ const styles = `
       display: inline-flex;
   }
   
+  .p-progressbar-determinate .p-progressbar-label-overlay {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      inline-size: var(--p-progressbar-value-size);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+
+  .p-progressbar-determinate .p-progressbar-label-overlay > .p-progressbar-label {
+      display: block;
+      min-inline-size: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+  }
+
+  .p-progressbar-determinate .p-progressbar-label-overlay-track {
+      inset-inline-start: var(--p-progressbar-value-size);
+      inset-inline-end: 0;
+      inline-size: auto;
+      padding-inline: .375rem;
+      justify-content: flex-start;
+  }
+
+  .p-progressbar-determinate .p-progressbar-label-overlay-track-overlap {
+      inline-size: 100%;
+      box-sizing: border-box;
+      padding-inline: .125rem;
+  }
+
+  /* Track captions use a paired overlay surface and ink instead of assuming
+     that the unfilled track follows the document's light/dark palette. */
+  .p-progressbar-determinate .p-progressbar-label-overlay-track > .p-progressbar-label,
+  .p-progressbar-determinate .p-progressbar-label-overlay-track-overlap > .p-progressbar-label {
+      padding-inline: .25rem;
+      border-radius: .25rem;
+      background: var(--mantle-overlay-background, var(--mantle-surface-overlay, Canvas));
+  }
+
   .p-progressbar-determinate .p-progressbar-value-animate {
       transition: width 1s ease-in-out;
   }

@@ -65,6 +65,7 @@ export const Carousel = React.memo(
         const carouselStyle = React.useRef(null);
         const indicatorContent = React.useRef(null);
         const isRemainingItemsAdded = React.useRef(false);
+        const requestedPage = React.useRef(null);
         const responsiveOptions = React.useRef(null);
         const prevNumScroll = usePrevious(numScrollState);
         const prevNumVisible = usePrevious(numVisibleState);
@@ -109,10 +110,10 @@ export const Carousel = React.memo(
                 page = Math.abs(Math.floor(originalShiftedItems / numScrollState));
             }
 
-            if (isCircular && pageState === totalIndicators - 1 && dir === -1) {
+            if (isCircular && currentPage === totalIndicators - 1 && dir === -1) {
                 totalShiftedItems = -1 * (props.value.length + numVisibleState);
                 page = 0;
-            } else if (isCircular && pageState === 0 && dir === 1) {
+            } else if (isCircular && currentPage === 0 && dir === 1) {
                 totalShiftedItems = 0;
                 page = totalIndicators - 1;
             } else if (page === totalIndicators - 1 && remainingItems.current > 0) {
@@ -202,7 +203,7 @@ export const Carousel = React.memo(
                 DomHandler.addClass(itemsContainerRef.current, 'p-items-hidden');
                 itemsContainerRef.current.style.transition = '';
 
-                if ((pageState === 0 || pageState === totalIndicators - 1) && isCircular) {
+                if ((currentPage === 0 || currentPage === totalIndicators - 1) && isCircular) {
                     changePosition(totalShiftedItemsState);
                 }
             }
@@ -335,10 +336,10 @@ export const Carousel = React.memo(
         const startAutoplay = () => {
             if (props.autoplayInterval > 0) {
                 interval.current = setInterval(() => {
-                    if (pageState === totalIndicators - 1) {
+                    if (currentPage === totalIndicators - 1) {
                         step(-1, 0);
                     } else {
-                        step(-1, pageState + 1);
+                        step(-1, currentPage + 1);
                     }
                 }, props.autoplayInterval);
             }
@@ -403,6 +404,7 @@ export const Carousel = React.memo(
         };
 
         const changePage = (page) => {
+            requestedPage.current = page;
             !isControlled && setPageState(page);
             props.onPageChange && props.onPageChange({ page });
         };
@@ -482,7 +484,7 @@ export const Carousel = React.memo(
             }
 
             if (isCircular) {
-                if (pageState === 0) {
+                if (currentPage === 0) {
                     totalShiftedItems = -1 * numVisibleState;
                 } else if (totalShiftedItems === 0) {
                     totalShiftedItems = -1 * props.value.length;
@@ -498,12 +500,20 @@ export const Carousel = React.memo(
                 }
             }
 
-            if (prevPage !== props.page) {
-                if (props.page > prevPage && props.page <= totalIndicators - 1) {
-                    step(-1, props.page);
-                } else if (props.page < prevPage) {
-                    step(1, props.page);
+            if (!isAutoplay && prevPage !== props.page && props.page >= 0 && props.page < totalIndicators) {
+                const lastItemOffset = Math.max(props.value.length - numVisibleState, 0);
+                const pageOffset = Math.min(props.page * numScrollState, lastItemOffset);
+                const position = -pageOffset - (isCircular ? numVisibleState : 0);
+
+                !isControlled && setPageState(props.page);
+
+                // Acknowledging a requested page must not emit a second request or interrupt a circular wrap.
+                if (position !== totalShiftedItems && props.page !== requestedPage.current) {
+                    setTotalShiftedItemsState(position);
+                    changePosition(position);
                 }
+
+                requestedPage.current = null;
             }
 
             if (!stateChanged && isAutoplay) {

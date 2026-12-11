@@ -78,11 +78,8 @@ const styles = `
         transition: opacity 400ms cubic-bezier(0.25, 0.8, 0.25, 1);
     }
 
-    .p-speeddial-opened .p-speeddial-list {
-        pointer-events: auto;
-    }
-
     .p-speeddial-opened .p-speeddial-item {
+        pointer-events: auto;
         transform: scale(1);
         opacity: 1;
     }

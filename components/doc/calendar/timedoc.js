@@ -87,7 +87,11 @@ export default function TimeDemo() {
         <>
             <DocSectionText {...props}>
                 <p>
-                    A time picker is displayed when <i>showTime</i> is enabled where 12/24 hour format is configured with <i>hourFormat</i> property. In case, only time needs to be selected, add <i>timeOnly</i> to hide the date section.
+                    Enable <i>showTime</i> to display a time picker and use <i>hourFormat</i> to choose 12- or 24-hour time. With <i>timeOnly</i>, the date section is hidden. Use <i>showSeconds</i> and <i>showMillisec</i> to show those fields.
+                </p>
+                <p>
+                    Type hours and minutes directly, or adjust them with the arrow buttons. Optional seconds and milliseconds use the arrow buttons. Press Enter or leave the field to apply the edit. Escape cancels an edit, and empty or invalid
+                    entries leave the previous time in place. Step settings apply to the arrow buttons, not to values you type.
                 </p>
             </DocSectionText>
             <div className="card flex flex-wrap gap-3 p-fluid">

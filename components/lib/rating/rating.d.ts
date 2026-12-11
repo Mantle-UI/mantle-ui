@@ -36,6 +36,10 @@ export interface RatingPassThroughOptions {
      */
     root?: RatingPassThroughType<React.HTMLAttributes<HTMLDivElement>>;
     /**
+     * Uses to pass attributes to the radio group. With cancel disabled, the radio group is the root element.
+     */
+    group?: RatingPassThroughType<React.HTMLAttributes<HTMLDivElement>>;
+    /**
      * Uses to pass attributes to the cancel icon's DOM element.
      */
     cancelIcon?: RatingPassThroughType<React.SVGProps<SVGSVGElement> | React.HTMLAttributes<HTMLSpanElement>>;

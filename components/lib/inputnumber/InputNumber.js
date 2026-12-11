@@ -191,6 +191,8 @@ export const InputNumber = React.memo(
             let filteredText = text
                 .replace(_suffix.current, '')
                 .replace(_prefix.current, '')
+                // Intl inserts direction marks around signs and currency in some locales.
+                .replace(/\p{Bidi_Control}/gu, '')
                 .trim()
                 .replace(/\s/g, '')
                 .replace(_currency.current, '')
@@ -1197,7 +1199,7 @@ export const InputNumber = React.memo(
 
             const newValue = validateValue(props.value);
 
-            if (props.value !== null && currentValue !== newValue) {
+            if (props.value !== null && props.value !== newValue) {
                 updateModel(null, newValue);
                 handleOnChange(null, currentValue, newValue);
             }

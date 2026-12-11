@@ -125,11 +125,9 @@ export const Knob = React.memo(
                 return;
             }
 
-            if (props.onChange) {
-                props.onChange({
-                    value: Math.round((mappedValue - props.min) / props.step) * props.step + props.min
-                });
-            }
+            const steppedValue = Math.round((mappedValue - props.min) / props.step) * props.step + props.min;
+
+            updateModelValue(steppedValue);
         };
 
         const updateModelValue = (newValue) => {
@@ -178,19 +176,21 @@ export const Knob = React.memo(
         };
 
         const onKeyDown = (event) => {
-            if (!props.disabled && !props.readonly) {
+            if (enabled) {
+                const step = props.step || 1;
+
                 switch (event.code) {
                     case 'ArrowRight':
                     case 'ArrowUp':
                         event.preventDefault();
-                        updateModelValue(props.value + 1);
+                        updateModelValue(props.value + step);
                         break;
 
                     case 'ArrowLeft':
 
                     case 'ArrowDown': {
                         event.preventDefault();
-                        updateModelValue(props.value - 1);
+                        updateModelValue(props.value - step);
                         break;
                     }
 
@@ -208,13 +208,13 @@ export const Knob = React.memo(
 
                     case 'PageUp': {
                         event.preventDefault();
-                        updateModelValue(props.value + 10);
+                        updateModelValue(props.value + step * 10);
                         break;
                     }
 
                     case 'PageDown': {
                         event.preventDefault();
-                        updateModelValue(props.value - 10);
+                        updateModelValue(props.value - step * 10);
                         break;
                     }
                 }
@@ -255,6 +255,8 @@ export const Knob = React.memo(
                 'aria-valuemin': props.min,
                 'aria-valuemax': props.max,
                 'aria-valuenow': props.value,
+                'aria-disabled': props.disabled || undefined,
+                'aria-readonly': props.readOnly || undefined,
                 'aria-labelledby': props.ariaLabelledby,
                 'aria-label': props.ariaLabel,
                 role: 'slider',

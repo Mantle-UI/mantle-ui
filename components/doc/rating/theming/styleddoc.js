@@ -5,6 +5,10 @@ export function StyledDoc(props) {
         <>
             <DocSectionText {...props}>
                 <p>List of class names used in the styled mode.</p>
+                <p>
+                    When Clear is enabled, the stars are inside <code>.p-rating-group</code>. If you previously used <code>.p-rating {'>'} .p-rating-item</code> to style them, use <code>.p-rating .p-rating-item</code> or the <code>item</code> Pass
+                    Through option instead.
+                </p>
             </DocSectionText>
             <div className="doc-tablewrapper">
                 <table className="doc-table">

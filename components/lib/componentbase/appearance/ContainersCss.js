@@ -395,7 +395,15 @@ ${surfaceCss({ prefix, component: 'splitter', selector: '.p-splitter' })}
     overflow: hidden;
 }
 
+.p-tabview.p-tabview-scrollable > .p-tabview-nav-container {
+    background: var(--${prefix}-tabview-nav-background);
+    border-radius: var(--${prefix}-tabview-root-border-radius) var(--${prefix}-tabview-root-border-radius) 0 0;
+    display: flex;
+}
+
 .p-tabview.p-tabview-scrollable > .p-tabview-nav-container > .p-tabview-nav-content {
+    flex: 1 1 0%;
+    min-width: 0;
     overflow-x: auto;
     scrollbar-width: none;
 }
@@ -419,7 +427,13 @@ ${surfaceCss({ prefix, component: 'splitter', selector: '.p-splitter' })}
 }
 
 .p-tabview.p-tabview-scrollable .p-tabview-nav {
+    /* The container paints scrollable strips and both arrow backgrounds once. */
+    background: transparent;
+    box-sizing: border-box;
     flex-wrap: nowrap;
+    /* Extend the list's underline through the complete scroll extent. */
+    min-width: 100%;
+    width: max-content;
 }
 
 .p-tabview .p-tabview-nav > li > .p-tabview-nav-link {
@@ -504,16 +518,15 @@ ${surfaceCss({ prefix, component: 'splitter', selector: '.p-splitter' })}
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 100%;
+    align-self: stretch;
+    flex: 0 0 auto;
+    height: auto;
     padding: 0;
-    position: absolute;
-    top: 0;
+    position: relative;
+    inset: auto;
     width: var(--${prefix}-tabview-nav-button-width);
     z-index: 1;
 }
-
-.p-tabview > .p-tabview-nav-container > .p-tabview-nav-prev { left: 0; }
-.p-tabview > .p-tabview-nav-container > .p-tabview-nav-next { right: 0; }
 
 .p-tabview > .p-tabview-nav-container > .p-tabview-nav-btn:enabled:hover {
     background: var(--${prefix}-tabview-nav-button-hover-background);
@@ -523,6 +536,15 @@ ${surfaceCss({ prefix, component: 'splitter', selector: '.p-splitter' })}
 .p-tabview > .p-tabview-nav-container > .p-tabview-nav-btn:enabled:focus-visible {
     box-shadow: var(--${prefix}-tabview-nav-button-focus-shadow);
     outline: 0;
+}
+
+@media (forced-colors: active) {
+    .p-tabview .p-tabview-nav > li:not(.p-disabled) > .p-tabview-nav-link:focus-visible,
+    .p-tabview .p-tabview-nav > li:not(.p-disabled) .p-tabview-close:focus-visible,
+    .p-tabview > .p-tabview-nav-container > .p-tabview-nav-btn:enabled:focus-visible {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+    }
 }
 
 ${surfaceCss({ prefix, component: 'toolbar', selector: '.p-toolbar' })}

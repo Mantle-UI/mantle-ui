@@ -16,6 +16,8 @@ export const TreeTableRow = React.memo((props) => {
     const nodeTouched = React.useRef(false);
     const mergeProps = useMergeProps();
     const expanded = props.expandedKeys ? props.expandedKeys[props.node.key] !== undefined : false;
+    const hasChildren = props.node.leaf === false || Boolean(props.node.children?.length);
+    const isTreeGrid = !props.metaData.props.scrollable;
 
     const getColumnProp = (column, name) => {
         return ColumnBase.getCProp(column, name);
@@ -153,6 +155,10 @@ export const TreeTableRow = React.memo((props) => {
     };
 
     const onCheckboxChange = (event) => {
+        if (props.node.selectable === false) {
+            return;
+        }
+
         const checked = isChecked();
         let selectionKeys = props.selectionKeys ? { ...props.selectionKeys } : {};
 
@@ -335,10 +341,7 @@ export const TreeTableRow = React.memo((props) => {
     };
 
     const onArrowRightKey = (event) => {
-        const ishiddenIcon = DomHandler.findSingle(event.currentTarget, 'button').style.visibility === 'hidden';
-        const togglerElement = DomHandler.findSingle(elementRef.current, '[data-pc-section="rowtoggler"]');
-
-        if (ishiddenIcon) {
+        if (!hasChildren) {
             return;
         }
 
@@ -353,10 +356,8 @@ export const TreeTableRow = React.memo((props) => {
         }
 
         const currentTarget = event.currentTarget;
-        const ishiddenIcon = DomHandler.findSingle(currentTarget, 'button').style.visibility === 'hidden';
-        const togglerElement = DomHandler.findSingle(currentTarget, '[data-pc-section="rowtoggler"]');
 
-        if (expanded && !ishiddenIcon) {
+        if (expanded && hasChildren) {
             collapse(event);
 
             return;
@@ -368,7 +369,7 @@ export const TreeTableRow = React.memo((props) => {
     };
 
     const onHomeKey = (event) => {
-        const findFirstElement = DomHandler.findSingle(event.currentTarget.parentElement, `tr[aria-level="${props.level + 1}"]`);
+        const findFirstElement = DomHandler.findSingle(event.currentTarget.parentElement, `tr[data-p-tree-level="${props.level + 1}"]`);
 
         findFirstElement && DomHandler.focus(findFirstElement);
 
@@ -376,7 +377,7 @@ export const TreeTableRow = React.memo((props) => {
     };
 
     const onEndKey = (event) => {
-        const nodes = DomHandler.find(event.currentTarget.parentElement, `tr[aria-level="${props.level + 1}"]`);
+        const nodes = DomHandler.find(event.currentTarget.parentElement, `tr[data-p-tree-level="${props.level + 1}"]`);
         const findFirstElement = nodes[nodes.length - 1];
 
         DomHandler.focus(findFirstElement);
@@ -401,14 +402,14 @@ export const TreeTableRow = React.memo((props) => {
 
     const onTabKey = () => {
         const rows = [...DomHandler.find(elementRef.current.parentElement, 'tr')];
-        const hasSelectedRow = rows.some((row) => DomHandler.getAttribute(row, 'data-p-highlight') || row.getAttribute('aria-checked') === 'true');
+        const hasSelectedRow = rows.some((row) => DomHandler.getAttribute(row, 'data-p-highlight') || row.dataset.pChecked === 'true');
 
         rows.forEach((row) => {
             row.tabIndex = -1;
         });
 
         if (hasSelectedRow) {
-            const selectedNodes = rows.filter((node) => DomHandler.getAttribute(node, 'data-p-highlight') || node.getAttribute('aria-checked') === 'true');
+            const selectedNodes = rows.filter((node) => DomHandler.getAttribute(node, 'data-p-highlight') || node.dataset.pChecked === 'true');
 
             selectedNodes[0].tabIndex = 0;
 
@@ -487,8 +488,9 @@ export const TreeTableRow = React.memo((props) => {
                 className: cx('rowToggler'),
                 onClick: (e) => onTogglerClick(e),
                 tabIndex: -1,
-                style: { marginLeft: props.level * 16 + 'px', visibility: props.node.leaf === false || (props.node.children && props.node.children.length) ? 'visible' : 'hidden' },
-                'aria-label': label
+                style: { marginLeft: props.level * 16 + 'px', visibility: hasChildren ? 'visible' : 'hidden' },
+                'aria-label': label,
+                'aria-expanded': hasChildren ? expanded : undefined
             },
             getColumnPTOptions(column, 'rowToggler')
         );
@@ -508,7 +510,7 @@ export const TreeTableRow = React.memo((props) => {
                 element: content,
                 props,
                 expanded,
-                buttonStyle: { marginLeft: props.level * 16 + 'px', visibility: props.node.leaf === false || (props.node.children && props.node.children.length) ? 'visible' : 'hidden' }
+                buttonStyle: { marginLeft: props.level * 16 + 'px', visibility: hasChildren ? 'visible' : 'hidden' }
             };
 
             content = ObjectUtils.getJSXElement(props.togglerTemplate, props.node, defaultContentOptions);
@@ -521,6 +523,9 @@ export const TreeTableRow = React.memo((props) => {
         if (props.selectionMode === 'checkbox' && props.node.selectable !== false) {
             const checked = isChecked();
             const partialChecked = isPartialChecked();
+            const fieldValue = ObjectUtils.resolveFieldData(props.node.data, getColumnProp(column, 'field'));
+            const labelValue = props.node.label ?? fieldValue;
+            const rowLabel = typeof labelValue === 'string' || typeof labelValue === 'number' ? labelValue : props.ariaPosInSet;
             const checkboxIconProps = mergeProps(
                 {
                     className: cx('checkIcon')
@@ -537,6 +542,12 @@ export const TreeTableRow = React.memo((props) => {
                     icon: checkIcon,
                     unstyled: isUnstyled?.(),
                     tabIndex: -1,
+                    inputRef: (input) => {
+                        if (input) {
+                            input.indeterminate = Boolean(partialChecked);
+                        }
+                    },
+                    pt: { input: { 'aria-label': [ariaLabel('selectLabel'), rowLabel].filter((value) => value != null && value !== '').join(' ') } },
                     'data-p-highlight': checked,
                     'data-p-checked': checked,
                     'data-p-partialchecked': partialChecked
@@ -592,6 +603,8 @@ export const TreeTableRow = React.memo((props) => {
                         hostName={props.hostName}
                         key={`${childNode.key || JSON.stringify(childNode.data)}_${index}`}
                         level={props.level + 1}
+                        ariaPosInSet={index + 1}
+                        ariaSetSize={props.node.children.length}
                         rowIndex={props.rowIndex + '_' + index}
                         node={childNode}
                         originalOptions={props.originalOptions}
@@ -641,12 +654,13 @@ export const TreeTableRow = React.memo((props) => {
         {
             tabIndex: 0,
             className: classNames(cx('row', { isSelected, rowProps: props })),
-            'aria-expanded': expanded,
-            'aria-level': props.level + 1,
-            'aria-posinset': props.ariaPosInSet,
-            'aria-setsize': props.ariaSetSize,
-            'aria-checked': isChecked(),
-            'aria-selected': isSelected(),
+            'aria-expanded': isTreeGrid && hasChildren ? expanded : undefined,
+            'aria-level': isTreeGrid ? props.level + 1 : undefined,
+            'aria-posinset': isTreeGrid ? props.ariaPosInSet : undefined,
+            'aria-setsize': isTreeGrid ? props.ariaSetSize : undefined,
+            'aria-selected': props.node.selectable !== false && (props.selectionMode === 'single' || props.selectionMode === 'multiple') ? isSelected() : undefined,
+            'data-p-tree-level': props.level + 1,
+            'data-p-checked': props.selectionMode === 'checkbox' ? Boolean(isChecked()) : undefined,
             style: props.node.style,
             onClick: (e) => onClick(e),
             onTouchEnd: (e) => onTouchEnd(e),

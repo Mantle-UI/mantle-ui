@@ -30,7 +30,7 @@ export const NextPageLink = React.memo((inProps) => {
         },
         getPTOptions('nextPageIcon')
     );
-    const icon = props.nextPageLinkIcon || <AngleRightIcon {...nextPageIconProps} />;
+    const icon = props.nextPageLinkIcon || <AngleRightIcon {...nextPageIconProps} data-p-paginator-directional-icon="true" />;
     const nextPageLinkIcon = IconUtils.getJSXIcon(icon, { ...nextPageIconProps }, { props });
 
     const nextPageButtonProps = mergeProps(

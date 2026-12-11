@@ -8,6 +8,16 @@ export const SelectionsCss = ({ prefix = 'mantle' } = {}) => {
     const rule = (selectors, declarations) => `${Array.isArray(selectors) ? selectors.join(',\n') : selectors} {\n${declarations}\n}\n`;
     const property = (path) => variable(path).slice(4, -1);
     const ring = (path) => `outline: ${variable(`${path}.width`)} ${variable(`${path}.style`)} ${variable(`${path}.color`)}; outline-offset: ${variable(`${path}.offset`)}; box-shadow: none;`;
+    const shadowedSelectionRoots = ['multiselect', 'treeselect'];
+    const selectionRoots = [...shadowedSelectionRoots, 'cascadeselect'];
+    const rootFocusSelector = (name) => `.p-${name}:not(.p-disabled):not(:disabled).p-focus`;
+    const keyboardFocus = ':is(:focus-visible, :has(:focus-visible))';
+    const invalidRootFocus = (name) => `${rootFocusSelector(name)}.p-invalid`;
+    const filledInvalidRootFocus = (name) => [`.p-input-filled ${invalidRootFocus(name)}`, `${invalidRootFocus(name)}.p-variant-filled`];
+    const rootFocusShadow = (name) => `var(${property(`${name}.root.focusShadow`)}, none)`;
+    const invalidRootFocusShadow = (name) => `var(${property(`${name}.root.invalidFocusShadow`)}, ${rootFocusShadow(name)})`;
+    const rootOutline = (name) => [`${name}.root.focusRing.width`, `${name}.root.focusRing.style`, `${name}.root.focusRing.color`].map(variable).join(' ');
+    const invalidKeyboardOutline = (name) => `var(${property(`${name}.root.invalidKeyboardOutline`)}, ${rootOutline(name)})`;
 
     const fieldCss = ({ name, selector, part = 'root', focus = ':focus-visible' }) => {
         const path = `${name}.${part}`;
@@ -142,6 +152,7 @@ export const SelectionsCss = ({ prefix = 'mantle' } = {}) => {
         ].join('\n');
     };
 
+    const toggleButtonSelectedHover = '.p-togglebutton.p-highlight:not(.p-disabled):has(> .p-togglebutton-input:hover) > .p-button.p-button.p-button.p-button';
     const buttonCss = ({ name, path, button, checkedButton, checkedHoverButton, enabledButton, focusSelector, invalidButton, disabledButton }) =>
         [
             // Repeat .p-button to outrank the base Button state selectors, whose
@@ -164,6 +175,23 @@ export const SelectionsCss = ({ prefix = 'mantle' } = {}) => {
 
     return [
         ...['multiselect', 'treeselect', 'cascadeselect'].map(selectCss),
+        ...shadowedSelectionRoots.map((name) => rule(rootFocusSelector(name), `box-shadow: ${rootFocusShadow(name)};`)),
+        ...selectionRoots.flatMap((name) => [
+            rule(invalidRootFocus(name), `box-shadow: ${invalidRootFocusShadow(name)};`),
+            rule(filledInvalidRootFocus(name), `box-shadow: var(${property(`${name}.root.filledInvalidFocusShadow`)}, ${invalidRootFocusShadow(name)});`),
+            rule(`${invalidRootFocus(name)}${keyboardFocus}`, `outline: ${invalidKeyboardOutline(name)};`),
+            rule(
+                filledInvalidRootFocus(name).map((selector) => selector + keyboardFocus),
+                `outline: var(${property(`${name}.root.filledInvalidKeyboardOutline`)}, ${invalidKeyboardOutline(name)});`
+            )
+        ]),
+        `@media (forced-colors: active) {\n${rule(
+            selectionRoots.flatMap((name) => [rootFocusSelector(name), invalidRootFocus(name), ...filledInvalidRootFocus(name)].map((selector) => selector + keyboardFocus)),
+            'outline: 2px solid Highlight; outline-offset: 2px;'
+        )}\n}`,
+        rule('.p-cascadeselect', `border-width: var(--${prefix}-cascadeselect-root-border-width, ${variable('border.width')});`),
+        rule('.p-cascadeselect:not(.p-disabled):not(:disabled).p-focus', `box-shadow: var(--${prefix}-cascadeselect-root-focus-shadow, none);`),
+        rule(['div.p-cascadeselect-panel', 'ul.p-cascadeselect-panel.p-cascadeselect-sublist'], `border-width: var(--${prefix}-cascadeselect-panel-border-width, ${variable('border.width')});`),
         fieldCss({ name: 'listbox', selector: '.p-listbox', focus: ':focus-within' }),
         rule('.p-listbox', 'box-shadow: none;'),
         optionsCss({ name: 'multiselect', selector: '.p-multiselect-panel .p-multiselect-item' }),
@@ -183,8 +211,11 @@ export const SelectionsCss = ({ prefix = 'mantle' } = {}) => {
         rule('.p-multiselect .p-multiselect-token-icon', `color: ${variable('multiselect.token.removeIconColor')};`),
         rule('.p-multiselect:not(.p-disabled) .p-multiselect-token-icon:hover', `color: ${variable('multiselect.token.removeIconHoverColor')};`),
         rule('.p-multiselect-panel.p-multiselect-inline', 'border: 0; box-shadow: none;'),
+        rule('.p-treeselect.p-variant-filled:not(.p-disabled):not(:disabled).p-focus', `background: var(${property('treeselect.root.filledFocusBackground')}, ${variable('treeselect.root.filledBackground')});`),
+        rule('.p-treeselect .p-treeselect-label', `padding-inline-end: calc(${variable('treeselect.label.paddingX')} + var(--${prefix}-treeselect-active-clearance, 0px));`),
+        rule('.p-treeselect:not(.p-treeselect-chip):dir(ltr):has(> .p-treeselect-clear-icon) .p-treeselect-label', `--${prefix}-treeselect-active-clearance: var(${property('treeselect.label.clearance')}, 0px);`),
         rule('.p-treeselect-panel .p-tree', `background: transparent; border: 0; padding: ${variable('treeselect.tree.padding')};`),
-        rule('.p-treeselect-panel .p-treenode-children', `padding-left: ${variable('treeselect.tree.indent')};`),
+        rule('.p-treeselect-panel .p-treenode-children', `padding-inline-start: ${variable('treeselect.tree.indent')};`),
         optionsCss({
             name: 'treeselect',
             part: 'node',
@@ -192,6 +223,16 @@ export const SelectionsCss = ({ prefix = 'mantle' } = {}) => {
             focusSelectors: ['.p-treeselect-panel .p-treenode:focus-visible > .p-treenode-content', '.p-treeselect-panel .p-treenode-content:focus-visible'],
             selectedFocusSelectors: ['.p-treeselect-panel .p-treenode:focus-visible > .p-treenode-content.p-highlight', '.p-treeselect-panel .p-treenode-content.p-highlight:focus-visible']
         }),
+        rule('.p-treeselect-panel .p-treenode-content.p-highlight:not(.p-disabled):hover', `color: var(${property('treeselect.node.selectedHoverColor')}, ${variable('treeselect.node.selectedColor')});`),
+        rule('.p-treeselect-panel .p-treenode:focus-visible > .p-treenode-content.p-highlight:not(.p-disabled)', `color: var(${property('treeselect.node.selectedFocusColor')}, ${variable('treeselect.node.selectedColor')});`),
+        rule(
+            [
+                '.p-treeselect-panel .p-treenode:focus > .p-treenode-content',
+                '.p-treeselect-panel .p-treenode:focus-visible > .p-treenode-content.p-highlight:not(.p-disabled)',
+                '.p-treeselect-panel .p-treenode:focus-visible > .p-treenode-content:not(.p-highlight):not(.p-disabled)'
+            ],
+            `box-shadow: ${variable('treeselect.node.legacyFocusShadow')};`
+        ),
         rule('.p-treeselect-panel .p-treenode-content', `gap: ${variable('treeselect.node.gap')};`),
         rule(
             '.p-treeselect-panel .p-tree-toggler',
@@ -205,6 +246,7 @@ export const SelectionsCss = ({ prefix = 'mantle' } = {}) => {
             ['.p-treeselect-panel .p-treeselect-empty-message', '.p-treeselect-panel .p-tree-empty-message'],
             `color: ${variable('treeselect.emptyMessage.color')}; padding: ${variable('treeselect.emptyMessage.paddingY')} ${variable('treeselect.emptyMessage.paddingX')};`
         ),
+        rule('.p-treeselect-panel .p-tree-empty-message > .p-treenode-content', `color: ${variable('treeselect.emptyMessage.color')};`),
         optionsCss({
             name: 'cascadeselect',
             selector: '.p-cascadeselect-panel .p-cascadeselect-item > .p-cascadeselect-item-content',
@@ -238,7 +280,7 @@ export const SelectionsCss = ({ prefix = 'mantle' } = {}) => {
             ['.p-slider:not(.p-disabled) .p-slider-handle:active', '.p-slider:not(.p-disabled) .p-slider-handle.p-slider-handle-active'],
             `background: ${variable('slider.handle.activeBackground')}; border-color: ${variable('slider.handle.activeBorderColor')};`
         ),
-        rule('.p-slider:not(.p-disabled) .p-slider-handle:focus-visible', ring('slider.handle.focusRing')),
+        rule('.p-slider:not(.p-disabled) .p-slider-handle:focus-visible', `${ring('slider.handle.focusRing')} box-shadow: var(${property('slider.handle.focusShadow')}, none);`),
         rule('.p-slider.p-disabled', `opacity: ${variable('slider.root.disabledOpacity')};`),
         rule('.p-rating', `gap: ${variable('rating.root.gap')};`),
         rule('.p-rating .p-rating-item', `border-radius: ${variable('rating.item.borderRadius')};`),
@@ -249,9 +291,24 @@ export const SelectionsCss = ({ prefix = 'mantle' } = {}) => {
         rule('.p-rating:not(.p-disabled):not(.p-readonly) .p-rating-item.p-rating-item-active:hover .p-rating-icon', `color: ${variable('rating.icon.activeHoverColor')};`),
         rule('.p-rating .p-rating-icon.p-rating-cancel', `color: ${variable('rating.cancelIcon.color')};`),
         rule('.p-rating:not(.p-disabled):not(.p-readonly) .p-rating-cancel-item:hover .p-rating-icon.p-rating-cancel', `color: ${variable('rating.cancelIcon.hoverColor')};`),
+        `@media (forced-colors: active) {
+    .p-rating .p-rating-icon,
+    .p-rating .p-rating-item.p-rating-item-active .p-rating-icon,
+    .p-rating:not(.p-disabled):not(.p-readonly) .p-rating-item:hover .p-rating-icon,
+    .p-rating:not(.p-disabled):not(.p-readonly) .p-rating-item.p-rating-item-active:hover .p-rating-icon,
+    .p-rating .p-rating-icon.p-rating-cancel,
+    .p-rating:not(.p-disabled):not(.p-readonly) .p-rating-cancel-item:hover .p-rating-icon.p-rating-cancel {
+        color: CanvasText;
+    }
+}`,
         rule('.p-rating.p-disabled', `opacity: ${variable('rating.root.disabledOpacity')};`),
         rule('.p-knob > svg', `border-radius: ${variable('knob.root.borderRadius')};`),
         rule('.p-knob:not(.p-disabled) > svg:focus-visible', ring('knob.root.focusRing')),
+        `@media (forced-colors: active) {
+    .p-knob:not(.p-disabled) > svg:focus-visible {
+        outline-color: CanvasText;
+    }
+}`,
         // CSS wins SVG presentation attributes; !important also makes token
         // overrides work when passthrough supplies inline stroke/fill styles.
         // Apply theme colors only to the SVG attributes used by the legacy defaults.
@@ -290,6 +347,11 @@ export const SelectionsCss = ({ prefix = 'mantle' } = {}) => {
         rule('.p-tristatecheckbox.p-checkbox .p-checkbox-icon', `width: ${variable('tristatecheckbox.icon.size')}; height: ${variable('tristatecheckbox.icon.size')}; font-size: ${variable('tristatecheckbox.icon.size')};`),
         checkboxCss({ name: 'multistatecheckbox', root: '.p-multistatecheckbox > .p-checkbox', box: '> .p-checkbox-box', filledRoot: '.p-multistatecheckbox.p-variant-filled > .p-checkbox:not(.p-highlight)' }),
         rule('.p-multistatecheckbox > .p-checkbox .p-checkbox-icon', `width: ${variable('multistatecheckbox.icon.size')}; height: ${variable('multistatecheckbox.icon.size')}; font-size: ${variable('multistatecheckbox.icon.size')};`),
+        // Authored graphics historically inherited the box ink, unlike the default glyphs.
+        ...[
+            ['tristatecheckbox', '.p-tristatecheckbox.p-checkbox'],
+            ['multistatecheckbox', '.p-multistatecheckbox > .p-checkbox']
+        ].map(([name, root]) => rule(`:where(${root}.p-highlight:not(.p-disabled):not(:hover) > .p-checkbox-box > :not(.p-checkbox-icon))`, `color: var(${property(`${name}.icon.customSelectedColor`)}, inherit);`)),
         ...['checkbox', 'radiobutton'].flatMap((name) => [
             rule(`.p-${name}.p-variant-filled:not(.p-highlight) > .p-${name}-box`, `background: ${variable(`${name}.root.filledBackground`)};`),
             rule(`.p-${name}.p-disabled`, `opacity: ${variable(`${name}.root.disabledOpacity`)};`),
@@ -307,7 +369,15 @@ export const SelectionsCss = ({ prefix = 'mantle' } = {}) => {
         ),
         rule('.p-radiobutton .p-radiobutton-icon', `background: ${variable('radiobutton.icon.color')}; border-radius: ${variable('radiobutton.icon.borderRadius')};`),
         rule('.p-inputswitch.p-disabled', `opacity: ${variable('inputswitch.root.disabledOpacity')};`),
-        rule('.p-inputswitch .p-inputswitch-slider', `border: ${variable('border.width')} ${variable('border.style')} transparent;`),
+        rule('.p-inputswitch .p-inputswitch-slider', `border: ${variable('border.width')} ${variable('border.style')} ${variable('inputswitch.root.borderColor')};`),
+        rule(
+            '.p-inputswitch:not(.p-disabled):not(.p-invalid):not(.p-highlight):not(:has(> .p-inputswitch-input:focus-visible)):has(> .p-inputswitch-input:hover) > .p-inputswitch-slider',
+            `border-color: var(${property('inputswitch.root.hoverBorderColor')}, ${variable('inputswitch.root.borderColor')});`
+        ),
+        rule(
+            '.p-inputswitch:not(.p-disabled):not(.p-highlight):has(> .p-inputswitch-input:hover) > .p-inputswitch-slider:before',
+            `background: var(${property('inputswitch.root.hoverHandleBackground')}, ${variable('inputswitch.root.handleBackground')});`
+        ),
         rule('.p-inputswitch:not(.p-disabled):has(> .p-inputswitch-input:focus-visible) > .p-inputswitch-slider', ring('inputswitch.root.focusRing')),
         rule(
             '.p-inputswitch.p-invalid.p-invalid.p-invalid .p-inputswitch-slider',
@@ -315,9 +385,12 @@ export const SelectionsCss = ({ prefix = 'mantle' } = {}) => {
         ),
         rule(
             '.p-inputswitch .p-inputswitch-slider:before',
-            `width: ${variable('inputswitch.handle.size')}; height: ${variable('inputswitch.handle.size')}; left: ${variable('inputswitch.handle.offset')}; margin-top: calc(${variable('inputswitch.handle.size')} / -2); border-radius: ${variable('inputswitch.handle.borderRadius')};`
+            `width: ${variable('inputswitch.handle.size')}; height: ${variable('inputswitch.handle.size')}; left: ${variable('inputswitch.handle.offset')}; margin-top: calc(${variable('inputswitch.handle.size')} / -2); border-radius: ${variable('inputswitch.handle.borderRadius')}; transition: transform ${variable('inputswitch.handle.transitionDuration')};`
         ),
-        rule('.p-inputswitch.p-highlight .p-inputswitch-slider:before', `transform: translateX(calc(${variable('inputswitch.root.width')} - ${variable('inputswitch.handle.size')} - 2 * ${variable('inputswitch.handle.offset')}));`),
+        rule(
+            '.p-inputswitch.p-highlight .p-inputswitch-slider:before',
+            `transform: translateX(calc(${variable('inputswitch.root.width')} - ${variable('inputswitch.handle.size')} - 2 * ${variable('inputswitch.handle.offset')} + ${variable('inputswitch.handle.checkedTravelAdjustment')}));`
+        ),
         rule('.p-selectbutton', `display: inline-flex; gap: ${variable('selectButton.root.gap')};`),
         buttonCss({
             name: 'selectButton',
@@ -330,6 +403,7 @@ export const SelectionsCss = ({ prefix = 'mantle' } = {}) => {
             invalidButton: '.p-selectbutton.p-invalid.p-invalid.p-invalid > .p-button.p-button.p-button.p-button',
             disabledButton: '.p-selectbutton > .p-button.p-button.p-button.p-button.p-disabled'
         }),
+        rule('.p-selectbutton > .p-button.p-button.p-button.p-button.p-highlight:not(.p-disabled):hover', `color: ${variable('selectButton.label.selectedHoverColor')};`),
         rule('.p-selectbutton > .p-button.p-button.p-button.p-button:not(:first-child):not(:last-child)', 'border-radius: 0;'),
         rule('.p-selectbutton > .p-button.p-button.p-button.p-button:first-child:not(:last-child)', 'border-top-right-radius: 0; border-bottom-right-radius: 0;'),
         rule('.p-selectbutton > .p-button.p-button.p-button.p-button:last-child:not(:first-child)', 'border-top-left-radius: 0; border-bottom-left-radius: 0;'),
@@ -349,7 +423,22 @@ export const SelectionsCss = ({ prefix = 'mantle' } = {}) => {
             `color: ${variable('toggleButton.icon.color')}; width: ${variable('toggleButton.icon.size')}; height: ${variable('toggleButton.icon.size')}; font-size: ${variable('toggleButton.icon.size')};`
         ),
         rule('.p-togglebutton.p-highlight > .p-button .p-button-icon', `color: ${variable('toggleButton.icon.selectedColor')};`),
+        rule(toggleButtonSelectedHover, `color: ${variable('toggleButton.root.selectedHoverColor')};`),
+        rule(`${toggleButtonSelectedHover} .p-button-label`, `color: ${variable('toggleButton.label.selectedHoverColor')};`),
+        rule(`${toggleButtonSelectedHover} .p-button-icon`, `color: ${variable('toggleButton.icon.selectedHoverColor')};`),
         rule('.p-togglebutton > .p-button .p-button-icon-left', `margin-right: ${variable('toggleButton.icon.gap')};`),
-        rule('.p-togglebutton > .p-button .p-button-icon-right', `margin-left: ${variable('toggleButton.icon.gap')};`)
+        rule('.p-togglebutton > .p-button .p-button-icon-right', `margin-left: ${variable('toggleButton.icon.gap')};`),
+        rule('.p-togglebutton > .p-button.p-button.p-button.p-button.p-button-icon-only', 'padding-inline: 0;'),
+        rule('.p-togglebutton > .p-button.p-button-icon-only .p-button-icon', 'flex-shrink: 0; margin-inline: 0;'),
+        '@media (forced-colors: none) {\n' +
+            [
+                ['checkbox.root', '.p-checkbox.p-invalid.p-invalid:not(.p-disabled):has(> .p-checkbox-input:focus-visible) > .p-checkbox-box', 'checkbox.root.invalidFocusColor'],
+                ['inputswitch.root', '.p-inputswitch.p-invalid.p-invalid:not(.p-disabled):has(> .p-inputswitch-input:focus-visible) > .p-inputswitch-slider'],
+                ['toggleButton.root', '.p-togglebutton.p-invalid.p-invalid:not(.p-disabled):has(> .p-togglebutton-input:focus-visible) > .p-button.p-button.p-button.p-button'],
+                ['selectButton.button', '.p-selectbutton.p-invalid.p-invalid:not(.p-disabled) > .p-button.p-button.p-button.p-button:not(.p-disabled):focus-visible']
+            ]
+                .map(([path, selector, fallback = path + '.focusRing.color']) => rule(selector, 'outline-color: var(' + property(path + '.invalidKeyboardFocusColor') + ', ' + variable(fallback) + ');'))
+                .join('\n') +
+            '\n}'
     ].join('\n');
 };

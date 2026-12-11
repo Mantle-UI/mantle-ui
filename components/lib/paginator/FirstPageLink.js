@@ -29,7 +29,7 @@ export const FirstPageLink = React.memo((inProps) => {
         },
         getPTOptions('firstPageIcon')
     );
-    const icon = props.firstPageLinkIcon || <AngleDoubleLeftIcon {...firstPageIconProps} />;
+    const icon = props.firstPageLinkIcon || <AngleDoubleLeftIcon {...firstPageIconProps} data-p-paginator-directional-icon="true" />;
     const firstPageLinkIcon = IconUtils.getJSXIcon(icon, { ...firstPageIconProps }, { props });
     const firstPageButtonProps = mergeProps(
         {

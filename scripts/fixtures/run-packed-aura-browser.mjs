@@ -10,7 +10,18 @@ import { loadPackagedFonts } from './packed-font-assets.mjs';
 
 // Test an extracted npm archive as a consumer does, in both styled delivery modes.
 // Bind to loopback because fixtures deliberately use no remote resources.
-export async function runPackedAuraBrowser({ fixture, verify, name, presetNames, modes = ['static', 'runtime'], extraCss = [], pageOptions = {}, useInstalledPackage = false, v10CssPath = 'resources/themes/aura-light-emerald/theme.css' }) {
+export async function runPackedAuraBrowser({
+    fixture,
+    verify,
+    name,
+    presetNames,
+    modes = ['static', 'runtime'],
+    extraCss = [],
+    pageOptions = {},
+    useInstalledPackage = false,
+    disableTransitions = true,
+    v10CssPath = 'resources/themes/aura-light-emerald/theme.css'
+}) {
     const packageRoot = path.resolve(process.argv[2]);
     const fonts = await loadPackagedFonts(packageRoot);
     const appRoot = path.resolve(process.env.MANTLE_TEST_VITE_FROM || process.cwd());
@@ -68,7 +79,7 @@ export async function runPackedAuraBrowser({ fixture, verify, name, presetNames,
             const entryAsset = output.find((item) => item.isEntry).fileName;
             const stylesheet = new Map(runtime || v10Static ? [] : await Promise.all([theme + '.css', 'components.css', ...extraCss].map(async (file) => ['/' + file, await readFile(path.join(packageRoot, 'themes', file))])));
             if (v10Static) {
-                stylesheet.set('/' + theme + '.css', await readFile(path.join(packageRoot, v10CssPath)));
+                stylesheet.set('/' + theme + '.css', await readFile(path.join(packageRoot, v10CssPath.replaceAll('{theme}', theme))));
             }
             const companion = theme + '.fonts.css';
             if (existsSync(path.join(packageRoot, 'themes', companion))) {
@@ -79,7 +90,8 @@ export async function runPackedAuraBrowser({ fixture, verify, name, presetNames,
                     response
                         .writeHead(200, { 'content-type': 'text/html; charset=utf-8' })
                         .end(
-                            '<!doctype html><html><head><meta charset="utf-8"><link rel="icon" href="data:,"><style>*, *::before, *::after {transition:none!important;}</style>' +
+                            '<!doctype html><html><head><meta charset="utf-8"><link rel="icon" href="data:,">' +
+                                (disableTransitions ? '<style>*, *::before, *::after {transition:none!important;}</style>' : '') +
                                 (runtime ? (stylesheet.has('/' + companion) ? '<link rel="stylesheet" href="/' + companion + '">' : '') : '<link rel="stylesheet" href="/' + theme + '.css">') +
                                 '</head><body><main id="app"></main><script type="module" src="/' +
                                 entryAsset +

@@ -17,6 +17,17 @@ export const DataCss = ({ prefix = 'mantle' } = {}) => {
             selector,
             `background: ${variable(`${name}.${part}.background`)}; color: ${variable(`${name}.${part}.color`)}; border: ${variable('border.style')} ${variable(`${name}.${part}.borderColor`)}; border-width: ${part === 'footer' ? `${variable('border.width')} 0 0` : `0 0 ${variable('border.width')}`}; padding: ${variable(`${name}.${part}.paddingY`)} ${variable(`${name}.${part}.paddingX`)}; font-weight: ${variable(`${name}.${part}.fontWeight`)};`
         );
+
+    const treeEmptySectionCss = (part) => {
+        const scale = variable('tree.root.emptySectionScale');
+        const edge = part === 'header' ? 'bottom' : 'top';
+
+        return rule(
+            `:where(.p-tree) .p-tree-${part}:where(:empty)`,
+            [`padding: calc(${variable(`tree.${part}.paddingY`)} * ${scale}) calc(${variable(`tree.${part}.paddingX`)} * ${scale});`, `border-${edge}-width: calc(${variable('border.width')} * ${scale});`].join(' ')
+        );
+    };
+
     const contentCss = (name) =>
         rule(`.p-${name} .p-${name}-content`, `background: ${variable(`${name}.content.background`)}; color: ${variable(`${name}.content.color`)}; padding: ${variable(`${name}.content.paddingY`)} ${variable(`${name}.content.paddingX`)};`);
     const emptyCss = (name, selector) => rule(selector, `color: ${variable(`${name}.emptyMessage.color`)}; padding: ${variable(`${name}.emptyMessage.paddingY`)} ${variable(`${name}.emptyMessage.paddingX`)};`);
@@ -123,6 +134,7 @@ export const DataCss = ({ prefix = 'mantle' } = {}) => {
         const bodyRow = `${root} .p-${name}-tbody > tr`;
         const bodyCell = `${bodyRow} > td`;
         const footerCell = `${root} .p-${name}-tfoot > tr > td`;
+        const rowReorderColor = variable('datatable.reorderIndicator.rowColor').replace(/\)$/, ', ' + variable('datatable.reorderIndicator.color') + ')');
 
         return [
             frameCss(name),
@@ -173,6 +185,9 @@ export const DataCss = ({ prefix = 'mantle' } = {}) => {
             iconButtonCss(name, 'toggler', `${root} .p-${name === 'datatable' ? 'row' : name}-toggler`),
             checkboxCss(name, root),
             rule(`${root} .p-column-resizer-helper`, `background: ${variable(`${name}.columnResize.color`)};`),
+            ...(name === 'datatable'
+                ? [rule(`${bodyRow}.p-datatable-dragpoint-top > td`, `box-shadow: inset 0 2px 0 0 ${rowReorderColor};`), rule(`${bodyRow}.p-datatable-dragpoint-bottom > td`, `box-shadow: inset 0 -2px 0 0 ${rowReorderColor};`)]
+                : []),
             rule([`${root} .p-${name}-reorder-indicator-up`, `${root} .p-${name}-reorder-indicator-down`], `color: ${variable(`${name}.reorderIndicator.color`)};`)
         ].join('\n');
     };
@@ -253,6 +268,7 @@ export const DataCss = ({ prefix = 'mantle' } = {}) => {
         // usePortalTheme when this helper is appended to document.body.
         rule('.p-datatable-drag-selection-helper', `background: ${variable('datatable.dragSelection.background')}; border: ${variable('border.width')} ${variable('border.style')} ${variable('datatable.dragSelection.borderColor')};`),
         filterCss({ name: 'treetable', selector: '.p-treetable .p-treetable-thead .p-inputtext' }),
+        rule(['.p-treetable .p-treetable-tbody > tr.p-highlight .p-treetable-toggler', '.p-treetable .p-treetable-tbody > tr.p-highlight .p-treetable-toggler:not(:disabled):hover'], `color: ${variable('treetable.row.selectedColor')};`),
         rule(
             '.p-treetable .p-treetable-checkbox.p-indeterminate > .p-checkbox-box',
             `background: ${variable('treetable.partialCheckbox.background')}; color: ${variable('treetable.partialCheckbox.color')}; border-color: ${variable('treetable.partialCheckbox.borderColor')};`
@@ -288,6 +304,8 @@ export const DataCss = ({ prefix = 'mantle' } = {}) => {
         rule('.p-tree', `padding: ${variable('tree.root.padding')};`),
         sectionCss('tree', 'header', ':where(.p-tree) .p-tree-header'),
         sectionCss('tree', 'footer', ':where(.p-tree) .p-tree-footer'),
+        treeEmptySectionCss('header'),
+        treeEmptySectionCss('footer'),
         // :where() keeps embedded TreeSelect part overrides more specific than
         // the standalone Tree defaults, regardless of module ordering.
         itemCss({
@@ -297,10 +315,11 @@ export const DataCss = ({ prefix = 'mantle' } = {}) => {
             focusSelectors: [':where(.p-tree) .p-treenode:focus-visible > .p-treenode-content'],
             selectedFocusSelectors: [':where(.p-tree) .p-treenode:focus-visible > .p-treenode-content.p-highlight']
         }),
+        rule(':where(.p-tree) .p-treenode:focus-visible', 'outline: none;'),
         rule(':where(.p-tree) .p-treenode-content', `gap: ${variable('tree.node.gap')};`),
         rule(':where(.p-tree) .p-treenode-content.p-disabled', `color: ${variable('tree.node.disabledColor')};`),
         rule(':where(.p-tree) .p-treenode-content.p-treenode-dragover', `background: ${variable('tree.node.dragoverBackground')}; color: ${variable('tree.node.dragoverColor')};`),
-        rule(':where(.p-tree) .p-treenode-children', `padding-left: ${variable('tree.children.indent')};`),
+        rule(':where(.p-tree) .p-treenode-children', `padding-inline-start: ${variable('tree.children.indent')};`),
         rule(':where(.p-tree) .p-treenode-icon', `color: ${variable('tree.nodeIcon.color')}; height: ${variable('tree.nodeIcon.size')}; font-size: ${variable('tree.nodeIcon.size')};`),
         // Fixed-width icon classes scale their width in ems; keep that width independent of stylesheet order.
         rule(':where(.p-tree) .p-treenode-icon:not(:where(.mi-fw, .pi-fw))', `width: ${variable('tree.nodeIcon.size')};`),

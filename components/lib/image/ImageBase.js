@@ -28,6 +28,52 @@ const styles = `
         justify-content: center;
     }
     
+    .p-image-mask.p-component-overlay-enter:not(.p-component-overlay-leave) {
+        animation: p-image-mask-fade-in var(--p-image-mask-motion-duration, var(--mantle-image-mask-transition-duration, 150ms)) both;
+    }
+
+    .p-image-mask.p-component-overlay-leave {
+        animation: p-image-mask-fade-out var(--p-image-mask-motion-duration, var(--mantle-image-mask-transition-duration, 150ms)) both;
+    }
+
+    @keyframes p-image-mask-fade-in {
+        from { background-color: transparent; }
+        to { background-color: var(--p-image-mask-background, var(--mantle-image-mask-background, var(--maskbg, rgba(0, 0, 0, 0.9)))); }
+    }
+
+    @keyframes p-image-mask-fade-out {
+        from { background-color: var(--p-image-mask-background, var(--mantle-image-mask-background, var(--maskbg, rgba(0, 0, 0, 0.9)))); }
+        to { background-color: transparent; }
+    }
+
+    .p-image-mask.p-component-overlay-enter:not(.p-component-overlay-leave) > .p-image-toolbar {
+        animation: p-image-toolbar-fade-in var(--p-image-mask-motion-duration, var(--mantle-image-mask-transition-duration, 150ms)) both;
+    }
+
+    .p-image-mask.p-component-overlay-leave > .p-image-toolbar {
+        animation: p-image-toolbar-fade-out var(--p-image-mask-motion-duration, var(--mantle-image-mask-transition-duration, 150ms)) both;
+        pointer-events: none;
+    }
+
+    @keyframes p-image-toolbar-fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @keyframes p-image-toolbar-fade-out {
+        from { opacity: 1; }
+        to { opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .p-image-mask.p-component-overlay-enter:not(.p-component-overlay-leave),
+        .p-image-mask.p-component-overlay-leave,
+        .p-image-mask.p-component-overlay-enter:not(.p-component-overlay-leave) > .p-image-toolbar,
+        .p-image-mask.p-component-overlay-leave > .p-image-toolbar {
+            animation: none;
+        }
+    }
+
     .p-image-preview-container {
         position: relative;
         display: inline-block;

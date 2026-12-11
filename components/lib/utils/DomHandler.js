@@ -1084,7 +1084,13 @@ export default class DomHandler {
             ghostDiv.style.overflowWrap = style.overflowWrap;
             ghostDiv.style.whiteSpace = style.whiteSpace;
             ghostDiv.style.lineHeight = style.lineHeight;
-            ghostDiv.innerHTML = prevText.replace(/\r\n|\r|\n/g, '<br />');
+            prevText.split(/\r\n|\r|\n/).forEach((line, index) => {
+                if (index > 0) {
+                    ghostDiv.appendChild(document.createElement('br'));
+                }
+
+                ghostDiv.appendChild(document.createTextNode(line));
+            });
 
             let ghostSpan = document.createElement('span');
 

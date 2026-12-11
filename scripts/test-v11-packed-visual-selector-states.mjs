@@ -108,6 +108,9 @@ async function verify(page, url, mode, scheme, theme) {
             const button = parent.querySelector('.p-autocomplete-dropdown');
             const style = getComputedStyle(input);
             const rtl = style.direction === 'rtl';
+            const text = document.createElement('canvas').getContext('2d');
+            text.font = style.font;
+            const glyphEnd = parseFloat(style.borderInlineStartWidth) + parseFloat(style.paddingInlineStart) + text.measureText(input.value).width;
             const loader = element.getBoundingClientRect();
             const field = input.getBoundingClientRect();
             const buttonBounds = button?.getBoundingClientRect();
@@ -117,6 +120,8 @@ async function verify(page, url, mode, scheme, theme) {
                 fieldWidth: field.width,
                 iconWidth: loader.width,
                 inset: rtl ? loader.left - field.left : field.right - loader.right,
+                glyphEnd,
+                scrollLeft: input.scrollLeft,
                 paddingEnd: parseFloat(style.paddingInlineEnd),
                 dropdownGap: buttonBounds ? (rtl ? loader.left - buttonBounds.right : buttonBounds.left - loader.right) : null
             };
@@ -124,7 +129,9 @@ async function verify(page, url, mode, scheme, theme) {
     const checkLoader = (metrics, direction, dropdown) => {
         assert.equal(metrics.direction, direction);
         assert.ok(metrics.input && metrics.inset >= 3 && metrics.inset < metrics.fieldWidth / 2, 'Loader should sit at the trailing edge of the populated field: ' + JSON.stringify(metrics));
-        assert.ok(metrics.paddingEnd + 1 >= metrics.inset + metrics.iconWidth, 'Text should not extend under the loader: ' + JSON.stringify(metrics));
+        // The spinner must not resize the field. The short fixture value also must not paint under it.
+        assert.ok(metrics.scrollLeft === 0 && metrics.glyphEnd <= metrics.fieldWidth - metrics.inset - metrics.iconWidth + 1,
+            'The fixture value should not paint under the loader: ' + JSON.stringify(metrics));
         if (dropdown) assert.ok(metrics.dropdownGap >= 3, 'Loader and dropdown button must not overlap: ' + JSON.stringify(metrics));
     };
     const checkboxGeometry = (option) =>
@@ -178,12 +185,23 @@ async function verify(page, url, mode, scheme, theme) {
         const rtlInput = page.locator('#rtl-city-search');
         const rtlRoot = rtlInput.locator('..');
         const rtlLoader = rtlRoot.locator('.p-autocomplete-loader');
+        const fieldShape = (control) => control.evaluate((element) => {
+            const rect = element.getBoundingClientRect();
+            const style = getComputedStyle(element);
+            return [rect.width, rect.height, style.paddingInlineStart, style.paddingInlineEnd];
+        });
         const load = async (control, icon, query, items, capture) => {
+            await control.focus();
+            await settle();
+            const readyShape = await fieldShape(control);
             const onRequest = page.waitForRequest((request) => new URL(request.url()).searchParams.get('query') === query);
             await control.fill(query);
             await onRequest;
             await icon.waitFor();
-            if (capture) await capture();
+            if (capture) {
+                assert.deepEqual(await fieldShape(control), readyShape, 'A loading spinner must not change the focused field dimensions or text padding.');
+                await capture();
+            }
             const route = requested.shift();
             assert.ok(route, 'The fixture must hold the pending local suggestion response.');
             await route.fulfill({ json: items });
@@ -338,7 +356,21 @@ async function verify(page, url, mode, scheme, theme) {
         await input.press('ArrowDown');
         await panel.waitFor();
         await first.waitFor();
+        // Keyboard opening first highlights a row, then the overlay autofocuses its filter.
+        await focus(filter);
+        await first.and(page.locator('.p-focus, :focus-within, :hover')).waitFor({ state: 'hidden' });
+        await settle();
+        await first.evaluate(async (element) => {
+            const running = element.getAnimations().filter((animation) => Number.isFinite(animation.effect?.getComputedTiming().endTime));
+            await Promise.allSettled(running.map((animation) => animation.finished));
+        });
+        assert.equal(await first.getAttribute('aria-selected'), 'true');
         geometry.multiRtl = await checkboxGeometry(first);
+        geometry.multiRtl.paintState = await first.evaluate((element) => ({
+            hovered: element.matches(':hover'),
+            focused: element.matches(':focus-within') || element.classList.contains('p-focus'),
+            color: getComputedStyle(element).backgroundColor
+        }));
         await snapshot('multi-rtl-selected', { panel, first });
         await page.keyboard.press('Escape');
         await close(panel);

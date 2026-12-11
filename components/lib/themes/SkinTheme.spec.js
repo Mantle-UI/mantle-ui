@@ -141,7 +141,29 @@ describe('Aura component skins', () => {
             declared.add(declaration.prop);
         });
 
-        const consumed = [...css.matchAll(/var\((--probe-[\w-]+)/g)].map((match) => match[1]);
+        // These preset-specific overrides are optional only at their explicit, resolvable fallback sites.
+        const optionalKeyboardColors = new Map([
+            ['--probe-checkbox-root-invalid-keyboard-focus-color', '--probe-checkbox-root-invalid-focus-color'],
+            ['--probe-inputswitch-root-invalid-keyboard-focus-color', '--probe-inputswitch-root-focus-ring-color'],
+            ['--probe-toggle-button-root-invalid-keyboard-focus-color', '--probe-toggle-button-root-focus-ring-color'],
+            ['--probe-select-button-button-invalid-keyboard-focus-color', '--probe-select-button-button-focus-ring-color']
+        ]);
+        const guardedKeyboardColors = new Set();
+
+        parsed.walkDecls('outline-color', (declaration) => {
+            for (const [optional, fallback] of optionalKeyboardColors) {
+                const fallbackValue = `var(${fallback})`;
+
+                if (declaration.value === `var(${optional}, ${fallbackValue})`) {
+                    expect(declared.has(fallback)).toBe(true);
+                    guardedKeyboardColors.add(optional);
+                    declaration.value = fallbackValue;
+                }
+            }
+        });
+
+        expect([...guardedKeyboardColors].sort()).toEqual([...optionalKeyboardColors.keys()].sort());
+        const consumed = [...parsed.toString().matchAll(/var\(\s*(--probe-[\w-]+)/g)].map((match) => match[1]);
 
         expect([...new Set(consumed)].filter((token) => !declared.has(token))).toEqual([]);
     });

@@ -6,10 +6,11 @@ const severityCss = (prefix) =>
             const selector = '.p-button.p-button-' + severity;
             const token = '--' + prefix + '-button-' + severity;
             const filled = selector + ':not(.p-button-text):not(.p-button-link):not(.p-button-outlined)';
-            const variants = ['text', 'link', 'outlined'];
+            const variants = ['text', 'outlined'];
             const quiet = variants.map((variant) => selector + '.p-button-' + variant).join(', ');
             const hovered = variants.map((variant) => selector + '.p-button-' + variant + ':not(:disabled):hover').join(', ');
             const defaultToken = '--' + prefix + '-button-';
+            const quietLink = '--_' + prefix + '-button-link-quiet-';
             const value = (name, fallback) => 'var(' + token + '-' + name + (fallback ? ', ' + fallback : '') + ')';
             const isContrast = severity === 'contrast';
             // Presets that do not define contrast yet continue to inherit the ordinary Button palette.
@@ -25,6 +26,7 @@ const severityCss = (prefix) =>
                 quiet + ' { color: ' + quietColor + '; }',
                 selector + '.p-button-outlined { border-color: ' + quietColor + '; }',
                 hovered + ' { background: ' + quietHover + '; border-color: ' + quietColor + '; }',
+                selector + '.p-button-link { ' + quietLink + 'color: ' + quietColor + '; ' + quietLink + 'hover-background: ' + quietHover + '; ' + quietLink + 'hover-border-color: ' + quietColor + '; }',
                 filled + ' { background: ' + background + '; color: ' + foreground + '; border-color: transparent; }',
                 filled + ':not(:disabled):hover { background: ' + hover + '; border-color: ' + hover + '; color: ' + value('hover-color', foreground) + '; }',
                 filled + ':not(:disabled):active { background: ' + active + '; border-color: ' + active + '; color: ' + value('active-color', foreground) + '; }'
@@ -43,7 +45,7 @@ ${
     padding: var(--${prefix}-button-root-padding-y) var(--${prefix}-button-root-padding-x);
 }
 
-.p-button .p-button-label { font-weight: var(--${prefix}-button-root-font-weight); }
+.p-button .p-button-label { font-weight: var(--${prefix}-button-label-font-weight, var(--${prefix}-button-root-font-weight)); }
 .p-button .p-button-icon-left { margin-inline-end: var(--${prefix}-button-root-icon-gap); }
 .p-button .p-button-icon-right { margin-inline-start: var(--${prefix}-button-root-icon-gap); }
 .p-button .p-button-icon-top { margin-bottom: var(--${prefix}-button-root-icon-gap); }
@@ -169,16 +171,36 @@ ${
 }
 
 .p-button.p-button-link {
-    background: var(--${prefix}-button-link-background);
-    color: var(--${prefix}-button-quiet-color);
-    border-color: var(--${prefix}-button-link-border-color);
+    --_${prefix}-button-link-default-color: var(--_${prefix}-button-link-quiet-color, var(--${prefix}-button-quiet-color));
+    --_${prefix}-button-link-state-color: var(--${prefix}-button-link-color, var(--_${prefix}-button-link-default-color));
+    --_${prefix}-button-link-state-background: var(--${prefix}-button-link-background);
+    --_${prefix}-button-link-state-border-color: var(--${prefix}-button-link-border-color);
+    color: var(--_${prefix}-button-link-state-color);
+    background: var(--_${prefix}-button-link-state-background);
+    border-color: var(--_${prefix}-button-link-state-border-color);
 }
 
 .p-button.p-button-outlined:not(:disabled):hover,
-.p-button.p-button-text:not(:disabled):hover,
-.p-button.p-button-link:not(:disabled):hover {
+.p-button.p-button-text:not(:disabled):hover {
     background: var(--${prefix}-button-quiet-hover-background);
     border-color: var(--${prefix}-button-quiet-hover-border-color);
+}
+
+.p-button.p-button-link:not(:disabled):hover {
+    --_${prefix}-button-link-state-color: var(--${prefix}-button-link-hover-color, var(--${prefix}-button-link-color, var(--_${prefix}-button-link-default-color)));
+    --_${prefix}-button-link-state-background: var(--${prefix}-button-link-hover-background, var(--_${prefix}-button-link-quiet-hover-background, var(--${prefix}-button-quiet-hover-background)));
+    --_${prefix}-button-link-state-border-color: var(--${prefix}-button-link-hover-border-color, var(--_${prefix}-button-link-quiet-hover-border-color, var(--${prefix}-button-quiet-hover-border-color)));
+}
+
+.p-button.p-button-link:focus-visible,
+.p-button.p-button-link.p-focus {
+    outline: var(--${prefix}-button-link-focus-outline, var(--${prefix}-button-root-focus-outline, var(--${prefix}-button-root-focus-width) var(--${prefix}-button-root-focus-style) var(--${prefix}-button-root-focus-color)));
+}
+
+.p-button.p-button-link:not(:disabled):active {
+    color: var(--${prefix}-button-link-active-color, var(--_${prefix}-button-link-state-color));
+    background: var(--${prefix}-button-link-active-background, var(--_${prefix}-button-link-state-background));
+    border-color: var(--${prefix}-button-link-active-border-color, var(--_${prefix}-button-link-state-border-color));
 }
 
 ${severityCss(prefix)}

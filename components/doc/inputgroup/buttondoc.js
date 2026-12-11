@@ -1,29 +1,31 @@
 import { DocSectionCode } from '@/components/doc/common/docsectioncode';
 import { DocSectionText } from '@/components/doc/common/docsectiontext';
+import { InputGroup } from '@/components/lib/inputgroup/InputGroup';
 import { Button } from '@/components/lib/button/Button';
 import { InputText } from '@/components/lib/inputtext/InputText';
 
 export function ButtonDoc(props) {
     const code = {
         basic: `
-<div className="p-inputgroup flex-1">
+<InputGroup className="flex-1">
     <Button label="Search" />
     <InputText placeholder="Keyword" />
-</div>
+</InputGroup>
 
-<div className="p-inputgroup flex-1">
+<InputGroup className="flex-1">
     <InputText placeholder="Keyword" />
     <Button icon="pi pi-search" className="p-button-warning" />
-</div>
+</InputGroup>
 
-<div className="p-inputgroup flex-1">
+<InputGroup className="flex-1">
     <Button icon="pi pi-check" className="p-button-success" />
     <InputText placeholder="Vote" />
     <Button icon="pi pi-times" className="p-button-danger" />
-</div>
+</InputGroup>
         `,
         javascript: `
 import React from 'react'; 
+import { InputGroup } from '@mantle-ui/react/inputgroup';
 import { InputNumber } from '@mantle-ui/react/inputnumber';
 import { InputText } from '@mantle-ui/react/inputtext';
 import { Button } from '@mantle-ui/react/button';
@@ -31,27 +33,28 @@ import { Button } from '@mantle-ui/react/button';
 export default function ButtonDemo() {
     return (
         <div className="card flex flex-column md:flex-row gap-3">
-            <div className="p-inputgroup flex-1">
+            <InputGroup className="flex-1">
                 <Button label="Search" />
                 <InputText placeholder="Keyword" />
-            </div>
+            </InputGroup>
 
-            <div className="p-inputgroup flex-1">
+            <InputGroup className="flex-1">
                 <InputText placeholder="Keyword" />
                 <Button icon="pi pi-search" className="p-button-warning" />
-            </div>
+            </InputGroup>
 
-            <div className="p-inputgroup flex-1">
+            <InputGroup className="flex-1">
                 <Button icon="pi pi-check" className="p-button-success" />
                 <InputText placeholder="Vote" />
                 <Button icon="pi pi-times" className="p-button-danger" />
-            </div>
+            </InputGroup>
         </div>
     )
 }
         `,
         typescript: `
 import React from 'react'; 
+import { InputGroup } from '@mantle-ui/react/inputgroup';
 import { InputNumber } from '@mantle-ui/react/inputnumber';
 import { InputText } from '@mantle-ui/react/inputtext';
 import { Button } from '@mantle-ui/react/button';
@@ -59,21 +62,21 @@ import { Button } from '@mantle-ui/react/button';
 export default function ButtonDemo() {
     return (
         <div className="card flex flex-column md:flex-row gap-3">
-            <div className="p-inputgroup flex-1">
+            <InputGroup className="flex-1">
                 <Button label="Search" />
                 <InputText placeholder="Keyword" />
-            </div>
+            </InputGroup>
 
-            <div className="p-inputgroup flex-1">
+            <InputGroup className="flex-1">
                 <InputText placeholder="Keyword" />
                 <Button icon="pi pi-search" className="p-button-warning" />
-            </div>
+            </InputGroup>
 
-            <div className="p-inputgroup flex-1">
+            <InputGroup className="flex-1">
                 <Button icon="pi pi-check" className="p-button-success" />
                 <InputText placeholder="Vote" />
                 <Button icon="pi pi-times" className="p-button-danger" />
-            </div>
+            </InputGroup>
         </div>
     )
 }
@@ -86,21 +89,21 @@ export default function ButtonDemo() {
                 <p>Buttons can be placed at either side of an input element.</p>
             </DocSectionText>
             <div className="card flex flex-column md:flex-row gap-3">
-                <div className="p-inputgroup flex-1">
+                <InputGroup className="flex-1">
                     <Button label="Search" />
                     <InputText placeholder="Keyword" />
-                </div>
+                </InputGroup>
 
-                <div className="p-inputgroup flex-1">
+                <InputGroup className="flex-1">
                     <InputText placeholder="Keyword" />
                     <Button icon="pi pi-search" className="p-button-warning" />
-                </div>
+                </InputGroup>
 
-                <div className="p-inputgroup flex-1">
+                <InputGroup className="flex-1">
                     <Button icon="pi pi-check" className="p-button-success" />
                     <InputText placeholder="Vote" />
                     <Button icon="pi pi-times" className="p-button-danger" />
-                </div>
+                </InputGroup>
             </div>
             <DocSectionCode code={code} />
         </>

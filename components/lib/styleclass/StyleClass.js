@@ -1,225 +1,270 @@
 import * as React from 'react';
-import { MantleContext } from '../api/Api';
-import { useEventListener, useMountEffect, useUnmountEffect, useUpdateEffect } from '../hooks/Hooks';
-import { DomHandler, ObjectUtils } from '../utils/Utils';
+import { ObjectUtils } from '../utils/Utils';
 import { StyleClassBase } from './StyleClassBase';
 
+const motions = new WeakMap();
+const splitClasses = (value) => value?.trim().split(/\s+/).filter(Boolean) || [];
+const splitCssList = (value) => value.split(',').map((item) => item.trim());
+const toMilliseconds = (value) => (Number.parseFloat(value) || 0) * (value.endsWith('ms') ? 1 : 1000);
+
+const getAnimations = (style) => {
+    const durations = splitCssList(style.animationDuration);
+    const delays = splitCssList(style.animationDelay);
+    const iterations = splitCssList(style.animationIterationCount);
+
+    return splitCssList(style.animationName).flatMap((name, index) => {
+        const duration = toMilliseconds(durations[index % durations.length]);
+        const delay = toMilliseconds(delays[index % delays.length]);
+        const count = Number(iterations[index % iterations.length] || '1');
+        const time = duration * count + delay;
+
+        return name && name !== 'none' && Number.isFinite(time) && time > 0 ? [{ name, time }] : [];
+    });
+};
+
+const resolveElement = (nodeRef) => {
+    const node = ObjectUtils.getRefElement(nodeRef);
+
+    return typeof node?.getElement === 'function' ? node.getElement() : node;
+};
+
+const resolveTarget = (element, selector) => {
+    switch (selector) {
+        case '@next':
+            return element.nextElementSibling;
+        case '@prev':
+            return element.previousElementSibling;
+        case '@parent':
+            return element.parentElement;
+        case '@grandparent':
+            return element.parentElement?.parentElement;
+        default:
+            return selector ? element.getRootNode()?.querySelector?.(selector) : null;
+    }
+};
+
+const changeClasses = (target, method, ...values) => {
+    const classes = values.flatMap(splitClasses);
+
+    if (classes.length) {
+        target.classList[method](...classes);
+    }
+};
+
+const animate = (target, { activeClass, beforeClass, legacyClass, afterClass }, entering, onEnd) => {
+    motions.get(target)?.();
+    const view = target.ownerDocument.defaultView;
+    const slideDown = entering && splitClasses(activeClass).includes('slidedown');
+    const previousMaxHeight = target.style.maxHeight;
+
+    const before = new Map();
+
+    getAnimations(view.getComputedStyle(target)).forEach(({ name }) => before.set(name, (before.get(name) || 0) + 1));
+    changeClasses(target, 'remove', legacyClass, beforeClass);
+
+    if (slideDown) {
+        target.style.maxHeight = `${target.scrollHeight}px`;
+    }
+
+    changeClasses(target, 'add', activeClass);
+
+    const started = getAnimations(view.getComputedStyle(target)).filter(({ name }) => {
+        const count = before.get(name) || 0;
+
+        if (count > 0) {
+            before.set(name, count - 1);
+
+            return false;
+        }
+
+        return true;
+    });
+
+    let pending = true;
+    let timer;
+
+    const finish = () => {
+        if (!pending) {
+            return;
+        }
+
+        pending = false;
+        view.clearTimeout(timer);
+        target.removeEventListener('animationend', onAnimation);
+        target.removeEventListener('animationcancel', onAnimation);
+
+        if (motions.get(target) === finish) {
+            motions.delete(target);
+        }
+
+        changeClasses(target, 'remove', activeClass);
+        changeClasses(target, 'add', afterClass);
+
+        if (slideDown) {
+            target.style.maxHeight = previousMaxHeight;
+        }
+
+        onEnd();
+    };
+
+    const onAnimation = (event) => {
+        if (event.target !== target || event.pseudoElement) {
+            return;
+        }
+
+        const index = started.findIndex(({ name }) => name === event.animationName);
+
+        if (index >= 0) {
+            started.splice(index, 1);
+
+            if (!started.length) {
+                finish();
+            }
+        }
+    };
+
+    if (activeClass && started.length) {
+        motions.set(target, finish);
+        target.addEventListener('animationend', onAnimation);
+        target.addEventListener('animationcancel', onAnimation);
+        timer = view.setTimeout(finish, Math.max(...started.map(({ time }) => time)) + 50);
+    } else {
+        finish();
+    }
+
+    return finish;
+};
+
+const isVisible = (target) => {
+    const style = target.ownerDocument.defaultView.getComputedStyle(target);
+
+    return style.display !== 'none' && style.visibility !== 'hidden';
+};
+
 export const StyleClass = React.forwardRef((inProps, ref) => {
-    const context = React.useContext(MantleContext);
-    const props = StyleClassBase.getProps(inProps, context);
-
+    const props = StyleClassBase.getProps(inProps);
+    const propsRef = React.useRef(props);
+    const triggerRef = React.useRef(null);
     const targetRef = React.useRef(null);
-    const animating = React.useRef(false);
-    const elementRef = React.useRef(null);
+    const motionRef = React.useRef(null);
+    const outsideRef = React.useRef(null);
 
-    const [bindTargetEnterListener, unbindTargetEnterListener] = useEventListener({
-        type: 'animationend',
-        listener: () => {
-            DomHandler.removeClass(targetRef.current, props.enterActiveClassName);
+    propsRef.current = props;
 
-            if (props.enterToClassName) {
-                DomHandler.addClass(targetRef.current, props.enterToClassName);
-            }
+    const removeOutsideListener = React.useCallback(() => {
+        if (outsideRef.current) {
+            const { document, listener } = outsideRef.current;
 
-            unbindTargetEnterListener();
-
-            if (props.enterActiveClassName === 'slidedown') {
-                targetRef.current.style.maxHeight = '';
-            }
-
-            animating.current = false;
+            document.removeEventListener('click', listener);
+            outsideRef.current = null;
         }
-    });
+    }, []);
 
-    const [bindTargetLeaveListener, unbindTargetLeaveListener] = useEventListener({
-        type: 'animationend',
-        listener: () => {
-            DomHandler.removeClass(targetRef.current, props.leaveActiveClassName);
+    const applyVisibility = React.useCallback(
+        (target, entering) => {
+            const current = propsRef.current;
+            const options = entering
+                ? { activeClass: current.enterActiveClassName, beforeClass: current.enterFromClassName, legacyClass: current.enterClassName, afterClass: current.enterToClassName }
+                : { activeClass: current.leaveActiveClassName, beforeClass: current.leaveFromClassName, legacyClass: current.leaveClassName, afterClass: current.leaveToClassName };
 
-            if (props.leaveToClassName) {
-                DomHandler.addClass(targetRef.current, props.leaveToClassName);
+            motionRef.current?.();
+            removeOutsideListener();
+
+            // The target may be a static, fixed, or absolutely positioned panel.
+            // Ownership is based on the click path, not its CSS positioning.
+            if (entering && current.hideOnOutsideClick) {
+                const trigger = triggerRef.current;
+                const document = target.ownerDocument;
+
+                const listener = (event) => {
+                    const path = event.composedPath?.() || [];
+                    const didClickInside = path.includes(trigger) || path.includes(target) || trigger?.contains(event.target) || target.contains(event.target);
+
+                    if (propsRef.current.hideOnOutsideClick && !didClickInside && target.isConnected && isVisible(target)) {
+                        applyVisibility(target, false);
+                    }
+                };
+
+                outsideRef.current = { document, listener };
+                document.addEventListener('click', listener);
             }
 
-            unbindTargetLeaveListener();
-            animating.current = false;
-        }
-    });
-
-    const [bindDocumentClickListener, unbindDocumentClickListener] = useEventListener({
-        type: 'click',
-        listener: (event) => {
-            if (!isVisible(targetRef.current) || getComputedStyle(targetRef.current).getPropertyValue('position') === 'static') {
-                unbindDocumentClickListener();
-            } else if (isOutsideClick(event)) {
-                leave();
-            }
+            motionRef.current = animate(target, options, entering, () => {
+                motionRef.current = null;
+            });
         },
-        when: props.hideOnOutsideClick
-    });
+        [removeOutsideListener]
+    );
 
-    const [bindClickListener, unbindClickListener] = useEventListener({
-        type: 'click',
-        listener: () => {
-            targetRef.current = resolveTarget();
+    const onClick = React.useCallback(() => {
+        const current = propsRef.current;
+        const trigger = triggerRef.current;
+        const target = trigger && resolveTarget(trigger, current.selector);
 
-            if (props.toggleClassName) {
-                if (DomHandler.hasClass(targetRef.current, props.toggleClassName)) {
-                    DomHandler.removeClass(targetRef.current, props.toggleClassName);
-                } else {
-                    DomHandler.addClass(targetRef.current, props.toggleClassName);
-                }
-            } else {
-                DomHandler.isVisible(targetRef.current) ? leave() : enter();
-            }
+        if (targetRef.current !== target) {
+            motionRef.current?.();
+            removeOutsideListener();
         }
-    });
 
-    const enter = () => {
-        if (props.enterActiveClassName) {
-            if (!animating.current) {
-                animating.current = true;
+        targetRef.current = target;
 
-                if (props.enterActiveClassName === 'slidedown') {
-                    targetRef.current.style.height = '0px';
-                    DomHandler.removeClass(targetRef.current, 'hidden');
-                    targetRef.current.style.maxHeight = targetRef.current.scrollHeight + 'px';
-                    DomHandler.addClass(targetRef.current, 'hidden');
-                    targetRef.current.style.height = '';
-                }
+        if (!target) {
+            return;
+        }
 
-                DomHandler.addClass(targetRef.current, props.enterActiveClassName);
-
-                // enterClassName will be deprecated, use enterFromClassName
-                if (props.enterClassName) {
-                    DomHandler.removeClass(targetRef.current, props.enterClassName);
-                }
-
-                if (props.enterFromClassName) {
-                    DomHandler.removeClass(targetRef.current, props.enterFromClassName);
-                }
-
-                bindTargetEnterListener({ target: targetRef.current });
-            }
+        if (current.toggleClassName) {
+            splitClasses(current.toggleClassName).forEach((value) => target.classList.toggle(value));
         } else {
-            // enterClassName will be deprecated, use enterFromClassName
-            if (props.enterClassName) {
-                DomHandler.removeClass(targetRef.current, props.enterClassName);
-            }
-
-            if (props.enterFromClassName) {
-                DomHandler.removeClass(targetRef.current, props.enterFromClassName);
-            }
-
-            if (props.enterToClassName) {
-                DomHandler.addClass(targetRef.current, props.enterToClassName);
-            }
+            applyVisibility(target, !isVisible(target));
         }
+    }, [applyVisibility, removeOutsideListener]);
 
-        bindDocumentClickListener({ target: elementRef.current && elementRef.current.ownerDocument });
-    };
+    React.useEffect(() => {
+        let cancelled = false;
 
-    const leave = () => {
-        if (props.leaveActiveClassName) {
-            if (!animating.current) {
-                animating.current = true;
-                DomHandler.addClass(targetRef.current, props.leaveActiveClassName);
-
-                // leaveClassName will be deprecated, use leaveFromClassName
-                if (props.leaveClassName) {
-                    DomHandler.removeClass(targetRef.current, props.leaveClassName);
-                }
-
-                if (props.leaveFromClassName) {
-                    DomHandler.removeClass(targetRef.current, props.leaveFromClassName);
-                }
-
-                bindTargetLeaveListener({ target: targetRef.current });
-            }
-        } else {
-            // leaveClassName will be deprecated, use leaveFromClassName
-            if (props.leaveClassName) {
-                DomHandler.removeClass(targetRef.current, props.leaveClassName);
+        const synchronizeTrigger = () => {
+            if (cancelled) {
+                return;
             }
 
-            if (props.leaveFromClassName) {
-                DomHandler.removeClass(targetRef.current, props.leaveFromClassName);
+            const trigger = resolveElement(propsRef.current.nodeRef);
+
+            if (trigger !== triggerRef.current) {
+                triggerRef.current?.removeEventListener('click', onClick);
+                motionRef.current?.();
+                removeOutsideListener();
+                targetRef.current = null;
+                triggerRef.current = trigger?.addEventListener ? trigger : null;
+                triggerRef.current?.addEventListener('click', onClick);
             }
+        };
 
-            if (props.leaveToClassName) {
-                DomHandler.addClass(targetRef.current, props.leaveToClassName);
-            }
-        }
-
-        if (props.hideOnOutsideClick) {
-            unbindDocumentClickListener();
-        }
-    };
-
-    const resolveTarget = () => {
-        if (targetRef.current) {
-            return targetRef.current;
-        }
-
-        switch (props.selector) {
-            case '@next':
-                return elementRef.current && elementRef.current.nextElementSibling;
-
-            case '@prev':
-                return elementRef.current && elementRef.current.previousElementSibling;
-
-            case '@parent':
-                return elementRef.current && elementRef.current.parentElement;
-
-            case '@grandparent':
-                return elementRef.current && elementRef.current.parentElement.parentElement;
-
-            default:
-                return document.querySelector(props.selector);
-        }
-    };
-
-    const init = () => {
-        Promise.resolve().then(() => {
-            elementRef.current = ObjectUtils.getRefElement(props.nodeRef);
-            bindClickListener({ target: elementRef.current });
-        });
-    };
-
-    const destroy = () => {
-        unbindClickListener();
-        unbindDocumentClickListener();
-        targetRef.current = null;
-    };
-
-    const isVisible = (target) => {
-        return target && target.offsetParent !== null;
-    };
-
-    const isOutsideClick = (event) => {
-        return !elementRef.current.isSameNode(event.target) && !elementRef.current.contains(event.target) && !targetRef.current.contains(event.target);
-    };
-
-    React.useImperativeHandle(ref, () => ({
-        props,
-        getElement: () => elementRef.current,
-        getTarget: () => targetRef.current
-    }));
-
-    useMountEffect(() => {
-        init();
-    });
-
-    useUpdateEffect(() => {
-        init();
+        synchronizeTrigger();
+        // A sibling Mantle Button forwards its DOM ref in a passive effect.
+        // Check once more after every component in the commit assigns its refs.
+        Promise.resolve().then(synchronizeTrigger);
 
         return () => {
-            unbindClickListener();
+            cancelled = true;
         };
     });
 
-    useUnmountEffect(() => {
-        destroy();
-    });
+    React.useEffect(
+        () => () => {
+            triggerRef.current?.removeEventListener('click', onClick);
+            triggerRef.current = null;
+            removeOutsideListener();
+            motionRef.current?.();
+            targetRef.current = null;
+        },
+        [onClick, removeOutsideListener]
+    );
+
+    React.useImperativeHandle(ref, () => ({
+        props,
+        getElement: () => triggerRef.current,
+        getTarget: () => targetRef.current
+    }));
 
     return props.children;
 });

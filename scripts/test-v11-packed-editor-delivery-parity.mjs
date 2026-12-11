@@ -98,6 +98,19 @@ const report = await runPackedAuraBrowser({
         await page.waitForFunction(() => document.querySelector('#editor .ql-header.ql-picker').classList.contains('ql-expanded'));
         const picker = await capture(page);
         await screenshot('picker');
+        const options = page.locator('#editor .ql-header .ql-picker-item');
+        const optionsAreReachable = await options.evaluateAll((items) =>
+            items.map((item) => {
+                const rect = item.getBoundingClientRect();
+                const top = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
+
+                return item.contains(top);
+            })
+        );
+
+        assert.ok(optionsAreReachable.length > 0 && optionsAreReachable.every(Boolean), 'Every heading must be reachable over the next editor.');
+        await options.last().click();
+        assert.equal(await pickerLabel.getAttribute('aria-expanded'), 'false');
         // Applications can opt into a named static theme layer and put their own rules after it.
         if (mode === 'static') {
             await page.evaluate((name) => {

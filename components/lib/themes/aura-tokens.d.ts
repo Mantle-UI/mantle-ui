@@ -239,7 +239,7 @@ export type AuraComponentShapes = {
             focusRing: { width: true; style: true; color: true; offset: true };
         };
         columnResize: { color: true };
-        reorderIndicator: { color: true };
+        reorderIndicator: { color: true; rowColor: true };
         size: { small: { paddingX: true; paddingY: true }; large: { paddingX: true; paddingY: true } };
         rowExpansion: { background: true; color: true; paddingX: true; paddingY: true };
         rowGroup: { background: true; color: true; borderColor: true; paddingX: true; paddingY: true; fontWeight: true };
@@ -378,7 +378,7 @@ export type AuraComponentShapes = {
         large: { fontSize: true; paddingX: true; paddingY: true };
         outlined: { background: true; borderColor: true };
         text: { background: true; borderColor: true };
-        link: { background: true; borderColor: true };
+        link: { color: true; background: true; borderColor: true; hoverColor: true; hoverBackground: true; hoverBorderColor: true; activeColor: true; activeBackground: true; activeBorderColor: true; focusOutline: true };
         quiet: { color: true; hoverBorderColor: true; hoverBackground: true };
         secondary: { background: true; hoverBackground: true; activeBackground: true; color: true; hoverColor: true; activeColor: true; quietColor: true; quietHoverBackground: true };
         success: { background: true; hoverBackground: true; activeBackground: true; color: true; hoverColor: true; activeColor: true; quietColor: true; quietHoverBackground: true };
@@ -387,6 +387,7 @@ export type AuraComponentShapes = {
         danger: { background: true; hoverBackground: true; activeBackground: true; color: true; hoverColor: true; activeColor: true; quietColor: true; quietHoverBackground: true };
         help: { background: true; hoverBackground: true; activeBackground: true; color: true; hoverColor: true; activeColor: true; quietColor: true; quietHoverBackground: true };
         contrast: { background: true; hoverBackground: true; activeBackground: true; color: true; hoverColor: true; activeColor: true; quietColor: true; quietHoverBackground: true };
+        label: { fontWeight: true };
         icon: { size: true };
     };
     inputtext: {
@@ -406,12 +407,16 @@ export type AuraComponentShapes = {
             borderWidth: true;
             borderStyle: true;
             placeholderOpacity: true;
+            invalidFocusShadow: true;
             focusShadow: true;
             transitionDuration: true;
             disabledBackground: true;
             disabledBorderColor: true;
             disabledColor: true;
+            filledFocusBackground: true;
         };
+        small: { fontSize: true; paddingX: true; paddingY: true };
+        large: { fontSize: true; paddingX: true; paddingY: true };
     };
     checkbox: {
         root: {
@@ -465,6 +470,9 @@ export type AuraComponentShapes = {
     inputswitch: {
         root: {
             width: true;
+            borderColor: true;
+            hoverBorderColor: true;
+            hoverHandleBackground: true;
             height: true;
             borderRadius: true;
             background: true;
@@ -478,18 +486,35 @@ export type AuraComponentShapes = {
             disabledOpacity: true;
             focusRing: { width: true; style: true; color: true; offset: true };
         };
-        handle: { size: true; offset: true; borderRadius: true };
+        handle: { size: true; offset: true; borderRadius: true; checkedTravelAdjustment: true; transitionDuration: true };
     };
     dropdown: {
-        root: { background: true; borderColor: true; borderRadius: true; color: true; hoverBorderColor: true; focusBorderColor: true; filledBackground: true; invalidBorderColor: true; disabledOpacity: true };
-        label: { color: true; placeholderColor: true; paddingX: true; paddingY: true };
+        root: {
+            background: true;
+            borderWidth: true;
+            borderColor: true;
+            borderRadius: true;
+            color: true;
+            hoverBorderColor: true;
+            focusBorderColor: true;
+            focusShadow: true;
+            invalidFocusShadow: true;
+            filledInvalidFocusShadow: true;
+            invalidKeyboardOutline: true;
+            filledInvalidKeyboardOutline: true;
+            filledBackground: true;
+            invalidBorderColor: true;
+            disabledOpacity: true;
+        };
+        label: { color: true; placeholderColor: true; paddingX: true; paddingY: true; clearPadding: true };
         trigger: { color: true; width: true };
         panel: { background: true; borderColor: true; color: true; borderWidth: true; borderRadius: true; shadow: true; listPadding: true };
-        header: { padding: true; filterPadding: true; filterIconOffset: true };
-        option: { padding: true; color: true; focusBackground: true; selectedBackground: true; selectedFocusBackground: true };
+        header: { padding: true; borderWidth: true; borderColor: true; filterPadding: true; filterIconOffset: true; filterMarginInlineEnd: true };
+        optionGroup: { padding: true; color: true; background: true; fontWeight: true };
+        option: { padding: true; color: true; focusBackground: true; selectedBackground: true; selectedFocusBackground: true; selectedColor: true; selectedFocusColor: true; disabledOpacity: true; checkIconGap: true };
     };
     autocomplete: {
-        root: { invalidBorderColor: true; disabledOpacity: true };
+        root: { invalidBorderColor: true; disabledOpacity: true; joinedBorderWidth: true; joinedFocusShadow: true };
         multipleContainer: {
             background: true;
             borderColor: true;
@@ -505,9 +530,11 @@ export type AuraComponentShapes = {
             borderStyle: true;
             placeholderColor: true;
             placeholderOpacity: true;
+            invalidFocusShadow: true;
             disabledOpacity: true;
             focusShadow: true;
             transitionDuration: true;
+            joinedInvalidFocusShadow: true;
             gap: true;
         };
         token: { background: true; color: true; borderRadius: true; hoverBackground: true; focusBackground: true; paddingX: true; paddingY: true; gap: true; focusShadow: true };
@@ -543,9 +570,13 @@ export type AuraComponentShapes = {
             placeholderOpacity: true;
             filledBackground: true;
             invalidBorderColor: true;
+            invalidFocusShadow: true;
             disabledOpacity: true;
             focusShadow: true;
             transitionDuration: true;
+            joinedBorderWidth: true;
+            joinedFocusShadow: true;
+            joinedInvalidFocusShadow: true;
         };
         multipleInput: { background: true; color: true; placeholderColor: true };
         dropdown: {
@@ -562,6 +593,7 @@ export type AuraComponentShapes = {
             disabledOpacity: true;
             focusShadow: true;
             transitionDuration: true;
+            joinedBorderWidth: true;
         };
         tokenIcon: { color: true; hoverColor: true; focusShadow: true };
         footer: { borderColor: true; color: true; padding: true };
@@ -599,6 +631,7 @@ export type AuraComponentShapes = {
             selectedBackground: true;
             selectedBorderColor: true;
             selectedColor: true;
+            selectedHoverColor: true;
             selectedHoverBackground: true;
             selectedHoverBorderColor: true;
             focusBorderColor: true;
@@ -610,15 +643,15 @@ export type AuraComponentShapes = {
             focusRing: { width: true; style: true; color: true; offset: true };
         };
         label: { color: true; selectedColor: true; hoverColor: true; selectedHoverColor: true; fontWeight: true };
-        icon: { color: true; selectedColor: true; size: true; gap: true };
+        icon: { color: true; selectedColor: true; selectedHoverColor: true; size: true; gap: true };
     };
     splitbutton: {
         root: { borderRadius: true; disabledOpacity: true };
-        button: { background: true; color: true; hoverBackground: true; activeBackground: true };
+        button: { background: true; color: true; hoverBackground: true; activeBackground: true; activeColor: true };
         menuButton: { width: true };
         panel: { background: true; color: true; borderColor: true; borderRadius: true; padding: true; shadow: true };
     };
-    floatlabel: { label: { color: true; activeColor: true; invalidColor: true; offsetX: true; activeTop: true; activeFontSize: true; transitionDuration: true } };
+    floatlabel: { label: { color: true; activeColor: true; activeTextareaColor: true; invalidColor: true; invalidFocusColor: true; offsetX: true; activeTop: true; activeFontSize: true; transitionDuration: true } };
     iconfield: { root: { iconOffset: true; inputPadding: true } };
     inputicon: { root: { color: true; size: true } };
     calendar: {
@@ -636,21 +669,62 @@ export type AuraComponentShapes = {
             paddingY: true;
             disabledOpacity: true;
             focusShadow: true;
+            restShadow: true;
+            openFocusShadow: true;
+            openFocusBorderColor: true;
+            focusHoverBorderColor: true;
+            borderWidth: true;
+            openFocusHoverBorderColor: true;
+            invalidOpenFocusBorderColor: true;
+            invalidOpenFocusShadow: true;
+            invalidFocusShadow: true;
+            joinedFrameWidth: true;
+            joinedFrameFocusShadow: true;
+            joinedFrameOpenFocusBorderColor: true;
+            joinedFrameOpenFocusShadow: true;
+            joinedFrameOpenFocusHoverBorderColor: true;
+            joinedFrameInvalidFocusShadow: true;
+            joinedFrameInvalidOpenFocusShadow: true;
+            joinedBorderWidth: true;
+            joinedFocusShadow: true;
+            joinedInvalidFocusBorderColor: true;
+            joinedInvalidFocusShadow: true;
+            joinedOpenFocusShadow: true;
+            joinedInvalidOpenFocusShadow: true;
             transitionDuration: true;
         };
         panel: { background: true; color: true; borderColor: true; borderRadius: true; padding: true; shadow: true };
         header: { background: true; color: true; borderColor: true; padding: true; fontWeight: true };
         grid: { headerPadding: true; cellPadding: true; compactHeaderPadding: true; compactCellPadding: true };
-        navigationButton: { color: true; hoverColor: true; hoverBackground: true; activeColor: true; activeBackground: true; size: true; borderRadius: true; focusColor: true; disabledOpacity: true };
-        dropdown: { background: true; color: true; hoverBackground: true; width: true };
+        navigationButton: {
+            color: true;
+            hoverColor: true;
+            hoverBackground: true;
+            activeColor: true;
+            activeBackground: true;
+            size: true;
+            borderRadius: true;
+            focusColor: true;
+            disabledOpacity: true;
+            overlayActiveColor: true;
+            overlayActiveBackground: true;
+            overlayBorderWidth: true;
+            overlayHoverBorderColor: true;
+        };
+        dropdown: { joinedBorderWidth: true; background: true; color: true; hoverBackground: true; width: true };
         day: {
             color: true;
             hoverBackground: true;
             hoverColor: true;
             selectedBackground: true;
             selectedColor: true;
+            selectedHoverBackground: true;
+            selectedHoverBorder: true;
+            todaySelectedHoverBackground: true;
             todayBackground: true;
             todayColor: true;
+            todayHoverColor: true;
+            todayShadow: true;
             otherMonthColor: true;
             size: true;
             borderRadius: true;
@@ -706,12 +780,13 @@ export type AuraComponentShapes = {
     };
     editor: {
         root: { borderColor: true; borderRadius: true; focusBorderColor: true; invalidBorderColor: true; disabledOpacity: true };
-        toolbar: { background: true; borderColor: true; padding: true };
+        toolbar: { background: true; color: true; borderColor: true; padding: true };
         content: { background: true; color: true; padding: true; placeholderColor: true; fontFamily: true; fontSize: true };
         tool: { color: true; hoverColor: true; activeColor: true; hoverBackground: true };
+        picker: { background: true; color: true; borderColor: true; borderRadius: true; shadow: true; hoverBackground: true; hoverColor: true; selectedBackground: true; selectedColor: true };
         tooltip: { background: true; color: true; borderColor: true; borderRadius: true };
     };
-    inputgroup: { addon: { background: true; color: true; borderColor: true } };
+    inputgroup: { addon: { background: true; color: true; borderColor: true; minWidth: true; paddingX: true; paddingY: true } };
     inputmask: {
         root: {
             background: true;
@@ -728,9 +803,11 @@ export type AuraComponentShapes = {
             placeholderOpacity: true;
             filledBackground: true;
             invalidBorderColor: true;
+            invalidFocusShadow: true;
             disabledOpacity: true;
             focusShadow: true;
             transitionDuration: true;
+            filledFocusBackground: true;
         };
     };
     inputnumber: {
@@ -750,9 +827,11 @@ export type AuraComponentShapes = {
             placeholderOpacity: true;
             filledBackground: true;
             invalidBorderColor: true;
+            invalidFocusShadow: true;
             disabledOpacity: true;
             focusShadow: true;
             transitionDuration: true;
+            filledFocusBackground: true;
         };
         button: {
             background: true;
@@ -786,6 +865,7 @@ export type AuraComponentShapes = {
             placeholderOpacity: true;
             filledBackground: true;
             invalidBorderColor: true;
+            invalidFocusShadow: true;
             disabledOpacity: true;
             focusShadow: true;
             transitionDuration: true;
@@ -808,6 +888,7 @@ export type AuraComponentShapes = {
             placeholderOpacity: true;
             filledBackground: true;
             invalidBorderColor: true;
+            invalidFocusShadow: true;
             disabledOpacity: true;
             focusShadow: true;
             transitionDuration: true;
@@ -831,6 +912,7 @@ export type AuraComponentShapes = {
             placeholderOpacity: true;
             filledBackground: true;
             invalidBorderColor: true;
+            invalidFocusShadow: true;
             disabledOpacity: true;
             focusShadow: true;
             transitionDuration: true;
@@ -858,10 +940,12 @@ export type AuraComponentShapes = {
             placeholderOpacity: true;
             filledBackground: true;
             invalidBorderColor: true;
+            invalidFocusShadow: true;
             disabledOpacity: true;
             focusShadow: true;
             transitionDuration: true;
             gap: true;
+            minHeight: true;
         };
         input: { background: true; color: true; placeholderColor: true };
         token: { background: true; color: true; hoverBackground: true; focusBackground: true; borderRadius: true; paddingX: true; paddingY: true; gap: true; focusShadow: true };
@@ -884,6 +968,7 @@ export type AuraComponentShapes = {
             placeholderOpacity: true;
             filledBackground: true;
             invalidBorderColor: true;
+            invalidFocusShadow: true;
             disabledOpacity: true;
             focusShadow: true;
             transitionDuration: true;
@@ -904,6 +989,11 @@ export type AuraComponentShapes = {
             disabledOpacity: true;
             transitionDuration: true;
             focusRing: { width: true; style: true; color: true; offset: true };
+            focusShadow: true;
+            invalidFocusShadow: true;
+            filledInvalidFocusShadow: true;
+            invalidKeyboardOutline: true;
+            filledInvalidKeyboardOutline: true;
         };
         label: { color: true; placeholderColor: true; paddingX: true; paddingY: true };
         trigger: { color: true; width: true };
@@ -1033,8 +1123,14 @@ export type AuraComponentShapes = {
             disabledOpacity: true;
             transitionDuration: true;
             focusRing: { width: true; style: true; color: true; offset: true };
+            focusShadow: true;
+            invalidFocusShadow: true;
+            filledInvalidFocusShadow: true;
+            invalidKeyboardOutline: true;
+            filledInvalidKeyboardOutline: true;
+            filledFocusBackground: true;
         };
-        label: { color: true; placeholderColor: true; paddingX: true; paddingY: true };
+        label: { color: true; placeholderColor: true; paddingX: true; paddingY: true; clearance: true };
         trigger: { color: true; width: true };
         panel: { background: true; borderColor: true; color: true; borderRadius: true; shadow: true; padding: true };
         header: { background: true; color: true; borderColor: true; padding: true; gap: true };
@@ -1074,6 +1170,9 @@ export type AuraComponentShapes = {
             paddingY: true;
             disabledOpacity: true;
             gap: true;
+            selectedHoverColor: true;
+            selectedFocusColor: true;
+            legacyFocusShadow: true;
         };
         toggler: { color: true; hoverColor: true; hoverBackground: true; size: true; borderRadius: true; focusRing: { width: true; style: true; color: true; offset: true } };
         nodeIcon: { color: true; selectedColor: true };
@@ -1112,10 +1211,16 @@ export type AuraComponentShapes = {
             disabledOpacity: true;
             transitionDuration: true;
             focusRing: { width: true; style: true; color: true; offset: true };
+            focusShadow: true;
+            invalidFocusShadow: true;
+            filledInvalidFocusShadow: true;
+            invalidKeyboardOutline: true;
+            filledInvalidKeyboardOutline: true;
+            borderWidth: true;
         };
         label: { color: true; placeholderColor: true; paddingX: true; paddingY: true };
         trigger: { color: true; width: true };
-        panel: { background: true; borderColor: true; color: true; borderRadius: true; shadow: true; padding: true };
+        panel: { background: true; borderColor: true; color: true; borderRadius: true; shadow: true; padding: true; borderWidth: true };
         option: {
             background: true;
             color: true;
@@ -1147,6 +1252,7 @@ export type AuraComponentShapes = {
             width: true;
             height: true;
             borderRadius: true;
+            focusShadow: true;
             focusRing: { width: true; style: true; color: true; offset: true };
         };
     };
@@ -1183,7 +1289,7 @@ export type AuraComponentShapes = {
             transitionDuration: true;
             focusRing: { width: true; style: true; color: true; offset: true };
         };
-        icon: { size: true };
+        icon: { size: true; customSelectedColor: true };
         unchecked: { background: true; borderColor: true; color: true; hoverBackground: true; hoverBorderColor: true };
     };
     multistatecheckbox: {
@@ -1207,7 +1313,7 @@ export type AuraComponentShapes = {
             transitionDuration: true;
             focusRing: { width: true; style: true; color: true; offset: true };
         };
-        icon: { size: true };
+        icon: { size: true; customSelectedColor: true };
     };
     dialog: {
         root: { background: true; borderColor: true; color: true; borderRadius: true; shadow: true; borderWidth: true; borderStyle: true };
@@ -1270,7 +1376,11 @@ export type AuraComponentShapes = {
         closeIcon: { size: true; color: true };
         arrow: { color: true; borderColor: true; size: true; outerSize: true; inset: true; gap: true };
     };
-    tooltip: { root: { background: true; borderColor: true; color: true; borderRadius: true; shadow: true }; text: { padding: true }; arrow: { color: true; thickness: true; depth: true; offset: true } };
+    tooltip: {
+        root: { background: true; borderColor: true; color: true; borderRadius: true; shadow: true; borderWidth: true };
+        text: { padding: true; fontSize: true };
+        arrow: { display: true; color: true; thickness: true; depth: true; offset: true };
+    };
     confirmpopup: {
         root: { background: true; borderColor: true; color: true; borderRadius: true; shadow: true };
         content: { background: true; color: true; padding: true; gap: true };
@@ -1304,7 +1414,7 @@ export type AuraComponentShapes = {
         message: { color: true; margin: true };
     };
     tieredmenu: {
-        root: { background: true; borderColor: true; color: true; borderRadius: true; shadow: true; padding: true };
+        root: { background: true; borderColor: true; color: true; borderRadius: true; shadow: true; padding: true; width: true };
         item: {
             background: true;
             color: true;
@@ -1344,6 +1454,8 @@ export type AuraComponentShapes = {
             disabledOpacity: true;
             transitionDuration: true;
             focusRing: { width: true; style: true; color: true; offset: true };
+            stockActiveColor: true;
+            expandedColor: true;
         };
         label: { color: true };
         icon: { color: true; hoverColor: true; focusColor: true; activeColor: true; size: true };
@@ -1410,7 +1522,7 @@ export type AuraComponentShapes = {
         submenuIcon: { color: true; hoverColor: true; focusColor: true; activeColor: true };
         groupLabel: { color: true };
         separator: { background: true };
-        mask: { background: true; color: true; transitionDuration: true };
+        mask: { background: true; color: true; transitionDuration: true; unstyledBackground: true };
     };
     blockui: { root: { background: true; color: true }; mask: { background: true; color: true; transitionDuration: true } };
     accordion: {
@@ -1429,8 +1541,10 @@ export type AuraComponentShapes = {
             padding: true;
             gap: true;
             fontWeight: true;
+            focusColor: true;
             focusShadow: true;
         };
+        colorScheme: { light: { header: { focusColor: true } } };
         icon: { color: true; activeColor: true };
         content: { background: true; borderColor: true; borderRadius: true; color: true; padding: true };
     };
@@ -1597,7 +1711,7 @@ export type AuraComponentShapes = {
         emptyMessage: { color: true; paddingX: true; paddingY: true };
     };
     tree: {
-        root: { background: true; color: true; borderColor: true; borderWidth: true; borderRadius: true; padding: true; disabledOpacity: true };
+        root: { background: true; color: true; borderColor: true; borderWidth: true; borderRadius: true; padding: true; disabledOpacity: true; emptySectionScale: true };
         header: { background: true; color: true; borderColor: true; paddingX: true; paddingY: true; fontWeight: true };
         footer: { background: true; color: true; borderColor: true; paddingX: true; paddingY: true; fontWeight: true };
         node: {
@@ -1835,6 +1949,11 @@ export type AuraComponentShapes = {
             disabledOpacity: true;
             transitionDuration: true;
             focusRing: { width: true; style: true; color: true; offset: true };
+            rootHoverBackground: true;
+            rootPressedBackground: true;
+            rootPressedColor: true;
+            leafPressedBackground: true;
+            leafPressedColor: true;
         };
         label: { color: true };
         icon: { color: true; hoverColor: true; focusColor: true; activeColor: true; size: true };
@@ -1862,7 +1981,7 @@ export type AuraComponentShapes = {
         start: { color: true };
         end: { color: true };
         panel: { background: true; color: true; borderColor: true; borderRadius: true; padding: true; shadow: true };
-        submenu: { padding: true };
+        submenu: { padding: true; width: true };
         submenuHeader: { background: true; color: true; padding: true; fontWeight: true };
         grid: { gap: true };
         column: { padding: true };
@@ -2002,6 +2121,8 @@ export type AuraComponentShapes = {
             borderColor: true;
             hoverBorderColor: true;
             activeBorderColor: true;
+            pressedBackground: true;
+            pressedColor: true;
             fontWeight: true;
         };
         label: { color: true };
@@ -2046,12 +2167,12 @@ export type AuraComponentShapes = {
             focusRing: { width: true; style: true; color: true; offset: true };
         };
         closeIcon: { color: true; size: true };
-        success: { background: true; borderColor: true; color: true; colorScheme: { dark: { color: true } } };
-        info: { background: true; borderColor: true; color: true; colorScheme: { dark: { color: true } } };
-        warn: { background: true; borderColor: true; color: true; colorScheme: { dark: { color: true } } };
-        error: { background: true; borderColor: true; color: true; colorScheme: { dark: { color: true } } };
-        secondary: { background: true; borderColor: true; color: true };
-        contrast: { background: true; borderColor: true; color: true };
+        success: { background: true; borderColor: true; color: true; colorScheme: { dark: { color: true } }; closeButton: { hoverBackground: true; activeBackground: true } };
+        info: { background: true; borderColor: true; color: true; colorScheme: { dark: { color: true } }; closeButton: { hoverBackground: true; activeBackground: true } };
+        warn: { background: true; borderColor: true; color: true; colorScheme: { dark: { color: true } }; closeButton: { hoverBackground: true; activeBackground: true } };
+        error: { background: true; borderColor: true; color: true; colorScheme: { dark: { color: true } }; closeButton: { hoverBackground: true; activeBackground: true } };
+        secondary: { background: true; borderColor: true; color: true; closeButton: { hoverBackground: true; activeBackground: true } };
+        contrast: { background: true; borderColor: true; color: true; closeButton: { hoverBackground: true; activeBackground: true } };
     };
     toast: {
         root: { maxWidth: true };
@@ -2074,15 +2195,15 @@ export type AuraComponentShapes = {
             focusRing: { width: true; style: true; color: true; offset: true };
         };
         closeIcon: { color: true; size: true };
-        success: { background: true; borderColor: true; color: true; colorScheme: { dark: { color: true } } };
-        info: { background: true; borderColor: true; color: true; colorScheme: { dark: { color: true } } };
-        warn: { background: true; borderColor: true; color: true; colorScheme: { dark: { color: true } } };
-        error: { background: true; borderColor: true; color: true; colorScheme: { dark: { color: true } } };
-        secondary: { background: true; borderColor: true; color: true };
-        contrast: { background: true; borderColor: true; color: true };
+        success: { background: true; borderColor: true; color: true; colorScheme: { dark: { color: true } }; closeButton: { hoverBackground: true; activeBackground: true } };
+        info: { background: true; borderColor: true; color: true; colorScheme: { dark: { color: true } }; closeButton: { hoverBackground: true; activeBackground: true } };
+        warn: { background: true; borderColor: true; color: true; colorScheme: { dark: { color: true } }; closeButton: { hoverBackground: true; activeBackground: true } };
+        error: { background: true; borderColor: true; color: true; colorScheme: { dark: { color: true } }; closeButton: { hoverBackground: true; activeBackground: true } };
+        secondary: { background: true; borderColor: true; color: true; closeButton: { hoverBackground: true; activeBackground: true } };
+        contrast: { background: true; borderColor: true; color: true; closeButton: { hoverBackground: true; activeBackground: true } };
     };
     progressbar: { root: { background: true; borderRadius: true; height: true }; value: { background: true; borderRadius: true; indeterminateBackground: true }; label: { color: true; fontSize: true; fontWeight: true } };
-    progressspinner: { root: { size: true; margin: true }; circle: { color: true } };
+    progressspinner: { root: { size: true; margin: true }; circle: { color: true; animationName: true; cycleRed: true; cycleBlue: true; cycleGreen: true; cycleAmber: true } };
     skeleton: { root: { background: true; borderRadius: true }; circle: { borderRadius: true }; wave: { background: true }; colorScheme: { dark: { root: { background: true }; wave: { background: true } } } };
     avatar: {
         root: {
@@ -2447,6 +2568,7 @@ export type AuraTokenPath =
     | 'accordion.header.borderColor'
     | 'accordion.header.borderRadius'
     | 'accordion.header.color'
+    | 'accordion.header.focusColor'
     | 'accordion.header.focusShadow'
     | 'accordion.header.fontWeight'
     | 'accordion.header.gap'
@@ -2472,6 +2594,7 @@ export type AuraTokenPath =
     | 'autocomplete.dropdown.focusShadow'
     | 'autocomplete.dropdown.hoverBackground'
     | 'autocomplete.dropdown.hoverBorderColor'
+    | 'autocomplete.dropdown.joinedBorderWidth'
     | 'autocomplete.dropdown.padding'
     | 'autocomplete.dropdown.transitionDuration'
     | 'autocomplete.dropdown.width'
@@ -2490,6 +2613,10 @@ export type AuraTokenPath =
     | 'autocomplete.input.focusShadow'
     | 'autocomplete.input.hoverBorderColor'
     | 'autocomplete.input.invalidBorderColor'
+    | 'autocomplete.input.invalidFocusShadow'
+    | 'autocomplete.input.joinedBorderWidth'
+    | 'autocomplete.input.joinedFocusShadow'
+    | 'autocomplete.input.joinedInvalidFocusShadow'
     | 'autocomplete.input.paddingX'
     | 'autocomplete.input.paddingY'
     | 'autocomplete.input.placeholderColor'
@@ -2509,6 +2636,8 @@ export type AuraTokenPath =
     | 'autocomplete.multipleContainer.gap'
     | 'autocomplete.multipleContainer.hoverBorderColor'
     | 'autocomplete.multipleContainer.invalidBorderColor'
+    | 'autocomplete.multipleContainer.invalidFocusShadow'
+    | 'autocomplete.multipleContainer.joinedInvalidFocusShadow'
     | 'autocomplete.multipleContainer.paddingX'
     | 'autocomplete.multipleContainer.paddingY'
     | 'autocomplete.multipleContainer.placeholderColor'
@@ -2538,6 +2667,8 @@ export type AuraTokenPath =
     | 'autocomplete.panel.shadow'
     | 'autocomplete.root.disabledOpacity'
     | 'autocomplete.root.invalidBorderColor'
+    | 'autocomplete.root.joinedBorderWidth'
+    | 'autocomplete.root.joinedFocusShadow'
     | 'autocomplete.token.background'
     | 'autocomplete.token.borderRadius'
     | 'autocomplete.token.color'
@@ -2694,11 +2825,20 @@ export type AuraTokenPath =
     | 'button.info.hoverColor'
     | 'button.info.quietColor'
     | 'button.info.quietHoverBackground'
+    | 'button.label.fontWeight'
     | 'button.large.fontSize'
     | 'button.large.paddingX'
     | 'button.large.paddingY'
+    | 'button.link.activeBackground'
+    | 'button.link.activeBorderColor'
+    | 'button.link.activeColor'
     | 'button.link.background'
     | 'button.link.borderColor'
+    | 'button.link.color'
+    | 'button.link.focusOutline'
+    | 'button.link.hoverBackground'
+    | 'button.link.hoverBorderColor'
+    | 'button.link.hoverColor'
     | 'button.outlined.background'
     | 'button.outlined.borderColor'
     | 'button.quiet.color'
@@ -2796,12 +2936,18 @@ export type AuraTokenPath =
     | 'calendar.day.otherMonthColor'
     | 'calendar.day.selectedBackground'
     | 'calendar.day.selectedColor'
+    | 'calendar.day.selectedHoverBackground'
+    | 'calendar.day.selectedHoverBorder'
     | 'calendar.day.size'
     | 'calendar.day.todayBackground'
     | 'calendar.day.todayColor'
+    | 'calendar.day.todayHoverColor'
+    | 'calendar.day.todaySelectedHoverBackground'
+    | 'calendar.day.todayShadow'
     | 'calendar.dropdown.background'
     | 'calendar.dropdown.color'
     | 'calendar.dropdown.hoverBackground'
+    | 'calendar.dropdown.joinedBorderWidth'
     | 'calendar.dropdown.width'
     | 'calendar.grid.cellPadding'
     | 'calendar.grid.compactCellPadding'
@@ -2815,16 +2961,38 @@ export type AuraTokenPath =
     | 'calendar.input.background'
     | 'calendar.input.borderColor'
     | 'calendar.input.borderRadius'
+    | 'calendar.input.borderWidth'
     | 'calendar.input.color'
     | 'calendar.input.disabledOpacity'
     | 'calendar.input.filledBackground'
     | 'calendar.input.focusBorderColor'
+    | 'calendar.input.focusHoverBorderColor'
     | 'calendar.input.focusShadow'
     | 'calendar.input.hoverBorderColor'
     | 'calendar.input.invalidBorderColor'
+    | 'calendar.input.invalidFocusShadow'
+    | 'calendar.input.invalidOpenFocusBorderColor'
+    | 'calendar.input.invalidOpenFocusShadow'
+    | 'calendar.input.joinedBorderWidth'
+    | 'calendar.input.joinedFocusShadow'
+    | 'calendar.input.joinedFrameFocusShadow'
+    | 'calendar.input.joinedFrameInvalidFocusShadow'
+    | 'calendar.input.joinedFrameInvalidOpenFocusShadow'
+    | 'calendar.input.joinedFrameOpenFocusBorderColor'
+    | 'calendar.input.joinedFrameOpenFocusHoverBorderColor'
+    | 'calendar.input.joinedFrameOpenFocusShadow'
+    | 'calendar.input.joinedFrameWidth'
+    | 'calendar.input.joinedInvalidFocusBorderColor'
+    | 'calendar.input.joinedInvalidFocusShadow'
+    | 'calendar.input.joinedInvalidOpenFocusShadow'
+    | 'calendar.input.joinedOpenFocusShadow'
+    | 'calendar.input.openFocusBorderColor'
+    | 'calendar.input.openFocusHoverBorderColor'
+    | 'calendar.input.openFocusShadow'
     | 'calendar.input.paddingX'
     | 'calendar.input.paddingY'
     | 'calendar.input.placeholderColor'
+    | 'calendar.input.restShadow'
     | 'calendar.input.transitionDuration'
     | 'calendar.mask.background'
     | 'calendar.month.borderRadius'
@@ -2841,6 +3009,10 @@ export type AuraTokenPath =
     | 'calendar.navigationButton.focusColor'
     | 'calendar.navigationButton.hoverBackground'
     | 'calendar.navigationButton.hoverColor'
+    | 'calendar.navigationButton.overlayActiveBackground'
+    | 'calendar.navigationButton.overlayActiveColor'
+    | 'calendar.navigationButton.overlayBorderWidth'
+    | 'calendar.navigationButton.overlayHoverBorderColor'
     | 'calendar.navigationButton.size'
     | 'calendar.panel.background'
     | 'calendar.panel.borderColor'
@@ -2944,22 +3116,29 @@ export type AuraTokenPath =
     | 'cascadeselect.panel.background'
     | 'cascadeselect.panel.borderColor'
     | 'cascadeselect.panel.borderRadius'
+    | 'cascadeselect.panel.borderWidth'
     | 'cascadeselect.panel.color'
     | 'cascadeselect.panel.padding'
     | 'cascadeselect.panel.shadow'
     | 'cascadeselect.root.background'
     | 'cascadeselect.root.borderColor'
     | 'cascadeselect.root.borderRadius'
+    | 'cascadeselect.root.borderWidth'
     | 'cascadeselect.root.color'
     | 'cascadeselect.root.disabledOpacity'
     | 'cascadeselect.root.filledBackground'
+    | 'cascadeselect.root.filledInvalidFocusShadow'
+    | 'cascadeselect.root.filledInvalidKeyboardOutline'
     | 'cascadeselect.root.focusBorderColor'
     | 'cascadeselect.root.focusRing.color'
     | 'cascadeselect.root.focusRing.offset'
     | 'cascadeselect.root.focusRing.style'
     | 'cascadeselect.root.focusRing.width'
+    | 'cascadeselect.root.focusShadow'
     | 'cascadeselect.root.hoverBorderColor'
     | 'cascadeselect.root.invalidBorderColor'
+    | 'cascadeselect.root.invalidFocusShadow'
+    | 'cascadeselect.root.invalidKeyboardOutline'
     | 'cascadeselect.root.transitionDuration'
     | 'cascadeselect.trigger.color'
     | 'cascadeselect.trigger.width'
@@ -3052,6 +3231,8 @@ export type AuraTokenPath =
     | 'chips.multipleContainer.gap'
     | 'chips.multipleContainer.hoverBorderColor'
     | 'chips.multipleContainer.invalidBorderColor'
+    | 'chips.multipleContainer.invalidFocusShadow'
+    | 'chips.multipleContainer.minHeight'
     | 'chips.multipleContainer.paddingX'
     | 'chips.multipleContainer.paddingY'
     | 'chips.multipleContainer.placeholderColor'
@@ -3183,6 +3364,7 @@ export type AuraTokenPath =
     | 'contextmenu.item.borderRadius'
     | 'contextmenu.item.color'
     | 'contextmenu.item.disabledOpacity'
+    | 'contextmenu.item.expandedColor'
     | 'contextmenu.item.focusBackground'
     | 'contextmenu.item.focusColor'
     | 'contextmenu.item.focusRing.color'
@@ -3193,6 +3375,7 @@ export type AuraTokenPath =
     | 'contextmenu.item.hoverBackground'
     | 'contextmenu.item.hoverColor'
     | 'contextmenu.item.padding'
+    | 'contextmenu.item.stockActiveColor'
     | 'contextmenu.item.transitionDuration'
     | 'contextmenu.label.color'
     | 'contextmenu.root.background'
@@ -3381,6 +3564,7 @@ export type AuraTokenPath =
     | 'datatable.radiobutton.iconSize'
     | 'datatable.radiobutton.size'
     | 'datatable.reorderIndicator.color'
+    | 'datatable.reorderIndicator.rowColor'
     | 'datatable.root.background'
     | 'datatable.root.borderColor'
     | 'datatable.root.borderRadius'
@@ -3576,18 +3760,30 @@ export type AuraTokenPath =
     | 'dock.item.transitionDuration'
     | 'dock.menu.gap'
     | 'dock.root.color'
+    | 'dropdown.header.borderColor'
+    | 'dropdown.header.borderWidth'
     | 'dropdown.header.filterIconOffset'
+    | 'dropdown.header.filterMarginInlineEnd'
     | 'dropdown.header.filterPadding'
     | 'dropdown.header.padding'
+    | 'dropdown.label.clearPadding'
     | 'dropdown.label.color'
     | 'dropdown.label.paddingX'
     | 'dropdown.label.paddingY'
     | 'dropdown.label.placeholderColor'
+    | 'dropdown.option.checkIconGap'
     | 'dropdown.option.color'
+    | 'dropdown.option.disabledOpacity'
     | 'dropdown.option.focusBackground'
     | 'dropdown.option.padding'
     | 'dropdown.option.selectedBackground'
+    | 'dropdown.option.selectedColor'
     | 'dropdown.option.selectedFocusBackground'
+    | 'dropdown.option.selectedFocusColor'
+    | 'dropdown.optionGroup.background'
+    | 'dropdown.optionGroup.color'
+    | 'dropdown.optionGroup.fontWeight'
+    | 'dropdown.optionGroup.padding'
     | 'dropdown.panel.background'
     | 'dropdown.panel.borderColor'
     | 'dropdown.panel.borderRadius'
@@ -3598,12 +3794,18 @@ export type AuraTokenPath =
     | 'dropdown.root.background'
     | 'dropdown.root.borderColor'
     | 'dropdown.root.borderRadius'
+    | 'dropdown.root.borderWidth'
     | 'dropdown.root.color'
     | 'dropdown.root.disabledOpacity'
     | 'dropdown.root.filledBackground'
+    | 'dropdown.root.filledInvalidFocusShadow'
+    | 'dropdown.root.filledInvalidKeyboardOutline'
     | 'dropdown.root.focusBorderColor'
+    | 'dropdown.root.focusShadow'
     | 'dropdown.root.hoverBorderColor'
     | 'dropdown.root.invalidBorderColor'
+    | 'dropdown.root.invalidFocusShadow'
+    | 'dropdown.root.invalidKeyboardOutline'
     | 'dropdown.trigger.color'
     | 'dropdown.trigger.width'
     | 'editor.content.background'
@@ -3612,6 +3814,15 @@ export type AuraTokenPath =
     | 'editor.content.fontSize'
     | 'editor.content.padding'
     | 'editor.content.placeholderColor'
+    | 'editor.picker.background'
+    | 'editor.picker.borderColor'
+    | 'editor.picker.borderRadius'
+    | 'editor.picker.color'
+    | 'editor.picker.hoverBackground'
+    | 'editor.picker.hoverColor'
+    | 'editor.picker.selectedBackground'
+    | 'editor.picker.selectedColor'
+    | 'editor.picker.shadow'
     | 'editor.root.borderColor'
     | 'editor.root.borderRadius'
     | 'editor.root.disabledOpacity'
@@ -3623,6 +3834,7 @@ export type AuraTokenPath =
     | 'editor.tool.hoverColor'
     | 'editor.toolbar.background'
     | 'editor.toolbar.borderColor'
+    | 'editor.toolbar.color'
     | 'editor.toolbar.padding'
     | 'editor.tooltip.background'
     | 'editor.tooltip.borderColor'
@@ -3687,9 +3899,11 @@ export type AuraTokenPath =
     | 'fileupload.root.disabledOpacity'
     | 'floatlabel.label.activeColor'
     | 'floatlabel.label.activeFontSize'
+    | 'floatlabel.label.activeTextareaColor'
     | 'floatlabel.label.activeTop'
     | 'floatlabel.label.color'
     | 'floatlabel.label.invalidColor'
+    | 'floatlabel.label.invalidFocusColor'
     | 'floatlabel.label.offsetX'
     | 'floatlabel.label.transitionDuration'
     | 'focusRing.color'
@@ -3876,6 +4090,9 @@ export type AuraTokenPath =
     | 'inputgroup.addon.background'
     | 'inputgroup.addon.borderColor'
     | 'inputgroup.addon.color'
+    | 'inputgroup.addon.minWidth'
+    | 'inputgroup.addon.paddingX'
+    | 'inputgroup.addon.paddingY'
     | 'inputicon.root.color'
     | 'inputicon.root.size'
     | 'inputmask.root.background'
@@ -3886,10 +4103,12 @@ export type AuraTokenPath =
     | 'inputmask.root.color'
     | 'inputmask.root.disabledOpacity'
     | 'inputmask.root.filledBackground'
+    | 'inputmask.root.filledFocusBackground'
     | 'inputmask.root.focusBorderColor'
     | 'inputmask.root.focusShadow'
     | 'inputmask.root.hoverBorderColor'
     | 'inputmask.root.invalidBorderColor'
+    | 'inputmask.root.invalidFocusShadow'
     | 'inputmask.root.paddingX'
     | 'inputmask.root.paddingY'
     | 'inputmask.root.placeholderColor'
@@ -3916,10 +4135,12 @@ export type AuraTokenPath =
     | 'inputnumber.input.color'
     | 'inputnumber.input.disabledOpacity'
     | 'inputnumber.input.filledBackground'
+    | 'inputnumber.input.filledFocusBackground'
     | 'inputnumber.input.focusBorderColor'
     | 'inputnumber.input.focusShadow'
     | 'inputnumber.input.hoverBorderColor'
     | 'inputnumber.input.invalidBorderColor'
+    | 'inputnumber.input.invalidFocusShadow'
     | 'inputnumber.input.paddingX'
     | 'inputnumber.input.paddingY'
     | 'inputnumber.input.placeholderColor'
@@ -3939,6 +4160,7 @@ export type AuraTokenPath =
     | 'inputotp.input.focusShadow'
     | 'inputotp.input.hoverBorderColor'
     | 'inputotp.input.invalidBorderColor'
+    | 'inputotp.input.invalidFocusShadow'
     | 'inputotp.input.paddingX'
     | 'inputotp.input.paddingY'
     | 'inputotp.input.placeholderColor'
@@ -3948,9 +4170,12 @@ export type AuraTokenPath =
     | 'inputotp.root.disabledOpacity'
     | 'inputotp.root.gap'
     | 'inputswitch.handle.borderRadius'
+    | 'inputswitch.handle.checkedTravelAdjustment'
     | 'inputswitch.handle.offset'
     | 'inputswitch.handle.size'
+    | 'inputswitch.handle.transitionDuration'
     | 'inputswitch.root.background'
+    | 'inputswitch.root.borderColor'
     | 'inputswitch.root.borderRadius'
     | 'inputswitch.root.checkedBackground'
     | 'inputswitch.root.checkedHandleBackground'
@@ -3964,8 +4189,13 @@ export type AuraTokenPath =
     | 'inputswitch.root.handleBackground'
     | 'inputswitch.root.height'
     | 'inputswitch.root.hoverBackground'
+    | 'inputswitch.root.hoverBorderColor'
+    | 'inputswitch.root.hoverHandleBackground'
     | 'inputswitch.root.invalidBorderColor'
     | 'inputswitch.root.width'
+    | 'inputtext.large.fontSize'
+    | 'inputtext.large.paddingX'
+    | 'inputtext.large.paddingY'
     | 'inputtext.root.background'
     | 'inputtext.root.borderColor'
     | 'inputtext.root.borderRadius'
@@ -3977,15 +4207,20 @@ export type AuraTokenPath =
     | 'inputtext.root.disabledColor'
     | 'inputtext.root.disabledOpacity'
     | 'inputtext.root.filledBackground'
+    | 'inputtext.root.filledFocusBackground'
     | 'inputtext.root.focusBorderColor'
     | 'inputtext.root.focusShadow'
     | 'inputtext.root.hoverBorderColor'
     | 'inputtext.root.invalidBorderColor'
+    | 'inputtext.root.invalidFocusShadow'
     | 'inputtext.root.paddingX'
     | 'inputtext.root.paddingY'
     | 'inputtext.root.placeholderColor'
     | 'inputtext.root.placeholderOpacity'
     | 'inputtext.root.transitionDuration'
+    | 'inputtext.small.fontSize'
+    | 'inputtext.small.paddingX'
+    | 'inputtext.small.paddingY'
     | 'inputtextarea.root.background'
     | 'inputtextarea.root.borderColor'
     | 'inputtextarea.root.borderRadius'
@@ -3998,6 +4233,7 @@ export type AuraTokenPath =
     | 'inputtextarea.root.focusShadow'
     | 'inputtextarea.root.hoverBorderColor'
     | 'inputtextarea.root.invalidBorderColor'
+    | 'inputtextarea.root.invalidFocusShadow'
     | 'inputtextarea.root.paddingX'
     | 'inputtextarea.root.paddingY'
     | 'inputtextarea.root.placeholderColor'
@@ -4242,7 +4478,12 @@ export type AuraTokenPath =
     | 'megamenu.item.gap'
     | 'megamenu.item.hoverBackground'
     | 'megamenu.item.hoverColor'
+    | 'megamenu.item.leafPressedBackground'
+    | 'megamenu.item.leafPressedColor'
     | 'megamenu.item.padding'
+    | 'megamenu.item.rootHoverBackground'
+    | 'megamenu.item.rootPressedBackground'
+    | 'megamenu.item.rootPressedColor'
     | 'megamenu.item.transitionDuration'
     | 'megamenu.label.color'
     | 'megamenu.mobileMenu.background'
@@ -4267,6 +4508,7 @@ export type AuraTokenPath =
     | 'megamenu.separator.margin'
     | 'megamenu.start.color'
     | 'megamenu.submenu.padding'
+    | 'megamenu.submenu.width'
     | 'megamenu.submenuHeader.background'
     | 'megamenu.submenuHeader.color'
     | 'megamenu.submenuHeader.fontWeight'
@@ -4288,6 +4530,7 @@ export type AuraTokenPath =
     | 'mention.input.focusShadow'
     | 'mention.input.hoverBorderColor'
     | 'mention.input.invalidBorderColor'
+    | 'mention.input.invalidFocusShadow'
     | 'mention.input.paddingX'
     | 'mention.input.paddingY'
     | 'mention.input.placeholderColor'
@@ -4462,31 +4705,43 @@ export type AuraTokenPath =
     | 'messages.closeIcon.size'
     | 'messages.contrast.background'
     | 'messages.contrast.borderColor'
+    | 'messages.contrast.closeButton.activeBackground'
+    | 'messages.contrast.closeButton.hoverBackground'
     | 'messages.contrast.color'
     | 'messages.detail.color'
     | 'messages.detail.fontSize'
     | 'messages.error.background'
     | 'messages.error.borderColor'
+    | 'messages.error.closeButton.activeBackground'
+    | 'messages.error.closeButton.hoverBackground'
     | 'messages.error.color'
     | 'messages.icon.color'
     | 'messages.icon.size'
     | 'messages.info.background'
     | 'messages.info.borderColor'
+    | 'messages.info.closeButton.activeBackground'
+    | 'messages.info.closeButton.hoverBackground'
     | 'messages.info.color'
     | 'messages.root.borderRadius'
     | 'messages.root.borderWidth'
     | 'messages.root.margin'
     | 'messages.secondary.background'
     | 'messages.secondary.borderColor'
+    | 'messages.secondary.closeButton.activeBackground'
+    | 'messages.secondary.closeButton.hoverBackground'
     | 'messages.secondary.color'
     | 'messages.success.background'
     | 'messages.success.borderColor'
+    | 'messages.success.closeButton.activeBackground'
+    | 'messages.success.closeButton.hoverBackground'
     | 'messages.success.color'
     | 'messages.summary.color'
     | 'messages.summary.fontSize'
     | 'messages.summary.fontWeight'
     | 'messages.warn.background'
     | 'messages.warn.borderColor'
+    | 'messages.warn.closeButton.activeBackground'
+    | 'messages.warn.closeButton.hoverBackground'
     | 'messages.warn.color'
     | 'messages.wrapper.gap'
     | 'messages.wrapper.padding'
@@ -4531,6 +4786,7 @@ export type AuraTokenPath =
     | 'mobilenav.mask.background'
     | 'mobilenav.mask.color'
     | 'mobilenav.mask.transitionDuration'
+    | 'mobilenav.mask.unstyledBackground'
     | 'mobilenav.root.background'
     | 'mobilenav.root.borderRadius'
     | 'mobilenav.root.color'
@@ -4635,13 +4891,18 @@ export type AuraTokenPath =
     | 'multiselect.root.color'
     | 'multiselect.root.disabledOpacity'
     | 'multiselect.root.filledBackground'
+    | 'multiselect.root.filledInvalidFocusShadow'
+    | 'multiselect.root.filledInvalidKeyboardOutline'
     | 'multiselect.root.focusBorderColor'
     | 'multiselect.root.focusRing.color'
     | 'multiselect.root.focusRing.offset'
     | 'multiselect.root.focusRing.style'
     | 'multiselect.root.focusRing.width'
+    | 'multiselect.root.focusShadow'
     | 'multiselect.root.hoverBorderColor'
     | 'multiselect.root.invalidBorderColor'
+    | 'multiselect.root.invalidFocusShadow'
+    | 'multiselect.root.invalidKeyboardOutline'
     | 'multiselect.root.transitionDuration'
     | 'multiselect.token.background'
     | 'multiselect.token.borderRadius'
@@ -4654,6 +4915,7 @@ export type AuraTokenPath =
     | 'multiselect.token.removeIconHoverColor'
     | 'multiselect.trigger.color'
     | 'multiselect.trigger.width'
+    | 'multistatecheckbox.icon.customSelectedColor'
     | 'multistatecheckbox.icon.size'
     | 'multistatecheckbox.root.background'
     | 'multistatecheckbox.root.borderColor'
@@ -5023,6 +5285,7 @@ export type AuraTokenPath =
     | 'password.input.hoverBorderColor'
     | 'password.input.iconPadding'
     | 'password.input.invalidBorderColor'
+    | 'password.input.invalidFocusShadow'
     | 'password.input.paddingX'
     | 'password.input.paddingY'
     | 'password.input.placeholderColor'
@@ -5145,7 +5408,12 @@ export type AuraTokenPath =
     | 'progressbar.value.background'
     | 'progressbar.value.borderRadius'
     | 'progressbar.value.indeterminateBackground'
+    | 'progressspinner.circle.animationName'
     | 'progressspinner.circle.color'
+    | 'progressspinner.circle.cycleAmber'
+    | 'progressspinner.circle.cycleBlue'
+    | 'progressspinner.circle.cycleGreen'
+    | 'progressspinner.circle.cycleRed'
     | 'progressspinner.root.margin'
     | 'progressspinner.root.size'
     | 'purple.500'
@@ -5380,6 +5648,7 @@ export type AuraTokenPath =
     | 'slider.handle.focusRing.offset'
     | 'slider.handle.focusRing.style'
     | 'slider.handle.focusRing.width'
+    | 'slider.handle.focusShadow'
     | 'slider.handle.height'
     | 'slider.handle.hoverBackground'
     | 'slider.handle.hoverBorderColor'
@@ -5436,6 +5705,7 @@ export type AuraTokenPath =
     | 'speeddial.root.disabledOpacity'
     | 'speeddial.root.gap'
     | 'splitbutton.button.activeBackground'
+    | 'splitbutton.button.activeColor'
     | 'splitbutton.button.background'
     | 'splitbutton.button.color'
     | 'splitbutton.button.hoverBackground'
@@ -5611,6 +5881,8 @@ export type AuraTokenPath =
     | 'tabmenu.item.hoverBorderColor'
     | 'tabmenu.item.hoverColor'
     | 'tabmenu.item.padding'
+    | 'tabmenu.item.pressedBackground'
+    | 'tabmenu.item.pressedColor'
     | 'tabmenu.item.transitionDuration'
     | 'tabmenu.label.color'
     | 'tabmenu.root.background'
@@ -5737,6 +6009,7 @@ export type AuraTokenPath =
     | 'tieredmenu.root.color'
     | 'tieredmenu.root.padding'
     | 'tieredmenu.root.shadow'
+    | 'tieredmenu.root.width'
     | 'tieredmenu.separator.borderColor'
     | 'tieredmenu.separator.margin'
     | 'tieredmenu.submenu.background'
@@ -5786,17 +6059,23 @@ export type AuraTokenPath =
     | 'toast.content.padding'
     | 'toast.contrast.background'
     | 'toast.contrast.borderColor'
+    | 'toast.contrast.closeButton.activeBackground'
+    | 'toast.contrast.closeButton.hoverBackground'
     | 'toast.contrast.color'
     | 'toast.detail.color'
     | 'toast.detail.fontSize'
     | 'toast.detail.margin'
     | 'toast.error.background'
     | 'toast.error.borderColor'
+    | 'toast.error.closeButton.activeBackground'
+    | 'toast.error.closeButton.hoverBackground'
     | 'toast.error.color'
     | 'toast.icon.color'
     | 'toast.icon.size'
     | 'toast.info.background'
     | 'toast.info.borderColor'
+    | 'toast.info.closeButton.activeBackground'
+    | 'toast.info.closeButton.hoverBackground'
     | 'toast.info.color'
     | 'toast.message.borderRadius'
     | 'toast.message.borderWidth'
@@ -5805,19 +6084,26 @@ export type AuraTokenPath =
     | 'toast.root.maxWidth'
     | 'toast.secondary.background'
     | 'toast.secondary.borderColor'
+    | 'toast.secondary.closeButton.activeBackground'
+    | 'toast.secondary.closeButton.hoverBackground'
     | 'toast.secondary.color'
     | 'toast.success.background'
     | 'toast.success.borderColor'
+    | 'toast.success.closeButton.activeBackground'
+    | 'toast.success.closeButton.hoverBackground'
     | 'toast.success.color'
     | 'toast.summary.color'
     | 'toast.summary.fontSize'
     | 'toast.summary.fontWeight'
     | 'toast.warn.background'
     | 'toast.warn.borderColor'
+    | 'toast.warn.closeButton.activeBackground'
+    | 'toast.warn.closeButton.hoverBackground'
     | 'toast.warn.color'
     | 'toggleButton.icon.color'
     | 'toggleButton.icon.gap'
     | 'toggleButton.icon.selectedColor'
+    | 'toggleButton.icon.selectedHoverColor'
     | 'toggleButton.icon.size'
     | 'toggleButton.label.color'
     | 'toggleButton.label.fontWeight'
@@ -5844,6 +6130,7 @@ export type AuraTokenPath =
     | 'toggleButton.root.selectedColor'
     | 'toggleButton.root.selectedHoverBackground'
     | 'toggleButton.root.selectedHoverBorderColor'
+    | 'toggleButton.root.selectedHoverColor'
     | 'toolbar.center.gap'
     | 'toolbar.end.gap'
     | 'toolbar.root.background'
@@ -5856,13 +6143,16 @@ export type AuraTokenPath =
     | 'toolbar.start.gap'
     | 'tooltip.arrow.color'
     | 'tooltip.arrow.depth'
+    | 'tooltip.arrow.display'
     | 'tooltip.arrow.offset'
     | 'tooltip.arrow.thickness'
     | 'tooltip.root.background'
     | 'tooltip.root.borderColor'
     | 'tooltip.root.borderRadius'
+    | 'tooltip.root.borderWidth'
     | 'tooltip.root.color'
     | 'tooltip.root.shadow'
+    | 'tooltip.text.fontSize'
     | 'tooltip.text.padding'
     | 'transitionDuration'
     | 'tree.checkbox.background'
@@ -5953,6 +6243,7 @@ export type AuraTokenPath =
     | 'tree.root.borderWidth'
     | 'tree.root.color'
     | 'tree.root.disabledOpacity'
+    | 'tree.root.emptySectionScale'
     | 'tree.root.padding'
     | 'tree.toggler.background'
     | 'tree.toggler.borderRadius'
@@ -6020,6 +6311,7 @@ export type AuraTokenPath =
     | 'treeselect.header.color'
     | 'treeselect.header.gap'
     | 'treeselect.header.padding'
+    | 'treeselect.label.clearance'
     | 'treeselect.label.color'
     | 'treeselect.label.paddingX'
     | 'treeselect.label.paddingY'
@@ -6033,12 +6325,15 @@ export type AuraTokenPath =
     | 'treeselect.node.gap'
     | 'treeselect.node.hoverBackground'
     | 'treeselect.node.hoverColor'
+    | 'treeselect.node.legacyFocusShadow'
     | 'treeselect.node.paddingX'
     | 'treeselect.node.paddingY'
     | 'treeselect.node.selectedBackground'
     | 'treeselect.node.selectedColor'
     | 'treeselect.node.selectedFocusBackground'
+    | 'treeselect.node.selectedFocusColor'
     | 'treeselect.node.selectedHoverBackground'
+    | 'treeselect.node.selectedHoverColor'
     | 'treeselect.nodeIcon.color'
     | 'treeselect.nodeIcon.selectedColor'
     | 'treeselect.panel.background'
@@ -6053,13 +6348,19 @@ export type AuraTokenPath =
     | 'treeselect.root.color'
     | 'treeselect.root.disabledOpacity'
     | 'treeselect.root.filledBackground'
+    | 'treeselect.root.filledFocusBackground'
+    | 'treeselect.root.filledInvalidFocusShadow'
+    | 'treeselect.root.filledInvalidKeyboardOutline'
     | 'treeselect.root.focusBorderColor'
     | 'treeselect.root.focusRing.color'
     | 'treeselect.root.focusRing.offset'
     | 'treeselect.root.focusRing.style'
     | 'treeselect.root.focusRing.width'
+    | 'treeselect.root.focusShadow'
     | 'treeselect.root.hoverBorderColor'
     | 'treeselect.root.invalidBorderColor'
+    | 'treeselect.root.invalidFocusShadow'
+    | 'treeselect.root.invalidKeyboardOutline'
     | 'treeselect.root.transitionDuration'
     | 'treeselect.toggler.borderRadius'
     | 'treeselect.toggler.color'
@@ -6199,6 +6500,7 @@ export type AuraTokenPath =
     | 'treetable.toggler.hoverBackground'
     | 'treetable.toggler.hoverColor'
     | 'treetable.toggler.size'
+    | 'tristatecheckbox.icon.customSelectedColor'
     | 'tristatecheckbox.icon.size'
     | 'tristatecheckbox.root.background'
     | 'tristatecheckbox.root.borderColor'

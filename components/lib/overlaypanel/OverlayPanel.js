@@ -33,6 +33,7 @@ export const OverlayPanel = React.forwardRef((inProps, ref) => {
     const overlayEventListener = React.useRef(null);
     const pendingTargetRef = React.useRef(null);
     const bindOverlayTimer = React.useRef(null);
+    const pendingAlignment = React.useRef(null);
 
     const [bindOverlayListener, unbindOverlayListener] = useOverlayListener({
         target: currentTargetRef,
@@ -136,6 +137,7 @@ export const OverlayPanel = React.forwardRef((inProps, ref) => {
         if (visibleState) {
             currentTargetRef.current = nextTarget;
             align();
+            scheduleAlignment();
         } else {
             openAt(nextTarget);
         }
@@ -159,9 +161,11 @@ export const OverlayPanel = React.forwardRef((inProps, ref) => {
         ZIndexUtils.set('overlay', overlayRef.current, (context && context.autoZIndex) || MantleUI.autoZIndex, (context && context.zIndex.overlay) || MantleUI.zIndex.overlay);
         DomHandler.addStyles(overlayRef.current, { position: 'absolute', top: '0', left: '0' });
         align();
+        scheduleAlignment();
     };
 
     const onEntered = () => {
+        align();
         cancelOverlayBind();
         /**
          * With cssTransition=false, onEntered may run synchronously before visibleState updates, causing the outside-click listener not to bind.
@@ -176,6 +180,7 @@ export const OverlayPanel = React.forwardRef((inProps, ref) => {
     };
 
     const onExit = () => {
+        cancelAlignment();
         cancelOverlayBind();
         unbindOverlayListener();
     };
@@ -203,27 +208,52 @@ export const OverlayPanel = React.forwardRef((inProps, ref) => {
         }
     };
 
+    const cancelAlignment = () => {
+        const pending = pendingAlignment.current;
+
+        if (pending) {
+            pending.view.cancelAnimationFrame(pending.frame);
+            pendingAlignment.current = null;
+        }
+    };
+
+    const scheduleAlignment = () => {
+        cancelAlignment();
+
+        const overlay = overlayRef.current;
+        const target = currentTargetRef.current;
+        const view = overlay?.ownerDocument.defaultView;
+
+        if (view?.requestAnimationFrame) {
+            const frame = view.requestAnimationFrame(() => {
+                pendingAlignment.current = null;
+
+                // Portal styling can settle after the initial transition measurement.
+                if (overlayRef.current === overlay && currentTargetRef.current === target && target?.isConnected !== false) {
+                    align();
+                }
+            });
+
+            pendingAlignment.current = { view, frame };
+        }
+    };
+
     const align = () => {
-        if (currentTargetRef.current && overlayRef.current) {
-            DomHandler.absolutePosition(overlayRef.current, currentTargetRef.current);
+        const overlay = overlayRef.current;
+        const target = currentTargetRef.current;
 
-            const containerOffset = DomHandler.getOffset(overlayRef.current);
-            const targetOffset = DomHandler.getOffset(currentTargetRef.current);
-            let arrowLeft = 0;
+        if (target && overlay) {
+            DomHandler.absolutePosition(overlay, target);
 
-            if (containerOffset.left < targetOffset.left) {
-                arrowLeft = targetOffset.left - containerOffset.left;
-            }
+            const containerOffset = DomHandler.getOffset(overlay);
+            const targetOffset = DomHandler.getOffset(target);
+            const arrowLeft = Math.max(0, targetOffset.left - containerOffset.left);
+            // CSSOM may expand 'bottom' to 'center bottom'.
+            const flipped = overlay.style.transformOrigin.split(/\s+/).includes('bottom');
 
-            overlayRef.current.style.setProperty('--overlayArrowLeft', `${arrowLeft}px`);
-
-            if (containerOffset.top < targetOffset.top) {
-                overlayRef.current.setAttribute('data-p-overlaypanel-flipped', 'true');
-                isUnstyled && DomHandler.addClass(overlayRef.current, 'p-overlaypanel-flipped');
-            } else {
-                overlayRef.current.setAttribute('data-p-overlaypanel-flipped', 'false');
-                isUnstyled && DomHandler.removeClass(overlayRef.current, 'p-overlaypanel-flipped');
-            }
+            overlay.style.setProperty('--overlayArrowLeft', `${arrowLeft}px`);
+            overlay.setAttribute('data-p-overlaypanel-flipped', String(flipped));
+            overlay.classList.toggle('p-overlaypanel-flipped', flipped);
         }
     };
 
@@ -258,6 +288,7 @@ export const OverlayPanel = React.forwardRef((inProps, ref) => {
     });
 
     useUnmountEffect(() => {
+        cancelAlignment();
         cancelOverlayBind();
         pendingTargetRef.current = null;
 

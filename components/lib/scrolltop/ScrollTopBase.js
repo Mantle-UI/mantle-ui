@@ -33,22 +33,34 @@ const styles = `
         display: none;
     }
     
-    .p-scrolltop-enter {
-        opacity: 0;
-    }
-    
     .p-scrolltop-enter-active {
-        opacity: 1;
-        transition: opacity .15s;
+        animation: p-scrolltop-fade-in var(--p-scrolltop-motion-duration, var(--mantle-scrolltop-root-motion-duration, 150ms)) both;
     }
-    
-    .p-scrolltop-exit {
-        opacity: 1;
-    }
-    
+
     .p-scrolltop-exit-active {
-        opacity: 0;
-        transition: opacity .15s;
+        animation: p-scrolltop-fade-out var(--p-scrolltop-motion-duration, var(--mantle-scrolltop-root-motion-duration, 150ms)) both;
+    }
+
+    @keyframes p-scrolltop-fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @keyframes p-scrolltop-fade-out {
+        from { opacity: 1; }
+        to { opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .p-scrolltop-enter-active,
+        .p-scrolltop-exit-active {
+            animation: none;
+            transition: none;
+        }
+
+        .p-scrolltop-exit-active {
+            opacity: 0;
+        }
     }
 }
 `;

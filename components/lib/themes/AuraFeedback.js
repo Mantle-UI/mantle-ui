@@ -57,15 +57,18 @@ const closeButtonTokens = () => ({
     focusRing: focusRingTokens()
 });
 
+const noticeSeverityFeedbackTokens = () => Object.fromEntries(Object.entries(noticeSeverityTokens()).map(([severity, colors]) => [severity, { ...colors, closeButton: { hoverBackground: 'initial', activeBackground: 'initial' } }]));
+
 /** Feedback skins use the severity names exposed by each component's API. */
 export const auraFeedbackComponents = {
     badge: {
-        root: { background: '{primary.color}', color: '{primary.contrastColor}', borderRadius: '{borderRadius.xl}', fontSize: '0.75rem', fontWeight: '700', size: '1.5rem', padding: '0 0.5rem' },
+        root: { background: '{primary.color}', color: '{selectionSurface.onAccent}', borderRadius: '{borderRadius.xl}', fontSize: '0.75rem', fontWeight: '700', size: '1.5rem', padding: '0 0.5rem' },
         large: { fontSize: '1.125rem', size: '2.25rem' },
         xlarge: { fontSize: '1.5rem', size: '3rem' },
         dot: { size: '0.5rem', borderRadius: '50%' },
         noGutter: { borderRadius: '50%' },
-        ...filledSeverityTokens()
+        ...filledSeverityTokens(),
+        danger: { background: '{red.500}', color: 'color-mix(in srgb, {red.950} 60%, #000000)' }
     },
     chip: {
         root: { background: '{selectionSurface.hover}', color: '{text.color}', borderRadius: '1.5rem', paddingX: '0.75rem', paddingY: '0', gap: '0.5rem' },
@@ -99,7 +102,7 @@ export const auraFeedbackComponents = {
         detail: { color: 'inherit', fontSize: '1rem' },
         closeButton: closeButtonTokens(),
         closeIcon: { color: 'inherit', size: '1rem' },
-        ...noticeSeverityTokens()
+        ...noticeSeverityFeedbackTokens()
     },
     toast: {
         root: { maxWidth: '25rem' },
@@ -110,16 +113,23 @@ export const auraFeedbackComponents = {
         detail: { color: 'inherit', fontSize: '1rem', margin: '0.5rem 0 0' },
         closeButton: closeButtonTokens(),
         closeIcon: { color: 'inherit', size: '1rem' },
-        ...noticeSeverityTokens()
+        ...noticeSeverityFeedbackTokens()
     },
     progressbar: {
         root: { background: '{surface.200}', borderRadius: '{borderRadius.md}', height: '1.5rem' },
         value: { background: '{primary.color}', borderRadius: '{progressbar.root.borderRadius}', indeterminateBackground: '{progressbar.value.background}' },
-        label: { color: '{primary.contrastColor}', fontSize: '1rem', fontWeight: '500' }
+        label: { color: '{selectionSurface.onAccent}', fontSize: '1rem', fontWeight: '500' }
     },
     progressspinner: {
         root: { size: '100px', margin: '0 auto' },
-        circle: { color: '{primary.color}' }
+        circle: {
+            color: '{primary.color}',
+            animationName: 'none',
+            cycleRed: '#d62d20',
+            cycleBlue: '#0057e7',
+            cycleGreen: '#008744',
+            cycleAmber: '#ffa700'
+        }
     },
     skeleton: {
         root: { background: '{surface.200}', borderRadius: '{borderRadius.md}' },

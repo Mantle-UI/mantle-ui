@@ -264,6 +264,41 @@ describe('ColorPicker alpha values', () => {
         expect(screen.getByRole('slider', { name: 'Opacity' })).toHaveValue('50');
     });
 
+    it.each([
+        ['hex', 'ff000080', '80'],
+        ['rgb', { r: 255, g: 0, b: 0, a: 0.5 }, 0.5],
+        ['hsb', { h: 0, s: 100, b: 100, a: 0.5 }, 0.5]
+    ])('continues a held %s drag when the parent acknowledges an earlier color', (format, value, opacity) => {
+        const onChange = jest.fn();
+        const picker = (selectedValue) => <ColorPicker inline alpha format={format} value={selectedValue} onChange={onChange} />;
+        const { container, rerender } = render(picker(value));
+        const selector = container.querySelector('.p-colorpicker-color-selector');
+
+        rectangle(selector);
+        fireEvent.mouseDown(selector, { clientX: 75, clientY: 75 });
+        fireEvent.mouseMove(document, { clientX: 100, clientY: 50 });
+
+        const earlierValue = onChange.mock.calls[0][0].value;
+
+        expect(onChange.mock.calls[1][0].value).not.toEqual(earlierValue);
+        const handle = container.querySelector('.p-colorpicker-color-handle');
+        const latestPosition = [handle.style.left, handle.style.top];
+
+        rerender(picker(earlierValue));
+        expect([handle.style.left, handle.style.top]).toEqual(latestPosition);
+        fireEvent.mouseMove(document, { clientX: 125, clientY: 25 });
+        expect(onChange).toHaveBeenCalledTimes(3);
+        expect(onChange.mock.calls[2][0].value).not.toEqual(earlierValue);
+
+        for (const [{ value: emitted }] of onChange.mock.calls) {
+            expect(typeof emitted === 'string' ? emitted.slice(-2) : emitted.a).toBe(opacity);
+        }
+
+        fireEvent.mouseUp(document);
+        fireEvent.mouseMove(document, { clientX: 150, clientY: 60 });
+        expect(onChange).toHaveBeenCalledTimes(3);
+    });
+
     it('uses defaultColor as hex even with an object value format', () => {
         const onChange = jest.fn();
 

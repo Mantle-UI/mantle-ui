@@ -44,89 +44,53 @@ export const PickListTransferControls = React.memo((props) => {
     const moveAllRightDisabled = ObjectUtils.isEmpty(props.visibleSourceList);
     const moveAllLeftDisabled = ObjectUtils.isEmpty(props.visibleTargetList);
 
-    const moveRight = (event) => {
-        const selection = props.sourceSelection;
+    const transfer = (event, direction, candidates) => {
+        const toTarget = direction === 'toTarget' || direction === 'allToTarget';
+        const from = (toTarget ? props.source : props.target) ?? [];
+        const to = (toTarget ? props.target : props.source) ?? [];
+        const itemKey = (item) => (props.dataKey ? ObjectUtils.resolveFieldData(item, props.dataKey) : item);
+        const moveAll = direction === 'allToTarget' || direction === 'allToSource';
+        const occupied = moveAll ? null : new Set(to.map(itemKey));
+        const moved = new Set();
+        const value = [];
 
-        if (ObjectUtils.isNotEmpty(selection)) {
-            let targetList = [...props.target];
-            let sourceList = [...props.source];
+        for (const item of candidates ?? []) {
+            if (!moveAll) {
+                const key = itemKey(item);
 
-            for (let i = 0; i < selection.length; i++) {
-                const selectedItem = selection[i];
-
-                if (ObjectUtils.findIndexInList(selectedItem, targetList, props.dataKey) === -1) {
-                    targetList.push(sourceList.splice(ObjectUtils.findIndexInList(selectedItem, sourceList, props.dataKey), 1)[0]);
+                if (occupied.has(key)) {
+                    continue;
                 }
-            }
 
-            if (props.onTransfer) {
-                props.onTransfer({
-                    originalEvent: event,
-                    source: sourceList,
-                    target: targetList,
-                    direction: 'toTarget'
-                });
-            }
-        }
-    };
-
-    const moveAllRight = (event) => {
-        if (props.source) {
-            let targetList = [...props.target, ...props.visibleSourceList];
-            let sourceList = props.source.filter((s) => !props.visibleSourceList.some((vs) => vs === s));
-
-            if (props.onTransfer) {
-                props.onTransfer({
-                    originalEvent: event,
-                    source: sourceList,
-                    target: targetList,
-                    direction: 'allToTarget'
-                });
-            }
-        }
-    };
-
-    const moveLeft = (event) => {
-        const selection = props.targetSelection;
-
-        if (ObjectUtils.isNotEmpty(selection)) {
-            let targetList = [...props.target];
-            let sourceList = [...props.source];
-
-            for (let i = 0; i < selection.length; i++) {
-                let selectedItem = selection[i];
-
-                if (ObjectUtils.findIndexInList(selectedItem, sourceList, props.dataKey) === -1) {
-                    sourceList.push(targetList.splice(ObjectUtils.findIndexInList(selectedItem, targetList, props.dataKey), 1)[0]);
+                if (key !== null && typeof key === 'object' && (ObjectUtils.findIndexInList(item, to, props.dataKey) >= 0 || ObjectUtils.findIndexInList(item, value, props.dataKey) >= 0)) {
+                    continue;
                 }
+
+                occupied.add(key);
             }
 
-            if (props.onTransfer) {
-                props.onTransfer({
-                    originalEvent: event,
-                    source: sourceList,
-                    target: targetList,
-                    direction: 'toSource'
-                });
-            }
+            moved.add(item);
+            value.push(item);
+        }
+
+        if (value.length > 0) {
+            const remaining = from.filter((item) => !moved.has(item));
+            const destination = [...to, ...value];
+
+            props.onTransfer?.({
+                originalEvent: event,
+                source: toTarget ? remaining : destination,
+                target: toTarget ? destination : remaining,
+                direction,
+                value
+            });
         }
     };
 
-    const moveAllLeft = (event) => {
-        if (props.source) {
-            let sourceList = [...props.source, ...props.visibleTargetList];
-            let targetList = props.target.filter((t) => !props.visibleTargetList.some((vt) => vt === t));
-
-            if (props.onTransfer) {
-                props.onTransfer({
-                    originalEvent: event,
-                    source: sourceList,
-                    target: targetList,
-                    direction: 'allToSource'
-                });
-            }
-        }
-    };
+    const moveRight = (event) => transfer(event, 'toTarget', props.sourceSelection);
+    const moveAllRight = (event) => transfer(event, 'allToTarget', props.visibleSourceList);
+    const moveLeft = (event) => transfer(event, 'toSource', props.targetSelection);
+    const moveAllLeft = (event) => transfer(event, 'allToSource', props.visibleTargetList);
 
     const buttonsProps = mergeProps(
         {

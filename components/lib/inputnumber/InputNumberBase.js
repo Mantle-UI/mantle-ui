@@ -13,6 +13,7 @@ const classes = {
         }),
     input: ({ props, context }) =>
         classNames('p-inputnumber-input', {
+            'p-inputnumber-explicit-outlined': props.variant === 'outlined',
             'p-variant-filled': props.variant ? props.variant === 'filled' : context && context.inputStyle === 'filled'
         }),
     buttonGroup: 'p-inputnumber-button-group',

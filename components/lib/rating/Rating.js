@@ -125,6 +125,14 @@ export const Rating = React.memo(
             }
         };
 
+        const renderIcon = (icon, iconProps) => {
+            if (typeof icon === 'string') {
+                return <span {...iconProps} className={classNames(iconProps.className, icon)} />;
+            }
+
+            return IconUtils.getJSXIcon(icon, iconProps, { props });
+        };
+
         const createIcons = () => {
             return Array.from({ length: props.stars }, (_, i) => i + 1).map((value) => {
                 const active = value <= props.value;
@@ -132,16 +140,18 @@ export const Rating = React.memo(
                     {
                         className: cx('onIcon')
                     },
-                    getPTOptions(props.value, 'onIcon')
+                    getPTOptions(value, 'onIcon'),
+                    props.onIconProps
                 );
                 const offIconProps = mergeProps(
                     {
                         className: cx('onIcon')
                     },
-                    getPTOptions(props.value, 'offIcon')
+                    getPTOptions(value, 'offIcon'),
+                    props.offIconProps
                 );
-                const icon = active ? { type: props.onIcon || <StarFillIcon {...onIconProps} /> } : { type: props.offIcon || <StarIcon {...offIconProps} /> };
-                const content = IconUtils.getJSXIcon(icon.type, active ? { ...onIconProps } : { ...offIconProps }, { props });
+                const icon = active ? props.onIcon || <StarFillIcon {...onIconProps} /> : props.offIcon || <StarIcon {...offIconProps} />;
+                const content = renderIcon(icon, active ? onIconProps : offIconProps);
 
                 const itemProps = mergeProps(
                     {
@@ -165,7 +175,7 @@ export const Rating = React.memo(
                         onFocus: () => setFocusedOptionIndex(value),
                         onBlur: () => setFocusedOptionIndex(-1)
                     },
-                    getPTOptions(props.value, 'item')
+                    getPTOptions(value, 'item')
                 );
 
                 return (
@@ -182,10 +192,11 @@ export const Rating = React.memo(
                     {
                         className: cx('cancelIcon')
                     },
-                    ptm('cancelIcon')
+                    ptm('cancelIcon'),
+                    props.cancelIconProps
                 );
                 const icon = props.cancelIcon || <BanIcon {...cancelIconProps} />;
-                const content = IconUtils.getJSXIcon(icon, { ...cancelIconProps, ...props.cancelIconProps }, { props });
+                const content = renderIcon(icon, cancelIconProps);
 
                 const cancelItemProps = mergeProps(
                     {

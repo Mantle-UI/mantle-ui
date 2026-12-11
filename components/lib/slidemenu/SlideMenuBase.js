@@ -82,9 +82,29 @@ const styles = `
     }
     
     .p-slidemenu .p-menuitem-link .p-submenu-icon {
-        margin-left: auto;
+        margin-inline-start: auto;
     }
     
+    .p-slidemenu .p-slidemenu-direction-icon:dir(rtl) {
+        transform: scaleX(-1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .p-slidemenu .p-slidemenu-rootlist,
+        .p-slidemenu.p-connected-overlay-enter-active,
+        .p-slidemenu.p-connected-overlay-exit-active {
+            transition-duration: 0s !important;
+        }
+    }
+
+    @media (forced-colors: active) {
+        .p-slidemenu .p-menuitem-link:focus-visible,
+        .p-slidemenu .p-slidemenu-backward:focus-visible {
+            outline: 2px solid Highlight;
+            outline-offset: -2px;
+        }
+    }
+
     .p-slidemenu .p-slidemenu-wrapper {
         position: relative;
     }
@@ -124,8 +144,8 @@ const styles = `
 const inlineStyles = {
     menu: ({ subProps: props }) => ({
         width: props.menuWidth + 'px',
-        left: props.root ? -1 * props.level * props.menuWidth + 'px' : props.menuWidth + 'px',
-        transitionProperty: props.root ? 'left' : 'none',
+        insetInlineStart: props.root ? -1 * props.level * props.menuWidth + 'px' : props.menuWidth + 'px',
+        transitionProperty: props.root ? 'inset-inline-start' : 'none',
         transitionDuration: props.effectDuration + 'ms',
         transitionTimingFunction: props.easing
     })

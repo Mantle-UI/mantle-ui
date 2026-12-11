@@ -4,6 +4,7 @@ exports[`InputText when input has className only 1 className is printed 1`] = `
 <div>
   <input
     class="jest p-inputtext p-component p-filled"
+    data-mantle-standalone-inputtext=""
     data-pc-name="inputtext"
     data-pc-section="root"
   />
@@ -14,6 +15,7 @@ exports[`InputText when input is blank it should not have filled state 1`] = `
 <div>
   <input
     class="p-inputtext p-component"
+    data-mantle-standalone-inputtext=""
     data-pc-name="inputtext"
     data-pc-section="root"
   />
@@ -24,6 +26,7 @@ exports[`InputText when input is disabled it should render as disabled 1`] = `
 <div>
   <input
     class="p-inputtext p-component p-disabled"
+    data-mantle-standalone-inputtext=""
     data-pc-name="inputtext"
     data-pc-section="root"
     disabled=""
@@ -35,6 +38,7 @@ exports[`InputText when input is enabled then input accepts data entry and have 
 <div>
   <input
     class="p-inputtext p-component p-filled"
+    data-mantle-standalone-inputtext=""
     data-pc-name="inputtext"
     data-pc-section="root"
   />
@@ -45,6 +49,7 @@ exports[`InputText when input is is set for validation only 1`] = `
 <div>
   <input
     class="p-inputtext p-component p-filled"
+    data-mantle-standalone-inputtext=""
     data-pc-name="inputtext"
     data-pc-section="root"
   />

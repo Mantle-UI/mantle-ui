@@ -1,8 +1,8 @@
-const cssVariable = (prefix, path) =>
+const cssVariable = (prefix, path, fallback) =>
     `var(--${prefix}-${path
         .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
         .replaceAll('.', '-')
-        .toLowerCase()})`;
+        .toLowerCase()}${fallback ? ', ' + fallback : ''})`;
 
 const rule = (selectors, declarations) => `${Array.isArray(selectors) ? selectors.join(',\n') : selectors} {\n${declarations}\n}\n`;
 
@@ -97,6 +97,10 @@ const menuCss = ({ name, variable, nested = false, direct = false }) => {
     // Menu's documented template callback can replace the content wrapper with
     // an action that retains the supplied option className.
     const templateLink = name === 'menu' ? `${root} .p-menuitem > .p-menuitem-link` : null;
+    const contextMenu = name === 'contextmenu';
+    const stockActiveColor = contextMenu ? variable('contextmenu.item.stockActiveColor') : undefined;
+    const stateColor = (part, state) => variable(`${name}.${part}.${state}Color`, state === 'active' ? stockActiveColor : undefined);
+    const expandedLink = contextMenu ? `${enabledItem}.p-menuitem-active:where([aria-expanded="true"]) > .p-menuitem-content:not(.p-disabled) > ${enabledLink}` : null;
 
     const stateTargets = (state) => {
         const itemState = state === 'focus' ? '.p-focus' : state === 'active' ? '.p-menuitem-active' : '';
@@ -116,15 +120,15 @@ const menuCss = ({ name, variable, nested = false, direct = false }) => {
 
         return [
             rule(painters, `    background: ${variable(`${name}.item.${state}Background`)};`),
-            rule(selectors, `    color: ${variable(`${name}.item.${state}Color`)};${state === 'focus' ? `\n${focusCss(`${name}.item`, variable)}` : ''}`),
+            rule(selectors, `    color: ${stateColor('item', state)};${state === 'focus' ? `\n${focusCss(`${name}.item`, variable)}` : ''}`),
             rule(
                 selectors.map((selector) => `${selector} .p-menuitem-icon`),
-                `    color: ${variable(`${name}.icon.${state}Color`)};`
+                `    color: ${stateColor('icon', state)};`
             ),
             nested
                 ? rule(
                       selectors.map((selector) => `${selector} .p-submenu-icon`),
-                      `    color: ${variable(`${name}.submenuIcon.${state}Color`)};`
+                      `    color: ${stateColor('submenuIcon', state)};`
                   )
                 : ''
         ].join('\n');
@@ -157,6 +161,8 @@ const menuCss = ({ name, variable, nested = false, direct = false }) => {
               )
             : '',
         ...states,
+        // Color only the expanded action, leaving authored label.color and icon colors independent.
+        expandedLink ? rule(expandedLink, `    color: ${variable('contextmenu.item.activeColor', variable('contextmenu.item.expandedColor', stockActiveColor))};`) : '',
         rule(
             direct
                 ? `${root} .p-menuitem.p-disabled > .p-menuitem-link`
@@ -211,13 +217,14 @@ const mobileNavCss = (variable) => {
         rule([`${action}:disabled`, `${action}[aria-disabled="true"]`], `    opacity: ${variable('mobilenav.item.disabledOpacity')};`),
         rule('.p-mobilenav .p-mobilenav-group-label', `    color: ${variable('mobilenav.groupLabel.color')};`),
         rule('.p-mobilenav .p-mobilenav-separator', `    background: ${variable('mobilenav.separator.background')};`),
-        maskCss({ selector: '.p-mobilenav-mask', name: 'mobilenav', variable })
+        maskCss({ selector: '.p-mobilenav-mask', name: 'mobilenav', variable }),
+        rule('.p-mobilenav-mask:where(.p-mobilenav-mask-unstyled)', `    background: ${variable('mobilenav.mask.unstyledBackground', variable('mobilenav.mask.background', 'rgba(0, 0, 0, 0.4)'))};`)
     ].join('\n');
 };
 
 /** Flat rules are scoped by the Mantle theme engine. */
 export const OverlaysCss = ({ prefix = 'mantle' } = {}) => {
-    const variable = (path) => cssVariable(prefix, path);
+    const variable = (path, fallback) => cssVariable(prefix, path, fallback);
 
     return [
         dialogCss({ selector: '.p-dialog', name: 'dialog', maskSelector: '.p-dialog-mask.p-component-overlay', variable }),
@@ -233,7 +240,8 @@ export const OverlaysCss = ({ prefix = 'mantle' } = {}) => {
         closeButtonCss({ selector: '.p-overlaypanel .p-overlaypanel-close', name: 'overlaypanel', iconSelector: '.p-overlaypanel .p-overlaypanel-close-icon', variable }),
         arrowCss({ selector: '.p-overlaypanel', name: 'overlaypanel', variable }),
         surfaceCss({ selector: '.p-tooltip .p-tooltip-text', name: 'tooltip.root', variable }),
-        rule('.p-tooltip .p-tooltip-text', `    padding: ${variable('tooltip.text.padding')};`),
+        rule('.p-tooltip .p-tooltip-text', `    padding: ${variable('tooltip.text.padding')}; font-size: ${variable('tooltip.text.fontSize')}; border-width: ${variable('tooltip.root.borderWidth', variable('border.width'))};`),
+        rule('.p-tooltip .p-tooltip-arrow', `    display: ${variable('tooltip.arrow.display')};`),
         rule(
             '.p-tooltip.p-tooltip-right .p-tooltip-arrow',
             `    margin-top: calc(-1 * ${variable('tooltip.arrow.offset')}); border-width: ${variable('tooltip.arrow.thickness')} ${variable('tooltip.arrow.thickness')} ${variable('tooltip.arrow.thickness')} 0; border-right-color: ${variable('tooltip.arrow.color')};`
@@ -273,6 +281,7 @@ export const OverlaysCss = ({ prefix = 'mantle' } = {}) => {
         rule('.p-menu .p-submenu-header', `    font-weight: ${variable('menu.submenuHeader.fontWeight')};`),
         rule('.p-menu .p-submenu-header.p-disabled', `    opacity: ${variable('menu.item.disabledOpacity')};`),
         menuCss({ name: 'tieredmenu', variable, nested: true }),
+        rule('.p-tieredmenu', `    width: ${variable('tieredmenu.root.width')};`),
         menuCss({ name: 'contextmenu', variable, nested: true }),
         menuCss({ name: 'slidemenu', variable, nested: true, direct: true }),
         contentCss({ selector: '.p-slidemenu .p-slidemenu-backward', name: 'slidemenu.backward', variable }),

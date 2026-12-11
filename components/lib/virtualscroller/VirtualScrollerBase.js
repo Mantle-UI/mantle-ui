@@ -57,6 +57,12 @@ const styles = `
 }
 `;
 
+const styledSizing = `
+:where(.p-virtualscroller-sizing) {
+    box-sizing: border-box;
+}
+`;
+
 export const VirtualScrollerBase = ComponentBase.extend({
     defaultProps: {
         __TYPE: 'VirtualScroller',
@@ -95,6 +101,7 @@ export const VirtualScrollerBase = ComponentBase.extend({
         children: undefined
     },
     css: {
-        styles
+        styles,
+        styledSizing
     }
 });

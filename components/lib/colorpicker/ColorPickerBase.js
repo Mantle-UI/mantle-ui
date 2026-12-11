@@ -64,6 +64,10 @@ const styles = `
         cursor: pointer;
     }
     
+    .p-colorpicker-preview[readonly] {
+        caret-color: transparent;
+    }
+
     .p-colorpicker-panel .p-colorpicker-content {
         position: relative;
     }
@@ -207,8 +211,10 @@ const styles = `
     }
     .p-colorpicker-alpha-preview,
     .p-colorpicker-alpha-enabled .p-colorpicker-preview {
-        background-image: linear-gradient(var(--p-colorpicker-preview-color), var(--p-colorpicker-preview-color)), conic-gradient(var(--p-colorpicker-alpha-checker-dark, #ddd) 25%, var(--p-colorpicker-alpha-checker-light, #fff) 0 50%, var(--p-colorpicker-alpha-checker-dark, #ddd) 0 75%, var(--p-colorpicker-alpha-checker-light, #fff) 0);
-        background-size: 100% 100%, var(--p-colorpicker-alpha-checker-size, 8px) var(--p-colorpicker-alpha-checker-size, 8px);
+        --p-colorpicker-alpha-background-image: linear-gradient(var(--p-colorpicker-preview-color), var(--p-colorpicker-preview-color)), conic-gradient(var(--p-colorpicker-alpha-checker-dark, #ddd) 25%, var(--p-colorpicker-alpha-checker-light, #fff) 0 50%, var(--p-colorpicker-alpha-checker-dark, #ddd) 0 75%, var(--p-colorpicker-alpha-checker-light, #fff) 0);
+        --p-colorpicker-alpha-background-size: 100% 100%, var(--p-colorpicker-alpha-checker-size, 8px) var(--p-colorpicker-alpha-checker-size, 8px);
+        background-image: var(--p-colorpicker-alpha-background-image);
+        background-size: var(--p-colorpicker-alpha-background-size);
     }
 }
 `;

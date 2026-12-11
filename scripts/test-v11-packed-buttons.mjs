@@ -80,8 +80,13 @@ async function run(page, url, mode, scheme) {
         for (const variant of variants.slice(1)) {
             const quiet = page.locator('#' + severity + '-' + variant);
             const token = severity === 'primary' ? ['quiet-color', 'root-color'] : [prefix + '-quiet-color', prefix + '-background', 'quiet-color'];
-            const result = await colors(quiet, { color: token });
-            assert.ok(transparent(result.background), severity + ' ' + variant + ' resting background remains transparent');
+            const isLink = variant === 'link';
+            const result = await colors(quiet, { color: isLink ? ['link-color', ...token] : token, ...(isLink ? { background: ['link-background'] } : {}) });
+            if (isLink && result.wanted.background) {
+                assert.equal(result.background, result.wanted.background, severity + ' authored Link background');
+            } else {
+                assert.ok(transparent(result.background), severity + ' ' + variant + ' resting background remains transparent');
+            }
             assert.equal(result.color, result.wanted.color, severity + ' ' + variant + ' foreground');
             if (variant === 'outlined') assert.equal(result.border, result.wanted.color, severity + ' outlined border');
         }

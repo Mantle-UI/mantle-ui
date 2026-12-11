@@ -29,7 +29,7 @@ export const LastPageLink = React.memo((inProps) => {
         },
         getPTOptions('lastPageIcon')
     );
-    const icon = props.lastPageLinkIcon || <AngleDoubleRightIcon {...lastPageIconProps} />;
+    const icon = props.lastPageLinkIcon || <AngleDoubleRightIcon {...lastPageIconProps} data-p-paginator-directional-icon="true" />;
     const lastPageLinkIcon = IconUtils.getJSXIcon(icon, { ...lastPageIconProps }, { props });
     const lastPageButtonProps = mergeProps(
         {

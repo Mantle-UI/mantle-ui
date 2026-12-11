@@ -43,6 +43,7 @@ import { FloatLabelPassThroughOptions } from '../floatlabel/floatlabel';
 import { GalleriaPassThroughOptions } from '../galleria/galleria';
 import { ImagePassThroughOptions } from '../image/image';
 import { InplacePassThroughOptions } from '../inplace/inplace';
+import { InputGroupAddonPassThroughOptions, InputGroupPassThroughOptions } from '../inputgroup/inputgroup';
 import { InputNumberPassThroughOptions } from '../inputnumber/inputnumber';
 import { InputOtpPassThroughOptions } from '../inputotp/inputotp';
 import { InputSwitchPassThroughOptions } from '../inputswitch/inputswitch';
@@ -462,6 +463,10 @@ export interface MantleUIPTOptions {
      * Custom passthrough(pt) options for InputNumber.
      */
     inputnumber?: InputNumberPassThroughOptions;
+    /** Custom passthrough options for InputGroup. */
+    inputgroup?: InputGroupPassThroughOptions;
+    /** Custom passthrough options for InputGroupAddon. */
+    inputgroupaddon?: InputGroupAddonPassThroughOptions;
     /**
      * Custom passthrough(pt) options for InputOtp.
      */

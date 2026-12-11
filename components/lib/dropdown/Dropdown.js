@@ -7,6 +7,7 @@ import { ChevronUpIcon } from '../icons/chevronup';
 import { SpinnerIcon } from '../icons/spinner';
 import { TimesIcon } from '../icons/times';
 import { OverlayService } from '../overlayservice/OverlayService';
+import { encodeThemeId, useThemeId } from '../themes/ThemeScope';
 import { Tooltip } from '../tooltip/Tooltip';
 import { DomHandler, IconUtils, ObjectUtils, ZIndexUtils, classNames } from '../utils/Utils';
 import { DropdownBase } from './DropdownBase';
@@ -17,6 +18,9 @@ export const Dropdown = React.memo(
         const mergeProps = useMergeProps();
         const context = React.useContext(MantleContext);
         const props = DropdownBase.getProps(inProps, context);
+        const generatedInputId = encodeThemeId(useThemeId());
+        const dropdownId = props.inputId ?? (generatedInputId ? `mantle-dropdown-${generatedInputId}` : undefined);
+        const listId = dropdownId ? `${dropdownId}-list` : undefined;
         const [filterValue, filterState, setFilterState] = useDebounce('', props.filterDelay || 0);
         const [focusedState, setFocusedState] = React.useState(false);
         const [focusedOptionIndex, setFocusedOptionIndex] = React.useState(-1);
@@ -420,7 +424,7 @@ export const Dropdown = React.memo(
         };
 
         const focusOnItem = (index) => {
-            const focusedItem = DomHandler.findSingle(overlayRef.current, `li[id="dropdownItem_${index}"]`);
+            const focusedItem = DomHandler.findSingle(overlayRef.current, `li[role="option"][aria-posinset="${index + 1}"]`);
 
             focusedItem && focusedItem.focus();
         };
@@ -495,7 +499,7 @@ export const Dropdown = React.memo(
                     onOptionSelect(event, visibleOptions[focusedOptionIndex]);
                 }
 
-                state.overlayVisible && hide();
+                overlayVisibleState && hide();
                 event.preventDefault();
             } else {
                 const optionIndex = focusedOptionIndex !== -1 ? findPrevOptionIndex(focusedOptionIndex) : clickedRef.current ? findLastOptionIndex() : findLastFocusedOptionIndex();
@@ -910,6 +914,17 @@ export const Dropdown = React.memo(
 
             if (focusedItem && focusedItem.scrollIntoView) {
                 focusedItem.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            } else if (virtualScrollerRef.current && focusedOptionIndex >= 0) {
+                const scroller = virtualScrollerRef.current;
+                const element = scroller.getElementRef().current;
+                const itemSize = props.virtualScrollerOptions?.itemSize;
+
+                if (element && Number.isFinite(itemSize) && itemSize > 0) {
+                    const itemOffset = focusedOptionIndex * itemSize;
+                    const top = itemOffset < element.scrollTop ? itemOffset : Math.max(0, itemOffset + itemSize - element.clientHeight);
+
+                    scroller.scrollTo({ top, behavior: 'auto' });
+                }
             } else {
                 const highlightItem = DomHandler.findSingle(overlayRef.current, 'li[data-p-highlight="true"]');
 
@@ -1077,7 +1092,8 @@ export const Dropdown = React.memo(
                     required: props.required,
                     defaultValue: option.value,
                     name: props.name,
-                    tabIndex: -1
+                    tabIndex: -1,
+                    'aria-hidden': true
                 },
                 ptm('select')
             );
@@ -1119,7 +1135,7 @@ export const Dropdown = React.memo(
                     defaultValue: value,
                     type: 'text',
                     readOnly: true,
-                    'aria-haspopup': 'listbox',
+                    ...(!props.editable ? comboboxProps : { 'aria-haspopup': 'listbox' }),
                     onFocus: onInputFocus,
                     onBlur: onInputBlur,
                     onKeyDown: onInputKeyDown,
@@ -1156,7 +1172,7 @@ export const Dropdown = React.memo(
                         onKeyDown: onInputKeyDown,
                         onBlur: onInputBlur,
                         tabIndex: !props.disabled ? props.tabIndex || 0 : -1,
-                        'aria-haspopup': 'listbox',
+                        ...comboboxProps,
                         ...ariaProps
                     },
                     ptm('input')
@@ -1258,6 +1274,14 @@ export const Dropdown = React.memo(
 
         const visibleOptions = getVisibleOptions();
         const selectedOption = getSelectedOption();
+        const activeOptionId = overlayVisibleState && listId && !props.virtualScrollerOptions && isValidOption(visibleOptions?.[focusedOptionIndex]) ? `${listId}-option-${focusedOptionIndex}` : undefined;
+        const comboboxProps = {
+            role: 'combobox',
+            'aria-haspopup': 'listbox',
+            'aria-expanded': overlayVisibleState,
+            'aria-controls': overlayVisibleState ? listId : undefined,
+            'aria-activedescendant': activeOptionId
+        };
 
         const hasTooltip = ObjectUtils.isNotEmpty(props.tooltip);
         const otherProps = DropdownBase.getOtherProps(props);
@@ -1279,8 +1303,7 @@ export const Dropdown = React.memo(
                 onContextMenu: props.onContextMenu,
                 onFocus: onFocus,
                 'data-p-disabled': props.disabled,
-                'data-p-focus': focusedState,
-                'aria-activedescendant': focusedState ? `dropdownItem_${focusedOptionIndex}` : undefined
+                'data-p-focus': focusedState
             },
             otherProps
         );
@@ -1328,6 +1351,7 @@ export const Dropdown = React.memo(
                         appendTo={appendTo}
                         cx={cx}
                         filterValue={filterValue}
+                        listId={listId}
                         focusedOptionIndex={focusedOptionIndex}
                         getOptionGroupChildren={getOptionGroupChildren}
                         getOptionGroupLabel={getOptionGroupLabel}

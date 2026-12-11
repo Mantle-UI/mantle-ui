@@ -85,46 +85,17 @@ export const UITreeNode = React.memo((props) => {
         }
     };
 
-    const findNextNonDroppointSibling = (nodeElement) => {
-        const nextNodeSibling = nodeElement.nextSibling;
-
-        if (nextNodeSibling) {
-            const isNextDropPoint = nextNodeSibling.getAttribute('data-pc-section') === 'droppoint';
-
-            if (isNextDropPoint) {
-                //skip drop point and return next elemnt
-                if (nextNodeSibling.nextElementSibling) {
-                    return nextNodeSibling.nextElementSibling;
-                } else {
-                    //nothing after droppoint go outside
-                    return null;
-                }
-            }
-
-            return nextNodeSibling;
-        }
-
-        return null;
-    };
-
     const findNextSiblingOfAncestor = (nodeElement) => {
         const parentNodeElement = getParentNodeElement(nodeElement);
 
-        return parentNodeElement ? findNextNonDroppointSibling(parentNodeElement) || findNextSiblingOfAncestor(parentNodeElement) : null;
+        return parentNodeElement ? getNextElement(parentNodeElement) || findNextSiblingOfAncestor(parentNodeElement) : null;
     };
 
     const findLastVisibleDescendant = (nodeElement) => {
-        const childrenListElement = nodeElement.children[1];
+        const children = nodeElement.children[1];
+        const lastChild = children && [...children.children].reverse().find(isNodeElement);
 
-        if (childrenListElement) {
-            //skip droppoint
-            const offset = props.dragdropScope ? 2 : 1;
-            const lastChildElement = childrenListElement.children[childrenListElement.children.length - offset];
-
-            return findLastVisibleDescendant(lastChildElement);
-        }
-
-        return nodeElement;
+        return lastChild ? findLastVisibleDescendant(lastChild) : nodeElement;
     };
 
     const getParentNodeElement = (nodeElement) => {
@@ -324,11 +295,22 @@ export const UITreeNode = React.memo((props) => {
     };
 
     const onKeyDown = (event) => {
-        if (!isSameNode(event)) {
+        if (props.disabled || !isSameNode(event)) {
             return;
         }
 
-        switch (event.code) {
+        const code = event.code || (event.key === ' ' ? 'Space' : event.key);
+        const horizontal = code === 'ArrowRight' || code === 'ArrowLeft';
+
+        // Leave arrow and activation handling to controls supplied in a node template.
+        if (event.target !== event.currentTarget && !event.target.closest('[data-pc-section="toggler"]') && event.target.closest('input,textarea,select,button,a[href],[contenteditable="true"]') && code !== 'Tab') {
+            return;
+        }
+
+        const rtl = horizontal && getComputedStyle(event.currentTarget).direction === 'rtl';
+        const key = rtl ? (code === 'ArrowRight' ? 'ArrowLeft' : 'ArrowRight') : code;
+
+        switch (key) {
             case 'Tab':
                 onTabKey(event);
 
@@ -373,12 +355,12 @@ export const UITreeNode = React.memo((props) => {
     };
 
     const onArrowDown = (event) => {
-        const nodeElement = event.target.getAttribute('data-pc-section') === 'toggler' ? event.target.closest('[role="treeitem"]') : event.target;
+        const nodeElement = event.currentTarget;
         const listElement = nodeElement.children[1];
         const nextElement = getNextElement(nodeElement);
 
-        if (listElement) {
-            focusRowChange(nodeElement, props.dragdropScope ? listElement.children[1] : listElement.children[0]);
+        if (listElement?.children.length) {
+            focusRowChange(nodeElement, [...listElement.children].find(isNodeElement));
         } else if (nextElement) {
             focusRowChange(nodeElement, nextElement);
         } else {
@@ -393,27 +375,27 @@ export const UITreeNode = React.memo((props) => {
     };
 
     const getPreviousElement = (element) => {
-        const prev = element.previousElementSibling;
+        let previous = element.previousElementSibling;
 
-        if (prev) {
-            return !props.dragdropScope ? prev : prev.previousElementSibling;
+        while (previous && !isNodeElement(previous)) {
+            previous = previous.previousElementSibling;
         }
 
-        return null;
+        return previous;
     };
 
     const getNextElement = (element) => {
-        const next = element.nextElementSibling;
+        let next = element.nextElementSibling;
 
-        if (next) {
-            return !props.dragdropScope ? next : next.nextElementSibling;
+        while (next && !isNodeElement(next)) {
+            next = next.nextElementSibling;
         }
 
-        return null;
+        return next;
     };
 
     const onArrowUp = (event) => {
-        const nodeElement = event.target;
+        const nodeElement = event.currentTarget;
         const previous = getPreviousElement(nodeElement);
 
         if (previous) {
@@ -429,33 +411,38 @@ export const UITreeNode = React.memo((props) => {
         event.preventDefault();
     };
 
+    const isNodeElement = (element) => element.matches('[role="treeitem"]') && !element.matches('[data-pc-section="droppoint"]');
+
     const onArrowRight = (event) => {
-        if (isLeaf || expanded) {
+        if (isLeaf) {
             return;
         }
 
-        event.currentTarget.tabIndex = -1;
+        event.preventDefault();
 
-        expand(event, true);
+        if (expanded) {
+            const children = event.currentTarget.children[1];
+            const child = children && [...children.children].find(isNodeElement);
+
+            focusRowChange(event.currentTarget, child);
+        } else {
+            expand(event, true);
+        }
     };
 
     const onArrowLeft = (event) => {
-        const togglerElement = DomHandler.findSingle(event.currentTarget, '[data-pc-section="toggler"]');
-
-        if (props.level === 0 && !expanded) {
-            return false;
-        }
-
         if (expanded && !isLeaf) {
-            togglerElement.click();
+            collapse(event);
+            event.preventDefault();
 
-            return false;
+            return;
         }
 
-        const target = findBeforeClickableNode(event.currentTarget);
+        const parent = getParentNodeElement(event.currentTarget);
 
-        if (target) {
-            focusRowChange(event.currentTarget, target);
+        if (parent) {
+            focusRowChange(event.currentTarget, parent);
+            event.preventDefault();
         }
     };
 
@@ -471,7 +458,7 @@ export const UITreeNode = React.memo((props) => {
     };
 
     const setAllNodesTabIndexes = () => {
-        const nodes = DomHandler.find(contentRef.current.closest('[data-pc-section="container"]'), '[role="treeitem"]');
+        const nodes = [...DomHandler.find(elementRef.current.closest('[role="tree"]'), '[role="treeitem"]')].filter(isNodeElement);
 
         const hasSelectedNode = [...nodes].some((node) => node.getAttribute('aria-selected') === 'true' || node.getAttribute('aria-checked') === 'true');
 
@@ -487,7 +474,9 @@ export const UITreeNode = React.memo((props) => {
             return;
         }
 
-        [...nodes][0].tabIndex = 0;
+        if (nodes[0]) {
+            nodes[0].tabIndex = 0;
+        }
     };
 
     const setTabIndexForSelectionMode = (event, nodeTouched) => {
@@ -502,27 +491,14 @@ export const UITreeNode = React.memo((props) => {
         }
     };
 
-    const focusRowChange = (firstFocusableRow, currentFocusedRow, lastVisibleDescendant) => {
-        firstFocusableRow.tabIndex = '-1';
-        currentFocusedRow.tabIndex = '0';
+    const focusRowChange = (currentNode, nextNode, lastVisibleDescendant) => {
+        const target = lastVisibleDescendant || nextNode;
 
-        focusNode(lastVisibleDescendant || currentFocusedRow);
-    };
-
-    const findBeforeClickableNode = (node) => {
-        const parentListElement = node.closest('ul').closest('li');
-
-        if (parentListElement) {
-            const prevNodeButton = DomHandler.findSingle(parentListElement, 'button');
-
-            if (prevNodeButton && prevNodeButton.style.visibility !== 'hidden') {
-                return parentListElement;
-            }
-
-            return findBeforeClickableNode(node.previousElementSibling);
+        if (target) {
+            currentNode.tabIndex = -1;
+            target.tabIndex = 0;
+            focusNode(target);
         }
-
-        return null;
     };
 
     const propagateUp = (event) => {
@@ -782,7 +758,7 @@ export const UITreeNode = React.memo((props) => {
             },
             getPTOptions('togglerIcon')
         );
-        const icon = expanded ? props.collapseIcon || <ChevronDownIcon {...togglerIconProps} /> : props.expandIcon || <ChevronRightIcon {...togglerIconProps} />;
+        const icon = expanded ? props.collapseIcon || <ChevronDownIcon {...togglerIconProps} /> : props.expandIcon || <ChevronRightIcon {...togglerIconProps} data-p-tree-expand-icon="true" />;
         const togglerIcon = IconUtils.getJSXIcon(icon, { ...togglerIconProps }, { props, expanded });
         const togglerProps = mergeProps(
             {
@@ -950,7 +926,7 @@ export const UITreeNode = React.memo((props) => {
     };
 
     const createNode = () => {
-        const tabIndex = props.disabled || props.index !== 0 ? -1 : 0;
+        const tabIndex = props.disabled || props.parent || props.index !== 0 ? -1 : 0;
         const selected = isSelected();
         const checked = isChecked();
 

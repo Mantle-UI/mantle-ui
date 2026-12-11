@@ -92,6 +92,9 @@ const menuTokens = (name, nested = false) => ({
 });
 
 /** Component tokens for the legacy overlay and navigation DOM. */
+const tieredMenuTokens = menuTokens('tieredmenu', true);
+const contextMenuTokens = menuTokens('contextmenu', true);
+
 export const auraOverlayComponents = {
     dialog: dialogTokens('dialog'),
     sidebar: {
@@ -100,7 +103,7 @@ export const auraOverlayComponents = {
         content: contentTokens('sidebar', '0 1.25rem 1.25rem'),
         closeButton: closeButtonTokens(),
         closeIcon: { size: '1rem', color: 'inherit' },
-        mask: maskTokens()
+        mask: { ...maskTokens(), background: 'rgba(0, 0, 0, 0.4)' }
     },
     overlaypanel: {
         root: surfaceTokens(),
@@ -110,9 +113,9 @@ export const auraOverlayComponents = {
         arrow: { color: '{overlaypanel.root.background}', borderColor: '{overlaypanel.root.borderColor}', size: '8px', outerSize: '10px', inset: '1.25rem', gap: '10px' }
     },
     tooltip: {
-        root: surfaceTokens(),
-        text: { padding: '0.5rem 0.75rem' },
-        arrow: { color: '{tooltip.root.background}', thickness: '0.25em', depth: '0.25rem', offset: '0.25rem' }
+        root: { ...surfaceTokens(), borderWidth: 'initial' },
+        text: { padding: '0.5rem 0.75rem', fontSize: 'inherit' },
+        arrow: { display: 'block', color: '{tooltip.root.background}', thickness: '0.25em', depth: '0.25rem', offset: '0.25rem' }
     },
     confirmpopup: {
         root: surfaceTokens(),
@@ -131,8 +134,11 @@ export const auraOverlayComponents = {
         ...menuTokens('menu'),
         submenuHeader: { background: '{menu.root.background}', color: '{text.mutedColor}', padding: '0.75rem 1rem', fontWeight: '600' }
     },
-    tieredmenu: menuTokens('tieredmenu', true),
-    contextmenu: menuTokens('contextmenu', true),
+    tieredmenu: { ...tieredMenuTokens, root: { ...tieredMenuTokens.root, width: '12.5rem' } },
+    contextmenu: {
+        ...contextMenuTokens,
+        item: { ...contextMenuTokens.item, stockActiveColor: contextMenuTokens.item.activeColor, expandedColor: 'initial' }
+    },
     slidemenu: {
         ...menuTokens('slidemenu', true),
         backward: {
@@ -179,7 +185,7 @@ export const auraOverlayComponents = {
         submenuIcon: { color: '{text.mutedColor}', hoverColor: '{primary.color}', focusColor: '{mobilenav.item.focusColor}', activeColor: '{primary.color}' },
         groupLabel: { color: '{text.color}' },
         separator: { background: '{surface.border}' },
-        mask: maskTokens()
+        mask: { ...maskTokens(), unstyledBackground: 'initial' }
     },
     blockui: {
         // The mask is the fullscreen root; it is a backdrop, not a content card.

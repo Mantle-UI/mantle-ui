@@ -328,7 +328,11 @@ export const TreeSelect = React.memo(
         const onOverlayEnter = () => {
             ZIndexUtils.set('overlay', overlayRef.current, (context && context.autoZIndex) || MantleUI.autoZIndex, (context && context.zIndex.overlay) || MantleUI.zIndex.overlay);
             DomHandler.addStyles(overlayRef.current, { position: 'absolute', top: '0', left: '0' });
-            setFocusToFocusableFirstNode();
+
+            if (!props.filter) {
+                setFocusToFocusableFirstNode();
+            }
+
             alignOverlay();
             scrollInView();
         };
@@ -889,6 +893,7 @@ export const TreeSelect = React.memo(
                     ref={overlayRef}
                     appendTo={props.appendTo}
                     panelStyle={props.panelStyle}
+                    direction={elementRef.current ? getComputedStyle(elementRef.current).direction : undefined}
                     panelClassName={props.panelClassName}
                     scrollHeight={props.scrollHeight}
                     onClick={onOverlayClick}

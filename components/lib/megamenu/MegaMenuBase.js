@@ -93,9 +93,16 @@ const styles = `
     }
 
     .p-megamenu-panel {
+        --p-megamenu-fitting-left: initial;
+        --p-megamenu-fitting-width: initial;
+        --p-megamenu-fitting-overflow: initial;
+        --p-megamenu-fitting-grid: initial;
         display: none;
         position: absolute;
+        left: var(--p-megamenu-fitting-left, auto);
         width: auto;
+        max-width: var(--p-megamenu-fitting-width, none);
+        overflow-x: var(--p-megamenu-fitting-overflow, visible);
         z-index: 1;
     }
 
@@ -136,7 +143,7 @@ const styles = `
     }
 
     .p-megamenu-vertical .p-megamenu-root-list > .p-menuitem-active > .p-megamenu-panel {
-        left: 100%;
+        left: var(--p-megamenu-fitting-left, 100%);
         top: 0;
     }
 
@@ -146,6 +153,7 @@ const styles = `
 
     .p-megamenu-grid {
         display: flex;
+        min-width: var(--p-megamenu-fitting-grid, auto);
     }
 
     .p-megamenu-col-2,

@@ -10,6 +10,10 @@ module.exports = {
     env: {
         NEXT_PUBLIC_BASE_PATH: basePath
     },
+    // The bundled CSS is already UTF-8; a Sass BOM can break a concatenated selector.
+    sassOptions: {
+        charset: false
+    },
     turbopack: {
         rules: {
             '*.svg': {

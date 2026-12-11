@@ -12,6 +12,7 @@ export const ChartBase = ComponentBase.extend({
         height: null,
         style: null,
         className: null,
+        ariaLabel: null,
         children: undefined
     },
     css: {

@@ -127,6 +127,7 @@ export const Checkbox = React.memo(
                     type: 'checkbox',
                     className: cx('input'),
                     name: props.name,
+                    value: props.value ?? undefined,
                     tabIndex: props.tabIndex,
                     onFocus: (e) => onFocus(e),
                     onBlur: (e) => onBlur(e),

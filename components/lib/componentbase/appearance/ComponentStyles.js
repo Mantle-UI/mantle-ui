@@ -15,7 +15,7 @@ import { OverlaysCss } from './OverlaysCss';
 import { SelectionsCss } from './SelectionsCss';
 import { SpecialFormsCss } from './SpecialFormsCss';
 
-const NativeSelectionCss = `
+const NativeSelectionCss = ({ prefix }) => `
 /* Native inputs retain pointer and keyboard behavior; the tokenized box is the visible control. */
 .p-checkbox,
 .p-radiobutton {
@@ -37,6 +37,18 @@ const NativeSelectionCss = `
     opacity: 0;
     z-index: 1;
     cursor: inherit;
+}
+
+.p-radiobutton .p-radiobutton-icon {
+    backface-visibility: hidden;
+    visibility: hidden;
+    transform: translateZ(0) scale(0.1);
+    transition: visibility var(--${prefix}-transition-duration, 0.2s), transform var(--${prefix}-transition-duration, 0.2s);
+}
+
+.p-radiobutton.p-highlight .p-radiobutton-icon {
+    visibility: visible;
+    transform: translateZ(0) scale(1);
 }
 
 .p-checkbox-box,
@@ -98,7 +110,7 @@ export const createComponentStyles = ({ prefix = 'mantle', selector = ':root', l
         AdvancedCss({ prefix }),
         ChartCss({ prefix }),
         SpecialFormsCss({ prefix }),
-        legacyStatic ? '' : NativeSelectionCss
+        legacyStatic ? '' : NativeSelectionCss({ prefix })
     ]
         .filter(Boolean)
         .join('\n');

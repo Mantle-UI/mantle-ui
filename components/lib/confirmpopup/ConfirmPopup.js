@@ -50,6 +50,7 @@ export const ConfirmPopup = React.memo(
         useHandleStyle(ConfirmPopupBase.css.styles, isUnstyled, { name: 'confirmpopup' });
 
         const overlayRef = React.useRef(null);
+        const flippedResizeObserver = React.useRef(null);
         const acceptBtnRef = React.useRef(null);
         const rejectBtnRef = React.useRef(null);
         const isPanelClicked = React.useRef(false);
@@ -165,6 +166,46 @@ export const ConfirmPopup = React.memo(
             align();
         };
 
+        const disconnectFlippedResizeObserver = () => {
+            flippedResizeObserver.current?.disconnect();
+            flippedResizeObserver.current = null;
+        };
+
+        const observeFlippedBodyPopup = () => {
+            disconnectFlippedResizeObserver();
+
+            const target = getPropValue('target');
+            const overlay = overlayRef.current;
+            const ownerDocument = target?.ownerDocument;
+
+            if (!overlay || !ownerDocument || ownerDocument !== document || isUnstyled() || overlay.parentElement !== ownerDocument.body || !DomHandler.hasClass(overlay, 'p-confirm-popup-flipped')) {
+                return;
+            }
+
+            // Right-edge placement can rewrap the content after the initial flip measured its height.
+            const reconcile = () => {
+                if (!visibleRef.current || overlayRef.current !== overlay || target !== getPropValue('target') || !overlay.isConnected || !overlay.style.transformOrigin.endsWith('bottom')) {
+                    return;
+                }
+
+                const { top } = DomHandler.getOffset(target);
+                const finalTop = Math.max(DomHandler.getWindowScrollTop(), top - overlay.offsetHeight);
+
+                if (Number.parseFloat(overlay.style.top) !== finalTop) {
+                    overlay.style.top = finalTop + 'px';
+                }
+            };
+
+            reconcile();
+
+            const ResizeObserver = ownerDocument.defaultView?.ResizeObserver;
+
+            if (ResizeObserver) {
+                flippedResizeObserver.current = new ResizeObserver(reconcile);
+                flippedResizeObserver.current.observe(overlay);
+            }
+        };
+
         const onEntered = () => {
             bindOverlayListener();
 
@@ -178,10 +219,12 @@ export const ConfirmPopup = React.memo(
                 rejectBtnRef.current && rejectBtnRef.current.focus();
             }
 
+            observeFlippedBodyPopup();
             callbackFromProp('onShow');
         };
 
         const onExit = () => {
+            disconnectFlippedResizeObserver();
             unbindOverlayListener();
         };
 
@@ -259,6 +302,8 @@ export const ConfirmPopup = React.memo(
         }, [reshowState]);
 
         useUnmountEffect(() => {
+            disconnectFlippedResizeObserver();
+
             if (overlayEventListener.current) {
                 OverlayService.off('overlay-click', overlayEventListener.current);
                 overlayEventListener.current = null;

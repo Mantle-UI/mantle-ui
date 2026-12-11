@@ -26,8 +26,8 @@ export const Paginator = React.memo(
 
         useHandleStyle(PaginatorBase.css.styles, isUnstyled, { name: 'paginator' });
         const elementRef = React.useRef(null);
-        const page = Math.floor(props.first / props.rows);
-        const totalPages = Math.ceil(props.totalRecords / props.rows);
+        const page = props.rows > 0 ? Math.floor(props.first / props.rows) : 0;
+        const totalPages = props.rows > 0 ? Math.ceil(props.totalRecords / props.rows) : 0;
         const isFirstPage = page === 0;
         const isLastPage = page === totalPages - 1;
         const isEmpty = totalPages === 0;
@@ -62,6 +62,10 @@ export const Paginator = React.memo(
         };
 
         const changePage = (first, rows) => {
+            if (rows <= 0) {
+                return;
+            }
+
             const pc = Math.ceil(props.totalRecords / rows);
             let p = Math.floor(first / rows);
 

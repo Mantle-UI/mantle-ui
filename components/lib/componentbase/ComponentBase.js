@@ -5,6 +5,9 @@ import { getThemeCompiler, Theme } from '../themebridge/themebridge';
 import { encodeThemeId, useThemeId } from '../themes/ThemeScope';
 import { ObjectUtils, classNames, mergeProps } from '../utils/Utils';
 
+// Keep instance tokens available to the first client paint.
+const useLocalThemeStyleEffect = React.useInsertionEffect ?? React.useEffect;
+
 const baseStyle = `
 .p-hidden-accessible {
     border: 0;
@@ -704,7 +707,7 @@ const useComponentTheme = (render, name, unstyled) => {
         }
     }, [unstyled, context?.theme?.preset]);
 
-    React.useEffect(() => {
+    useLocalThemeStyleEffect(() => {
         if (!enabled || typeof document === 'undefined') {
             return;
         }

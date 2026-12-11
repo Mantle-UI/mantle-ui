@@ -1,4 +1,5 @@
 import '@testing-library/jest-dom';
+import { render, screen } from '@testing-library/react';
 import { snapshot } from '../../test';
 import { MantleProvider } from '../api/Api';
 import { Button } from '../button/Button';
@@ -44,4 +45,14 @@ describe('Card', () => {
         </MantleProvider>,
         'advanced'
     );
+
+    it('renders zero within every supplied region', () => {
+        render(
+            <Card header={0} title={0} subTitle={0} footer={0}>
+                0
+            </Card>
+        );
+
+        expect(screen.getAllByText('0').map((region) => region.className)).toEqual(['p-card-header', 'p-card-title', 'p-card-subtitle', 'p-card-content', 'p-card-footer']);
+    });
 });

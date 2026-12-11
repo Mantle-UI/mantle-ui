@@ -68,6 +68,10 @@ const styles = `
         position: relative;
     }
 
+    .p-tree-toggler [data-p-tree-expand-icon]:dir(rtl) {
+        transform: scaleX(-1);
+    }
+
     .p-treenode-leaf > .p-treenode-content .p-tree-toggler {
         visibility: hidden;
     }

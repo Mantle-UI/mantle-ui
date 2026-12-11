@@ -15,7 +15,7 @@ export const OrganizationChart = React.memo(
             props
         });
 
-        useHandleStyle(OrganizationChartBase.css.styles, isUnstyled, { name: 'orgchart' });
+        useHandleStyle(OrganizationChartBase.css.styles, isUnstyled, { name: 'organizationchart' });
         const elementRef = React.useRef(null);
         const root = props.value && props.value.length ? props.value[0] : null;
 

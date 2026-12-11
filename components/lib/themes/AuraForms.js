@@ -15,6 +15,7 @@ const fieldTokens = (overrides = {}) => ({
     placeholderOpacity: '{formField.placeholderOpacity}',
     filledBackground: '{formField.filledBackground}',
     invalidBorderColor: '{red.500}',
+    invalidFocusShadow: 'initial',
     disabledOpacity: '{disabledOpacity}',
     focusShadow: '0 0 0 {focusRing.width} {formField.focusBorderColor}',
     transitionDuration: '{formField.transitionDuration}',
@@ -78,21 +79,26 @@ export const auraFormComponents = {
         addon: {
             background: '{selectionSurface.filled}',
             color: '{formField.color}',
-            borderColor: '{formField.borderColor}'
+            borderColor: '{formField.borderColor}',
+            minWidth: '3rem',
+            paddingX: '{formField.paddingX}',
+            paddingY: '{formField.paddingY}'
         }
     },
     inputtext: {
-        root: fieldTokens({ disabledBackground: 'initial', disabledBorderColor: 'initial', disabledColor: 'initial' })
+        root: fieldTokens({ disabledBackground: 'initial', disabledBorderColor: 'initial', disabledColor: 'initial', filledFocusBackground: 'initial' }),
+        small: { fontSize: 'initial', paddingX: 'initial', paddingY: 'initial' },
+        large: { fontSize: 'initial', paddingX: 'initial', paddingY: 'initial' }
     },
     inputmask: {
-        root: fieldTokens()
+        root: fieldTokens({ filledFocusBackground: 'initial' })
     },
     inputnumber: {
         root: {
             disabledOpacity: '{disabledOpacity}',
             invalidBorderColor: '{inputnumber.input.invalidBorderColor}'
         },
-        input: fieldTokens({ disabledOpacity: '1' }),
+        input: fieldTokens({ disabledOpacity: '1', filledFocusBackground: 'initial' }),
         button: buttonTokens()
     },
     inputtextarea: {
@@ -136,16 +142,30 @@ export const auraFormComponents = {
     autocomplete: {
         root: {
             invalidBorderColor: '{red.500}',
-            disabledOpacity: '{disabledOpacity}'
+            disabledOpacity: '{disabledOpacity}',
+            joinedBorderWidth: 'initial',
+            joinedFocusShadow: 'initial'
         },
-        input: fieldTokens({ disabledOpacity: '1', invalidBorderColor: '{autocomplete.root.invalidBorderColor}' }),
-        multipleContainer: fieldTokens({ disabledOpacity: '1', paddingY: '0.375rem', invalidBorderColor: '{autocomplete.root.invalidBorderColor}', gap: '0.25rem' }),
+        input: fieldTokens({
+            disabledOpacity: '1',
+            invalidBorderColor: '{autocomplete.root.invalidBorderColor}',
+            joinedBorderWidth: '0',
+            joinedFocusShadow: 'none',
+            joinedInvalidFocusShadow: 'none'
+        }),
+        multipleContainer: fieldTokens({
+            disabledOpacity: '1',
+            paddingY: '0.375rem',
+            invalidBorderColor: '{autocomplete.root.invalidBorderColor}',
+            joinedInvalidFocusShadow: 'none',
+            gap: '0.25rem'
+        }),
         multipleInput: {
             background: 'transparent',
             color: '{autocomplete.multipleContainer.color}',
             placeholderColor: '{autocomplete.multipleContainer.placeholderColor}'
         },
-        dropdown: buttonTokens(),
+        dropdown: { ...buttonTokens(), joinedBorderWidth: '0px' },
         token: tokenTokens(),
         tokenIcon: {
             color: '{autocomplete.token.color}',
@@ -172,7 +192,7 @@ export const auraFormComponents = {
             disabledOpacity: '{disabledOpacity}',
             invalidBorderColor: '{chips.multipleContainer.invalidBorderColor}'
         },
-        multipleContainer: fieldTokens({ disabledOpacity: '1', paddingY: '0.375rem', gap: '0.25rem' }),
+        multipleContainer: fieldTokens({ disabledOpacity: '1', paddingY: '0.375rem', gap: '0.25rem', minHeight: 'calc(37rem / 14 + 2px)' }),
         input: {
             background: 'transparent',
             color: '{chips.multipleContainer.color}',

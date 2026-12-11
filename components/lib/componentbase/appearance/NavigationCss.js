@@ -1,8 +1,8 @@
-const cssVariable = (prefix, path) =>
+const cssVariable = (prefix, path, fallback) =>
     `var(--${prefix}-${path
         .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
         .replaceAll('.', '-')
-        .toLowerCase()})`;
+        .toLowerCase()}${fallback === undefined ? '' : ', ' + fallback})`;
 
 const rule = (selectors, declarations) => `${Array.isArray(selectors) ? selectors.join(',\n') : selectors} {\n${declarations}\n}\n`;
 
@@ -178,6 +178,7 @@ const breadcrumbCss = (variable) => {
     return [
         surfaceCss({ selector: root, name: 'breadcrumb.root', variable }),
         linkCss({ root, name: 'breadcrumb', variable, contentClass: '', activeItem: '', activeAction: '[aria-current="page"]', itemFocus: false }),
+        `@media (forced-colors: active) {\n${rule(`${paths.enabledAction}:focus-visible`, '    outline: 2px solid Highlight;\n    outline-offset: -2px;')}}\n`,
         rule(`${root} .p-breadcrumb-home .p-menuitem-icon`, `    color: ${variable('breadcrumb.home.iconColor')};`),
         ...homeStates,
         rule(`${root} .p-menuitem-separator`, `    color: ${variable('breadcrumb.separator.color')};\n    margin: ${variable('breadcrumb.separator.margin')};`),
@@ -281,6 +282,10 @@ const tabMenuCss = (variable) => {
         ),
         rule(`${paths.enabledAction.replace('.p-tabmenuitem', '.p-tabmenuitem:not(.p-highlight)')}:hover`, `    border-bottom-color: ${variable('tabmenu.item.hoverBorderColor')};`),
         rule(`${paths.enabledItem}.p-highlight > .p-menuitem-link`, `    border-bottom-color: ${variable('tabmenu.item.activeBorderColor')};`),
+        rule(
+            `${paths.enabledAction.replace('.p-tabmenuitem', '.p-tabmenuitem:not(.p-highlight)')}:active`,
+            `    color: ${variable('tabmenu.item.pressedColor', variable('tabmenu.item.activeColor'))};\n    background: ${variable('tabmenu.item.pressedBackground', variable('tabmenu.item.activeBackground'))};`
+        ),
         // Width and left are measured and written inline by TabMenu.
         rule(
             '.p-tabmenu .p-tabmenu-ink-bar',
@@ -289,16 +294,37 @@ const tabMenuCss = (variable) => {
     ].join('\n');
 };
 
+const megaMenuPaletteStatesCss = (variable) => {
+    const baseRoot = '.p-megamenu > .p-megamenu-root-list > .p-menuitem';
+    const baseLeaf = '.p-megamenu .p-megamenu-submenu > .p-menuitem';
+    const enabled = (base) => `${base}:not(.p-disabled):not([aria-disabled="true"]) > .p-menuitem-content:not(.p-disabled)`;
+    const action = '.p-menuitem-link:not(.p-disabled):not([aria-disabled="true"])';
+
+    const pressed = (base, kind) => {
+        const content = enabled(base);
+        const ink = variable('megamenu.item.' + kind + 'PressedColor', variable('megamenu.item.activeColor'));
+        const fill = variable('megamenu.item.' + kind + 'PressedBackground', variable('megamenu.item.activeBackground'));
+
+        return [rule(`${content}:has(> ${action}:active)`, `    background: ${fill};`), rule(`${content} > ${action}:active`, `    color: ${ink};`)].join('\n');
+    };
+
+    const hovered = enabled(baseRoot + ':not(.p-menuitem-active)');
+
+    return [rule(`${hovered}:has(> ${action}:hover:not(:active))`, `    background: ${variable('megamenu.item.rootHoverBackground', variable('megamenu.item.hoverBackground'))};`), pressed(baseRoot, 'root'), pressed(baseLeaf, 'leaf')].join('\n');
+};
+
 /** Flat rules are scoped by the Mantle theme engine. */
 export const NavigationCss = ({ prefix = 'mantle' } = {}) => {
-    const variable = (path) => cssVariable(prefix, path);
+    const variable = (path, fallback) => cssVariable(prefix, path, fallback);
 
     return [
         breadcrumbCss(variable),
         dockCss(variable),
         menuCss({ name: 'megamenu', variable }),
+        megaMenuPaletteStatesCss(variable),
         surfaceCss({ selector: '.p-megamenu .p-megamenu-panel', name: 'megamenu.panel', variable }),
         rule('.p-megamenu .p-megamenu-submenu', `    padding: ${variable('megamenu.submenu.padding')};`),
+        rule('.p-megamenu:where(:not(.p-megamenu-mobile-active)) .p-megamenu-submenu', `    width: ${variable('megamenu.submenu.width')};`),
         contentCss({ selector: '.p-megamenu .p-megamenu-submenu-header', name: 'megamenu.submenuHeader', variable }),
         rule('.p-megamenu .p-megamenu-submenu-header', `    font-weight: ${variable('megamenu.submenuHeader.fontWeight')};`),
         rule('.p-megamenu .p-megamenu-submenu-header.p-disabled', `    opacity: ${variable('megamenu.item.disabledOpacity')};`),

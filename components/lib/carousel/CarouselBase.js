@@ -36,6 +36,27 @@ const styles = `
         width: 100%;
     }
     
+    .p-carousel-horizontal .p-carousel-items-content {
+        touch-action: pan-y pinch-zoom;
+    }
+
+    .p-carousel-vertical .p-carousel-items-content {
+        touch-action: pan-x pinch-zoom;
+    }
+
+    .p-carousel-navigator-icon-default:dir(rtl) {
+        transform: scaleX(-1);
+    }
+
+    @media (forced-colors: active) {
+        .p-carousel-prev:focus-visible,
+        .p-carousel-next:focus-visible,
+        .p-carousel-indicator > button:focus-visible {
+            outline: 2px solid Highlight;
+            outline-offset: -2px;
+        }
+    }
+
     .p-carousel-items-container {
         display: flex;
         flex-direction: row;

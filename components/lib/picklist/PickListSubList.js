@@ -94,7 +94,7 @@ export const PickListSubList = React.memo(
         };
 
         const createFilter = () => {
-            const iconClassName = 'p-picklist-filter-icon';
+            const iconClassName = cx('filterIcon');
             const filterIconProps = mergeProps(
                 {
                     className: cx('filterIcon')
@@ -133,9 +133,9 @@ export const PickListSubList = React.memo(
 
                 if (props.filterTemplate) {
                     const defaultContentOptions = {
-                        className: 'p-picklist-filter',
+                        className: cx('filter'),
                         inputProps: {
-                            className: 'p-picklist-filter-input p-inputtext p-component',
+                            className: cx('filterInput'),
                             onChange: onFilter,
                             onKeyDown: onFilterInputKeyDown
                         },

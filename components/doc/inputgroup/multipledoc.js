@@ -1,62 +1,65 @@
 import { DocSectionCode } from '@/components/doc/common/docsectioncode';
 import { DocSectionText } from '@/components/doc/common/docsectiontext';
+import { InputGroup, InputGroupAddon } from '@/components/lib/inputgroup/InputGroup';
 import { InputNumber } from '@/components/lib/inputnumber/InputNumber';
 
 export function MultipleDoc(props) {
     const code = {
         basic: `
-<div className="p-inputgroup w-full md:w-30rem">
-    <span className="p-inputgroup-addon">
+<InputGroup className="w-full md:w-30rem">
+    <InputGroupAddon>
         <i className="pi pi-clock"></i>
-    </span>
-    <span className="p-inputgroup-addon">
+    </InputGroupAddon>
+    <InputGroupAddon>
         <i className="pi pi-star-fill"></i>
-    </span>
+    </InputGroupAddon>
     <InputNumber placeholder="Price" />
-    <span className="p-inputgroup-addon">$</span>
-    <span className="p-inputgroup-addon">.00</span>
-</div>
+    <InputGroupAddon>$</InputGroupAddon>
+    <InputGroupAddon>.00</InputGroupAddon>
+</InputGroup>
         `,
         javascript: `
 import React from 'react'; 
+import { InputGroup, InputGroupAddon } from '@mantle-ui/react/inputgroup';
 import { InputNumber } from '@mantle-ui/react/inputnumber';
 
 export default function MultipleDemo() {
     return (
         <div className="card flex justify-content-center">
-            <div className="p-inputgroup w-full md:w-30rem">
-                <span className="p-inputgroup-addon">
+            <InputGroup className="w-full md:w-30rem">
+                <InputGroupAddon>
                     <i className="pi pi-clock"></i>
-                </span>
-                <span className="p-inputgroup-addon">
+                </InputGroupAddon>
+                <InputGroupAddon>
                     <i className="pi pi-star-fill"></i>
-                </span>
+                </InputGroupAddon>
                 <InputNumber placeholder="Price" />
-                <span className="p-inputgroup-addon">$</span>
-                <span className="p-inputgroup-addon">.00</span>
-            </div>
+                <InputGroupAddon>$</InputGroupAddon>
+                <InputGroupAddon>.00</InputGroupAddon>
+            </InputGroup>
         </div>
     )
 }
         `,
         typescript: `
 import React from 'react'; 
+import { InputGroup, InputGroupAddon } from '@mantle-ui/react/inputgroup';
 import { InputNumber } from '@mantle-ui/react/inputnumber';
 
 export default function MultipleDemo() {
     return (
         <div className="card flex justify-content-center">
-            <div className="p-inputgroup w-full md:w-30rem">
-                <span className="p-inputgroup-addon">
+            <InputGroup className="w-full md:w-30rem">
+                <InputGroupAddon>
                     <i className="pi pi-clock"></i>
-                </span>
-                <span className="p-inputgroup-addon">
+                </InputGroupAddon>
+                <InputGroupAddon>
                     <i className="pi pi-star-fill"></i>
-                </span>
+                </InputGroupAddon>
                 <InputNumber placeholder="Price" />
-                <span className="p-inputgroup-addon">$</span>
-                <span className="p-inputgroup-addon">.00</span>
-            </div>
+                <InputGroupAddon>$</InputGroupAddon>
+                <InputGroupAddon>.00</InputGroupAddon>
+            </InputGroup>
         </div>
     )
 }
@@ -69,17 +72,17 @@ export default function MultipleDemo() {
                 <p>Multiple add-ons can be placed inside the same group.</p>
             </DocSectionText>
             <div className="card flex justify-content-center">
-                <div className="p-inputgroup w-full md:w-30rem">
-                    <span className="p-inputgroup-addon">
+                <InputGroup className="w-full md:w-30rem">
+                    <InputGroupAddon>
                         <i className="pi pi-clock" />
-                    </span>
-                    <span className="p-inputgroup-addon">
+                    </InputGroupAddon>
+                    <InputGroupAddon>
                         <i className="pi pi-star-fill" />
-                    </span>
+                    </InputGroupAddon>
                     <InputNumber placeholder="Price" />
-                    <span className="p-inputgroup-addon">$</span>
-                    <span className="p-inputgroup-addon">.00</span>
-                </div>
+                    <InputGroupAddon>$</InputGroupAddon>
+                    <InputGroupAddon>.00</InputGroupAddon>
+                </InputGroup>
             </div>
             <DocSectionCode code={code} />
         </>

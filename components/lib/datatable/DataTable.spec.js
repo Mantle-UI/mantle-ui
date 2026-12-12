@@ -220,6 +220,41 @@ describe.each([false, true])('DataTable state restoration (StrictMode: %s)', (st
     });
 });
 
+describe('DataTable keyboard access with pagination', () => {
+    afterEach(cleanup);
+
+    function PaginatedSelectableTable() {
+        return (
+            <MantleProvider>
+                <DataTable value={records} dataKey="id" paginator rows={2} selectionMode="single">
+                    <Column field="name" header="Name" />
+                </DataTable>
+            </MantleProvider>
+        );
+    }
+
+    test('makes the first row of the current page reachable with Tab', () => {
+        render(<PaginatedSelectableTable />);
+
+        fireEvent.click(screen.getByRole('button', { name: 'Next Page' }));
+
+        expect(screen.getByText('Gamma').closest('tr')).toHaveAttribute('tabindex', '0');
+    });
+
+    test('resets the reachable row to the first row of the page when leaving the table with Tab', () => {
+        render(<PaginatedSelectableTable />);
+
+        fireEvent.click(screen.getByRole('button', { name: 'Next Page' }));
+        const firstRow = screen.getByText('Gamma').closest('tr');
+        const secondRow = screen.getByText('Delta').closest('tr');
+
+        firstRow.focus();
+        fireEvent.keyDown(firstRow, { code: 'ArrowDown', key: 'ArrowDown' });
+        fireEvent.keyDown(secondRow, { code: 'Tab', key: 'Tab' });
+
+        expect(firstRow).toHaveAttribute('tabindex', '0');
+        expect(secondRow).toHaveAttribute('tabindex', '-1');
+    });
 it('names group disclosure buttons with their group value', () => {
     const rows = [
         { id: 1, country: 'DE', name: 'Berlin' },

@@ -69,6 +69,8 @@ const maskCss = (selector, name, variable) => rule(selector, `    background: ${
 
 export const MediaCss = ({ prefix = 'mantle' } = {}) => {
     const variable = (path) => cssVariable(prefix, path);
+    const fullscreenNavigator = '.p-galleria.p-galleria-fullscreen .p-galleria-item-nav';
+    const enabledFullscreenNavigator = fullscreenNavigator + ':enabled:not(.p-disabled)';
 
     return [
         rule(
@@ -113,6 +115,11 @@ export const MediaCss = ({ prefix = 'mantle' } = {}) => {
             iconSelectors: ['.p-galleria .p-galleria-item-prev-icon', '.p-galleria .p-galleria-item-next-icon'],
             variable
         }),
+        // Inline navigation needs a reliable surface even over arbitrary image content.
+        // Fullscreen navigation uses the same translucent backgrounds as the close control over the mask.
+        rule(fullscreenNavigator, `    background: ${variable('galleria.closeButton.background')};\n    color: ${variable('galleria.mask.color')};`),
+        rule(`${enabledFullscreenNavigator}:hover`, `    background: ${variable('galleria.closeButton.hoverBackground')};\n    color: ${variable('galleria.mask.color')};`),
+        rule(`${enabledFullscreenNavigator}:active`, `    background: ${variable('galleria.closeButton.activeBackground')};\n    color: ${variable('galleria.mask.color')};`),
         rule('.p-galleria-item-nav-onhover .p-galleria-item-wrapper:not(:hover) .p-galleria-item-nav:disabled', '    opacity: 0;'),
         rule('.p-galleria.p-galleria-enter-active .p-galleria-item-nav', '    opacity: 0;'),
         rule('.p-galleria .p-galleria-item-prev', `    border-start-start-radius: 0;\n    border-end-start-radius: 0;`),

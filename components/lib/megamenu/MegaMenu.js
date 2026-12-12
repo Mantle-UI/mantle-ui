@@ -1141,7 +1141,7 @@ export const MegaMenu = React.memo(
                 {
                     id: key,
                     className: classNames(category.className, cx('menuitem', { category, activeItemState, focused: isFocused, disabled: isDisabled })),
-                    'aria-label': getItemLabel(category),
+                    'aria-label': getItemLabel(processedItem),
                     'aria-level': '1',
                     'aria-setsize': getAriaSetSize(),
                     'aria-posinset': getAriaPosInset(index),

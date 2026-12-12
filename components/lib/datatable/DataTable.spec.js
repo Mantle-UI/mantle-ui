@@ -255,4 +255,54 @@ describe('DataTable keyboard access with pagination', () => {
         expect(firstRow).toHaveAttribute('tabindex', '0');
         expect(secondRow).toHaveAttribute('tabindex', '-1');
     });
+it('names group disclosure buttons with their group value', () => {
+    const rows = [
+        { id: 1, country: 'DE', name: 'Berlin' },
+        { id: 2, country: 'FR', name: 'Lyon' }
+    ];
+
+    render(
+        <MantleProvider>
+            <DataTable value={rows} dataKey="id" rowGroupMode="subheader" groupRowsBy="country" sortField="country" sortOrder={1} expandableRowGroups expandedRows={[]} rowGroupHeaderTemplate={(row) => row.country}>
+                <Column field="name" />
+            </DataTable>
+        </MantleProvider>
+    );
+
+    expect(screen.getByRole('button', { name: 'Expand DE' })).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.getByRole('button', { name: 'Expand FR' })).toHaveAttribute('aria-expanded', 'false');
+});
+
+it('links row disclosures only while their detail row is mounted', () => {
+    function ExpandingTable() {
+        const [expandedRows, setExpandedRows] = React.useState({});
+
+        return (
+            <DataTable value={records} dataKey="id" expandedRows={expandedRows} onRowToggle={(event) => setExpandedRows(event.data)} rowExpansionTemplate={(row) => <span>Details for {row.name}</span>}>
+                <Column expander />
+                <Column field="name" header="Name" sortable />
+            </DataTable>
+        );
+    }
+
+    render(
+        <MantleProvider>
+            <ExpandingTable />
+        </MantleProvider>
+    );
+    expect(screen.getByRole('button', { name: 'Expand 1' })).not.toHaveAttribute('aria-controls');
+    fireEvent.click(screen.getByRole('button', { name: 'Expand 1' }));
+
+    const verifyTarget = () => {
+        const controls = screen.getByRole('button', { name: 'Collapse 1' }).getAttribute('aria-controls');
+
+        expect(document.getElementById(controls)).toHaveTextContent('Details for Alpha');
+    };
+
+    verifyTarget();
+    fireEvent.click(screen.getByRole('columnheader', { name: 'Name' }));
+    verifyTarget();
+    fireEvent.click(screen.getByRole('button', { name: 'Collapse 1' }));
+    expect(screen.getByRole('button', { name: 'Expand 1' })).not.toHaveAttribute('aria-controls');
+    expect(screen.queryByText('Details for Alpha')).not.toBeInTheDocument();
 });

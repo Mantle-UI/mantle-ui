@@ -3,6 +3,7 @@ import { BasicDoc } from '@/components/doc/inputgroup/basicdoc';
 import { ButtonDoc } from '@/components/doc/inputgroup/buttondoc';
 import { CheckboxDoc } from '@/components/doc/inputgroup/checkboxdoc';
 import { MultipleDoc } from '@/components/doc/inputgroup/multipledoc';
+import { ThemingDoc } from '@/components/doc/inputgroup/themingdoc';
 
 const InputGroupDemo = () => {
     const docs = [
@@ -10,6 +11,11 @@ const InputGroupDemo = () => {
             id: 'basic',
             label: 'Basic',
             component: BasicDoc
+        },
+        {
+            id: 'theming',
+            label: 'Theming',
+            component: ThemingDoc
         },
         {
             id: 'multiple',

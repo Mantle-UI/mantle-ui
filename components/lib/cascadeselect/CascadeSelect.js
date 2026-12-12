@@ -19,6 +19,7 @@ export const CascadeSelect = React.memo(
         const props = CascadeSelectBase.getProps(inProps, context);
         const [focusedState, setFocusedState] = React.useState(false);
         const [overlayVisibleState, setOverlayVisibleState] = React.useState(false);
+        const [listId] = React.useState(() => UniqueComponentId('cascadeselect_list_'));
         const [attributeSelectorState, setAttributeSelectorState] = React.useState(null);
         const { ptm, cx, isUnstyled } = CascadeSelectBase.setMetaData({
             props,
@@ -36,6 +37,7 @@ export const CascadeSelect = React.memo(
 
         const elementRef = React.useRef(null);
         const overlayRef = React.useRef(null);
+        const overlayRequested = React.useRef(false);
         const inputRef = React.useRef(null);
         const labelRef = React.useRef(null);
         const styleElementRef = React.useRef(null);
@@ -161,6 +163,18 @@ export const CascadeSelect = React.memo(
         };
 
         const onInputKeyDown = (event) => {
+            if (props.disabled || props.loading) {
+                return;
+            }
+
+            // Escape on the trigger works even before the portaled overlay registers its global listener.
+            if (event.key === 'Escape' && overlayRequested.current) {
+                hide();
+                event.preventDefault();
+
+                return;
+            }
+
             switch (event.which) {
                 //down
                 case 40:
@@ -198,11 +212,13 @@ export const CascadeSelect = React.memo(
         };
 
         const show = () => {
+            overlayRequested.current = true;
             props.onBeforeShow && props.onBeforeShow();
             setOverlayVisibleState(true);
         };
 
         const hide = () => {
+            overlayRequested.current = false;
             props.onBeforeHide && props.onBeforeHide();
             setOverlayVisibleState(false);
             DomHandler.focus(inputRef.current);
@@ -328,6 +344,7 @@ export const CascadeSelect = React.memo(
                 {
                     ref: inputRef,
                     type: 'text',
+                    role: 'combobox',
                     id: props.inputId,
                     name: props.name,
                     defaultValue: value,
@@ -338,6 +355,8 @@ export const CascadeSelect = React.memo(
                     onKeyDown: (e) => onInputKeyDown(e),
                     tabIndex: props.tabIndex,
                     'aria-haspopup': 'listbox',
+                    'aria-expanded': overlayVisibleState,
+                    'aria-controls': overlayVisibleState ? listId : undefined,
                     ...ariaProps
                 },
                 ptm('input')
@@ -496,6 +515,7 @@ export const CascadeSelect = React.memo(
                         <div {...wrapperProps}>
                             <CascadeSelectSub
                                 hostName="CascadeSelect"
+                                listId={listId}
                                 options={props.options}
                                 selectionPath={selectionPath.current}
                                 optionGroupIcon={props.optionGroupIcon}

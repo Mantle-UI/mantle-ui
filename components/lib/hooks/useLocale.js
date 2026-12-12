@@ -122,7 +122,7 @@ let locales = {
             scrollTop: 'Scroll Top',
             selectAll: 'All items selected',
             selectLabel: 'Select',
-            selectRow: 'Row Selected',
+            selectRow: 'Select row',
             showFilterMenu: 'Show Filter Menu',
             slide: 'Slide',
             slideNumber: '{slideNumber}',
@@ -131,7 +131,7 @@ let locales = {
             trueLabel: 'True',
             unselectAll: 'All items unselected',
             unselectLabel: 'Unselect',
-            unselectRow: 'Row Unselected',
+            unselectRow: 'Deselect row',
             zoomImage: 'Zoom Image',
             zoomIn: 'Zoom In',
             zoomOut: 'Zoom Out'

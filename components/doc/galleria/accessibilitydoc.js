@@ -12,8 +12,8 @@ export function AccessibilityDoc() {
             </p>
 
             <p>
-                A slide has a <i>group</i> role with an aria-label that refers to the <i>aria.slideNumber</i> property of the <Link href="/locale">locale</Link> API. Similarly <i>aria.slide</i> is used as the <i>aria-roledescription</i> of the item.
-                Inactive slides are hidden from the readers with <i>aria-hidden</i>.
+                Without indicators or thumbnails, a slide has a <i>group</i> role and uses <i>aria.slideNumber</i> and <i>aria.slide</i> from the <Link href="/locale">locale</Link> API for its accessible name and role description. When a slide picker
+                is visible, each slide is a <i>tabpanel</i> labelled by its corresponding tab. Inactive panels are hidden and do not render the slide content.
             </p>
 
             <p>
@@ -22,7 +22,7 @@ export function AccessibilityDoc() {
             </p>
 
             <p>
-                Quick navigation elements and thumnbails follow the tab pattern. They are placed inside an element with a <i>tablist</i> role whereas each item has a <i>tab</i> role with <i>aria-selected</i> and <i>aria-controls</i> attributes. The{' '}
+                Indicators and thumbnails follow the tab pattern. They are placed inside an element with a <i>tablist</i> role whereas each item has a <i>tab</i> role with <i>aria-selected</i> and <i>aria-controls</i> attributes. The{' '}
                 <i>aria-label</i> attribute of a quick navigation item refers to the <i>aria.pageLabel</i> of the <Link href="/locale">locale</Link> API. Current page is marked with <i>aria-current</i>.
             </p>
 

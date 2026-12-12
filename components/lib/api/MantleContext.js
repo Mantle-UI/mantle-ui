@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { FilterMatchMode } from './FilterMatchMode';
 import MantleUI from './MantleUI';
-import { assertRuntimeAppearance, createPresetCssWithStyles, getPresetStyles } from '../themeinternals/themeinternals';
+import { getThemeCompiler } from '../themebridge/themebridge';
 import { encodeThemeId, equalThemeValues, snapshotTheme, useThemeId } from '../themes/ThemeScope';
 
 export const MantleContext = React.createContext();
@@ -37,7 +37,6 @@ export const MantleProvider = (props) => {
     const [pt, setPt] = useState(propsValue.pt ?? undefined);
     const [unstyled, setUnstyled] = useState(propsValue.unstyled ?? false);
     const [themeState, setThemeState] = useState(propsValue.theme ?? undefined);
-    const [themeLoadError, setThemeLoadError] = useState(undefined);
     const previousThemeConfig = React.useRef({ value: snapshotTheme(propsValue.theme), revision: props.themeRevision });
     const controlledTheme = props.themeMode === 'controlled';
     const theme = controlledTheme ? propsValue.theme : themeState;
@@ -61,8 +60,10 @@ export const MantleProvider = (props) => {
     const themeStyleId = themeId ? `mantle-theme-provider-${encodeThemeId(themeId)}` : undefined;
     const themeScope = !unstyled && theme?.preset ? themeStyleId : undefined;
 
-    if (themeScope) {
-        assertRuntimeAppearance(theme.options);
+    const compiler = getThemeCompiler();
+
+    if (themeScope && !compiler) {
+        throw new Error('Import the Mantle UI themes entry point before using a runtime theme preset.');
     }
 
     const themeRegistry = React.useRef({ names: new Set(), sheets: [], count: 0 });
@@ -99,10 +100,9 @@ export const MantleProvider = (props) => {
             const documentHead = (container.ownerDocument || document).head;
             const containers = container.getRootNode()?.host ? [container, documentHead] : [container];
             const options = { ...theme.options, selector: `[data-mantle-theme-scope=${themeScope}]`, colorSchemeAttribute: true, componentRoots: [...registry.names] };
-            const appearance = getPresetStyles(theme.preset);
-            let disposed = false;
 
-            registry.createCss = (preset, settings) => createPresetCssWithStyles(preset, settings, appearance);
+            registry.createCss = compiler.createProviderCss;
+
             const css = registry.createCss(theme.preset, options);
             // A sheet inside a shadow root cannot style a body portal. Its
             // document copy is equally scoped and owned by this provider.
@@ -125,31 +125,12 @@ export const MantleProvider = (props) => {
             registry.sheets = styleElements;
             registry.count = registry.names.size;
 
-            // Plain custom presets remain valid. Fetch the default appearance only
-            // when needed; built-in and derived presets already carry it.
-            if (!appearance && !options.variablesOnly) {
-                import('../themes/themes')
-                    .then(({ createPresetCss }) => {
-                        if (!disposed) {
-                            registry.createCss = createPresetCss;
-                            registry.count = -1;
-                            flushThemeComponents();
-                        }
-                    })
-                    .catch((error) => {
-                        if (!disposed) {
-                            setThemeLoadError(() => error);
-                        }
-                    });
-            }
-
             return () => {
-                disposed = true;
                 styleElements.forEach((styleElement) => styleElement.remove());
                 registry.sheets = [];
             };
         }
-    }, [nonce, styleContainer, theme, themeScope, themeStyleId, flushThemeComponents]);
+    }, [nonce, styleContainer, theme, themeScope, themeStyleId, compiler]);
     const [filterMatchModeOptions, setFilterMatchModeOptions] = useState(
         propsValue.filterMatchModeOptions ?? {
             text: [FilterMatchMode.STARTS_WITH, FilterMatchMode.CONTAINS, FilterMatchMode.NOT_CONTAINS, FilterMatchMode.ENDS_WITH, FilterMatchMode.EQUALS, FilterMatchMode.NOT_EQUALS],
@@ -239,10 +220,6 @@ export const MantleProvider = (props) => {
         setTheme,
         themeScope
     };
-
-    if (themeLoadError) {
-        throw themeLoadError;
-    }
 
     return <MantleContext.Provider value={value}>{props.children}</MantleContext.Provider>;
 };

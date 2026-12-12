@@ -3,8 +3,10 @@ import MantleUI, { MantleContext } from '../api/Api';
 import { useHandleStyle } from '../componentbase/ComponentBase';
 import { ESC_KEY_HANDLING_PRIORITIES, useDisplayOrder, useGlobalOnEscapeKey, useMergeProps, useMountEffect, useOverlayScrollListener, useResizeListener, useUnmountEffect, useUpdateEffect } from '../hooks/Hooks';
 import { Portal } from '../portal/Portal';
-import { DomHandler, ObjectUtils, ZIndexUtils, classNames } from '../utils/Utils';
+import { DomHandler, ObjectUtils, UniqueComponentId, ZIndexUtils, classNames } from '../utils/Utils';
 import { TooltipBase } from './TooltipBase';
+
+const getDescriptions = (target) => target.getAttribute('aria-describedby')?.trim().split(/\s+/).filter(Boolean) || [];
 
 export const Tooltip = React.memo(
     React.forwardRef((inProps, ref) => {
@@ -45,6 +47,48 @@ export const Tooltip = React.memo(
         const elementRef = React.useRef(null);
         const textRef = React.useRef(null);
         const currentTargetRef = React.useRef(null);
+        const descriptionRef = React.useRef(null);
+        const [generatedId] = React.useState(() => UniqueComponentId('mantle_tooltip_'));
+        const syncDescription = React.useCallback(() => {
+            const tooltip = elementRef.current;
+            const target = tooltip && currentTargetRef.current;
+            const id = tooltip?.id;
+            const previous = descriptionRef.current;
+
+            if (previous?.target === target && previous?.id === id) {
+                return;
+            }
+
+            if (previous?.added) {
+                const remaining = getDescriptions(previous.target).filter((value) => value !== previous.id);
+
+                if (remaining.length) {
+                    previous.target.setAttribute('aria-describedby', remaining.join(' '));
+                } else {
+                    previous.target.removeAttribute('aria-describedby');
+                }
+            }
+
+            descriptionRef.current = null;
+
+            if (target && id && target.getRootNode() === tooltip.getRootNode()) {
+                const ids = getDescriptions(target);
+                const added = !ids.includes(id);
+
+                if (added) {
+                    target.setAttribute('aria-describedby', [...ids, id].join(' '));
+                }
+
+                descriptionRef.current = { target, id, added };
+            }
+        }, []);
+        const setTooltipElement = React.useCallback(
+            (element) => {
+                elementRef.current = element;
+                syncDescription();
+            },
+            [syncDescription]
+        );
         const containerSize = React.useRef(null);
         const allowHide = React.useRef(true);
         const timeouts = React.useRef({});
@@ -178,7 +222,10 @@ export const Tooltip = React.memo(
             currentMouseEvent.current = e;
 
             if (visibleState) {
-                applyDelay('updateDelay', updateTooltipState);
+                applyDelay('updateDelay', () => {
+                    updateTooltipState();
+                    syncDescription();
+                });
             } else {
                 // #2653 give the callback a chance to return false and not continue with display
                 const success = sendCallback(props.onBeforeShow, { originalEvent: e, target: currentTargetRef.current });
@@ -491,6 +538,10 @@ export const Tooltip = React.memo(
             }
         }, [props.content]);
 
+        React.useEffect(() => {
+            syncDescription();
+        });
+
         useUnmountEffect(() => {
             hide();
             ZIndexUtils.clear(elementRef.current);
@@ -509,14 +560,14 @@ export const Tooltip = React.memo(
 
         const createElement = () => {
             const content = getTargetOption(currentTargetRef.current, 'tooltip') || props.content || props.children;
+            const rootPassThrough = ptm('root');
             const rootProps = mergeProps(
-                ptm('root'),
+                rootPassThrough,
                 {
-                    id: props.id,
+                    id: props.id ?? rootPassThrough?.id ?? generatedId,
                     className: classNames(props.className, cx('root', { positionState, classNameState })),
                     style: props.style,
                     role: 'tooltip',
-                    'aria-hidden': visibleState,
                     onMouseEnter: (e) => onMouseEnter(e),
                     onMouseLeave: (e) => onMouseLeave(e)
                 },
@@ -539,7 +590,7 @@ export const Tooltip = React.memo(
             );
 
             return (
-                <div ref={elementRef} {...rootProps}>
+                <div ref={setTooltipElement} {...rootProps}>
                     <div {...arrowProps} />
                     <div ref={textRef} {...textProps}>
                         {content}

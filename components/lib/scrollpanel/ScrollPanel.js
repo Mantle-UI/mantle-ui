@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { MantleContext } from '../api/Api';
 import { useHandleStyle } from '../componentbase/ComponentBase';
-import { useMergeProps, useMountEffect, useUnmountEffect } from '../hooks/Hooks';
+import { useMergeProps, useMountEffect } from '../hooks/Hooks';
 import { DomHandler, UniqueComponentId, classNames } from '../utils/Utils';
 import { ScrollPanelBase } from './ScrollPanelBase';
 
@@ -10,7 +10,6 @@ export const ScrollPanel = React.forwardRef((inProps, ref) => {
     const context = React.useContext(MantleContext);
     const props = ScrollPanelBase.getProps(inProps, context);
     const [idState, setIdState] = React.useState(props.id);
-    const [orientationState, setOrientationState] = React.useState('vertical');
 
     const { ptm, cx, isUnstyled } = ScrollPanelBase.setMetaData({
         props
@@ -31,8 +30,7 @@ export const ScrollPanel = React.forwardRef((inProps, ref) => {
     const scrollXRatio = React.useRef(null);
     const scrollYRatio = React.useRef(null);
     const frame = React.useRef(null);
-    const initialized = React.useRef(false);
-    const timer = React.useRef(null);
+    const barFrame = React.useRef(null);
     const contentId = idState + '_content';
 
     const calculateContainerHeight = () => {
@@ -50,68 +48,84 @@ export const ScrollPanel = React.forwardRef((inProps, ref) => {
         }
     };
 
-    const moveBar = () => {
-        if (!contentRef.current) return;
-        // horizontal scroll
-        const totalWidth = contentRef.current.scrollWidth;
-        const ownWidth = contentRef.current.clientWidth;
-        const bottom = (containerRef.current.clientHeight - xBarRef.current.clientHeight) * -1;
+    const moveBar = React.useCallback(() => {
+        const ownerWindow = contentRef.current?.ownerDocument.defaultView;
 
-        scrollXRatio.current = ownWidth / totalWidth;
+        if (barFrame.current !== null || !ownerWindow) {
+            return;
+        }
 
-        // vertical scroll
-        const totalHeight = contentRef.current.scrollHeight;
-        const ownHeight = contentRef.current.clientHeight;
-        const right = (containerRef.current.clientWidth - yBarRef.current.clientWidth) * -1;
+        barFrame.current = ownerWindow.requestAnimationFrame(() => {
+            barFrame.current = null;
 
-        scrollYRatio.current = ownHeight / totalHeight;
+            const content = contentRef.current;
+            const container = containerRef.current;
+            const xBar = xBarRef.current;
+            const yBar = yBarRef.current;
 
-        frame.current = window.requestAnimationFrame(() => {
-            if (scrollXRatio.current >= 1) {
-                DomHandler.addClass(xBarRef.current, 'p-scrollpanel-hidden');
-            } else {
-                DomHandler.removeClass(xBarRef.current, 'p-scrollpanel-hidden');
-                DomHandler.applyStyle(xBarRef.current, {
-                    width: Math.max(scrollXRatio.current * 100, 10) + '%',
-                    left: (contentRef.current.scrollLeft / totalWidth) * 100 + '%',
-                    bottom: bottom + 'px'
+            if (!content || !container || !xBar || !yBar) {
+                return;
+            }
+
+            const { clientWidth, scrollWidth, scrollLeft, clientHeight, scrollHeight, scrollTop } = content;
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+            const maxX = scrollWidth - clientWidth;
+            const maxY = scrollHeight - clientHeight;
+            const hiddenX = maxX <= 0;
+            const hiddenY = maxY <= 0;
+
+            xBar.classList.toggle('p-scrollpanel-hidden', hiddenX);
+            yBar.classList.toggle('p-scrollpanel-hidden', hiddenY);
+
+            if (!hiddenX) {
+                const thumbWidth = Math.max((clientWidth / scrollWidth) * 100, 10) + '%';
+
+                if (xBar.style.width !== thumbWidth) {
+                    xBar.style.width = thumbWidth;
+                }
+            }
+
+            if (!hiddenY) {
+                const thumbHeight = Math.max((clientHeight / scrollHeight) * 100, 10) + '%';
+
+                if (yBar.style.height !== thumbHeight) {
+                    yBar.style.height = thumbHeight;
+                }
+            }
+
+            // Map native scrolling to the actual thumb travel, including CSS minima.
+            const travelX = Math.max(0, width - xBar.getBoundingClientRect().width);
+            const travelY = Math.max(0, height - yBar.getBoundingClientRect().height);
+            const barHeight = xBar.clientHeight;
+            const rtl = ownerWindow.getComputedStyle(content).direction === 'rtl';
+
+            scrollXRatio.current = hiddenX ? 0 : travelX / maxX;
+            scrollYRatio.current = hiddenY ? 0 : travelY / maxY;
+
+            if (!hiddenX) {
+                const nativeLeft = rtl ? Math.min(0, Math.max(-maxX, scrollLeft)) : Math.max(0, Math.min(maxX, scrollLeft));
+
+                DomHandler.applyStyle(xBar, {
+                    left: nativeLeft * scrollXRatio.current + 'px',
+                    bottom: barHeight - height + 'px'
                 });
             }
 
-            if (scrollYRatio.current >= 1) {
-                DomHandler.addClass(yBarRef.current, 'p-scrollpanel-hidden');
-            } else {
-                DomHandler.removeClass(yBarRef.current, 'p-scrollpanel-hidden');
-                DomHandler.applyStyle(yBarRef.current, {
-                    height: Math.max(scrollYRatio.current * 100, 10) + '%',
-                    top: 'calc(' + (contentRef.current.scrollTop / totalHeight) * 100 + '% - ' + xBarRef.current.clientHeight + 'px)',
-                    right: right + 'px'
+            if (!hiddenY) {
+                DomHandler.applyStyle(yBar, {
+                    top: Math.max(0, Math.min(maxY, scrollTop)) * scrollYRatio.current - barHeight + 'px',
+                    right: (rtl ? width - yBar.clientWidth : yBar.clientWidth - width) + 'px'
                 });
             }
         });
-    };
-
-    const onFocus = (event) => {
-        if (xBarRef.current.isSameNode(event.target)) {
-            setOrientationState('horizontal');
-        } else if (yBarRef.current.isSameNode(event.target)) {
-            setOrientationState('vertical');
-        }
-    };
-
-    const onBlur = () => {
-        if (orientationState === 'horizontal') {
-            setOrientationState('vertical');
-        }
-    };
+    }, []);
 
     const onScroll = (event) => {
         if (lastScrollLeft !== event.target.scrollLeft) {
             setLastScrollLeft(event.target.scrollLeft);
-            setOrientationState('horizontal');
         } else if (lastScrollTop !== event.target.scrollTop) {
             setLastScrollTop(event.target.scrollTop);
-            setOrientationState('vertical');
         }
 
         moveBar();
@@ -155,9 +169,12 @@ export const ScrollPanel = React.forwardRef((inProps, ref) => {
 
         lastPageX.current = event.pageX;
 
-        frame.current = window.requestAnimationFrame(() => {
-            contentRef.current.scrollLeft += deltaX / scrollXRatio.current;
-        });
+        frame.current =
+            contentRef.current?.ownerDocument.defaultView?.requestAnimationFrame(() => {
+                if (contentRef.current && scrollXRatio.current > 0) {
+                    contentRef.current.scrollLeft += deltaX / scrollXRatio.current;
+                }
+            }) ?? null;
     };
 
     const onMouseMoveForYBar = (event) => {
@@ -165,9 +182,12 @@ export const ScrollPanel = React.forwardRef((inProps, ref) => {
 
         lastPageY.current = event.pageY;
 
-        frame.current = window.requestAnimationFrame(() => {
-            contentRef.current.scrollTop += deltaY / scrollYRatio.current;
-        });
+        frame.current =
+            contentRef.current?.ownerDocument.defaultView?.requestAnimationFrame(() => {
+                if (contentRef.current && scrollYRatio.current > 0) {
+                    contentRef.current.scrollTop += deltaY / scrollYRatio.current;
+                }
+            }) ?? null;
     };
 
     const onDocumentMouseUp = (event) => {
@@ -182,79 +202,32 @@ export const ScrollPanel = React.forwardRef((inProps, ref) => {
     };
 
     const onKeyDown = (event) => {
-        if (orientationState === 'vertical') {
-            switch (event.code) {
-                case 'ArrowDown': {
-                    setTimer('scrollTop', props.step);
-                    event.preventDefault();
-                    break;
-                }
+        const horizontal = event.currentTarget === xBarRef.current;
+        let delta;
 
-                case 'ArrowUp': {
-                    setTimer('scrollTop', props.step * -1);
-                    event.preventDefault();
-                    break;
-                }
-
-                case 'ArrowLeft':
-
-                case 'ArrowRight': {
-                    event.preventDefault();
-                    break;
-                }
-
-                default:
-                    //no op
-                    break;
-            }
-        } else if (orientationState === 'horizontal') {
-            switch (event.code) {
-                case 'ArrowRight': {
-                    setTimer('scrollLeft', props.step);
-                    event.preventDefault();
-                    break;
-                }
-
-                case 'ArrowLeft': {
-                    setTimer('scrollLeft', props.step * -1);
-                    event.preventDefault();
-                    break;
-                }
-
-                case 'ArrowDown':
-
-                case 'ArrowUp': {
-                    event.preventDefault();
-                    break;
-                }
-
-                default:
-                    //no op
-                    break;
-            }
+        switch (event.code) {
+            case 'ArrowRight':
+                delta = horizontal ? props.step : 0;
+                break;
+            case 'ArrowLeft':
+                delta = horizontal ? -props.step : 0;
+                break;
+            case 'ArrowDown':
+                delta = horizontal ? 0 : props.step;
+                break;
+            case 'ArrowUp':
+                delta = horizontal ? 0 : -props.step;
+                break;
+            default:
+                return;
         }
-    };
 
-    const onKeyUp = () => {
-        clearTimer();
-    };
-
-    const repeat = (bar, step) => {
-        contentRef.current[bar] += step;
-        moveBar();
-    };
-
-    const setTimer = (bar, step) => {
-        clearTimer();
-        timer.current = setTimeout(() => {
-            repeat(bar, step);
-        }, 40);
-    };
-
-    const clearTimer = () => {
-        if (timer.current) {
-            clearTimeout(timer.current);
+        if (delta) {
+            contentRef.current[horizontal ? 'scrollLeft' : 'scrollTop'] += delta;
+            moveBar();
         }
+
+        event.preventDefault();
     };
 
     const refresh = () => {
@@ -266,21 +239,66 @@ export const ScrollPanel = React.forwardRef((inProps, ref) => {
             setIdState(UniqueComponentId());
         }
 
-        moveBar();
-        window.addEventListener('resize', moveBar);
         calculateContainerHeight();
-        initialized.current = true;
     });
 
-    useUnmountEffect(() => {
-        if (initialized.current) {
-            window.removeEventListener('resize', moveBar);
+    React.useEffect(() => {
+        const container = containerRef.current;
+        const content = contentRef.current;
+        const ownerWindow = content.ownerDocument.defaultView;
+        const resize = ownerWindow.ResizeObserver && new ownerWindow.ResizeObserver(moveBar);
+        let children = new Set();
+
+        const observeChildren = () => {
+            const next = new Set(content.children);
+
+            for (const child of children) {
+                if (!next.has(child)) {
+                    resize.unobserve(child);
+                }
+            }
+
+            for (const child of next) {
+                if (!children.has(child)) {
+                    resize.observe(child);
+                }
+            }
+
+            children = next;
+            moveBar();
+        };
+
+        const mutation = resize && ownerWindow.MutationObserver && new ownerWindow.MutationObserver(observeChildren);
+
+        if (resize) {
+            resize.observe(container);
+            resize.observe(content);
+            observeChildren();
+            mutation?.observe(content, { childList: true });
         }
 
-        if (frame.current) {
-            window.cancelAnimationFrame(frame.current);
-        }
-    });
+        ownerWindow.addEventListener('resize', moveBar);
+        moveBar();
+
+        return () => {
+            ownerWindow.removeEventListener('resize', moveBar);
+            mutation?.disconnect();
+            resize?.disconnect();
+
+            if (barFrame.current !== null) {
+                ownerWindow.cancelAnimationFrame(barFrame.current);
+                barFrame.current = null;
+            }
+
+            if (frame.current !== null) {
+                ownerWindow.cancelAnimationFrame(frame.current);
+            }
+        };
+    }, [moveBar]);
+
+    React.useEffect(() => {
+        moveBar();
+    }, [moveBar, props.dir]);
 
     React.useImperativeHandle(ref, () => ({
         props,
@@ -327,10 +345,7 @@ export const ScrollPanel = React.forwardRef((inProps, ref) => {
             'aria-valuenow': lastScrollTop,
             'aria-controls': contentId,
             'aria-orientation': 'horizontal',
-            onFocus: onFocus,
-            onBlur: onBlur,
             onKeyDown: onKeyDown,
-            onKeyUp: onKeyUp,
             onMouseDown: onXBarMouseDown
         },
         ptm('barx')
@@ -345,10 +360,7 @@ export const ScrollPanel = React.forwardRef((inProps, ref) => {
             'aria-valuenow': lastScrollLeft,
             'aria-controls': contentId,
             'aria-orientation': 'vertical',
-            onFocus: onFocus,
-            onBlur: onBlur,
             onKeyDown: onKeyDown,
-            onKeyUp: onKeyUp,
             onMouseDown: onYBarMouseDown
         },
         ptm('bary')

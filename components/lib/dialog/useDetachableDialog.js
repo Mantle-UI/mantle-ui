@@ -51,6 +51,11 @@ function mirrorAppearance(source, target, nonce) {
             [source.documentElement, target.documentElement],
             [source.body, target.body]
         ]) {
+            // Theme attributes follow the opener, but scrolling belongs to each document.
+            const isBody = copy === target.body;
+            const bodyLocked = isBody && copy.classList.contains('p-overflow-hidden');
+            const localScrollbarWidth = isBody ? copy.style.getPropertyValue('--scrollbar-width') : null;
+
             for (const attribute of copy.getAttributeNames()) {
                 if (/^(class|style|dir|lang|data-.*)$/.test(attribute) && !original.hasAttribute(attribute)) {
                     copy.removeAttribute(attribute);
@@ -60,6 +65,16 @@ function mirrorAppearance(source, target, nonce) {
             for (const attribute of original.getAttributeNames()) {
                 if (/^(class|style|dir|lang|data-.*)$/.test(attribute)) {
                     copy.setAttribute(attribute, original.getAttribute(attribute));
+                }
+            }
+
+            if (isBody) {
+                copy.classList.toggle('p-overflow-hidden', bodyLocked);
+
+                if (localScrollbarWidth) {
+                    copy.style.setProperty('--scrollbar-width', localScrollbarWidth);
+                } else {
+                    copy.style.removeProperty('--scrollbar-width');
                 }
             }
         }

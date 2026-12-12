@@ -6,11 +6,11 @@ const cssVariable = (prefix, path) =>
 
 const rule = (selectors, declarations) => `${Array.isArray(selectors) ? selectors.join(',\n') : selectors} {\n${declarations}\n}\n`;
 
-const surfaceCss = ({ selector, name, variable, padding = false }) =>
+const surfaceCss = ({ selector, name, variable, padding = false, tokenizedBorder = false }) =>
     rule(
         selector,
         `    background: ${variable(`${name}.background`)};
-    border: ${variable('border.width')} ${variable('border.style')} ${variable(`${name}.borderColor`)};
+    border: ${variable(tokenizedBorder ? `${name}.borderWidth` : 'border.width')} ${variable(tokenizedBorder ? `${name}.borderStyle` : 'border.style')} ${variable(`${name}.borderColor`)};
     border-radius: ${variable(`${name}.borderRadius`)};
     box-shadow: ${variable(`${name}.shadow`)};
     color: ${variable(`${name}.color`)};${padding ? `\n    padding: ${variable(`${name}.padding`)};` : ''}`
@@ -54,7 +54,7 @@ const maskCss = ({ selector, name, variable }) => rule(selector, `    background
 
 const dialogCss = ({ selector, name, maskSelector, variable }) =>
     [
-        surfaceCss({ selector, name: `${name}.root`, variable }),
+        surfaceCss({ selector, name: `${name}.root`, variable, tokenizedBorder: true }),
         contentCss({ selector: `${selector} > .p-dialog-header`, name: `${name}.header`, variable }),
         rule(`${selector} > .p-dialog-header`, `    gap: ${variable(`${name}.header.gap`)};\n    border-radius: ${variable(`${name}.root.borderRadius`)} ${variable(`${name}.root.borderRadius`)} 0 0;`),
         rule(`${selector} > .p-dialog-header > .p-dialog-header-icons`, `    gap: ${variable(`${name}.header.gap`)};`),

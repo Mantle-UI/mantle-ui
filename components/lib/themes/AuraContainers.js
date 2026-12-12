@@ -26,9 +26,9 @@ export const auraContainerComponents = {
             hoverBackground: 'color-mix(in srgb, {text.color}, transparent 96%)',
             hoverColor: '{text.color}',
             activeBackground: '{accordion.root.background}',
-            activeColor: '{primary.color}',
+            activeColor: '{accordion.header.color}',
             activeHoverBackground: 'color-mix(in srgb, {primary.color}, transparent 94%)',
-            activeHoverColor: '{primary.hoverColor}',
+            activeHoverColor: '{accordion.header.hoverColor}',
             padding: '1.25rem',
             gap: '0.5rem',
             fontWeight: '600',
@@ -36,7 +36,7 @@ export const auraContainerComponents = {
         },
         icon: {
             color: '{text.mutedColor}',
-            activeColor: '{primary.color}'
+            activeColor: '{accordion.header.activeColor}'
         },
         content: {
             background: '{accordion.root.background}',

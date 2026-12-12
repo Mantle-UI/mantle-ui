@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { getFrozenSide } from './FrozenColumn';
 import { ariaLabel } from '../api/Api';
 import { ColumnBase } from '../column/ColumnBase';
 import { useEventListener, useMergeProps, useUnmountEffect, useUpdateEffect } from '../hooks/Hooks';
@@ -16,7 +17,7 @@ import { RowRadioButton } from './RowRadioButton';
 export const Cell = (props) => {
     const mergeProps = useMergeProps();
     const [editingState, setEditingState] = React.useState(props.editing);
-    const [editingRowDataState, setEditingRowDataState] = React.useState(props.rowData);
+    const [editingRowDataState, setEditingRowDataState] = React.useState(() => (props.editing ? props.getEditingRowData() : props.rowData));
     const [styleObjectState, setStyleObjectState] = React.useState({});
     const elementRef = React.useRef(null);
     const keyHelperRef = React.useRef(null);
@@ -25,6 +26,7 @@ export const Cell = (props) => {
     const editingRowDataStateRef = React.useRef(null);
     const { ptm, ptmo, cx } = props.ptCallbacks;
     const getColumnProp = (name) => ColumnBase.getCProp(props.column, name);
+    const frozenColumnLayout = props.frozenCol ? props.metaData.state.frozenColumnLayout : undefined;
 
     const getColumnPTOptions = (key) => {
         const columnMetaData = {
@@ -323,7 +325,9 @@ export const Cell = (props) => {
 
     React.useEffect(() => {
         if (props.frozenCol) props.updateStickyPosition(elementRef, props.frozenCol, props.alignFrozenCol, styleObjectState, setStyleObjectState);
+    }, [props.frozenCol, props.alignFrozenCol, frozenColumnLayout]); // eslint-disable-line react-hooks/exhaustive-deps
 
+    React.useEffect(() => {
         if (props.editMode === 'cell' || props.editMode === 'row') props.focusOnElement(focusTimeout, editingState, elementRef, keyHelperRef);
     }, [props.editMode, props.editing, editingState, props.frozenCol, props.alignFrozenCol]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -345,6 +349,11 @@ export const Cell = (props) => {
 
     React.useEffect(() => {
         if (props.editMode === 'cell' || props.editMode === 'row') {
+            // A virtual loader row has no record and must not clear a draft at its placeholder index.
+            if (props.rowData == null && props.getVirtualScrollerOption('loading')) {
+                return;
+            }
+
             const callbackParams = getCellCallbackParams();
             const params = { ...callbackParams, editing: editingState, editingKey: props.editingKey };
 
@@ -488,7 +497,7 @@ export const Cell = (props) => {
                     ...expanderProps,
                     type: 'button',
                     'aria-expanded': props.expanded,
-                    'aria-controls': ariaControls,
+                    'aria-controls': props.expanded ? ariaControls : undefined,
                     tabIndex: props.tabIndex,
                     'aria-label': label
                 },
@@ -648,7 +657,8 @@ export const Cell = (props) => {
                 'data-p-selection-column': getColumnProp('selectionMode') != null,
                 'data-p-editable-column': isEditable() != null,
                 'data-p-cell-editing': editingState,
-                'data-p-frozen-column': frozen
+                'data-p-frozen-column': frozen,
+                'data-p-frozen-side': frozen ? getFrozenSide(props.alignFrozenCol) : undefined
             },
             getColumnPTOptions('root'),
             getColumnPTOptions('bodyCell')
@@ -672,9 +682,9 @@ export const RadioCheckCell = React.memo(
         return <Cell {...props} />;
     },
     (prevProps, nextProps) => {
-        if (nextProps.cellMemo === false) return false;
+        if (nextProps.cellMemo === false || (nextProps.frozenCol && prevProps.metaData.state.frozenColumnLayout !== nextProps.metaData.state.frozenColumnLayout)) return false;
 
-        const keysToCompare = ['isRowSelected', 'field', 'allowCellSelection', 'isCellSelected', 'editMode', 'index', 'tabIndex', 'editing', 'expanded', 'editingMeta', 'rowData'];
+        const keysToCompare = ['isRowSelected', 'field', 'allowCellSelection', 'isCellSelected', 'editMode', 'index', 'tabIndex', 'editing', 'expanded', 'editingMeta', 'rowData', 'frozenCol', 'alignFrozenCol'];
 
         return ObjectUtils.selectiveCompare(prevProps, nextProps, keysToCompare);
     }
@@ -689,7 +699,7 @@ export const BodyCell = React.memo(
         return <Cell {...props} />;
     },
     (prevProps, nextProps) => {
-        if (nextProps.cellMemo === false) return false;
+        if (nextProps.cellMemo === false || (nextProps.frozenCol && prevProps.metaData.state.frozenColumnLayout !== nextProps.metaData.state.frozenColumnLayout)) return false;
 
         const memoProps = nextProps.cellMemoProps;
         const keysToCompare = Array.isArray(memoProps) && memoProps.every((prop) => typeof prop === 'string') ? memoProps : defaultKeysToCompare;

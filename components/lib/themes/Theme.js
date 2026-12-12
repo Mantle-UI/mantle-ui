@@ -1,7 +1,14 @@
 import { createRuntimeAppearance } from './RuntimeAppearance';
-import { assertRuntimeAppearance, createPresetCssWithStyles, definePreset as mergePreset, notifyThemeSubscribers, setActiveTheme, Theme, withPresetStyles } from '../themeinternals/themeinternals';
+import { createComponentThemeCss, createPresetCssWithStyles, definePreset as mergePreset, getPresetStyles, withPresetStyles } from '../themeinternals/themeinternals';
+import { installThemeCompiler, notifyThemeSubscribers, setActiveTheme, Theme } from '../themebridge/themebridge';
 
-export { $dt, createComponentThemeCss, createThemeCss, resolvePreset, Theme } from '../themeinternals/themeinternals';
+export { $dt, createComponentThemeCss, createThemeCss, resolvePreset } from '../themeinternals/themeinternals';
+export { Theme } from '../themebridge/themebridge';
+
+installThemeCompiler({
+    createComponentCss: createComponentThemeCss,
+    createProviderCss: (preset, options) => createPresetCssWithStyles(preset, options, getPresetStyles(preset) || createRuntimeAppearance)
+});
 
 const defaultStyleId = 'mantle-theme';
 
@@ -30,10 +37,6 @@ export const createPresetCss = (preset, options) => createPresetCssWithStyles(pr
  * configuring MantleProvider with a theme preset.
  */
 export const applyPreset = (preset, options = {}) => {
-    if (preset) {
-        assertRuntimeAppearance(options);
-    }
-
     setActiveTheme(preset, { ...options });
 
     if (typeof document !== 'undefined') {

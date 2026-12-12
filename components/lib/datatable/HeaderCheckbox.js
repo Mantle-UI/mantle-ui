@@ -49,7 +49,6 @@ export const HeaderCheckbox = React.memo((props) => {
     const tabIndex = props.disabled ? null : 0;
 
     const headerCheckboxProps = {
-        role: 'checkbox',
         'aria-label': props.checked ? ariaLabel('selectAll') : ariaLabel('unselectAll'),
         tabIndex: tabIndex,
         onChange: onChange,

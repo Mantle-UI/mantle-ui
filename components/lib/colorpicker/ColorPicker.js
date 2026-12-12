@@ -421,9 +421,9 @@ export const ColorPicker = React.memo(
         const onOverlayEntered = () => {
             bindOverlayListener();
 
-            if (focusAlphaOnShow.current) {
+            if (focusAlphaOnShow.current && alphaSliderRef.current?.ownerDocument.activeElement === inputRef.current) {
                 DomHandler.focus(alphaSliderRef.current);
-                focusAlphaOnShow.current = false;
+                focusAlphaOnShow.current = alphaSliderRef.current.ownerDocument.activeElement === inputRef.current;
             }
 
             props.onShow && props.onShow();
@@ -749,6 +749,27 @@ export const ColorPicker = React.memo(
             );
         };
 
+        const setAlphaSliderRef = React.useCallback((slider) => {
+            alphaSliderRef.current = slider;
+
+            if (!slider || !focusAlphaOnShow.current) {
+                return;
+            }
+
+            // The portal can mount with its transition already open. Focus when the actual slider is attached.
+            slider.ownerDocument.defaultView?.requestAnimationFrame(() => {
+                if (!focusAlphaOnShow.current || alphaSliderRef.current !== slider || !slider.isConnected) {
+                    return;
+                }
+
+                focusAlphaOnShow.current = false;
+
+                if (slider.ownerDocument.activeElement === inputRef.current) {
+                    DomHandler.focus(slider);
+                }
+            });
+        }, []);
+
         const createAlpha = () => {
             if (!props.alpha) return null;
 
@@ -758,13 +779,14 @@ export const ColorPicker = React.memo(
             const previewProps = mergeProps({ ref: alphaPreviewRef, className: cx('alphaPreview'), 'aria-hidden': true }, ptm('alphaPreview'));
             const sliderProps = mergeProps(
                 {
-                    ref: alphaSliderRef,
+                    ref: setAlphaSliderRef,
                     type: 'range',
                     className: cx('alphaSlider'),
                     min: 0,
                     max: 100,
                     step: 1,
                     defaultValue: 100,
+                    tabIndex: props.disabled || props.readOnly ? undefined : 0,
                     disabled: props.disabled || props.readOnly,
                     'aria-label': props.alphaLabel,
                     'aria-readonly': props.readOnly || undefined,

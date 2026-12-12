@@ -13,9 +13,9 @@ export type AuraPrimitiveShape = {
 export type AuraSemanticShape = {
     transitionDuration: true;
     spacing: { inline: true; content: true };
-    typography: { fontFamily: true; fontSize: true };
+    typography: { fontFamily: true; fontSize: true; componentFontSize: true; featureSettings: true; variationSettings: true };
     border: { width: true; strongWidth: true; style: true };
-    focusRing: { width: true; style: true; color: true; offset: true };
+    focusRing: { width: true; style: true; color: true; offset: true; shadow: true };
     primary: { '50': true; '100': true; '200': true; '300': true; '400': true; '500': true; '600': true; '700': true; '800': true; '900': true; '950': true };
     formField: { placeholderOpacity: true; borderWidth: true; borderStyle: true; paddingX: true; paddingY: true; borderRadius: true; transitionDuration: true };
     disabledOpacity: true;
@@ -360,10 +360,19 @@ export type AuraComponentShapes = {
             raisedShadow: true;
             disabledOpacity: true;
             gap: true;
+            borderWidth: true;
+            borderStyle: true;
+            borderColor: true;
+            hoverColor: true;
             focusColor: true;
             focusWidth: true;
             focusStyle: true;
             focusOffset: true;
+            focusOutline: true;
+            focusShadow: true;
+            focusBackground: true;
+            focusTextColor: true;
+            focusBorderColor: true;
         };
         small: { fontSize: true; paddingX: true; paddingY: true };
         large: { fontSize: true; paddingX: true; paddingY: true };
@@ -399,6 +408,9 @@ export type AuraComponentShapes = {
             placeholderOpacity: true;
             focusShadow: true;
             transitionDuration: true;
+            disabledBackground: true;
+            disabledBorderColor: true;
+            disabledColor: true;
         };
     };
     checkbox: {
@@ -628,6 +640,7 @@ export type AuraComponentShapes = {
         };
         panel: { background: true; color: true; borderColor: true; borderRadius: true; padding: true; shadow: true };
         header: { background: true; color: true; borderColor: true; padding: true; fontWeight: true };
+        grid: { headerPadding: true; cellPadding: true; compactHeaderPadding: true; compactCellPadding: true };
         navigationButton: { color: true; hoverColor: true; hoverBackground: true; activeColor: true; activeBackground: true; size: true; borderRadius: true; focusColor: true; disabledOpacity: true };
         dropdown: { background: true; color: true; hoverBackground: true; width: true };
         day: {
@@ -1197,7 +1210,7 @@ export type AuraComponentShapes = {
         icon: { size: true };
     };
     dialog: {
-        root: { background: true; borderColor: true; color: true; borderRadius: true; shadow: true };
+        root: { background: true; borderColor: true; color: true; borderRadius: true; shadow: true; borderWidth: true; borderStyle: true };
         header: { background: true; color: true; padding: true; gap: true };
         title: { color: true; fontSize: true; fontWeight: true };
         content: { background: true; color: true; padding: true };
@@ -1267,7 +1280,7 @@ export type AuraComponentShapes = {
         arrow: { color: true; borderColor: true; size: true; outerSize: true; inset: true; gap: true };
     };
     confirmdialog: {
-        root: { background: true; borderColor: true; color: true; borderRadius: true; shadow: true };
+        root: { background: true; borderColor: true; color: true; borderRadius: true; shadow: true; borderWidth: true; borderStyle: true };
         header: { background: true; color: true; padding: true; gap: true };
         title: { color: true; fontSize: true; fontWeight: true };
         content: { background: true; color: true; padding: true };
@@ -2070,7 +2083,7 @@ export type AuraComponentShapes = {
     };
     progressbar: { root: { background: true; borderRadius: true; height: true }; value: { background: true; borderRadius: true; indeterminateBackground: true }; label: { color: true; fontSize: true; fontWeight: true } };
     progressspinner: { root: { size: true; margin: true }; circle: { color: true } };
-    skeleton: { root: { background: true; borderRadius: true }; circle: { borderRadius: true }; wave: { background: true } };
+    skeleton: { root: { background: true; borderRadius: true }; circle: { borderRadius: true }; wave: { background: true }; colorScheme: { dark: { root: { background: true }; wave: { background: true } } } };
     avatar: {
         root: {
             background: true;
@@ -2694,17 +2707,26 @@ export type AuraTokenPath =
     | 'button.root.activeBackground'
     | 'button.root.activeColor'
     | 'button.root.background'
+    | 'button.root.borderColor'
     | 'button.root.borderRadius'
+    | 'button.root.borderStyle'
+    | 'button.root.borderWidth'
     | 'button.root.color'
     | 'button.root.disabledOpacity'
+    | 'button.root.focusBackground'
+    | 'button.root.focusBorderColor'
     | 'button.root.focusColor'
     | 'button.root.focusOffset'
+    | 'button.root.focusOutline'
+    | 'button.root.focusShadow'
     | 'button.root.focusStyle'
+    | 'button.root.focusTextColor'
     | 'button.root.focusWidth'
     | 'button.root.fontSize'
     | 'button.root.fontWeight'
     | 'button.root.gap'
     | 'button.root.hoverBackground'
+    | 'button.root.hoverColor'
     | 'button.root.iconGap'
     | 'button.root.iconOnlyPadding'
     | 'button.root.iconOnlyWidth'
@@ -2781,6 +2803,10 @@ export type AuraTokenPath =
     | 'calendar.dropdown.color'
     | 'calendar.dropdown.hoverBackground'
     | 'calendar.dropdown.width'
+    | 'calendar.grid.cellPadding'
+    | 'calendar.grid.compactCellPadding'
+    | 'calendar.grid.compactHeaderPadding'
+    | 'calendar.grid.headerPadding'
     | 'calendar.header.background'
     | 'calendar.header.borderColor'
     | 'calendar.header.color'
@@ -3117,6 +3143,8 @@ export type AuraTokenPath =
     | 'confirmdialog.root.background'
     | 'confirmdialog.root.borderColor'
     | 'confirmdialog.root.borderRadius'
+    | 'confirmdialog.root.borderStyle'
+    | 'confirmdialog.root.borderWidth'
     | 'confirmdialog.root.color'
     | 'confirmdialog.root.shadow'
     | 'confirmdialog.title.color'
@@ -3495,6 +3523,8 @@ export type AuraTokenPath =
     | 'dialog.root.background'
     | 'dialog.root.borderColor'
     | 'dialog.root.borderRadius'
+    | 'dialog.root.borderStyle'
+    | 'dialog.root.borderWidth'
     | 'dialog.root.color'
     | 'dialog.root.shadow'
     | 'dialog.title.color'
@@ -3664,6 +3694,7 @@ export type AuraTokenPath =
     | 'floatlabel.label.transitionDuration'
     | 'focusRing.color'
     | 'focusRing.offset'
+    | 'focusRing.shadow'
     | 'focusRing.style'
     | 'focusRing.width'
     | 'formField.background'
@@ -3941,6 +3972,9 @@ export type AuraTokenPath =
     | 'inputtext.root.borderStyle'
     | 'inputtext.root.borderWidth'
     | 'inputtext.root.color'
+    | 'inputtext.root.disabledBackground'
+    | 'inputtext.root.disabledBorderColor'
+    | 'inputtext.root.disabledColor'
     | 'inputtext.root.disabledOpacity'
     | 'inputtext.root.filledBackground'
     | 'inputtext.root.focusBorderColor'
@@ -3983,6 +4017,128 @@ export type AuraTokenPath =
     | 'knob.value.color'
     | 'knob.value.hoverColor'
     | 'knob.value.strokeLinecap'
+    | 'legacyFlex.blue.100'
+    | 'legacyFlex.blue.200'
+    | 'legacyFlex.blue.300'
+    | 'legacyFlex.blue.400'
+    | 'legacyFlex.blue.50'
+    | 'legacyFlex.blue.500'
+    | 'legacyFlex.blue.600'
+    | 'legacyFlex.blue.700'
+    | 'legacyFlex.blue.800'
+    | 'legacyFlex.blue.900'
+    | 'legacyFlex.bluegray.100'
+    | 'legacyFlex.bluegray.200'
+    | 'legacyFlex.bluegray.300'
+    | 'legacyFlex.bluegray.400'
+    | 'legacyFlex.bluegray.50'
+    | 'legacyFlex.bluegray.500'
+    | 'legacyFlex.bluegray.600'
+    | 'legacyFlex.bluegray.700'
+    | 'legacyFlex.bluegray.800'
+    | 'legacyFlex.bluegray.900'
+    | 'legacyFlex.cyan.100'
+    | 'legacyFlex.cyan.200'
+    | 'legacyFlex.cyan.300'
+    | 'legacyFlex.cyan.400'
+    | 'legacyFlex.cyan.50'
+    | 'legacyFlex.cyan.500'
+    | 'legacyFlex.cyan.600'
+    | 'legacyFlex.cyan.700'
+    | 'legacyFlex.cyan.800'
+    | 'legacyFlex.cyan.900'
+    | 'legacyFlex.gray.100'
+    | 'legacyFlex.gray.200'
+    | 'legacyFlex.gray.300'
+    | 'legacyFlex.gray.400'
+    | 'legacyFlex.gray.50'
+    | 'legacyFlex.gray.500'
+    | 'legacyFlex.gray.600'
+    | 'legacyFlex.gray.700'
+    | 'legacyFlex.gray.800'
+    | 'legacyFlex.gray.900'
+    | 'legacyFlex.green.100'
+    | 'legacyFlex.green.200'
+    | 'legacyFlex.green.300'
+    | 'legacyFlex.green.400'
+    | 'legacyFlex.green.50'
+    | 'legacyFlex.green.500'
+    | 'legacyFlex.green.600'
+    | 'legacyFlex.green.700'
+    | 'legacyFlex.green.800'
+    | 'legacyFlex.green.900'
+    | 'legacyFlex.indigo.100'
+    | 'legacyFlex.indigo.200'
+    | 'legacyFlex.indigo.300'
+    | 'legacyFlex.indigo.400'
+    | 'legacyFlex.indigo.50'
+    | 'legacyFlex.indigo.500'
+    | 'legacyFlex.indigo.600'
+    | 'legacyFlex.indigo.700'
+    | 'legacyFlex.indigo.800'
+    | 'legacyFlex.indigo.900'
+    | 'legacyFlex.orange.100'
+    | 'legacyFlex.orange.200'
+    | 'legacyFlex.orange.300'
+    | 'legacyFlex.orange.400'
+    | 'legacyFlex.orange.50'
+    | 'legacyFlex.orange.500'
+    | 'legacyFlex.orange.600'
+    | 'legacyFlex.orange.700'
+    | 'legacyFlex.orange.800'
+    | 'legacyFlex.orange.900'
+    | 'legacyFlex.pink.100'
+    | 'legacyFlex.pink.200'
+    | 'legacyFlex.pink.300'
+    | 'legacyFlex.pink.400'
+    | 'legacyFlex.pink.50'
+    | 'legacyFlex.pink.500'
+    | 'legacyFlex.pink.600'
+    | 'legacyFlex.pink.700'
+    | 'legacyFlex.pink.800'
+    | 'legacyFlex.pink.900'
+    | 'legacyFlex.purple.100'
+    | 'legacyFlex.purple.200'
+    | 'legacyFlex.purple.300'
+    | 'legacyFlex.purple.400'
+    | 'legacyFlex.purple.50'
+    | 'legacyFlex.purple.500'
+    | 'legacyFlex.purple.600'
+    | 'legacyFlex.purple.700'
+    | 'legacyFlex.purple.800'
+    | 'legacyFlex.purple.900'
+    | 'legacyFlex.red.100'
+    | 'legacyFlex.red.200'
+    | 'legacyFlex.red.300'
+    | 'legacyFlex.red.400'
+    | 'legacyFlex.red.50'
+    | 'legacyFlex.red.500'
+    | 'legacyFlex.red.600'
+    | 'legacyFlex.red.700'
+    | 'legacyFlex.red.800'
+    | 'legacyFlex.red.900'
+    | 'legacyFlex.surfaceHover'
+    | 'legacyFlex.surfaceSection'
+    | 'legacyFlex.teal.100'
+    | 'legacyFlex.teal.200'
+    | 'legacyFlex.teal.300'
+    | 'legacyFlex.teal.400'
+    | 'legacyFlex.teal.50'
+    | 'legacyFlex.teal.500'
+    | 'legacyFlex.teal.600'
+    | 'legacyFlex.teal.700'
+    | 'legacyFlex.teal.800'
+    | 'legacyFlex.teal.900'
+    | 'legacyFlex.yellow.100'
+    | 'legacyFlex.yellow.200'
+    | 'legacyFlex.yellow.300'
+    | 'legacyFlex.yellow.400'
+    | 'legacyFlex.yellow.50'
+    | 'legacyFlex.yellow.500'
+    | 'legacyFlex.yellow.600'
+    | 'legacyFlex.yellow.700'
+    | 'legacyFlex.yellow.800'
+    | 'legacyFlex.yellow.900'
     | 'listbox.emptyMessage.color'
     | 'listbox.emptyMessage.paddingX'
     | 'listbox.emptyMessage.paddingY'
@@ -6070,8 +6226,11 @@ export type AuraTokenPath =
     | 'tristatecheckbox.unchecked.color'
     | 'tristatecheckbox.unchecked.hoverBackground'
     | 'tristatecheckbox.unchecked.hoverBorderColor'
+    | 'typography.componentFontSize'
+    | 'typography.featureSettings'
     | 'typography.fontFamily'
     | 'typography.fontSize'
+    | 'typography.variationSettings'
     | 'virtualscroller.content.background'
     | 'virtualscroller.content.color'
     | 'virtualscroller.loading.background'

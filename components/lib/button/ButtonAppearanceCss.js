@@ -37,7 +37,7 @@ ${
     legacyStatic
         ? ''
         : `.p-button {
-    border: var(--${prefix}-border-width) var(--${prefix}-border-style) transparent;
+    border: var(--${prefix}-button-root-border-width) var(--${prefix}-button-root-border-style) transparent;
     border-radius: var(--${prefix}-button-root-border-radius);
     font-size: var(--${prefix}-button-root-font-size);
     padding: var(--${prefix}-button-root-padding-y) var(--${prefix}-button-root-padding-x);
@@ -64,7 +64,7 @@ ${
 `
 }.p-button:where(:not(.p-button-text):not(.p-button-link):not(.p-button-outlined)) {
     background: var(--${prefix}-button-root-background);
-    border: var(--${prefix}-border-width) var(--${prefix}-border-style) var(--${prefix}-button-root-background);
+    border: var(--${prefix}-button-root-border-width) var(--${prefix}-button-root-border-style) var(--${prefix}-button-root-border-color);
     border-radius: var(--${prefix}-button-root-border-radius);
     color: var(--${prefix}-button-root-color);
     padding: var(--${prefix}-button-root-padding-y) var(--${prefix}-button-root-padding-x);
@@ -85,23 +85,23 @@ ${
 }
 
 .p-button-group > .p-button.p-button:first-child:not(:last-child) {
-    border-bottom-right-radius: 0;
-    border-top-right-radius: 0;
+    border-end-end-radius: 0;
+    border-start-end-radius: 0;
 }
 
 .p-button-group > .p-button.p-button:last-child:not(:first-child) {
-    border-bottom-left-radius: 0;
-    border-top-left-radius: 0;
+    border-end-start-radius: 0;
+    border-start-start-radius: 0;
 }
 
-.p-splitbutton > .p-button.p-button:first-child {
-    border-bottom-right-radius: 0;
-    border-top-right-radius: 0;
+.p-splitbutton > .p-splitbutton-defaultbutton.p-button.p-button {
+    border-end-end-radius: 0;
+    border-start-end-radius: 0;
 }
 
-.p-splitbutton > .p-button.p-button:last-child {
-    border-bottom-left-radius: 0;
-    border-top-left-radius: 0;
+.p-splitbutton > .p-splitbutton-menubutton.p-button.p-button {
+    border-end-start-radius: 0;
+    border-start-start-radius: 0;
 }
 
 .p-autocomplete.p-autocomplete-dd .p-autocomplete-input.p-inputtext {
@@ -127,26 +127,33 @@ ${
 .p-inputgroup > .p-button.p-button:first-child,
 .p-inputgroup > .p-inputtext:first-child,
 .p-inputgroup > .p-inputwrapper:first-child > .p-inputtext {
-    border-bottom-left-radius: var(--${prefix}-form-field-border-radius);
-    border-top-left-radius: var(--${prefix}-form-field-border-radius);
+    border-end-start-radius: var(--${prefix}-form-field-border-radius);
+    border-start-start-radius: var(--${prefix}-form-field-border-radius);
 }
 
 .p-inputgroup > .p-button.p-button:last-child,
 .p-inputgroup > .p-inputtext:last-child,
 .p-inputgroup > .p-inputwrapper:last-child > .p-inputtext {
-    border-bottom-right-radius: var(--${prefix}-form-field-border-radius);
-    border-top-right-radius: var(--${prefix}-form-field-border-radius);
+    border-end-end-radius: var(--${prefix}-form-field-border-radius);
+    border-start-end-radius: var(--${prefix}-form-field-border-radius);
 }
 
 .p-button:where(:not(.p-button-text):not(.p-button-link):not(.p-button-outlined)):not(:disabled):hover {
     background: var(--${prefix}-button-root-hover-background);
     border-color: var(--${prefix}-button-root-hover-background);
+    color: var(--${prefix}-button-root-hover-color);
 }
 
 .p-button:where(:not(.p-button-text):not(.p-button-link):not(.p-button-outlined)):not(:disabled):active {
     background: var(--${prefix}-button-root-active-background);
     border-color: var(--${prefix}-button-root-active-background);
     color: var(--${prefix}-button-root-active-color, var(--${prefix}-button-root-color));
+}
+
+.p-button:where(:not(.p-button-text):not(.p-button-link):not(.p-button-outlined)):focus-visible {
+    background: var(--${prefix}-button-root-focus-background, var(--${prefix}-button-root-background));
+    border-color: var(--${prefix}-button-root-focus-border-color, var(--${prefix}-button-root-border-color));
+    color: var(--${prefix}-button-root-focus-text-color, var(--${prefix}-button-root-color));
 }
 
 .p-button.p-button-outlined {
@@ -240,4 +247,12 @@ ${severityCss(prefix)}
     border-color: var(--${prefix}-toggle-button-root-invalid-border-color);
 }
 
+
+/* Forced colors suppress the legacy presets' shadow-only focus rings. */
+@media (forced-colors: active) {
+    .p-button.p-component:focus-visible {
+        outline: 2px solid Highlight;
+        outline-offset: 2px;
+    }
+}
 `;

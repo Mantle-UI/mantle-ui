@@ -49,9 +49,13 @@ const styles = `
     }
     
     .p-autocomplete-loader {
-        position: absolute;
-        top: 50%;
-        margin-top: -.5rem;
+        position: relative;
+        align-self: center;
+        flex: 0 0 1rem;
+        inline-size: 1rem;
+        margin-inline-start: -1rem;
+        inset-inline-end: .75rem;
+        pointer-events: none;
     }
     
     .p-autocomplete-dd .p-autocomplete-input {

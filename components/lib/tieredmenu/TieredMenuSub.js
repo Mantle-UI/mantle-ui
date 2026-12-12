@@ -1,8 +1,9 @@
 import * as React from 'react';
 import { useMergeProps, useUpdateEffect } from '../hooks/Hooks';
 import { AngleRightIcon } from '../icons/angleright';
+import { positionCascadingSubmenu } from '../menu/CascadingSubmenu';
 import { Ripple } from '../ripple/Ripple';
-import { DomHandler, IconUtils, ObjectUtils, classNames } from '../utils/Utils';
+import { IconUtils, ObjectUtils, classNames } from '../utils/Utils';
 
 export const TieredMenuSub = React.memo(
     React.forwardRef((props, ref) => {
@@ -20,23 +21,8 @@ export const TieredMenuSub = React.memo(
         };
 
         const position = () => {
-            if (elementRef.current) {
-                const parentItem = elementRef.current.parentElement;
-                const containerOffset = DomHandler.getOffset(parentItem);
-                const viewport = DomHandler.getViewport();
-                const sublistWidth = elementRef.current.offsetParent ? elementRef.current.offsetWidth : DomHandler.getHiddenElementOuterWidth(elementRef.current);
-                const itemOuterWidth = DomHandler.getOuterWidth(parentItem.children[0]);
-                const top = parseInt(containerOffset.top, 10) + elementRef.current.offsetHeight - DomHandler.getWindowScrollTop();
-
-                if (top > viewport.height) {
-                    elementRef.current.style.top = viewport.height - top + 'px';
-                } else {
-                    elementRef.current.style.top = '0px';
-                }
-
-                if (parseInt(containerOffset.left, 10) + itemOuterWidth + sublistWidth > viewport.width - DomHandler.calculateScrollbarWidth()) {
-                    DomHandler.addClass(elementRef.current, 'p-submenu-list-flipped');
-                }
+            if (!props.isMobileMode && elementRef.current) {
+                positionCascadingSubmenu(elementRef.current);
             }
         };
 
@@ -199,7 +185,7 @@ export const TieredMenuSub = React.memo(
                 },
                 getPTOptions(processedItem, 'submenuIcon')
             );
-            const submenuIcon = grouped && IconUtils.getJSXIcon(props.submenuIcon || <AngleRightIcon {...submenuIconProps} />, { ...submenuIconProps }, { props: props.menuProps });
+            const submenuIcon = grouped && IconUtils.getJSXIcon(props.submenuIcon || <AngleRightIcon {...submenuIconProps} data-mantle-default-cascade-arrow="" />, { ...submenuIconProps }, { props: props.menuProps });
             const submenu = createSubmenu(processedItem, index);
             const actionProps = mergeProps(
                 {

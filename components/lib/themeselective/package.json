@@ -1,0 +1,6 @@
+{
+    "main": "./themeselective.cjs.js",
+    "module": "./themeselective.esm.js",
+    "types": "./themeselective.d.ts",
+    "sideEffects": true
+}

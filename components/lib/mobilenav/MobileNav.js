@@ -46,11 +46,8 @@ export const MobileNav = React.forwardRef((inProps, ref) => {
                     activate();
                 });
             }
-
-            props.blockScroll && DomHandler.blockBodyScroll();
         } else {
             setActive(false);
-            props.blockScroll && DomHandler.unblockBodyScroll();
             timer = setTimeout(() => setRendered(false), 400);
 
             if (wasVisibleRef.current) {
@@ -65,7 +62,16 @@ export const MobileNav = React.forwardRef((inProps, ref) => {
             clearTimeout(timer);
             cancelAnimationFrame(frame);
         };
-    }, [props.visible, props.blockScroll, activate]);
+    }, [props.visible, activate]);
+
+    React.useEffect(() => {
+        if (props.visible && props.blockScroll) {
+            const portalTarget = DomHandler.getTargetElement(props.appendTo || context?.appendTo);
+            const ownerDocument = rootRef.current?.ownerDocument || portalTarget?.ownerDocument;
+
+            return DomHandler.acquireBodyScrollLock(ownerDocument);
+        }
+    }, [props.appendTo, props.blockScroll, props.visible, context?.appendTo]);
 
     const getFocusableItems = React.useCallback(() => {
         if (!rootRef.current) {
@@ -118,7 +124,7 @@ export const MobileNav = React.forwardRef((inProps, ref) => {
         [props.visible, activate, focusFirstItem]
     );
 
-    const mobileNavDisplayOrder = useDisplayOrder('mobilenav', props.visible);
+    const mobileNavDisplayOrder = useDisplayOrder('sidebar', props.visible);
 
     useGlobalOnEscapeKey({
         callback: (event) => props.onHide && props.onHide(event),

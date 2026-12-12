@@ -17,16 +17,18 @@ export const PickListTransferControls = React.memo((props) => {
     const viewChanged = useMatchMedia(`(max-width: ${props.breakpoint})`, props.breakpoint);
     const { ptm, cx, unstyled } = props;
 
+    const horizontalIconClass = 'p-picklist-horizontal-transfer-icon';
+
     function getIconComponent(iconType) {
         switch (iconType) {
             case 'moveToTargetIcon':
-                return props.moveToTargetIcon || viewChanged ? props.moveToTargetIcon || <AngleDownIcon /> : props.moveToTargetIcon || <AngleRightIcon />;
+                return props.moveToTargetIcon || (viewChanged ? <AngleDownIcon /> : <AngleRightIcon className={horizontalIconClass} />);
             case 'moveAllToTargetIcon':
-                return props.moveAllToTargetIcon || viewChanged ? props.moveAllToTargetIcon || <AngleDoubleDownIcon /> : props.moveAllToTargetIcon || <AngleDoubleRightIcon />;
+                return props.moveAllToTargetIcon || (viewChanged ? <AngleDoubleDownIcon /> : <AngleDoubleRightIcon className={horizontalIconClass} />);
             case 'moveToSourceIcon':
-                return props.moveToSourceIcon || viewChanged ? props.moveToSourceIcon || <AngleUpIcon /> : props.moveToSourceIcon || <AngleLeftIcon />;
+                return props.moveToSourceIcon || (viewChanged ? <AngleUpIcon /> : <AngleLeftIcon className={horizontalIconClass} />);
             case 'moveAllToSourceIcon':
-                return props.moveAllToSourceIcon || viewChanged ? props.moveAllToSourceIcon || <AngleDoubleUpIcon /> : props.moveAllToSourceIcon || <AngleDoubleLeftIcon />;
+                return props.moveAllToSourceIcon || (viewChanged ? <AngleDoubleUpIcon /> : <AngleDoubleLeftIcon className={horizontalIconClass} />);
             default:
                 return null;
         }

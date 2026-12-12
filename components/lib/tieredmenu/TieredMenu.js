@@ -9,6 +9,24 @@ import { DomHandler, ObjectUtils, UniqueComponentId, ZIndexUtils, classNames } f
 import { TieredMenuBase } from './TieredMenuBase';
 import { TieredMenuSub } from './TieredMenuSub';
 
+const getItemProp = (item, name) => {
+    return item ? ObjectUtils.getItemValue(item[name]) : undefined;
+};
+
+const isItemDisabled = (item) => {
+    return getItemProp(item, 'disabled');
+};
+
+const isProcessedItemGroup = (processedItem) => {
+    return processedItem && ObjectUtils.isNotEmpty(processedItem.items);
+};
+
+const isValidItem = (processedItem) => {
+    const item = processedItem?.item;
+
+    return !!item && getItemProp(item, 'visible') !== false && !isItemDisabled(item) && !getItemProp(item, 'separator');
+};
+
 export const TieredMenu = React.memo(
     React.forwardRef((inProps, ref) => {
         const mergeProps = useMergeProps();
@@ -17,14 +35,10 @@ export const TieredMenu = React.memo(
 
         const [idState, setIdState] = React.useState(props.id);
         const [visibleState, setVisibleState] = React.useState(!props.popup);
-        const [activeItemPath, setActiveItemPath] = React.useState([]);
+        const [activeItems, setActiveItemPath] = React.useState([]);
         const [focused, setFocused] = React.useState(false);
-        const [focusedItemId, setFocusedItemId] = React.useState(null);
-        const [focusedItemInfo, setFocusedItemInfo] = React.useState({ index: -1, level: 0, parentKey: '' });
+        const [storedFocus, setFocusedItemInfo] = React.useState({ index: -1, level: 0, parentKey: '' });
         const [dirty, setDirty] = React.useState(false);
-        const [processedItems, setProcessedItems] = React.useState([]);
-        const [visibleItems, setVisibleItems] = React.useState([]);
-        const [focusTrigger, setFocusTrigger] = React.useState(false);
         const [attributeSelectorState, setAttributeSelectorState] = React.useState(null);
         const metaData = {
             props,
@@ -126,6 +140,8 @@ export const TieredMenu = React.memo(
 
         const onKeyDown = (event) => {
             const metaKey = event.metaKey || event.ctrlKey;
+            const target = event.currentTarget;
+            const rtl = target.ownerDocument.defaultView.getComputedStyle(target).direction === 'rtl';
 
             switch (event.code) {
                 case 'ArrowDown':
@@ -137,11 +153,11 @@ export const TieredMenu = React.memo(
                     break;
 
                 case 'ArrowLeft':
-                    onArrowLeftKey(event);
+                    (rtl ? onArrowRightKey : onArrowLeftKey)(event);
                     break;
 
                 case 'ArrowRight':
-                    onArrowRightKey(event);
+                    (rtl ? onArrowLeftKey : onArrowRightKey)(event);
                     break;
 
                 case 'Home':
@@ -197,7 +213,7 @@ export const TieredMenu = React.memo(
             const { index, key, level, parentKey, items } = processedItem;
             const grouped = ObjectUtils.isNotEmpty(items);
 
-            const _activeItemPath = activeItemPath.filter((p) => p.parentKey !== parentKey && p.parentKey !== key);
+            const _activeItemPath = activeItemPath.filter((p) => key.startsWith(p.key + '_'));
 
             if (grouped) {
                 _activeItemPath.push(processedItem);
@@ -213,11 +229,11 @@ export const TieredMenu = React.memo(
         const onItemClick = (event) => {
             const { originalEvent, processedItem } = event;
 
-            if (isItemDisabled(processedItem) || props.isMobileMode) {
+            if (isItemDisabled(processedItem.item) || props.isMobileMode) {
                 return;
             }
 
-            const grouped = isProccessedItemGroup(processedItem);
+            const grouped = isProcessedItemGroup(processedItem);
             const root = ObjectUtils.isEmpty(processedItem.parent);
             const selected = isSelected(processedItem);
             const menuElement = getMenuElement();
@@ -225,7 +241,7 @@ export const TieredMenu = React.memo(
             if (selected) {
                 const { index, key, level, parentKey } = processedItem;
 
-                setActiveItemPath(activeItemPath.filter((p) => key !== p.key && key.startsWith(p.key)));
+                setActiveItemPath(activeItemPath.filter((p) => key.startsWith(p.key + '_')));
                 setFocusedItemInfo({ index, level, parentKey });
 
                 if (!grouped) {
@@ -254,7 +270,7 @@ export const TieredMenu = React.memo(
         const onItemMouseEnter = (event) => {
             const { originalEvent, processedItem } = event;
 
-            if (isItemDisabled(processedItem) || props.isMobileMode) {
+            if (isItemDisabled(processedItem.item) || props.isMobileMode) {
                 originalEvent.preventDefault();
 
                 return;
@@ -280,7 +296,7 @@ export const TieredMenu = React.memo(
 
                 if (focusedItemInfo.index !== -1) {
                     const processedItem = visibleItems[focusedItemInfo.index];
-                    const grouped = isProccessedItemGroup(processedItem);
+                    const grouped = isProcessedItemGroup(processedItem);
 
                     !grouped && onItemChange({ originalEvent: event, processedItem });
                 }
@@ -296,30 +312,27 @@ export const TieredMenu = React.memo(
         };
 
         const onArrowLeftKey = (event) => {
-            const processedItem = visibleItems[focusedItemInfo.index];
-            const parentItem = activeItemPath.find((p) => p.key === processedItem.parentKey);
-            const root = ObjectUtils.isEmpty(processedItem.parent);
+            const parentIndex = activeItemPath.findIndex((item) => item.key === focusedItemInfo.parentKey);
 
-            if (!root) {
-                setFocusedItemInfo({ index: -1, parentKey: parentItem ? parentItem.parentKey : '' });
+            if (parentIndex >= 0) {
+                const { index, level, parentKey } = activeItemPath[parentIndex];
+
+                setActiveItemPath(activeItemPath.slice(0, parentIndex));
+                setFocusedItemInfo({ index, level, parentKey });
                 searchValue.current = '';
-                setTimeout(() => setFocusTrigger(true), 0);
             }
-
-            setActiveItemPath(activeItemPath.filter((p) => p.parentKey !== focusedItemInfo.parentKey));
 
             event.preventDefault();
         };
 
         const onArrowRightKey = (event) => {
             const processedItem = visibleItems[focusedItemInfo.index];
-            const grouped = isProccessedItemGroup(processedItem);
+            const grouped = isProcessedItemGroup(processedItem);
 
             if (grouped) {
                 onItemChange({ originalEvent: event, processedItem });
-                setFocusedItemInfo({ index: -1, parentKey: processedItem.key });
+                setFocusedItemInfo({ index: processedItem.items.findIndex(isValidItem), level: processedItem.level + 1, parentKey: processedItem.key });
                 searchValue.current = '';
-                setTimeout(() => setFocusTrigger(true), 0);
             }
 
             event.preventDefault();
@@ -337,7 +350,7 @@ export const TieredMenu = React.memo(
 
         const onEnterKey = (event) => {
             if (focusedItemInfo.index !== -1) {
-                const element = DomHandler.findSingle(getMenuElement(), `li[id="${`${focusedItemId}`}"]`);
+                const element = getMenuItemElement(focusedItemId);
                 const anchorElement = element && DomHandler.findSingle(element, '[data-pc-section="action"]');
 
                 props.popup && DomHandler.focus(targetRef.current);
@@ -353,7 +366,7 @@ export const TieredMenu = React.memo(
 
         const onEscapeKey = (event) => {
             hide(event, true);
-            !props.popup && setFocusedItemInfo({ ...focusedItemInfo, index: findFirstFocusedItemIndex() });
+            !props.popup && setFocusedItemInfo({ index: processedItems.findIndex(isValidItem), level: 0, parentKey: '' });
 
             event.preventDefault();
         };
@@ -361,7 +374,7 @@ export const TieredMenu = React.memo(
         const onTabKey = (event) => {
             if (focusedItemInfo.index !== -1) {
                 const processedItem = visibleItems[focusedItemInfo.index];
-                const grouped = isProccessedItemGroup(processedItem);
+                const grouped = isProcessedItemGroup(processedItem);
 
                 !grouped && onItemChange({ originalEvent: event, processedItem });
             }
@@ -373,36 +386,16 @@ export const TieredMenu = React.memo(
             return menuRef.current.getElement() || null;
         };
 
-        const getItemProp = (item, name) => {
-            return item ? ObjectUtils.getItemValue(item[name]) : undefined;
-        };
-
         const getItemLabel = (item) => {
             return getItemProp(item, 'label');
-        };
-
-        const isItemDisabled = (item) => {
-            return getItemProp(item, 'disabled');
-        };
-
-        const isItemSeparator = (item) => {
-            return getItemProp(item, 'separator');
         };
 
         const getProccessedItemLabel = (processedItem) => {
             return processedItem ? getItemLabel(processedItem.item) : undefined;
         };
 
-        const isProccessedItemGroup = (processedItem) => {
-            return processedItem && ObjectUtils.isNotEmpty(processedItem.items);
-        };
-
         const isItemMatched = (processedItem) => {
             return isValidItem(processedItem) && getProccessedItemLabel(processedItem).toLocaleLowerCase().startsWith(searchValue.current.toLocaleLowerCase());
-        };
-
-        const isValidItem = (processedItem) => {
-            return !!processedItem && !isItemDisabled(processedItem.item) && !isItemSeparator(processedItem.item);
         };
 
         const isValidSelectedItem = (processedItem) => {
@@ -489,13 +482,23 @@ export const TieredMenu = React.memo(
         const changeFocusedItemIndex = (index) => {
             if (focusedItemInfo.index !== index) {
                 setFocusedItemInfo({ ...focusedItemInfo, index });
-                scrollInView();
+                scrollInView(visibleItems[index]);
             }
         };
 
-        const scrollInView = (index = -1) => {
-            const id = index !== -1 ? `${idState}_${index}` : focusedItemId;
-            const element = DomHandler.findSingle(getMenuElement(), `li[id="${id}"]`);
+        const getMenuItemId = (processedItem) => {
+            return processedItem ? processedItem.item.id || `${idState}_${processedItem.key}` : null;
+        };
+
+        const getMenuItemElement = (id) => {
+            const menu = getMenuElement();
+            const element = id && menu?.ownerDocument.getElementById(id);
+
+            return menu?.contains(element) ? element : null;
+        };
+
+        const scrollInView = (processedItem) => {
+            const element = getMenuItemElement(processedItem ? getMenuItemId(processedItem) : focusedItemId);
 
             if (element) {
                 element.scrollIntoView && element.scrollIntoView({ block: 'nearest', inline: 'start' });
@@ -615,29 +618,50 @@ export const TieredMenu = React.memo(
             }
         });
 
+        const processedItems = React.useMemo(() => createProcessedItems(props.model || []), [props.model, createProcessedItems]);
+        const activeItemPath = React.useMemo(() => {
+            const path = [];
+            let currentLevel = processedItems;
+
+            // Always resolve open branches against the current model, not stored child objects.
+            for (const oldItem of activeItems) {
+                const currentItem = currentLevel[oldItem.index];
+
+                if (!isValidItem(currentItem) || currentItem.key !== oldItem.key || currentItem.item.id !== oldItem.item.id || !isProcessedItemGroup(currentItem)) {
+                    break;
+                }
+
+                path.push(currentItem);
+                currentLevel = currentItem.items;
+            }
+
+            return path;
+        }, [activeItems, processedItems]);
+
+        const focusedParent = activeItemPath.find((p) => p.key === storedFocus.parentKey);
+        const visibleItems = focusedParent ? focusedParent.items : processedItems;
+        const focusedItemInfo = React.useMemo(() => {
+            const needsRootFocus = storedFocus.parentKey && !focusedParent;
+            const needsValidItem = storedFocus.index >= 0 && !isValidItem(visibleItems[storedFocus.index]);
+
+            return needsRootFocus || needsValidItem ? { index: visibleItems.findIndex(isValidItem), level: focusedParent ? focusedParent.level + 1 : 0, parentKey: focusedParent ? focusedParent.key : '' } : storedFocus;
+        }, [focusedParent, storedFocus, visibleItems]);
+        const focusedItemId = getMenuItemId(visibleItems[focusedItemInfo.index]);
+        const hasOpenItems = activeItemPath.length > 0;
+
         React.useEffect(() => {
-            const itemsToProcess = props.model || [];
-            const processed = createProcessedItems(itemsToProcess);
+            if (activeItemPath.length !== activeItems.length) {
+                setActiveItemPath(activeItemPath);
+            }
 
-            setProcessedItems(processed);
-        }, [props.model, createProcessedItems]);
-
-        useUpdateEffect(() => {
-            const processedItem = activeItemPath.find((p) => p.key === focusedItemInfo.parentKey);
-            const processed = processedItem ? processedItem.items : processedItems;
-
-            setVisibleItems(processed);
-        }, [activeItemPath, focusedItemInfo, processedItems]);
-
-        useUpdateEffect(() => {
-            const focusedId = focusedItemInfo.index !== -1 ? `${idState}${ObjectUtils.isNotEmpty(focusedItemInfo.parentKey) ? '_' + focusedItemInfo.parentKey : ''}_${focusedItemInfo.index}` : null;
-
-            setFocusedItemId(focusedId);
-        }, [focusedItemInfo]);
+            if (focusedItemInfo !== storedFocus) {
+                setFocusedItemInfo(focusedItemInfo);
+            }
+        }, [activeItemPath, activeItems.length, focusedItemInfo, storedFocus]);
 
         useUpdateEffect(() => {
             if (!props.popup) {
-                if (ObjectUtils.isNotEmpty(activeItemPath)) {
+                if (hasOpenItems) {
                     bindDocumentClickListener({ target: containerRef.current.ownerDocument });
                     bindDocumentResizeListener({ target: containerRef.current.ownerDocument.defaultView });
                 } else {
@@ -645,18 +669,7 @@ export const TieredMenu = React.memo(
                     unbindDocumentResizeListener();
                 }
             }
-        }, [activeItemPath]);
-
-        useUpdateEffect(() => {
-            if (focusTrigger) {
-                const itemIndex = focusedItemInfo.index !== -1 ? findNextItemIndex(focusedItemInfo.index) : findFirstFocusedItemIndex();
-
-                changeFocusedItemIndex(itemIndex);
-
-                setActiveItemPath(activeItemPath.filter((p) => p.parentKey !== focusedItemInfo.parentKey));
-                setFocusTrigger(false);
-            }
-        }, [focusTrigger]);
+        }, [hasOpenItems]);
 
         useUpdateEffect(() => {
             if (attributeSelectorState && containerRef.current) {

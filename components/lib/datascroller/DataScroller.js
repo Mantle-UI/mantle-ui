@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { MantleContext, localeOption } from '../api/Api';
 import { useHandleStyle } from '../componentbase/ComponentBase';
-import { useMergeProps, useMountEffect, useUnmountEffect, useUpdateEffect } from '../hooks/Hooks';
+import { useMergeProps, useMountEffect, useUpdateEffect } from '../hooks/Hooks';
 import { ObjectUtils, classNames } from '../utils/Utils';
 import { DataScrollerBase } from './DataScrollerBase';
 
@@ -23,7 +23,6 @@ export const DataScroller = React.memo(
         const value = React.useRef(props.value);
         const dataToRender = React.useRef([]);
         const first = React.useRef(0);
-        const scrollFunction = React.useRef(null);
 
         const handleDataChange = () => {
             if (props.lazy) {
@@ -34,15 +33,17 @@ export const DataScroller = React.memo(
             }
         };
 
-        const load = () => {
-            if (props.lazy) {
-                if (props.onLazyLoad) {
-                    props.onLazyLoad(createLazyLoadMetadata());
+        const { lazy, onLazyLoad, rows } = props;
+
+        const load = React.useCallback(() => {
+            if (lazy) {
+                if (onLazyLoad) {
+                    onLazyLoad({ first: first.current, rows });
                 }
 
-                first.current = first.current + props.rows;
+                first.current = first.current + rows;
             } else if (value.current) {
-                for (let i = first.current; i < first.current + props.rows; i++) {
+                for (let i = first.current; i < first.current + rows; i++) {
                     if (i >= value.current.length) {
                         break;
                     }
@@ -51,12 +52,12 @@ export const DataScroller = React.memo(
                 }
 
                 if (value.current.length !== 0) {
-                    first.current = first.current + props.rows;
+                    first.current = first.current + rows;
                 }
 
                 setDataToRenderState([...dataToRender.current]);
             }
-        };
+        }, [lazy, onLazyLoad, rows]);
 
         const reset = () => {
             first.current = 0;
@@ -69,62 +70,45 @@ export const DataScroller = React.memo(
             return !dataToRender.current || dataToRender.current.length === 0;
         };
 
-        const createLazyLoadMetadata = () => {
-            return {
-                first: first.current,
-                rows: props.rows
-            };
-        };
-
-        const bindScrollListener = () => {
-            if (props.inline) {
-                scrollFunction.current = () => {
-                    let scrollTop = contentRef.current.scrollTop;
-                    let scrollHeight = contentRef.current.scrollHeight;
-                    let viewportHeight = contentRef.current.clientHeight;
-
-                    if (scrollTop >= scrollHeight * props.buffer - viewportHeight) {
-                        load();
-                    }
-                };
-
-                contentRef.current.addEventListener('scroll', scrollFunction.current);
-            } else {
-                scrollFunction.current = () => {
-                    let docBody = document.body;
-                    let docElement = document.documentElement;
-                    let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-                    let winHeight = docElement.clientHeight;
-                    let docHeight = Math.max(docBody.scrollHeight, docBody.offsetHeight, winHeight, docElement.scrollHeight, docElement.offsetHeight);
-
-                    if (scrollTop >= docHeight * props.buffer - winHeight) {
-                        load();
-                    }
-                };
-
-                window.addEventListener('scroll', scrollFunction.current);
+        React.useEffect(() => {
+            if (props.loader) {
+                return;
             }
-        };
 
-        const unbindScrollListener = () => {
-            if (scrollFunction.current) {
-                if (props.inline && contentRef.current) {
-                    contentRef.current.removeEventListener('scroll', scrollFunction.current);
-                } else if (!props.loader) {
-                    window.removeEventListener('scroll', scrollFunction.current);
+            const content = contentRef.current;
+            const ownerDocument = content?.ownerDocument;
+            const target = props.inline ? content : ownerDocument?.defaultView;
+
+            if (!target) {
+                return;
+            }
+
+            const onScroll = () => {
+                let scrollTop;
+                let scrollHeight;
+                let viewportHeight;
+
+                if (props.inline) {
+                    ({ scrollTop, scrollHeight, clientHeight: viewportHeight } = content);
+                } else {
+                    const { body, documentElement } = ownerDocument;
+
+                    scrollTop = target.pageYOffset || documentElement.scrollTop;
+                    viewportHeight = documentElement.clientHeight;
+                    scrollHeight = Math.max(body.scrollHeight, body.offsetHeight, viewportHeight, documentElement.scrollHeight, documentElement.offsetHeight);
                 }
-            }
 
-            scrollFunction.current = null;
-        };
+                if (scrollTop >= scrollHeight * props.buffer - viewportHeight) {
+                    load();
+                }
+            };
 
-        useMountEffect(() => {
-            load();
+            target.addEventListener('scroll', onScroll);
 
-            if (!props.loader) {
-                bindScrollListener();
-            }
-        });
+            return () => target.removeEventListener('scroll', onScroll);
+        }, [props.inline, props.loader, props.buffer, load]);
+
+        useMountEffect(() => load());
 
         useUpdateEffect(() => {
             if (props.value) {
@@ -138,20 +122,6 @@ export const DataScroller = React.memo(
                 handleDataChange();
             }
         }, [props.value]);
-
-        useUpdateEffect(() => {
-            if (props.loader) {
-                unbindScrollListener();
-            } else {
-                bindScrollListener();
-            }
-        }, [props.loader]);
-
-        useUnmountEffect(() => {
-            if (scrollFunction.current) {
-                unbindScrollListener();
-            }
-        });
 
         React.useImperativeHandle(ref, () => ({
             props,

@@ -86,10 +86,11 @@ export const InputTextarea = React.memo(
             ObjectUtils.isNotEmpty(target.value) ? DomHandler.addClass(target, 'p-filled') : DomHandler.removeClass(target, 'p-filled');
         };
 
-        const resize = (initial) => {
+        const resize = React.useCallback((initial) => {
             const inputEl = elementRef.current;
+            const rect = inputEl?.getBoundingClientRect();
 
-            if (inputEl && isVisible(inputEl)) {
+            if (rect?.width > 0 && rect.height > 0 && DomHandler.isVisible(inputEl)) {
                 if (!cachedScrollHeight.current) {
                     cachedScrollHeight.current = inputEl.scrollHeight;
                     inputEl.style.overflow = 'hidden';
@@ -109,17 +110,111 @@ export const InputTextarea = React.memo(
                     cachedScrollHeight.current = inputEl.scrollHeight;
                 }
             }
-        };
+        }, []);
 
-        const isVisible = () => {
-            if (DomHandler.isVisible(elementRef.current)) {
-                const rect = elementRef.current.getBoundingClientRect();
-
-                return rect.width > 0 && rect.height > 0;
+        React.useEffect(() => {
+            if (!props.autoResize) {
+                return;
             }
 
-            return false;
-        };
+            const textarea = elementRef.current;
+            const ownerWindow = textarea?.ownerDocument.defaultView;
+            const Observer = ownerWindow?.ResizeObserver;
+
+            if (!Observer) {
+                return;
+            }
+
+            let lastLayout = '';
+            let pending = null;
+
+            const refreshLayout = () => {
+                const width = textarea.getBoundingClientRect().width;
+
+                if (!width) {
+                    lastLayout = '';
+
+                    return;
+                }
+
+                const style = ownerWindow.getComputedStyle(textarea);
+                // Only width and text metrics can change the natural height. The height set
+                // by resize() itself must not schedule another pass.
+                const layout = [
+                    width,
+                    textarea.rows,
+                    textarea.wrap,
+                    style.fontFamily,
+                    style.fontSize,
+                    style.fontWeight,
+                    style.fontStyle,
+                    style.lineHeight,
+                    style.letterSpacing,
+                    style.whiteSpace,
+                    style.overflowWrap,
+                    style.wordBreak,
+                    style.padding,
+                    style.borderWidth,
+                    style.boxSizing,
+                    style.maxHeight
+                ].join('|');
+
+                if (layout !== lastLayout) {
+                    lastLayout = layout;
+
+                    if (pending === null) {
+                        pending = ownerWindow.requestAnimationFrame(() => {
+                            pending = null;
+                            resize(true);
+                        });
+                    }
+                }
+            };
+
+            const observer = new Observer(refreshLayout);
+            const styleObserver = ownerWindow.MutationObserver ? new ownerWindow.MutationObserver(refreshLayout) : null;
+            const fonts = textarea.ownerDocument.fonts;
+
+            let fontReadiness;
+            let watching = true;
+
+            const watchFontLayout = () => {
+                const ready = fonts?.ready;
+
+                if (!ready || ready === fontReadiness) {
+                    return;
+                }
+
+                fontReadiness = ready;
+                // FontFaceSet.ready resolves after layout; some engines do not fire
+                // loadingdone for every loaded face.
+                ready.then(() => {
+                    if (watching && fontReadiness === ready) {
+                        lastLayout = '';
+                        refreshLayout();
+                    }
+                });
+            };
+
+            // The first browser layout can follow the component mount effect, e.g.
+            // when a runtime theme is applied or an initially hidden field is revealed.
+            observer.observe(textarea);
+            // A font-only style/class change can rewrap content without changing the box.
+            styleObserver?.observe(textarea, { attributes: true, attributeFilter: ['class', 'style', 'rows', 'wrap'] });
+            fonts?.addEventListener('loading', watchFontLayout);
+            watchFontLayout();
+
+            return () => {
+                observer.disconnect();
+                styleObserver?.disconnect();
+                watching = false;
+                fonts?.removeEventListener('loading', watchFontLayout);
+
+                if (pending !== null) {
+                    ownerWindow.cancelAnimationFrame(pending);
+                }
+            };
+        }, [props.autoResize, resize]);
 
         React.useEffect(() => {
             ObjectUtils.combinedRefs(elementRef, ref);
@@ -129,8 +224,7 @@ export const InputTextarea = React.memo(
             if (props.autoResize) {
                 resize(true);
             }
-            // eslint-disable-next-line react-hooks/exhaustive-deps
-        }, [props.autoResize, props.value]);
+        }, [props.autoResize, props.value, resize]);
 
         const isFilled = React.useMemo(() => ObjectUtils.isNotEmpty(props.value) || ObjectUtils.isNotEmpty(props.defaultValue), [props.value, props.defaultValue]);
         const hasTooltip = ObjectUtils.isNotEmpty(props.tooltip);

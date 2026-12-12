@@ -8,6 +8,9 @@ var gulp = require('gulp'),
     Transform = require('stream').Transform,
     rootPackage = require('./package.json');
 
+
+const { buildMigrationCli } = require('./scripts/build-migration-cli.cjs');
+
 function addPackageVersion() {
     return new Transform({
         objectMode: true,
@@ -39,15 +42,6 @@ gulp.task('build-css', function () {
 
 gulp.task('build-mantle-ui-react-css', function () {
     return gulp.src(['./styles/mantle-ui-react.css']).pipe(concat('mantle-ui-react.css')).pipe(gulp.dest('dist/resources')).pipe(rename('mantle-ui-react.min.css')).pipe(gulp.dest('dist/resources'));
-});
-
-gulp.task('build-themes', function () {
-    return (
-        gulp
-            .src(['public/themes/**/*'])
-            //.pipe(uglifycss({"uglyComments": true}))
-            .pipe(gulp.dest(process.env.OUTPUT_DIR + 'resources/themes'))
-    );
 });
 
 gulp.task('copy-fonts', function () {
@@ -118,9 +112,9 @@ gulp.task('copy-package.json', function () {
 });
 
 gulp.task('copy-bin', function () {
-    return gulp.src(['bin/mantle-ui-migrate.cjs']).pipe(gulp.dest('./' + process.env.OUTPUT_DIR + 'bin'));
+    return buildMigrationCli(process.env.OUTPUT_DIR);
 });
 
 //Building project with run sequence
 gulp.task('copy-files', gulp.series('copy-d.ts', 'copy-package.json', 'copy-bin'));
-gulp.task('build-resources', gulp.series('build-mantle-ui-react-css', 'images', 'build-themes', 'copy-fonts', 'build-meta', 'copy-files'));
+gulp.task('build-resources', gulp.series('build-mantle-ui-react-css', 'images', 'copy-fonts', 'build-meta', 'copy-files'));

@@ -36,6 +36,10 @@ const styles = `
         justify-content: center;
     }
 
+    .p-picklist-transfer-buttons .p-picklist-horizontal-transfer-icon:dir(rtl) {
+        transform: scaleX(-1);
+    }
+
     .p-picklist-list-wrapper {
         flex: 1 1 50%;
     }
@@ -87,6 +91,8 @@ export const PickListBase = ComponentBase.extend({
         className: null,
         sourceStyle: null,
         targetStyle: null,
+        sourceListProps: null,
+        targetListProps: null,
         sourceSelection: null,
         targetSelection: null,
         showSourceControls: true,

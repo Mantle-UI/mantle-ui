@@ -136,14 +136,33 @@ After running the CLI, review the generated changes and test your application be
 
 Mantle UI supports styled and unstyled usage.
 
-### Styled mode
+### Styled mode: static CSS
 
-Import a theme and the core Mantle UI stylesheet:
+Import a generated theme stylesheet and use Mantle components as usual. The component import does not automatically load a preset or the theming engine.
 
 ```tsx
-import '@mantle-ui/react/resources/themes/lara-light-cyan/theme.css';
-import '@mantle-ui/react/resources/mantle-ui-react.css';
+import '@mantle-ui/react/themes/aura.css';
+import { Button } from '@mantle-ui/react/button';
 ```
+
+Aura follows the OS light/dark preference. Existing named variants such as `lara-light-blue` and `lara-dark-blue` keep a fixed scheme, and can be imported as `themes/lara-light-blue.css` and `themes/lara-dark-blue.css`. The static files use the same component rules and token values as runtime presets, with no build flag.
+
+### Styled mode: opt in to runtime themes
+
+```tsx
+import { MantleProvider } from '@mantle-ui/react/api';
+import { Aura } from '@mantle-ui/react/themes';
+
+export function App({ children }) {
+    return <MantleProvider value={{ theme: { preset: Aura } }}>{children}</MantleProvider>;
+}
+```
+
+Import a legacy variant from its own entry, for example `import { LaraLightBlue } from '@mantle-ui/react/themes/lara-light-blue';`. Variants with bundled web fonts also offer `themes/<name>.fonts.css` for runtime consumers who want those fonts. Static CSS imports its matching font assets automatically. Use `definePreset` for typed overrides, or `dt` for a single component.
+
+Use **one styling path for the same components**. For SSR, link the static stylesheet before first paint or render `createPresetCss` on the server for runtime themes, using the same options on the client. A provider with a runtime preset but no runtime import is a configuration error.
+
+**Migrating from v10:** Move theme helpers and presets out of imports from the package root to `/themes`. Remove `__MANTLE_UI_RUNTIME_APPEARANCE__` from the bundler configuration. Existing bundled CSS paths resolve to their token-generated counterparts; test custom rules and component states before upgrading.
 
 ### Unstyled mode
 
@@ -231,44 +250,3 @@ The project is derived from the MIT-licensed PrimeReact v10 codebase. Relevant c
     alt="Mantle UI contributors"
   />
 </a>
-
-### Excluding runtime appearance at build time (experimental)
-
-If an application **only** uses plain components, its own styles, or a static
-Mantle theme stylesheet, it can tell its bundler not to include the runtime
-appearance rules. Component imports and a provider without a `theme` prop
-stay the same.
-
-For a **Vite production build**:
-
-```js
-import { defineConfig } from 'vite';
-
-export default defineConfig({
-    define: {
-        __MANTLE_UI_RUNTIME_APPEARANCE__: 'false'
-    }
-});
-```
-
-This applies to the whole build, including lazy routes. It removes the built-in
-appearance fragments from JavaScript; it does not add a stylesheet or stop
-components from loading the base styles needed for their behavior. If you want
-prebuilt Aura light, for example, import the stylesheet normally:
-
-```js
-import '@mantle-ui/react/resources/themes/aura-light-emerald/theme.css';
-```
-
-**Leave the flag unset** if the app uses `theme: { preset: Aura }`, another runtime
-preset with appearance rules, or `applyPreset` to apply such a preset. Those
-APIs and their synchronous behavior remain unchanged by default. An opt-out
-build rejects a runtime preset rather than applying a partial theme. A preset
-with `options: { variablesOnly: true }` can still supply token values to an
-independently loaded stylesheet.
-
-Use the same flag in every bundle that needs that mode. A server that
-externalizes Mantle or loads it directly in Node does not apply the Vite
-replacement to those modules; this option is intended for app bundles that
-actually process and tree-shake Mantle. It does not change how an app prepares
-its initial SSR styles.

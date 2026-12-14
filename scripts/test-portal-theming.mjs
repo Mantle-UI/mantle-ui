@@ -219,12 +219,20 @@ try {
     const { page, close } = await (debuggerConnection ||= connectDebugger());
     const deadline = Date.now() + 35000;
     let report;
+    const nativeTabPhases = new Set();
 
     while (Date.now() < deadline) {
         const { result } = await page('Runtime.evaluate', { expression: 'document.getElementById("portal-theme-test-results")?.textContent', returnByValue: true });
 
         if (result.value && result.value !== 'pending') {
             report = JSON.parse(result.value);
+            if (process.argv[2] === 'tooltip-toggle-focus.jsx' && ['tab-in', 'tab-out'].includes(report.phase) && !nativeTabPhases.has(report.phase)) {
+                nativeTabPhases.add(report.phase);
+
+                const tab = { key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 };
+                await page('Input.dispatchKeyEvent', { ...tab, type: 'rawKeyDown' });
+                await page('Input.dispatchKeyEvent', { ...tab, type: 'keyUp' });
+            }
 
             if (report.passed || report.error) {
                 break;

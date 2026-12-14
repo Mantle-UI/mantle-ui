@@ -3,10 +3,46 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MantleProvider } from '../api/Api';
 import { Button } from '../button/Button';
 import { InputText } from '../inputtext/InputText';
+import { ToggleButton } from '../togglebutton/ToggleButton';
 import { DomHandler } from '../utils/Utils';
 import { Tooltip } from './Tooltip';
 
 describe('Tooltip', () => {
+    test('describes the focused ToggleButton input without replacing its existing description', async () => {
+        render(
+            <MantleProvider>
+                <span id="toggle-help">Original help</span>
+                <ToggleButton aria-label="Toggle updates" aria-describedby="toggle-help" tooltip="More toggle help" tooltipOptions={{ event: 'both', id: 'toggle-tooltip' }} />
+                <button type="button">Next</button>
+            </MantleProvider>
+        );
+
+        const input = screen.getByRole('checkbox', { name: 'Toggle updates' });
+
+        expect(input).toHaveAttribute('aria-describedby', 'toggle-help');
+
+        fireEvent.focus(input);
+
+        const tooltip = await screen.findByRole('tooltip');
+
+        expect(tooltip).toHaveAttribute('id', 'toggle-tooltip');
+        expect(input).toHaveAttribute('aria-describedby', 'toggle-help toggle-tooltip');
+        expect(input).toHaveAccessibleDescription('Original help More toggle help');
+
+        fireEvent.blur(input);
+
+        expect(input).toHaveAttribute('aria-describedby', 'toggle-help');
+
+        fireEvent.mouseEnter(input);
+
+        expect(await screen.findByRole('tooltip')).toBeVisible();
+        expect(input).toHaveAttribute('aria-describedby', 'toggle-help toggle-tooltip');
+
+        fireEvent.mouseLeave(input);
+
+        expect(input).toHaveAttribute('aria-describedby', 'toggle-help');
+    });
+
     test.each(['right', 'left'])('keeps a %s tooltip vertically centered on a tall target', async (position) => {
         const { container } = render(
             <MantleProvider>

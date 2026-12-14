@@ -57,6 +57,7 @@ export const ToggleButtonBase = ComponentBase.extend({
     defaultProps: {
         __TYPE: 'ToggleButton',
         id: null,
+        'aria-describedby': null,
         onIcon: null,
         offIcon: null,
         onLabel: 'Yes',

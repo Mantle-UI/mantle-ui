@@ -1,0 +1,64 @@
+name: Automated PR Scope
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  automated-pr-scope:
+    name: Automated PR Scope
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Verify the scope of generated docs and npm updates
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const event = context.payload.pull_request;
+            const sameRepository = event.head.repo?.full_name === context.payload.repository.full_name;
+            const docs = sameRepository && event.head.ref === 'workflow/update-api-docs';
+            const npm = sameRepository && event.user.login === 'dependabot[bot]' && event.head.ref.startsWith('dependabot/npm_and_yarn/');
+
+            if (!docs && !npm) {
+              core.info('No generated docs or Dependabot npm update to validate.');
+              return;
+            }
+
+            const { owner, repo } = context.repo;
+            const params = { owner, repo, pull_number: event.number };
+            const allowed = docs ? ['components/doc/common/apidoc/index.json'] : ['package.json', 'package-lock.json'];
+
+            async function readSnapshot() {
+              const [{ data: pull }, { data: main }] = await Promise.all([
+                github.rest.pulls.get(params),
+                github.rest.git.getRef({ owner, repo, ref: 'heads/main' })
+              ]);
+
+              if (pull.state !== 'open' || pull.base.ref !== 'main' ||
+                  pull.head.sha !== event.head.sha || pull.base.sha !== event.base.sha ||
+                  pull.base.sha !== main.object.sha) {
+                throw new Error('The PR or main changed during this check. Update the branch and rerun it.');
+              }
+
+              if (pull.changed_files < 1 || pull.changed_files > allowed.length) {
+                throw new Error('Unexpected file count. Expected only: ' + allowed.join(', '));
+              }
+
+              return pull;
+            }
+
+            const pull = await readSnapshot();
+            const { data: files } = await github.rest.pulls.listFiles({ ...params, per_page: allowed.length + 1 });
+
+            if (files.length !== pull.changed_files || files.some(file => !allowed.includes(file.filename) || file.status !== 'modified')) {
+              throw new Error('Unexpected paths or file operations. Expected modifications only to: ' + allowed.join(', '));
+            }
+
+            // Do not accept the file list if either side moved while GitHub returned it.
+            await readSnapshot();
+            core.info('Validated: ' + files.map(file => file.filename).join(', '));

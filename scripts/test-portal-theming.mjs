@@ -243,7 +243,7 @@ try {
         await writeFile(`${process.env.MANTLE_TEST_REPORT}.console.json`, JSON.stringify(browserLogs, null, 2));
         await writeFile(`${process.env.MANTLE_TEST_REPORT}.stderr.txt`, stderr);
 
-        if (!report.passed) {
+        if (!report.passed || process.env.MANTLE_TEST_SCREENSHOT === 'true') {
             const { data } = await page('Page.captureScreenshot', { format: 'png' });
 
             await writeFile(`${process.env.MANTLE_TEST_REPORT}.png`, Buffer.from(data, 'base64'));

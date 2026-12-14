@@ -133,7 +133,7 @@ const GLOBAL_COMPONENT_DEPENDENCIES = {
 };
 
 // externals
-const EXTERNAL = ['react', 'react-dom', 'react-transition-group', '@babel/runtime', '@fullcalendar/core', 'chart.js/auto', 'quill'];
+const EXTERNAL = ['react', 'react-dom', 'react-transition-group', '@babel/runtime', '@fullcalendar/core', 'chart.js/auto', 'quill', '@tiptap/react', '@tiptap/starter-kit'];
 
 const EXTERNAL_COMPONENT = [...EXTERNAL, ...(NPM_LINK ? [] : ALIAS_COMPONENT_ENTRIES.map((entries) => entries.replacement))];
 
@@ -272,11 +272,13 @@ function addEntry(name, input, output, isComponent = true) {
     entries.push(get_CJS_ESM());
 
     if (!NPM_LINK) {
-        entries.push(get_IIFE());
-
-        // Minify
         entries.push(get_CJS_ESM(true));
-        entries.push(get_IIFE(true));
+
+        // The optional Tiptap editor is only available as a package subpath.
+        if (name !== 'MantleUI.tiptapeditor') {
+            entries.push(get_IIFE());
+            entries.push(get_IIFE(true));
+        }
     }
 }
 
@@ -422,11 +424,27 @@ function addPackageJson() {
         "mantleui": "./bin/mantle-ui-migrate.cjs"
     },
     "peerDependencies": {
+        "@tiptap/core": "^3.35.2",
+        "@tiptap/pm": "^3.35.2",
+        "@tiptap/react": "^3.35.2",
+        "@tiptap/starter-kit": "^3.35.2",
         "@types/react": "^17.0.0 || ^18.0.0 || ^19.0.0",
         "react": "^17.0.0 || ^18.0.0 || ^19.0.0",
         "react-dom": "^17.0.0 || ^18.0.0 || ^19.0.0"
     },
     "peerDependenciesMeta": {
+        "@tiptap/core": {
+            "optional": true
+        },
+        "@tiptap/pm": {
+            "optional": true
+        },
+        "@tiptap/react": {
+            "optional": true
+        },
+        "@tiptap/starter-kit": {
+            "optional": true
+        },
         "@types/react": {
             "optional": true
         }

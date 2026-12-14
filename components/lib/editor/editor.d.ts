@@ -191,6 +191,7 @@ export interface EditorProps extends Omit<React.DetailedHTMLProps<React.InputHTM
  * --- ---
  * ![MantleUI](https://raw.githubusercontent.com/Mantle-UI/mantle-ui/feature/rebranding/public/images/mantle-ui-logo_100.png)
  *
+ * @deprecated Use TiptapEditor for new HTML-based editors. Keep Editor for Quill-specific APIs and Delta content.
  * @group Component
  */
 export declare class Editor extends React.Component<EditorProps, any> {

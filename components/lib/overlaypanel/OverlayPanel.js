@@ -28,7 +28,7 @@ export const OverlayPanel = React.forwardRef((inProps, ref) => {
     const attributeSelector = React.useRef('');
     const overlayRef = React.useRef(null);
     const currentTargetRef = React.useRef(null);
-    const isPanelClicked = React.useRef(false);
+    const panelClickEvent = React.useRef(null);
     const styleElement = React.useRef(null);
     const overlayEventListener = React.useRef(null);
 
@@ -36,14 +36,17 @@ export const OverlayPanel = React.forwardRef((inProps, ref) => {
         target: currentTargetRef,
         overlay: overlayRef,
         listener: (event, { type, valid }) => {
-            if (valid) {
-                if (type === 'outside') {
-                    if (props.dismissable && !isPanelClicked.current) {
-                        hide();
-                    }
+            if (type === 'outside') {
+                const fromPanel = panelClickEvent.current === event;
 
-                    isPanelClicked.current = false;
-                } else if (context ? context.hideOverlaysOnDocumentScrolling : MantleUI.hideOverlaysOnDocumentScrolling) {
+                // Only the click that came from the panel may suppress dismissal.
+                panelClickEvent.current = null;
+
+                if (valid && props.dismissable && !fromPanel) {
+                    hide();
+                }
+            } else if (valid) {
+                if (context ? context.hideOverlaysOnDocumentScrolling : MantleUI.hideOverlaysOnDocumentScrolling) {
                     hide();
                 } else if (!DomHandler.isDocument(event.target)) {
                     align();
@@ -78,8 +81,12 @@ export const OverlayPanel = React.forwardRef((inProps, ref) => {
         event.preventDefault();
     };
 
+    const markPanelClick = (event) => {
+        panelClickEvent.current = event.nativeEvent ?? event;
+    };
+
     const onPanelClick = (event) => {
-        isPanelClicked.current = true;
+        markPanelClick(event);
 
         OverlayService.emit('overlay-click', {
             originalEvent: event,
@@ -87,9 +94,7 @@ export const OverlayPanel = React.forwardRef((inProps, ref) => {
         });
     };
 
-    const onContentClick = () => {
-        isPanelClicked.current = true;
-    };
+    const onContentClick = markPanelClick;
 
     const toggle = (event, target) => {
         if (visibleState) {
@@ -116,7 +121,9 @@ export const OverlayPanel = React.forwardRef((inProps, ref) => {
             setVisibleState(true);
 
             overlayEventListener.current = (e) => {
-                !isOutsideClicked(e.target) && (isPanelClicked.current = true);
+                if (e.originalEvent && !isOutsideClicked(e.target)) {
+                    markPanelClick(e.originalEvent);
+                }
             };
 
             OverlayService.on('overlay-click', overlayEventListener.current);
@@ -124,6 +131,7 @@ export const OverlayPanel = React.forwardRef((inProps, ref) => {
     };
 
     const hide = () => {
+        panelClickEvent.current = null;
         setVisibleState(false);
 
         OverlayService.off('overlay-click', overlayEventListener.current);

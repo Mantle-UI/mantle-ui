@@ -68,7 +68,7 @@ export const OrganizationChartNode = React.memo((props) => {
     };
 
     const createChildNodes = (row) => {
-        if (!node.children?.length) {
+        if (!node.children || node.expanded === false) {
             return null;
         }
 
@@ -115,7 +115,7 @@ export const OrganizationChartNode = React.memo((props) => {
     };
 
     const createLinesMiddle = (row) => {
-        if (!node.children?.length) {
+        if (!node.children || node.expanded === false) {
             return null;
         }
 
@@ -162,7 +162,7 @@ export const OrganizationChartNode = React.memo((props) => {
     };
 
     const createLinesDown = (row) => {
-        if (!node.children?.length) {
+        if (!node.children || node.expanded === false) {
             return null;
         }
 
@@ -286,7 +286,7 @@ export const OrganizationChartNode = React.memo((props) => {
     const nodeContent = createNodeContent();
 
     const createChildrenSection = () => {
-        if (!node.children?.length) {
+        if (!node.children || node.expanded === false) {
             return null;
         }
 

@@ -62,7 +62,7 @@ export const Paginator = React.memo(
         };
 
         const changePage = (first, rows) => {
-            const pc = Math.ceil(props.totalRecords / rows);
+            let pc = totalPages;
             let p = Math.floor(first / rows);
 
             if (p >= 0 && p < pc) {

@@ -148,7 +148,7 @@ export const Fieldset = React.forwardRef((inProps, ref) => {
                 'aria-controls': contentId,
                 onKeyDown,
                 onClick: toggle,
-                'aria-label': typeof props.legend === 'string' || typeof props.legend === 'number' ? props.legend : undefined,
+                'aria-label': props.legend,
                 tabIndex: 0
             },
             ptm('toggler')

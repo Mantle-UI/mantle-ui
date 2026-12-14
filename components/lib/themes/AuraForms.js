@@ -82,7 +82,7 @@ export const auraFormComponents = {
         }
     },
     inputtext: {
-        root: fieldTokens({ disabledBackground: 'initial', disabledBorderColor: 'initial', disabledColor: 'initial' })
+        root: fieldTokens()
     },
     inputmask: {
         root: fieldTokens()

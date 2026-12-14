@@ -237,7 +237,7 @@ export const TreeTableBodyCell = (props) => {
 
     const bodyCellProps = mergeProps(
         {
-            role: props.metaData.props.scrollable ? 'cell' : 'gridcell',
+            role: 'cell',
             className: classNames(bodyClassName || props.className, cx('bodyCell', { bodyProps: props, editingState, align })),
             style,
             onClick: (e) => onClick(e),

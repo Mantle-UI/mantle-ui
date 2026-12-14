@@ -40,7 +40,7 @@ const contentTokens = (name, padding = '1.25rem') => ({
 });
 
 const dialogTokens = (name) => ({
-    root: { ...surfaceTokens(), borderWidth: '{border.width}', borderStyle: '{border.style}' },
+    root: surfaceTokens(),
     header: { ...contentTokens(name), gap: '0.5rem' },
     title: { color: `{${name}.header.color}`, fontSize: '1.25rem', fontWeight: '600' },
     content: contentTokens(name, '0 1.25rem 1.25rem'),

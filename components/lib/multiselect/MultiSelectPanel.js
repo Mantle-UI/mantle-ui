@@ -60,8 +60,6 @@ export const MultiSelectPanel = React.memo(
                 <MultiSelectHeader
                     hostName={props.hostName}
                     id={props.id}
-                    listId={props.listId}
-                    activeOptionId={props.activeOptionId}
                     filter={props.filter}
                     filterRef={filterInputRef}
                     filterValue={props.filterValue}
@@ -172,7 +170,6 @@ export const MultiSelectPanel = React.memo(
                 <MultiSelectItem
                     hostName={props.hostName}
                     key={optionKey}
-                    id={props.listId ? `${props.listId}-option-${index}` : undefined}
                     focusedOptionIndex={props.focusedOptionIndex}
                     label={optionLabel}
                     option={option}

@@ -49,15 +49,7 @@ export const useOverlayListener = ({ target, overlay, listener, when = true, typ
     });
 
     const isOutsideClicked = (event) => {
-        if (!targetRef.current) {
-            return false;
-        }
-
-        // A click can open the overlay and synchronously replace its trigger icon before it
-        // reaches this window listener. The native dispatch path retains the original owner.
-        const eventPath = event.composedPath?.() ?? [];
-
-        return !(eventPath.includes(targetRef.current) || eventPath.includes(overlayRef.current) || targetRef.current.contains(event.target) || overlayRef.current?.contains(event.target));
+        return targetRef.current && !(targetRef.current.isSameNode(event.target) || targetRef.current.contains(event.target) || (overlayRef.current && overlayRef.current.contains(event.target)));
     };
 
     const bind = () => {

@@ -2,9 +2,8 @@ import * as React from 'react';
 import { CSSTransition } from '../csstransition/CSSTransition';
 import { useMergeProps, useUpdateEffect } from '../hooks/Hooks';
 import { AngleRightIcon } from '../icons/angleright';
-import { positionCascadingSubmenu } from '../menu/CascadingSubmenu';
 import { Ripple } from '../ripple/Ripple';
-import { IconUtils, ObjectUtils } from '../utils/Utils';
+import { DomHandler, IconUtils, ObjectUtils } from '../utils/Utils';
 
 export const ContextMenuSub = React.memo(
     React.forwardRef((props, ref) => {
@@ -64,8 +63,25 @@ export const ContextMenuSub = React.memo(
         };
 
         const position = () => {
-            if (!props.isMobileMode && submenuRef.current) {
-                positionCascadingSubmenu(submenuRef.current);
+            if (!props.isMobileMode) {
+                const parentItem = submenuRef.current.parentElement;
+                const containerOffset = DomHandler.getOffset(parentItem);
+                const viewport = DomHandler.getViewport();
+                const sublistWidth = submenuRef.current.offsetParent ? submenuRef.current.offsetWidth : DomHandler.getHiddenElementOuterWidth(submenuRef.current);
+                const itemOuterWidth = DomHandler.getOuterWidth(parentItem.children[0]);
+                const top = parseInt(containerOffset.top, 10) + submenuRef.current.offsetHeight - DomHandler.getWindowScrollTop();
+
+                if (top > viewport.height) {
+                    submenuRef.current.style.top = viewport.height - top + 'px';
+                } else {
+                    submenuRef.current.style.top = '0px';
+                }
+
+                if (parseInt(containerOffset.left, 10) + itemOuterWidth + sublistWidth > viewport.width - DomHandler.calculateScrollbarWidth()) {
+                    submenuRef.current.style.left = -1 * sublistWidth + 'px';
+                } else {
+                    submenuRef.current.style.left = itemOuterWidth + 'px';
+                }
             }
         };
 
@@ -199,7 +215,7 @@ export const ContextMenuSub = React.memo(
 
             const items = getItemProp(processedItem, 'items');
 
-            const submenuIcon = items && IconUtils.getJSXIcon(props.submenuIcon || <AngleRightIcon {...submenuIconProps} data-mantle-default-cascade-arrow="" />, { ...submenuIconProps }, { props: props.menuProps });
+            const submenuIcon = items && IconUtils.getJSXIcon(props.submenuIcon || <AngleRightIcon {...submenuIconProps} />, { ...submenuIconProps }, { props: props.menuProps });
             const label = item.label && <span {...labelProps}>{item.label}</span>;
             const submenu = createSubmenu(processedItem, index);
             const actionProps = mergeProps(

@@ -382,9 +382,8 @@ export const TreeTableHeader = React.memo((props) => {
     const createHeaderRow = (row, index) => {
         const rowColumns = React.Children.toArray(RowBase.getCProp(row, 'children'));
         const rowHeaderCells = rowColumns.map((col, i) => createHeaderCell(col, { index: i, filterOnly: false, renderFilter: true }));
-        const rowProps = RowBase.getProps(row.props, context);
-        const { className, style } = rowProps;
-        const headerRowProps = mergeProps(ptm('headerRow', { hostName: props.hostName }), { className, style }, RowBase.getOtherProps(rowProps));
+        const { unstyled, __TYPE, ptOptions, ...rest } = RowBase.getProps(row.props, context);
+        const headerRowProps = mergeProps(ptm('headerRow', { hostName: props.hostName }), rest);
 
         return (
             <tr role="row" {...headerRowProps} key={index}>

@@ -45,12 +45,6 @@ export const Dock = React.memo(
         };
 
         const onItemClick = (e, item) => {
-            if (item.disabled) {
-                e.preventDefault();
-
-                return;
-            }
-
             if (item.command) {
                 item.command({ originalEvent: e, item });
             }
@@ -171,7 +165,7 @@ export const Dock = React.memo(
             const menuitems = DomHandler.find(listRef.current, 'li[data-pc-section="menuitem"][data-p-disabled="false"]');
             let order = index >= menuitems.length ? menuitems.length - 1 : index < 0 ? 0 : index;
 
-            setFocusedOptionIndex(menuitems[order]?.id ?? -1);
+            setFocusedOptionIndex(menuitems[order].getAttribute('id'));
         };
 
         const isItemActive = (id) => {
@@ -246,7 +240,8 @@ export const Dock = React.memo(
                     'aria-disabled': disabled,
                     'data-p-focused': active,
                     'data-p-disabled': disabled || false,
-                    className: cx('menuitem', { currentIndexState, index, active }),
+                    className: cx('menuitem', { currentIndexState, index, active: isItemActive(key) }),
+                    role: 'none',
                     onMouseEnter: () => onItemMouseEnter(index)
                 },
                 getPTOptions('menuitem', item, index)
@@ -286,8 +281,6 @@ export const Dock = React.memo(
                     ref: listRef,
                     className: cx('menu'),
                     role: 'menu',
-                    'aria-label': props['aria-label'],
-                    'aria-labelledby': props['aria-labelledby'],
                     'aria-orientation': props.position === 'bottom' || props.position === 'top' ? 'horizontal' : 'vertical',
                     'aria-activedescendant': focused ? (focusedOptionIndex !== -1 ? focusedOptionIndex : null) : undefined,
                     tabIndex: props.tabIndex || 0,

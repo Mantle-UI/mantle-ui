@@ -3,7 +3,7 @@ import MantleUI, { MantleContext, localeOption } from '../api/Api';
 import { Button } from '../button/Button';
 import { useHandleStyle } from '../componentbase/ComponentBase';
 import { CSSTransition } from '../csstransition/CSSTransition';
-import { useDialogEscapeKey, useMergeProps, useOverlayListener, useUnmountEffect, useUpdateEffect } from '../hooks/Hooks';
+import { ESC_KEY_HANDLING_PRIORITIES, useDisplayOrder, useGlobalOnEscapeKey, useMergeProps, useOverlayListener, useUnmountEffect, useUpdateEffect } from '../hooks/Hooks';
 import { OverlayService } from '../overlayservice/OverlayService';
 import { Portal } from '../portal/Portal';
 import { DomHandler, IconUtils, ObjectUtils, ZIndexUtils, classNames } from '../utils/Utils';
@@ -13,17 +13,12 @@ export const confirmPopup = (props = {}) => {
     props = { ...props, ...{ visible: props.visible === undefined ? true : props.visible } };
     props.visible && OverlayService.emit('confirm-popup', props);
 
-    let address = { group: props.group, tagKey: props.tagKey };
-
     const show = (updatedProps = {}) => {
-        const request = { ...props, ...updatedProps, visible: true };
-
-        address = { group: request.group, tagKey: request.tagKey };
-        OverlayService.emit('confirm-popup', request);
+        OverlayService.emit('confirm-popup', { ...props, ...updatedProps, ...{ visible: true } });
     };
 
     const hide = () => {
-        OverlayService.emit('confirm-popup', { ...address, visible: false });
+        OverlayService.emit('confirm-popup', { visible: false });
     };
 
     return { show, hide };
@@ -36,7 +31,6 @@ export const ConfirmPopup = React.memo(
         const props = ConfirmPopupBase.getProps(inProps, context);
 
         const [visibleState, setVisibleState] = React.useState(props.visible);
-        const visibleRef = React.useRef(props.visible);
         const [reshowState, setReshowState] = React.useState(false);
         const metaData = {
             props,
@@ -56,23 +50,22 @@ export const ConfirmPopup = React.memo(
         const overlayEventListener = React.useRef(null);
         const confirmProps = React.useRef(null);
         const focusElementOnHide = React.useRef(null);
-        const activeAction = React.useRef(null);
-        const closingRef = React.useRef(false);
+        const isCallbackExecuting = React.useRef(false);
         const getCurrentProps = () => confirmProps.current || props;
         const getPropValue = (key) => (confirmProps.current || props)[key];
         const callbackFromProp = (key, ...param) => ObjectUtils.getPropValue(getPropValue(key), param);
 
         const acceptLabel = getPropValue('acceptLabel') || localeOption('accept');
         const rejectLabel = getPropValue('rejectLabel') || localeOption('reject');
-        const dismissable = confirmProps.current?.dismissable ?? props.dismissable;
-        const closeOnEscape = confirmProps.current?.closeOnEscape ?? props.closeOnEscape;
-        const isCloseOnEscape = closeOnEscape && visibleState;
+        const isCloseOnEscape = props.dismissable && props.closeOnEscape && visibleState;
+        const displayOrder = useDisplayOrder('dialog', isCloseOnEscape);
 
-        useDialogEscapeKey({
+        useGlobalOnEscapeKey({
             callback: () => {
                 hide('hide');
             },
-            when: isCloseOnEscape
+            when: isCloseOnEscape && displayOrder,
+            priority: [ESC_KEY_HANDLING_PRIORITIES.DIALOG, displayOrder]
         });
 
         const [bindOverlayListener, unbindOverlayListener] = useOverlayListener({
@@ -81,7 +74,7 @@ export const ConfirmPopup = React.memo(
             listener: (event, { type, valid }) => {
                 if (valid) {
                     if (type === 'outside') {
-                        if (dismissable && !isPanelClicked.current) {
+                        if (props.dismissable && !isPanelClicked.current) {
                             hide('hide');
                         }
 
@@ -106,16 +99,16 @@ export const ConfirmPopup = React.memo(
         };
 
         const accept = () => {
-            if (!activeAction.current) {
-                activeAction.current = 'accept';
+            if (!isCallbackExecuting.current) {
+                isCallbackExecuting.current = true;
                 callbackFromProp('accept');
                 hide('accept');
             }
         };
 
         const reject = () => {
-            if (!activeAction.current) {
-                activeAction.current = 'reject';
+            if (!isCallbackExecuting.current) {
+                isCallbackExecuting.current = true;
                 callbackFromProp('reject');
                 hide('reject');
             }
@@ -127,10 +120,8 @@ export const ConfirmPopup = React.memo(
             setReshowState(false);
 
             if (currentProps.group === props.group) {
-                visibleRef.current = true;
                 setVisibleState(true);
-                activeAction.current = null;
-                closingRef.current = false;
+                isCallbackExecuting.current = false;
 
                 overlayEventListener.current = (e) => {
                     !isOutsideClicked(e.target) && (isPanelClicked.current = true);
@@ -145,13 +136,11 @@ export const ConfirmPopup = React.memo(
         };
 
         const hide = (result) => {
-            visibleRef.current = false;
             setVisibleState(false);
             OverlayService.off('overlay-click', overlayEventListener.current);
             overlayEventListener.current = null;
 
-            if (result && !closingRef.current) {
-                closingRef.current = true;
+            if (result) {
                 callbackFromProp('onHide', result);
             }
 
@@ -215,15 +204,7 @@ export const ConfirmPopup = React.memo(
         };
 
         const confirm = (updatedProps) => {
-            if (updatedProps.tagKey === props.tagKey && updatedProps.group === props.group) {
-                if (updatedProps.visible === false) {
-                    if (visibleRef.current) {
-                        hide(activeAction.current ?? 'hide');
-                    }
-
-                    return;
-                }
-
+            if (updatedProps.tagKey === props.tagKey) {
                 const isVisibleChanged = visibleState !== updatedProps.visible;
                 const targetChanged = getPropValue('target') !== updatedProps.target;
 
@@ -270,7 +251,7 @@ export const ConfirmPopup = React.memo(
 
         React.useImperativeHandle(ref, () => ({
             props,
-            confirm: (request) => confirm({ group: props.group, tagKey: props.tagKey, ...request })
+            confirm
         }));
 
         const createContent = () => {

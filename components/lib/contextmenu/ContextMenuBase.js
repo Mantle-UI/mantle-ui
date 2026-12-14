@@ -33,12 +33,8 @@ const styles = `
         position: relative;
     }
 
-    .p-contextmenu [data-mantle-default-cascade-arrow]:dir(rtl) {
-        transform: scaleX(-1);
-    }
-
     .p-contextmenu .p-menuitem-link .p-submenu-icon {
-        margin-inline-start: auto;
+        margin-left: auto;
     }
 
     .p-contextmenu-enter {

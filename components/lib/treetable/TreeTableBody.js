@@ -219,7 +219,7 @@ export const TreeTableBody = React.memo((props) => {
                 let rowData = props.value[i];
 
                 if (rowData) {
-                    rows.push(createRow(props.value[i], i));
+                    rows.push(createRow(props.value[i]));
                 } else {
                     break;
                 }
@@ -242,7 +242,6 @@ export const TreeTableBody = React.memo((props) => {
         );
         const emptyMessageCellProps = mergeProps(
             {
-                role: props.metaData.props.scrollable ? undefined : 'gridcell',
                 colSpan
             },
             getPTOptions('emptyMessageCell')

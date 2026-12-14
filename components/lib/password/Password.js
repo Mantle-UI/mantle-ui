@@ -34,8 +34,7 @@ export const Password = React.memo(
         const inputRef = React.useRef(props.inputRef);
         const mediumCheckRegExp = React.useRef(new RegExp(props.mediumRegex));
         const strongCheckRegExp = React.useRef(new RegExp(props.strongRegex));
-        const unmasked = !props.disabled && unmaskedState;
-        const type = unmasked ? 'text' : 'password';
+        const type = unmaskedState ? 'text' : 'password';
         const metaData = {
             props,
             state: {
@@ -43,7 +42,7 @@ export const Password = React.memo(
                 meter: meterState,
                 infoText: infoTextState,
                 focused: focusedState,
-                unmasked
+                unmasked: unmaskedState
             }
         };
         const { ptm, cx, isUnstyled } = PasswordBase.setMetaData(metaData);
@@ -161,10 +160,6 @@ export const Password = React.memo(
         };
 
         const toggleMask = () => {
-            if (props.disabled) {
-                return;
-            }
-
             setUnmaskedState((prevUnmasked) => !prevUnmasked);
         };
 
@@ -290,12 +285,6 @@ export const Password = React.memo(
             }
         }, [isFilled]);
 
-        React.useEffect(() => {
-            if (props.disabled) {
-                setUnmaskedState(false);
-            }
-        }, [props.disabled]);
-
         useUpdateEffect(() => {
             updateFeedback(props.value);
         }, [props.value]);
@@ -316,7 +305,7 @@ export const Password = React.memo(
         };
 
         const createIcon = () => {
-            if (!props.toggleMask || props.disabled) {
+            if (!props.toggleMask) {
                 return null;
             }
 
@@ -348,13 +337,13 @@ export const Password = React.memo(
                 ptm('showIcon')
             );
 
-            if (unmasked) {
+            if (unmaskedState) {
                 icon = props.hideIcon || <EyeSlashIcon {...hideIconProps} />;
             } else {
                 icon = props.showIcon || <EyeIcon {...showIconProps} />;
             }
 
-            const eyeIcon = IconUtils.getJSXIcon(icon, unmasked ? { ...hideIconProps } : { ...showIconProps }, { props });
+            const eyeIcon = IconUtils.getJSXIcon(icon, unmaskedState ? { ...hideIconProps } : { ...showIconProps }, { props });
 
             let content = eyeIcon;
 
@@ -494,17 +483,13 @@ export const Password = React.memo(
 
         let input = <InputText {...inputTextProps} />;
 
-        if (props.toggleMask) {
+        if (icon) {
             input = (
                 <IconField className={cx('iconField')} pt={ptm('iconField')} __parentMetadata={{ parent: metaData }}>
-                    {React.Children.toArray([
-                        input,
-                        icon && (
-                            <InputIcon key="visibility" className={cx('inputIcon')} pt={ptm('inputIcon')} __parentMetadata={{ parent: metaData }}>
-                                {icon}
-                            </InputIcon>
-                        )
-                    ])}
+                    {input}
+                    <InputIcon className={cx('inputIcon')} pt={ptm('inputIcon')} __parentMetadata={{ parent: metaData }}>
+                        {icon}
+                    </InputIcon>
                 </IconField>
             );
         }

@@ -21,7 +21,7 @@ export const Inplace = React.forwardRef((inProps, ref) => {
     const metaData = {
         props,
         state: {
-            active
+            active: activeState
         }
     };
     const { ptm, cx, isUnstyled } = InplaceBase.setMetaData(metaData);
@@ -147,10 +147,7 @@ export const Inplace = React.forwardRef((inProps, ref) => {
     }));
 
     useUpdateEffect(() => {
-        // Changes to the supplied state are not new browser interaction requests.
-        if (!props.onToggle && !props.disabled) {
-            setActiveState(props.active);
-        }
+        props.active ? open(null) : close(null);
     }, [props.active]);
 
     const children = createChildren();

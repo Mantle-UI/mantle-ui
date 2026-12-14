@@ -49,7 +49,6 @@ export const OrderList = React.memo(
         };
 
         const visibleList = getVisibleList();
-        const visibleSelection = selectionState.length ? (visibleList ?? []).filter((item) => ObjectUtils.findIndexInList(item, selectionState, props.dataKey) !== -1) : [];
 
         const getListElement = () => {
             return listElementRef.current && listElementRef.current.getElement();
@@ -57,7 +56,7 @@ export const OrderList = React.memo(
 
         const onItemClick = (event) => {
             const { originalEvent, value, index } = event;
-            const selectedIndex = ObjectUtils.findIndexInList(value, selectionState, props.dataKey);
+            const selectedIndex = ObjectUtils.findIndexInList(value, selectionState);
             const listElement = getListElement();
             const selectedId = DomHandler.find(listElement, '[data-pc-section="item"]')[index].getAttribute('id');
 
@@ -74,7 +73,7 @@ export const OrderList = React.memo(
                     const merged = [...selectionState, value];
                     const list = props.value || [];
 
-                    newSelection = merged.sort((a, b) => ObjectUtils.findIndexInList(a, list, props.dataKey) - ObjectUtils.findIndexInList(b, list, props.dataKey));
+                    newSelection = merged.sort((a, b) => list.indexOf(a) - list.indexOf(b));
                 } else {
                     newSelection = [value];
                 }
@@ -96,7 +95,7 @@ export const OrderList = React.memo(
 
         const findCurrentFocusedIndex = (listElement) => {
             if (focusedOptionIndex === -1) {
-                const itemList = DomHandler.find(listElement, '[data-pc-section="item"]');
+                const itemList = listElement && listElement.children ? [...listElement.children] : [];
                 let selectedOptionIndex = findFirstSelectedOptionIndex(listElement, itemList);
 
                 if (props.autoOptionFocus && selectedOptionIndex === -1) {
@@ -389,27 +388,11 @@ export const OrderList = React.memo(
             return prevItem ? (!DomHandler.getAttribute(prevItem, 'data-pc-section') === 'item' ? findPrevItem(prevItem) : prevItem) : null;
         };
 
-        const mergeReorderedValues = (value) => {
-            if (!hasFilter) {
-                return value;
-            }
-
-            // Filtering preserves item identity. Only replace visible slots in the complete list.
-            const visibleItems = new Set(visibleList);
-            let visibleIndex = 0;
-
-            return props.value.map((item) => (visibleItems.has(item) ? value[visibleIndex++] : item));
-        };
-
-        const onDragReorder = (event) => {
-            props.onChange?.({ ...event, value: mergeReorderedValues(event.value) });
-        };
-
         const onReorder = (event) => {
             if (props.onChange) {
                 props.onChange({
                     event: event.originalEvent,
-                    value: mergeReorderedValues(event.value)
+                    value: event.value
                 });
             }
 
@@ -501,7 +484,7 @@ export const OrderList = React.memo(
                 <OrderListControls
                     hostName="OrderList"
                     value={visibleList}
-                    selection={visibleSelection}
+                    selection={selectionState}
                     onReorder={onReorder}
                     dataKey={props.dataKey}
                     moveUpIcon={props.moveUpIcon}
@@ -533,7 +516,7 @@ export const OrderList = React.memo(
                     isUnstyled={isUnstyled}
                     itemTemplate={props.itemTemplate}
                     listStyle={props.listStyle}
-                    onChange={onDragReorder}
+                    onChange={props.onChange}
                     onFilter={onFilter}
                     onFilterInputChange={onFilterInputChange}
                     onItemClick={onItemClick}

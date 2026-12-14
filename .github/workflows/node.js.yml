@@ -54,6 +54,3 @@ jobs:
       if: ${{ success() }}
       run: |
         npm run test:check
-
-    - name: Validate legacy theme presets
-      run: npm run test:legacy-themes

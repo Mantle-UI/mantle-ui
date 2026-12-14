@@ -11,6 +11,7 @@ import { fileURLToPath } from 'url';
 
 import pkg from './package.json' with { type: 'json' };
 import { createMinifyPlugin } from './scripts/minify-plugin.mjs';
+import { createComponentAppearancePlugin } from './scripts/component-appearance-plugin.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -19,6 +20,7 @@ let entries = [];
 let core = {};
 
 const NPM_LINK = process.env.NPM_LINK === 'true';
+const componentAppearance = process.env.MANTLE_COMPONENT_APPEARANCE !== 'false' ? createComponentAppearancePlugin(process.env.INPUT_DIR || 'components/lib', process.env.OUTPUT_DIR || 'dist') : undefined;
 
 // alias entries
 const ALIAS_ICON_COMPONENT_ENTRIES = [
@@ -77,7 +79,8 @@ const CORE_PASSTHROUGH_DEPENDENCIES = [
 
 const ALIAS_COMPONENT_ENTRIES = [
     { find: '../utils/Utils', replacement: '@mantle-ui/react/utils' },
-    { find: '../themebridge/themebridge', replacement: '@mantle-ui/react/themebridge' },
+    { find: '../themeinternals/themeinternals', replacement: '@mantle-ui/react/themeinternals' },
+    { find: '../themes/themes', replacement: '@mantle-ui/react/themes' },
     { find: '../api/Api', replacement: '@mantle-ui/react/api' },
     { find: '../componentbase/ComponentBase', replacement: '@mantle-ui/react/componentbase' },
     { find: '../hooks/Hooks', replacement: '@mantle-ui/react/hooks' },
@@ -194,31 +197,20 @@ function addEntry(name, input, output, isComponent = true) {
         }
     };
 
-    const getEntry = (isMinify, rootModule = false) => {
+    const getEntry = (isMinify, rootModule = false, packageModules = false) => {
         const sharedModules = rootModule && !NPM_LINK;
 
         return {
             onwarn,
             input,
-            plugins: [sharedModules && alias({ entries: ROOT_MODULE_ALIASES }), ...plugins, isMinify && createMinifyPlugin(TERSER_PLUGIN_OPTIONS), useCorePlugin && corePlugin()],
-            external: [...external, ...(sharedModules ? ROOT_MODULE_ALIASES.map((entry) => entry.replacement) : [])]
+            plugins: [sharedModules && alias({ entries: ROOT_MODULE_ALIASES }), packageModules && componentAppearance, ...plugins, isMinify && createMinifyPlugin(TERSER_PLUGIN_OPTIONS), useCorePlugin && corePlugin()],
+            external: [...external, ...(sharedModules ? ROOT_MODULE_ALIASES.map((entry) => entry.replacement) : []), ...(packageModules && componentAppearance ? [/^@mantle-ui\/react\/themeappearance\//] : [])]
         };
     };
 
     const get_CJS_ESM = (isMinify) => {
-        const entry = getEntry(isMinify, name === 'MantleUI');
-
-        if (!NPM_LINK && (name === 'MantleUI.themes' || name === 'MantleUI.themeselective')) {
-            // Share the compiler in package builds; standalone browser scripts
-            // retain the compiler inside their existing IIFE bundle.
-            const compiler = '@mantle-ui/react/themecompiler';
-
-            entry.plugins.unshift(alias({ entries: [{ find: '../themecompiler/themecompiler', replacement: compiler }] }));
-            entry.external.push(compiler);
-        }
-
         return {
-            ...entry,
+            ...getEntry(isMinify, name === 'MantleUI', true),
             output: [
                 ...(NPM_LINK
                     ? []
@@ -241,21 +233,8 @@ function addEntry(name, input, output, isComponent = true) {
     };
 
     const get_IIFE = (isMinify) => {
-        const entry = getEntry(isMinify);
-
-        if (name === 'MantleUI') {
-            // The all-in-one CDN build shares its small bridge with the separate
-            // themes script, without including theme compilation on the default path.
-            entry.plugins.unshift({
-                name: 'mantle-cdn-theme-bridge',
-                transform(source, id) {
-                    return path.resolve(id) === path.resolve(input) ? source + "\nexport * as themebridge from './themebridge/themebridge';\n" : null;
-                }
-            });
-        }
-
         return {
-            ...entry,
+            ...getEntry(isMinify),
             output: [
                 {
                     format: 'iife',
@@ -436,8 +415,7 @@ function addPackageJson() {
         "react-transition-group": "^4.4.1"
     },
     "sideEffects": [
-        "**/*.css",
-        "themes/*.js"
+        "**/*.css"
     ],
     "engines": {
         "node": ">=14.0.0"
@@ -445,12 +423,7 @@ function addPackageJson() {
 }`;
 
     !fs.existsSync(outputDir) && fs.mkdirSync(outputDir);
-    const manifest = path.resolve(outputDir, 'package.json');
-
-    // Keep an already linkable package usable while the watch cycle builds.
-    if (NPM_LINK || process.env.ROLLUP_WATCH !== 'true' || !fs.existsSync(manifest)) {
-        fs.writeFileSync(manifest, packageJson);
-    }
+    fs.writeFileSync(path.resolve(outputDir, 'package.json'), packageJson);
 }
 
 addIcon();

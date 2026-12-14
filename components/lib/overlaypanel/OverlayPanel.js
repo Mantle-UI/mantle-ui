@@ -2,7 +2,7 @@ import * as React from 'react';
 import MantleUI, { MantleContext, ariaLabel } from '../api/Api';
 import { useHandleStyle } from '../componentbase/ComponentBase';
 import { CSSTransition } from '../csstransition/CSSTransition';
-import { ESC_KEY_HANDLING_PRIORITIES, useMergeProps, useMountEffect, useOrderedOverlayEscapeKey, useOverlayListener, useUnmountEffect } from '../hooks/Hooks';
+import { ESC_KEY_HANDLING_PRIORITIES, useDisplayOrder, useGlobalOnEscapeKey, useMergeProps, useMountEffect, useOverlayListener, useUnmountEffect } from '../hooks/Hooks';
 import { TimesIcon } from '../icons/times';
 import { OverlayService } from '../overlayservice/OverlayService';
 import { Portal } from '../portal/Portal';
@@ -31,28 +31,19 @@ export const OverlayPanel = React.forwardRef((inProps, ref) => {
     const isPanelClicked = React.useRef(false);
     const styleElement = React.useRef(null);
     const overlayEventListener = React.useRef(null);
-    const pendingTargetRef = React.useRef(null);
-    const bindOverlayTimer = React.useRef(null);
 
     const [bindOverlayListener, unbindOverlayListener] = useOverlayListener({
         target: currentTargetRef,
         overlay: overlayRef,
         listener: (event, { type, valid }) => {
-            if (type === 'outside') {
-                const panelWasClicked = isPanelClicked.current;
+            if (valid) {
+                if (type === 'outside') {
+                    if (props.dismissable && !isPanelClicked.current) {
+                        hide();
+                    }
 
-                // The inside click (including a portaled child) must not affect the next click.
-                isPanelClicked.current = false;
-
-                // A trigger switching this panel is not an outside dismissal, even before exit unbinds.
-                const nextTarget = pendingTargetRef.current;
-                const onPendingTrigger = nextTarget && (event.composedPath?.().includes(nextTarget) || nextTarget.contains?.(event.target));
-
-                if (valid && props.dismissable && !panelWasClicked && !onPendingTrigger) {
-                    hide();
-                }
-            } else if (valid) {
-                if (context ? context.hideOverlaysOnDocumentScrolling : MantleUI.hideOverlaysOnDocumentScrolling) {
+                    isPanelClicked.current = false;
+                } else if (context ? context.hideOverlaysOnDocumentScrolling : MantleUI.hideOverlaysOnDocumentScrolling) {
                     hide();
                 } else if (!DomHandler.isDocument(event.target)) {
                     align();
@@ -62,20 +53,24 @@ export const OverlayPanel = React.forwardRef((inProps, ref) => {
         when: visibleState
     });
 
-    useOrderedOverlayEscapeKey({
+    const isCloseOnEscape = visibleState && props.closeOnEscape;
+    const overlayPanelDisplayOrder = useDisplayOrder('overlay-panel', isCloseOnEscape);
+
+    useGlobalOnEscapeKey({
         callback: () => {
             hide();
         },
-        when: visibleState && props.closeOnEscape,
-        ownerDocument: props.appendTo?.ownerDocument || currentTargetRef.current?.ownerDocument,
-        priority: ESC_KEY_HANDLING_PRIORITIES.OVERLAY_PANEL
+        when: isCloseOnEscape && overlayPanelDisplayOrder,
+        priority: [ESC_KEY_HANDLING_PRIORITIES.OVERLAY_PANEL, overlayPanelDisplayOrder]
     });
 
     const isOutsideClicked = (target) => {
         return overlayRef && overlayRef.current && !(overlayRef.current.isSameNode(target) || overlayRef.current.contains(target));
     };
 
-    const resolveTarget = (event, target) => target || event?.currentTarget || event?.target;
+    const hasTargetChanged = (event, target) => {
+        return currentTargetRef.current != null && currentTargetRef.current !== (target || event.currentTarget || event.target);
+    };
 
     const onCloseClick = (event) => {
         hide();
@@ -97,29 +92,29 @@ export const OverlayPanel = React.forwardRef((inProps, ref) => {
     };
 
     const toggle = (event, target) => {
-        const nextTarget = resolveTarget(event, target);
+        if (visibleState) {
+            hide();
 
-        if (pendingTargetRef.current) {
-            // The latest trigger owns the pending reopen; clicking it again cancels it.
-            pendingTargetRef.current = pendingTargetRef.current === nextTarget ? null : nextTarget;
-        } else if (visibleState) {
-            if (currentTargetRef.current && currentTargetRef.current !== nextTarget) {
-                pendingTargetRef.current = nextTarget;
+            if (hasTargetChanged(event, target)) {
+                currentTargetRef.current = target || event.currentTarget || event.target;
+
+                setTimeout(() => {
+                    show(event, currentTargetRef.current);
+                }, 200);
             }
-
-            close();
         } else {
             show(event, target);
         }
     };
 
-    const openAt = (target) => {
-        // A close button click can bubble through the panel after the old session closed.
-        isPanelClicked.current = false;
-        currentTargetRef.current = target;
-        setVisibleState(true);
+    const show = (event, target) => {
+        currentTargetRef.current = target || event.currentTarget || event.target;
 
-        if (!overlayEventListener.current) {
+        if (visibleState) {
+            align();
+        } else {
+            setVisibleState(true);
+
             overlayEventListener.current = (e) => {
                 !isOutsideClicked(e.target) && (isPanelClicked.current = true);
             };
@@ -128,30 +123,11 @@ export const OverlayPanel = React.forwardRef((inProps, ref) => {
         }
     };
 
-    const show = (event, target) => {
-        const nextTarget = resolveTarget(event, target);
-
-        pendingTargetRef.current = null;
-
-        if (visibleState) {
-            currentTargetRef.current = nextTarget;
-            align();
-        } else {
-            openAt(nextTarget);
-        }
-    };
-
-    const close = () => {
-        isPanelClicked.current = false;
+    const hide = () => {
         setVisibleState(false);
 
         OverlayService.off('overlay-click', overlayEventListener.current);
         overlayEventListener.current = null;
-    };
-
-    const hide = () => {
-        pendingTargetRef.current = null;
-        close();
     };
 
     const onEnter = () => {
@@ -161,14 +137,15 @@ export const OverlayPanel = React.forwardRef((inProps, ref) => {
         align();
     };
 
+    let bindOverlayTimer = null;
+
     const onEntered = () => {
         cancelOverlayBind();
         /**
          * With cssTransition=false, onEntered may run synchronously before visibleState updates, causing the outside-click listener not to bind.
          * Fix: defer the binding to the next tick so it runs with the latest state (when=true). (issue: #8183)
          */
-        bindOverlayTimer.current = setTimeout(() => {
-            bindOverlayTimer.current = null;
+        bindOverlayTimer = setTimeout(() => {
             bindOverlayListener();
         });
 
@@ -181,26 +158,16 @@ export const OverlayPanel = React.forwardRef((inProps, ref) => {
     };
 
     const cancelOverlayBind = () => {
-        if (bindOverlayTimer.current) {
-            clearTimeout(bindOverlayTimer.current);
-            bindOverlayTimer.current = null;
+        if (bindOverlayTimer) {
+            clearTimeout(bindOverlayTimer);
+            bindOverlayTimer = null;
         }
     };
 
     const onExited = () => {
         ZIndexUtils.clear(overlayRef.current);
 
-        const nextTarget = pendingTargetRef.current;
-
         props.onHide && props.onHide();
-
-        if (nextTarget && pendingTargetRef.current === nextTarget) {
-            pendingTargetRef.current = null;
-
-            if (nextTarget.isConnected !== false) {
-                openAt(nextTarget);
-            }
-        }
     };
 
     const align = () => {
@@ -258,9 +225,6 @@ export const OverlayPanel = React.forwardRef((inProps, ref) => {
     });
 
     useUnmountEffect(() => {
-        cancelOverlayBind();
-        pendingTargetRef.current = null;
-
         styleElement.current = DomHandler.removeInlineStyle(styleElement.current);
 
         if (overlayEventListener.current) {

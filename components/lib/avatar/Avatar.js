@@ -11,8 +11,7 @@ export const Avatar = React.forwardRef((inProps, ref) => {
     const props = AvatarBase.getProps(inProps, context);
 
     const elementRef = React.useRef(null);
-    const [failedImage, setFailedImage] = React.useState(null);
-    const imageFailed = failedImage !== null && failedImage === props.image;
+    const [imageFailed, setImageFailed] = React.useState(false);
     const [nested, setNested] = React.useState(false);
 
     const { ptm, cx, isUnstyled } = AvatarBase.setMetaData({
@@ -30,11 +29,6 @@ export const Avatar = React.forwardRef((inProps, ref) => {
             const imageProps = mergeProps(
                 {
                     src: props.image,
-                    onLoad: () => {
-                        if (failedImage !== null) {
-                            setFailedImage(null);
-                        }
-                    },
                     onError: onImageError
                 },
                 ptm('image')
@@ -68,7 +62,7 @@ export const Avatar = React.forwardRef((inProps, ref) => {
         if (props.imageFallback === 'default') {
             if (!props.onImageError) {
                 // fallback to label or icon
-                setFailedImage(props.image);
+                setImageFailed(true);
                 event.target.src = null;
             }
         } else {

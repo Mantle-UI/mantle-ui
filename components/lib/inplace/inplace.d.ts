@@ -92,7 +92,7 @@ interface InplaceToggleEvent {
  */
 export interface InplaceProps extends Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref' | 'onToggle'>, ComponentThemeProps<'inplace'> {
     /**
-     * Whether the content is displayed. Supply `onToggle` to control it and update `active` to accept a request.
+     * Whether the content is displayed or not. To use in controlled mode you must implement `onToggle` callback at a minimum.
      * @defaultValue false
      */
     active?: boolean | undefined;
@@ -115,17 +115,17 @@ export interface InplaceProps extends Omit<React.DetailedHTMLProps<React.HTMLAtt
      */
     closeIcon?: IconType<InplaceProps> | undefined;
     /**
-     * Callback for a user request to open. Receiving a different `active` prop does not invoke it.
+     * Callback to invoke when inplace is opened.
      * @param {React.MouseEvent}  event - Browser event.
      */
     onOpen?(event: React.MouseEvent<HTMLElement>): void;
     /**
-     * Callback for a user request to close. Receiving a different `active` prop does not invoke it.
+     * Callback to invoke when inplace is closed.
      * @param {React.MouseEvent}  event - Browser event.
      */
     onClose?(event: React.MouseEvent<HTMLElement>): void;
     /**
-     * Callback for a user toggle request in controlled mode. Update `active` to accept the requested value.
+     * Callback to invoke when inplace is opened or closed.
      * @param {InplaceToggleEvent}  event - Custom toggle event.
      */
     onToggle?(event: InplaceToggleEvent): void;

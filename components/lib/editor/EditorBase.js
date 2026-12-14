@@ -7,9 +7,7 @@ const classes = {
     content: ''
 };
 
-// Quill provides structural defaults; themed appearance takes precedence in both delivery modes.
 const styles = `
-@layer primereact {
 /*!
  * Quill Editor v2.0.2
  * https://quilljs.com
@@ -1068,7 +1066,6 @@ const styles = `
 }
 .ql-container.ql-snow {
   border: 1px solid #ccc;
-}
 }
 `;
 

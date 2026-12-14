@@ -1,7 +1,6 @@
 import * as React from 'react';
 import { useMergeProps, useMountEffect } from '../hooks/Hooks';
 import { DomHandler, ObjectUtils } from '../utils/Utils';
-import { syncFrozenRowHeights } from './syncFrozenRowHeights';
 
 export const TreeTableScrollableView = React.memo((props) => {
     const elementRef = React.useRef(null);
@@ -13,13 +12,6 @@ export const TreeTableScrollableView = React.memo((props) => {
     const scrollFooterBoxRef = React.useRef(null);
     const mergeProps = useMergeProps();
     const { ptm, cx, sx } = props.ptCallbacks;
-    const { frozen, frozenTableRef } = props;
-
-    React.useEffect(() => {
-        if (!frozen && frozenTableRef) {
-            return syncFrozenRowHeights(frozenTableRef.current, scrollTableRef.current);
-        }
-    }, [frozen, frozenTableRef]);
 
     const getPTOptions = (key, options) => {
         return ptm(key, {
@@ -208,7 +200,7 @@ export const TreeTableScrollableView = React.memo((props) => {
                 </div>
             </div>
             <div ref={scrollBodyRef} {...scrollableBodyProps}>
-                <table ref={frozen ? frozenTableRef : scrollTableRef} {...scrollableBodyTableProps}>
+                <table ref={scrollTableRef} {...scrollableBodyTableProps}>
                     {colGroup}
                     {props.body}
                 </table>

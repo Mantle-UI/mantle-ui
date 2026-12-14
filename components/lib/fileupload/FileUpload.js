@@ -235,9 +235,7 @@ export const FileUpload = React.memo(
                         setProgressState(0);
                         setUploadingState(false);
 
-                        const succeeded = xhr.status >= 200 && xhr.status < 300;
-
-                        if (succeeded) {
+                        if (xhr.status >= 200 && xhr.status < 300) {
                             if (props.fileLimit) {
                                 uploadedFileCount.current = uploadedFileCount.current + files.length;
                             }
@@ -256,10 +254,7 @@ export const FileUpload = React.memo(
                         }
 
                         clear();
-
-                        if (succeeded) {
-                            setUploadedFilesState((prevUploadedFiles) => [...prevUploadedFiles, ...files]);
-                        }
+                        setUploadedFilesState((prevUploadedFiles) => [...prevUploadedFiles, ...files]);
                     }
                 };
 
@@ -585,6 +580,7 @@ export const FileUpload = React.memo(
                     <Button
                         type="button"
                         label={uploadLabel}
+                        aria-hidden="true"
                         icon={uploadIcon}
                         onClick={upload}
                         disabled={uploadDisabled}
@@ -599,6 +595,7 @@ export const FileUpload = React.memo(
                     <Button
                         type="button"
                         label={cancelLabel}
+                        aria-hidden="true"
                         icon={cancelIcon}
                         onClick={clear}
                         disabled={cancelDisabled}
@@ -730,11 +727,10 @@ export const FileUpload = React.memo(
                 {
                     className: classNames(chooseOptions.className, cx('basicButton', { hasFiles, disabled, focusedState })),
                     style: chooseOptions.style,
-                    tabIndex: disabled ? -1 : 0,
-                    'aria-disabled': disabled || undefined,
-                    onClick: disabled ? undefined : onSimpleUploaderClick,
-                    onKeyDown: disabled ? undefined : onKeyDown,
-                    onFocus: disabled ? undefined : onFocus,
+                    tabIndex: 0,
+                    onClick: onSimpleUploaderClick,
+                    onKeyDown: (e) => onKeyDown(e),
+                    onFocus,
                     onBlur
                 },
                 FileUploadBase.getOtherProps(props),

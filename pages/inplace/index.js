@@ -2,7 +2,6 @@ import DocApiTable from '@/components/doc/common/docapitable';
 import { DocComponent } from '@/components/doc/common/doccomponent';
 import { AccessibilityDoc } from '@/components/doc/inplace/accessibilitydoc';
 import { BasicDoc } from '@/components/doc/inplace/basicdoc';
-import { ControlledDoc } from '@/components/doc/inplace/controlleddoc';
 import { ImageDoc } from '@/components/doc/inplace/imagedoc';
 import { ImportDoc } from '@/components/doc/inplace/importdoc';
 import { InputDoc } from '@/components/doc/inplace/inputdoc';
@@ -22,11 +21,6 @@ const ChipDemo = () => {
             id: 'basic',
             label: 'Basic',
             component: BasicDoc
-        },
-        {
-            id: 'controlled',
-            label: 'Controlled',
-            component: ControlledDoc
         },
         {
             id: 'input',

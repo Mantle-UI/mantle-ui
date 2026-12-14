@@ -19,7 +19,6 @@ export const TreeTable = React.forwardRef((inProps, ref) => {
     const mergeProps = useMergeProps();
     const context = React.useContext(MantleContext);
     const props = TreeTableBase.getProps(inProps, context);
-    const { 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledBy, ...rootOtherProps } = TreeTableBase.getOtherProps(props);
     const [expandedKeysState, setExpandedKeysState] = React.useState(props.expandedKeys);
     const [firstState, setFirstState] = React.useState(props.first);
     const [rowsState, setRowsState] = React.useState(props.rows);
@@ -1256,27 +1255,13 @@ export const TreeTable = React.forwardRef((inProps, ref) => {
         );
     };
 
-    const frozenBodyTableRef = React.useRef(null);
-
-    const createScrollableView = (value, columns, frozen, headerColumnGroup, footerColumnGroup, frozenTableRef) => {
+    const createScrollableView = (value, columns, frozen, headerColumnGroup, footerColumnGroup) => {
         const header = createTableHeader(columns, headerColumnGroup);
         const footer = createTableFooter(columns, footerColumnGroup);
         const body = createTableBody(value, columns);
 
         return (
-            <TreeTableScrollableView
-                hostName="TreeTable"
-                columns={columns}
-                header={header}
-                body={body}
-                footer={footer}
-                scrollHeight={props.scrollHeight}
-                frozen={frozen}
-                frozenWidth={props.frozenWidth}
-                frozenTableRef={frozenTableRef}
-                ptCallbacks={ptCallbacks}
-                metaData={metaData}
-            />
+            <TreeTableScrollableView hostName="TreeTable" columns={columns} header={header} body={body} footer={footer} scrollHeight={props.scrollHeight} frozen={frozen} frozenWidth={props.frozenWidth} ptCallbacks={ptCallbacks} metaData={metaData} />
         );
     };
 
@@ -1288,10 +1273,10 @@ export const TreeTable = React.forwardRef((inProps, ref) => {
         let scrollableView;
 
         if (frozenColumns) {
-            frozenView = createScrollableView(value, frozenColumns, true, props.frozenHeaderColumnGroup, props.frozenFooterColumnGroup, frozenBodyTableRef);
+            frozenView = createScrollableView(value, frozenColumns, true, props.frozenHeaderColumnGroup, props.frozenFooterColumnGroup);
         }
 
-        scrollableView = createScrollableView(value, scrollableColumns, false, props.headerColumnGroup, props.footerColumnGroup, frozenColumns ? frozenBodyTableRef : undefined);
+        scrollableView = createScrollableView(value, scrollableColumns, false, props.headerColumnGroup, props.footerColumnGroup);
         const scrollableWrapperProps = mergeProps(
             {
                 className: ptCallbacks.cx('scrollableWrapper')
@@ -1322,10 +1307,7 @@ export const TreeTable = React.forwardRef((inProps, ref) => {
 
         const tableProps = mergeProps(
             {
-                role: 'treegrid',
-                'aria-label': ariaLabel ?? (typeof props.header === 'string' ? props.header : 'Tree table'),
-                'aria-labelledby': ariaLabelledBy,
-                'aria-multiselectable': props.selectionMode === 'multiple' ? true : undefined,
+                role: 'table',
                 style: props.tableStyle,
                 className: classNames(props.tableClassName, ptCallbacks.cx('table'))
             },
@@ -1437,15 +1419,13 @@ export const TreeTable = React.forwardRef((inProps, ref) => {
     const rootProps = mergeProps(
         ptCallbacks.ptm('root'),
         {
-            role: props.scrollable && (ariaLabel || ariaLabelledBy) ? 'group' : undefined,
-            'aria-label': props.scrollable ? ariaLabel : undefined,
-            'aria-labelledby': props.scrollable ? ariaLabelledBy : undefined,
+            role: 'table',
             id: props.id,
             className: classNames(props.className, ptCallbacks.cx('root', { isRowSelectionMode })),
             style: props.style,
             'data-scrollselectors': '.p-treetable-wrapper'
         },
-        rootOtherProps
+        TreeTableBase.getOtherProps(props)
     );
 
     return (

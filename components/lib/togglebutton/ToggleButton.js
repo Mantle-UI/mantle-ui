@@ -151,7 +151,15 @@ export const ToggleButton = React.memo(
                         <Ripple />
                     </div>
                 </div>
-                {hasTooltip && <Tooltip target={props.disabled ? elementRef : inputRef} content={props.tooltip} pt={ptm('tooltip')} {...props.tooltipOptions} showOnDisabled={props.disabled && props.tooltipOptions?.showOnDisabled} />}
+                {hasTooltip && (
+                    <Tooltip
+                        target={props.disabled ? elementRef : inputRef}
+                        content={props.tooltip}
+                        pt={ptm('tooltip')}
+                        {...props.tooltipOptions}
+                        showOnDisabled={props.disabled || props.tooltipOptions?.target ? props.tooltipOptions?.showOnDisabled : false}
+                    />
+                )}
             </>
         );
     })

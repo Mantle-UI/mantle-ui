@@ -4,6 +4,7 @@
  * @module tiptapeditor
  */
 import * as React from 'react';
+import type { ComponentThemeProps } from '../themes/themes';
 
 export type TiptapEditorToolbarItem = 'bold' | 'italic' | 'underline' | 'strike' | 'heading' | 'bulletList' | 'orderedList' | 'blockquote' | 'undo' | 'redo';
 
@@ -12,7 +13,7 @@ export type TiptapEditorToolbarItem = 'bold' | 'italic' | 'underline' | 'strike'
  *
  * @group Properties
  */
-export interface TiptapEditorProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange' | 'children' | 'contentEditable' | 'defaultValue'> {
+export interface TiptapEditorProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange' | 'children' | 'contentEditable' | 'defaultValue'>, ComponentThemeProps<'editor'> {
     /**
      * HTML document content. Unsupported structures are normalized by the editor schema.
      */

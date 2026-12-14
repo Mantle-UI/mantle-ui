@@ -15,7 +15,7 @@ import Head from 'next/head';
 function LegacyArchitecture(props) {
     return (
         <DocSectionText {...props}>
-            <p>Mantle builds static stylesheets from the same component rules and design tokens as its runtime presets. Import a stylesheet without loading the runtime or setting a preset in MantleProvider.</p>
+            <p>With legacy CSS themes, Mantle supplies the component structure and a prebuilt stylesheet supplies the appearance.</p>
         </DocSectionText>
     );
 }
@@ -103,13 +103,13 @@ const LegacyThemingDoc = () => {
     return (
         <div>
             <Head>
-                <title>Static CSS Themes - MantleUI</title>
-                <meta name="description" content="Use token-generated stylesheets without running the theming engine." />
+                <title>Legacy CSS Themes - MantleUI</title>
+                <meta name="description" content="Use prebuilt theme stylesheets and customize them with CSS." />
             </Head>
             <div className="doc">
                 <div className="doc-main">
                     <div className="doc-intro">
-                        <h1>Static CSS Themes</h1>
+                        <h1>Legacy CSS Themes</h1>
                         <p>Use prebuilt theme stylesheets and customize them with CSS.</p>
                     </div>
                     <DocSections docs={docs} />

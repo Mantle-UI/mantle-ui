@@ -1,5 +1,3 @@
-import { LegacyFlexAliasesCss } from './LegacyFlexAliasesCss';
-
 export const SharedAliasesCss = ({ prefix, selector, legacyStatic }) => `
 ${selector} {
 ${
@@ -32,7 +30,7 @@ ${
     --primary-950: var(--${prefix}-primary-950);
     --content-padding: var(--${prefix}-spacing-content);
     --inline-spacing: var(--${prefix}-spacing-inline);
-    --focus-ring: var(--${prefix}-focus-ring-shadow, 0 0 0 var(--${prefix}-focus-ring-width) var(--${prefix}-focus-ring-color));
+    --focus-ring: 0 0 0 var(--${prefix}-focus-ring-width) var(--${prefix}-focus-ring-color);
 `
 }
     --primary-color: var(--${prefix}-primary-color);
@@ -45,7 +43,6 @@ ${
     --text-color-secondary: var(--${prefix}-text-muted-color);
     --border-radius: var(--${prefix}-form-field-border-radius);
 }
-${legacyStatic ? '' : LegacyFlexAliasesCss({ prefix, selector })}
 ${
     legacyStatic
         ? ''
@@ -57,9 +54,6 @@ ${
 
 .p-component {
     font-family: var(--${prefix}-typography-font-family);
-    font-size: var(--${prefix}-typography-component-font-size, inherit);
-    font-feature-settings: var(--${prefix}-typography-feature-settings, inherit);
-    font-variation-settings: var(--${prefix}-typography-variation-settings, inherit);
 }
 
 `

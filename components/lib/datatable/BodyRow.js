@@ -3,7 +3,6 @@ import { ColumnBase } from '../column/ColumnBase';
 import { useMergeProps } from '../hooks/Hooks';
 import { classNames, DomHandler, ObjectUtils } from '../utils/Utils';
 import { BodyCell, RadioCheckCell } from './BodyCell';
-import { getFrozenColumnOffset, getFrozenSide } from './FrozenColumn';
 import { Fragment } from 'react';
 
 export const BodyRow = React.memo((props) => {
@@ -505,13 +504,38 @@ export const BodyRow = React.memo((props) => {
     );
 
     const updateStickyPosition = React.useCallback((elementRef, frozen, alignFrozen, styleObjectState, setStyleObjectState) => {
-        if (frozen && elementRef.current) {
-            const side = getFrozenSide(alignFrozen);
-            const nextStyle = { [side]: `${getFrozenColumnOffset(elementRef.current, side)}px` };
+        if (frozen) {
+            let styleObject = { ...styleObjectState };
 
-            if (nextStyle.left !== styleObjectState.left || nextStyle.right !== styleObjectState.right) {
-                setStyleObjectState(nextStyle);
+            if (alignFrozen === 'right') {
+                let right = 0;
+                let next = elementRef.current && elementRef.current.nextElementSibling;
+
+                if (next && next.classList.contains('p-frozen-column')) {
+                    right = DomHandler.getOuterWidth(next) + parseFloat(next.style.right || 0);
+                }
+
+                styleObject.right = right + 'px';
+            } else {
+                let left = 0;
+                let prev = elementRef.current && elementRef.current.previousElementSibling;
+
+                while (prev) {
+                    if (prev.classList.contains('p-frozen-column')) {
+                        left = DomHandler.getOuterWidth(prev) + parseFloat(prev.style.left || 0);
+                        elementRef.current.style.left = left + 'px';
+                        break;
+                    }
+
+                    prev = prev.previousElementSibling;
+                }
+
+                styleObject.left = left + 'px';
             }
+
+            const isSameStyle = styleObjectState.left === styleObject.left && styleObjectState.right === styleObject.right;
+
+            !isSameStyle && setStyleObjectState(styleObject);
         }
     }, []);
 

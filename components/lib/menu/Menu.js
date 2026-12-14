@@ -160,13 +160,10 @@ export const Menu = React.memo(
                     break;
 
                 case 'Escape':
-                    if (isCloseOnEscape) {
-                        event.preventDefault();
+                    if (props.popup) {
                         DomHandler.focus(targetRef.current);
                         hide(event);
                     }
-
-                    break;
 
                 case 'Tab':
                     props.popup && visibleState && hide(event);

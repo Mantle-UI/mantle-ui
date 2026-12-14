@@ -131,12 +131,12 @@ export const Slider = React.memo(
                     break;
 
                 case 'Home':
-                    updateValue(event, props.range && index === 1 ? value[0] : props.min);
+                    spin(event, -value);
                     event.preventDefault();
                     break;
 
                 case 'End':
-                    updateValue(event, props.range && index === 0 ? value[1] : props.max);
+                    spin(event, props.max);
                     event.preventDefault();
                     break;
 
@@ -267,20 +267,18 @@ export const Slider = React.memo(
                 bottom: bottomValue != null ? bottomValue + '%' : null
             };
 
-            const handleValue = props.range ? value[index] : value;
             const handleProps = mergeProps(
                 {
                     className: cx('handle', { index, handleIndex }),
                     style: { ...sx('handle', { dragging, leftValue, bottomValue }), ...style },
-                    tabIndex: props.disabled ? -1 : props.tabIndex,
+                    tabIndex: props.tabIndex,
                     role: 'slider',
                     onMouseDown: (event) => onMouseDown(event, index),
                     onTouchStart: (event) => onTouchStart(event, index),
                     onKeyDown: (event) => onKeyDown(event, index),
                     'aria-valuemin': props.min,
                     'aria-valuemax': props.max,
-                    'aria-valuenow': Math.min(props.max, Math.max(props.min, handleValue)),
-                    'aria-disabled': props.disabled || undefined,
+                    'aria-valuenow': leftValue || bottomValue || 0,
                     'aria-orientation': props.orientation,
                     ...ariaProps
                 },

@@ -34,9 +34,7 @@ const styles = `
         justify-content: center;
         align-items: center;
         overflow: hidden;
-        position: absolute;
-        inset-block-start: calc(-0.5 * var(--mantle-overlaypanel-close-button-size, 2rem));
-        inset-inline-end: calc(-0.5 * var(--mantle-overlaypanel-close-button-size, 2rem));
+        position: relative;
     }
     
     /* Animation */

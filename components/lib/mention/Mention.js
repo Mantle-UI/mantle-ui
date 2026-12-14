@@ -215,11 +215,6 @@ export const Mention = React.memo(
 
         const selectItem = (event, suggestion) => {
             const input = inputRef.current;
-
-            if (!input || !triggerState) {
-                return;
-            }
-
             const value = input.value;
             const selectionStart = input.selectionStart;
 
@@ -420,7 +415,7 @@ export const Mention = React.memo(
             const hasSuggestions = props.suggestions && props.suggestions.length;
 
             if (hasSuggestions) {
-                const newState = props.suggestions.map((_, index) => props.autoHighlight && index === 0);
+                const newState = props.suggestions.map(() => false);
 
                 setHighlightState(newState);
             }
@@ -480,7 +475,7 @@ export const Mention = React.memo(
                 ptm('items')
             );
 
-            if (props.suggestions && triggerState) {
+            if (props.suggestions) {
                 const items = props.suggestions.map(createItem);
 
                 return <ul {...itemsProps}>{items}</ul>;

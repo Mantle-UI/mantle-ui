@@ -1145,11 +1145,11 @@ export interface LocaleOptions {
          */
         jumpToPageInputLabel?: string;
         /**
-         *  Select row
+         *  Row Selected
          */
         selectRow?: string;
         /**
-         * Deselect row
+         * Row Unselected
          */
         unselectRow?: string;
         /**

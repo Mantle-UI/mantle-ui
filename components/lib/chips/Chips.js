@@ -160,12 +160,6 @@ export const Chips = React.memo(
 
             switch (event.key) {
                 case 'Backspace':
-                    if (props.readOnly) {
-                        event.preventDefault();
-
-                        return;
-                    }
-
                     if (inputValue.length === 0 && values.length > 0) {
                         removeItem(event, values.length - 1);
                     }
@@ -243,46 +237,23 @@ export const Chips = React.memo(
         };
 
         const onPaste = (event) => {
-            if (props.disabled || props.readOnly) {
-                return;
-            }
+            if (props.separator) {
+                let separator = props.separator.replace('\\n', '\n').replace('\\r', '\r').replace('\\t', '\t');
+                let pastedData = (event.clipboardData || window.clipboardData).getData('Text');
 
-            if (!props.separator) {
                 if (props.keyfilter) {
                     KeyFilter.onPaste(event, props.keyfilter);
                 }
 
-                return;
-            }
+                if (pastedData) {
+                    let values = props.value || [];
+                    let pastedValues = pastedData.split(separator);
 
-            const separator = props.separator.replace('\\n', '\n').replace('\\r', '\r').replace('\\t', '\t');
-            const pastedData = (event.clipboardData || window.clipboardData).getData('Text');
+                    pastedValues = pastedValues.filter((val) => (props.allowDuplicate || values.indexOf(val) === -1) && val.trim().length);
+                    values = [...values, ...pastedValues];
 
-            if (!pastedData) {
-                return;
-            }
-
-            const original = props.value || [];
-            const values = [...original];
-            const keyfilter = props.keyfilter && KeyFilter.getRegex(props.keyfilter);
-            const filter = keyfilter instanceof RegExp ? new RegExp(keyfilter.source, keyfilter.flags.replace(/[gy]/g, '')) : null;
-
-            for (const item of pastedData.split(separator)) {
-                if (isMaxedOut(values)) {
-                    break;
+                    updateInput(event, values, true);
                 }
-
-                if (!item.trim().length || (!props.allowDuplicate && values.includes(item)) || (filter && ![...item].every((character) => filter.test(character)))) {
-                    continue;
-                }
-
-                values.push(item);
-            }
-
-            if (values.length > original.length) {
-                updateInput(event, values, true);
-            } else {
-                event.preventDefault();
             }
         };
 
@@ -315,8 +286,8 @@ export const Chips = React.memo(
             props.onBlur && props.onBlur(event);
         };
 
-        const isMaxedOut = (values = props.value) => {
-            return props.max && values && values.length >= props.max;
+        const isMaxedOut = () => {
+            return props.max && props.value && props.max === props.value.length;
         };
 
         const currentValue = inputRef.current && inputRef.current.value;
@@ -426,7 +397,6 @@ export const Chips = React.memo(
                     onFocus: (e) => onFocus(e),
                     onBlur: (e) => onBlur(e),
                     readOnly: props.readOnly,
-                    tabIndex: props.readOnly && !props.disabled ? 0 : undefined,
                     ...ariaProps
                 },
                 ptm('input')

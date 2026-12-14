@@ -1,5 +1,5 @@
 import * as React from 'react';
-import MantleUI, { ariaLabel, localeOption, MantleContext } from '../api/Api';
+import MantleUI, { localeOption, MantleContext } from '../api/Api';
 import { useHandleStyle } from '../componentbase/ComponentBase';
 import { useMergeProps } from '../hooks/Hooks';
 import { BarsIcon } from '../icons/bars';
@@ -37,7 +37,6 @@ export const DataViewLayoutOptions = React.memo((inProps) => {
         {
             id: props.id,
             style: props.style,
-            role: 'group',
             className: classNames(props.className, cx('root'))
         },
         DataViewLayoutOptionsBase.getOtherProps(props)
@@ -47,8 +46,6 @@ export const DataViewLayoutOptions = React.memo((inProps) => {
         {
             type: 'button',
             className: cx('listButton'),
-            'aria-label': ariaLabel('listView'),
-            'aria-pressed': props.layout === 'list',
             onClick: (event) => changeLayout(event, 'list')
         },
         ptm('listButton')
@@ -58,8 +55,6 @@ export const DataViewLayoutOptions = React.memo((inProps) => {
         {
             type: 'button',
             className: cx('gridButton'),
-            'aria-label': ariaLabel('gridView'),
-            'aria-pressed': props.layout === 'grid',
             onClick: (event) => changeLayout(event, 'grid')
         },
         ptm('gridButton')
@@ -110,7 +105,7 @@ export const DataView = React.memo(
         };
 
         const getTotalRecords = () => {
-            return props.totalRecords ?? props.value?.length ?? 0;
+            return props.totalRecords ? props.totalRecords : props.value ? props.value.length : 0;
         };
 
         const createPaginator = (position) => {
@@ -141,7 +136,7 @@ export const DataView = React.memo(
 
         const onPageChange = (event) => {
             if (props.onPage) {
-                props.onPage({ ...event, pageCount: event.totalPages });
+                props.onPage(event);
             } else {
                 setFirstState(event.first);
                 setRowsState(event.rows);
@@ -149,17 +144,15 @@ export const DataView = React.memo(
         };
 
         const getItems = (value) => {
-            const items = value ?? [];
-
             if (props.paginator) {
                 const currentFirst = props.lazy ? 0 : first;
                 const totalRecords = getTotalRecords();
                 const last = Math.min(rows + currentFirst, totalRecords);
 
-                return items.slice(currentFirst, last);
+                return value.slice(currentFirst, last) || [];
             }
 
-            return items;
+            return value;
         };
 
         const sort = () => {
@@ -268,9 +261,9 @@ export const DataView = React.memo(
         };
 
         const createItems = (value) => {
-            const items = getItems(value);
+            if (ObjectUtils.isNotEmpty(value)) {
+                let items = getItems(value);
 
-            if (ObjectUtils.isNotEmpty(items)) {
                 return items.map((item, index) => {
                     return <DataViewItem key={getItemRenderKey(item) || index} template={props.itemTemplate} layout={props.layout} item={item} />;
                 });

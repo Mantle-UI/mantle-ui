@@ -281,17 +281,11 @@ export const Dropdown = React.memo(
         const onFilterInputKeyDown = (event) => {
             switch (event.code) {
                 case 'ArrowDown':
-                    if (!focusFilterVirtualOption(event, 1)) {
-                        onArrowDownKey(event);
-                    }
-
+                    onArrowDownKey(event);
                     break;
 
                 case 'ArrowUp':
-                    if (!focusFilterVirtualOption(event, -1)) {
-                        onArrowUpKey(event);
-                    }
-
+                    onArrowUpKey(event);
                     break;
 
                 case 'ArrowLeft':
@@ -425,57 +419,6 @@ export const Dropdown = React.memo(
             focusedItem && focusedItem.focus();
         };
 
-        const focusFilterVirtualOption = (event, direction) => {
-            const viewport = virtualScrollerRef.current?.getElementRef().current;
-
-            if (!overlayVisibleState || !viewport || event.altKey) {
-                return false;
-            }
-
-            const current = focusedOptionIndex;
-            const candidate =
-                direction > 0
-                    ? current !== -1
-                        ? findNextOptionIndex(current)
-                        : clickedRef.current
-                          ? findFirstOptionIndex()
-                          : findFirstFocusedOptionIndex()
-                    : current !== -1
-                      ? findPrevOptionIndex(current)
-                      : clickedRef.current
-                        ? findLastOptionIndex()
-                        : findLastFocusedOptionIndex();
-            const viewportBounds = viewport.getBoundingClientRect();
-            const visible = Array.from(viewport.querySelectorAll('li[role="option"][aria-posinset]'))
-                .filter((element) => {
-                    const { top, bottom } = element.getBoundingClientRect();
-
-                    return bottom > top && top >= viewportBounds.top - 1 && bottom <= viewportBounds.bottom + 1;
-                })
-                .map((element) => Number(element.getAttribute('aria-posinset')) - 1)
-                .filter((index) => isValidOption(visibleOptions[index]));
-
-            if (visible.includes(candidate)) {
-                return false;
-            }
-
-            // A paged virtual list can have a logical focus target that is not mounted or in view.
-            // Start inside the loaded window rather than scrolling the user away from their results.
-            const optionIndex = direction > 0 ? visible[0] : visible[visible.length - 1];
-
-            if (optionIndex === undefined) {
-                setFocusedOptionIndex(-1);
-            } else if (optionIndex === current) {
-                focusOnItem(optionIndex);
-            } else {
-                changeFocusedOptionIndex(event, optionIndex);
-            }
-
-            event.preventDefault();
-
-            return true;
-        };
-
         const onArrowDownKey = (event) => {
             if (!overlayVisibleState) {
                 show();
@@ -569,11 +512,6 @@ export const Dropdown = React.memo(
                 }
 
                 const focusedOption = visibleOptions[focusedOptionIndex];
-
-                if (focusedOption && !isValidOption(focusedOption)) {
-                    return;
-                }
-
                 const optionValue = getOptionValue(focusedOption);
 
                 if (optionValue == null || optionValue == undefined) {
@@ -589,10 +527,8 @@ export const Dropdown = React.memo(
         };
 
         const onEscapeKey = (event) => {
-            if (overlayVisibleState) {
-                hide();
-                event.preventDefault();
-            }
+            overlayVisibleState && hide();
+            event.preventDefault();
         };
 
         const onTabKey = (event, pressedInInputText = false) => {
@@ -687,14 +623,13 @@ export const Dropdown = React.memo(
         const findInArray = (visibleOptions, searchText) => {
             if (!searchText || !visibleOptions?.length) return -1;
 
-            const normalizedSearch = searchText.toLocaleLowerCase(props.filterLocale);
-            const getNormalizedLabel = (option) => getOptionLabel(option)?.toLocaleLowerCase(props.filterLocale);
-            const exactMatch = visibleOptions.findIndex((item) => isValidOption(item) && getNormalizedLabel(item) === normalizedSearch);
+            const normalizedSearch = searchText.toLocaleLowerCase();
 
-            // An exact match that is not selectable remains user-entered text, not a prefix commit.
-            if (exactMatch !== -1 || visibleOptions.some((item) => getNormalizedLabel(item) === normalizedSearch)) return exactMatch;
+            const exactMatch = visibleOptions.findIndex((item) => getOptionLabel(item).toLocaleLowerCase() === normalizedSearch);
 
-            return visibleOptions.findIndex((item) => isValidOption(item) && getNormalizedLabel(item)?.startsWith(normalizedSearch));
+            if (exactMatch !== -1) return exactMatch;
+
+            return visibleOptions.findIndex((item) => getOptionLabel(item).toLocaleLowerCase().startsWith(normalizedSearch));
         };
 
         const onEditableInputChange = (event) => {

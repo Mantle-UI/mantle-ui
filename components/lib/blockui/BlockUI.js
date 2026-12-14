@@ -44,6 +44,7 @@ export const BlockUI = React.forwardRef((inProps, ref) => {
         setVisibleState(false);
 
         if (props.fullScreen) {
+            DomHandler.unblockBodyScroll();
             activeElementRef.current && activeElementRef.current.focus();
         }
 
@@ -52,6 +53,7 @@ export const BlockUI = React.forwardRef((inProps, ref) => {
 
     const onPortalMounted = () => {
         if (props.fullScreen) {
+            DomHandler.blockBodyScroll();
             activeElementRef.current && activeElementRef.current.blur();
         }
 
@@ -73,14 +75,10 @@ export const BlockUI = React.forwardRef((inProps, ref) => {
     }, [props.blocked]);
 
     useUnmountEffect(() => {
+        props.fullScreen && DomHandler.unblockBodyScroll();
+
         ZIndexUtils.clear(maskRef.current);
     });
-
-    React.useEffect(() => {
-        if (visibleState && props.fullScreen) {
-            return DomHandler.acquireBodyScrollLock(maskRef.current?.ownerDocument);
-        }
-    }, [props.fullScreen, visibleState]);
 
     React.useImperativeHandle(ref, () => ({
         props,

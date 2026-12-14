@@ -83,9 +83,7 @@ export const MultiSelectItem = React.memo((props) => {
             onBlur: onBlur,
             onMouseMove: (e) => props?.onMouseMove(e, props.index),
             role: 'option',
-            id: props.id,
             'aria-selected': props.selected,
-            'aria-disabled': props.disabled || undefined,
             'data-p-highlight': props.selected,
             'data-p-disabled': props.disabled,
             // expose index to aid scroll-into-view and focus management

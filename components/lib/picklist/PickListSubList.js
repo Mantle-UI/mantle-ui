@@ -164,7 +164,6 @@ export const PickListSubList = React.memo(
             const items = createItems();
 
             const listProps = mergeProps(
-                props.listProps,
                 {
                     ref: listElementRef,
                     className: classNames(props.listClassName, cx('list')),

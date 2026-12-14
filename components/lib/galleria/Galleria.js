@@ -2,7 +2,7 @@ import * as React from 'react';
 import MantleUI, { MantleContext, localeOption } from '../api/Api';
 import { useHandleStyle } from '../componentbase/ComponentBase';
 import { CSSTransition } from '../csstransition/CSSTransition';
-import { useDisplayOrder, useInterval, useMergeProps, useUnmountEffect, ESC_KEY_HANDLING_PRIORITIES, useGlobalOnEscapeKey } from '../hooks/Hooks';
+import { useInterval, useMergeProps, useUnmountEffect, ESC_KEY_HANDLING_PRIORITIES, useGlobalOnEscapeKey } from '../hooks/Hooks';
 import { TimesIcon } from '../icons/times';
 import { Portal } from '../portal/Portal';
 import { Ripple } from '../ripple/Ripple';
@@ -24,11 +24,9 @@ export const Galleria = React.memo(
         const elementRef = React.useRef(null);
         const previewContentRef = React.useRef(null);
         const maskRef = React.useRef(null);
-        const releaseScrollLock = React.useRef(null);
         const activeItemIndex = props.onItemChange ? props.activeIndex : activeIndexState;
         const isVertical = props.thumbnailsPosition === 'left' || props.thumbnailsPosition === 'right';
-        const [generatedId] = React.useState(() => UniqueComponentId());
-        const id = props.id || generatedId;
+        const id = props.id || UniqueComponentId();
 
         const { ptm, cx, sx, isUnstyled } = GalleriaBase.setMetaData({
             props,
@@ -42,16 +40,12 @@ export const Galleria = React.memo(
 
         useHandleStyle(GalleriaBase.css.styles, isUnstyled, { name: 'galleria' });
 
-        const canCloseOnEscape = props.closeOnEscape && props.fullScreen && visibleState;
-        const escapeOrder = useDisplayOrder('media-preview', canCloseOnEscape);
-
         useGlobalOnEscapeKey({
             callback: () => {
                 hide();
             },
-            when: canCloseOnEscape && escapeOrder,
-            priority: [ESC_KEY_HANDLING_PRIORITIES.IMAGE, escapeOrder],
-            ownerDocument: maskRef.current?.ownerDocument
+            when: props.closeOnEscape && props.fullScreen,
+            priority: [ESC_KEY_HANDLING_PRIORITIES.IMAGE, 0]
         });
 
         useInterval(
@@ -85,14 +79,8 @@ export const Galleria = React.memo(
             setVisibleState(false);
         };
 
-        const unblockScroll = () => {
-            releaseScrollLock.current?.();
-            releaseScrollLock.current = null;
-        };
-
         const onEnter = () => {
-            unblockScroll();
-            releaseScrollLock.current = DomHandler.acquireBodyScrollLock(maskRef.current?.ownerDocument);
+            DomHandler.blockBodyScroll();
         };
 
         const onEntering = () => {
@@ -105,7 +93,7 @@ export const Galleria = React.memo(
         };
 
         const onExit = () => {
-            unblockScroll();
+            DomHandler.unblockBodyScroll();
             !isUnstyled() && DomHandler.addClass(maskRef.current, 'p-component-overlay-leave');
         };
 
@@ -145,8 +133,6 @@ export const Galleria = React.memo(
         }, [props.numVisible]);
 
         useUnmountEffect(() => {
-            unblockScroll();
-
             if (slideShowActiveState) {
                 stopSlideShow();
             }
@@ -265,7 +251,6 @@ export const Galleria = React.memo(
                             circular={props.circular}
                             caption={props.caption}
                             showIndicators={props.showIndicators}
-                            showThumbnails={props.showThumbnails}
                             itemPrevIcon={props.itemPrevIcon}
                             itemNextIcon={props.itemNextIcon}
                             changeItemOnIndicatorHover={props.changeItemOnIndicatorHover}
@@ -319,8 +304,8 @@ export const Galleria = React.memo(
                 const maskProps = mergeProps(
                     {
                         className: cx('mask', { visibleState }),
-                        role: visibleState ? 'dialog' : undefined,
-                        'aria-modal': visibleState ? 'true' : undefined
+                        role: 'dialog',
+                        'aria-modal': 'true'
                     },
                     ptm('mask')
                 );

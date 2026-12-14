@@ -86,10 +86,6 @@ export interface TriStateCheckboxProps extends Omit<React.DetailedHTMLProps<Reac
      */
     autoFocus?: boolean | undefined;
     /**
-     * Identifier of the native checkbox for use with a label element.
-     */
-    inputId?: string | undefined;
-    /**
      * Value of the TriStateCheckbox.
      */
     value?: boolean | undefined | null;

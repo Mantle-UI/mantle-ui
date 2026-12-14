@@ -15,22 +15,6 @@ import { DomHandler, IconUtils, ObjectUtils, UniqueComponentId, ZIndexUtils, cla
 import { CalendarBase } from './CalendarBase';
 import { CalendarPanel } from './CalendarPanel';
 
-const timeInputLabels = { hour: 'Hours', minute: 'Minutes' };
-
-function getTimeInputLabels(locale) {
-    return Object.fromEntries(
-        Object.entries(timeInputLabels).map(([unit, fallback]) => {
-            try {
-                const name = new Intl.NumberFormat(locale, { style: 'unit', unit, unitDisplay: 'long' }).formatToParts(2).find((part) => part.type === 'unit')?.value;
-
-                return [unit, name || fallback];
-            } catch {
-                return [unit, fallback];
-            }
-        })
-    );
-}
-
 export const Calendar = React.memo(
     React.forwardRef((inProps, ref) => {
         const mergeProps = useMergeProps();
@@ -64,14 +48,12 @@ export const Calendar = React.memo(
         useHandleStyle(CalendarBase.css.styles, isUnstyled, { name: 'calendar' });
         const elementRef = React.useRef(null);
         const overlayRef = React.useRef(null);
-        const timePickerRef = React.useRef(null);
         const inputRef = React.useRef(props.inputRef);
         const navigation = React.useRef(null);
         const ignoreFocusFunctionality = React.useRef(false);
         const timePickerTimer = React.useRef(null);
         const viewStateChanged = React.useRef(false);
         const touchUIMask = React.useRef(null);
-        const releaseTouchScrollLock = React.useRef(null);
         const overlayEventListener = React.useRef(null);
         const touchUIMaskClickListener = React.useRef(null);
         const isOverlayClicked = React.useRef(false);
@@ -86,10 +68,6 @@ export const Calendar = React.memo(
         const [currentMonth, setCurrentMonth] = React.useState(null);
         const [currentYear, setCurrentYear] = React.useState(null);
         const [yearOptions, setYearOptions] = React.useState([]);
-        const [timeEdit, setTimeEdit] = React.useState(null);
-        const timeEditRef = React.useRef(null);
-        const timeLocale = props.locale || MantleUI.locale;
-        const timeLabels = React.useMemo(() => (props.showTime || props.timeOnly ? getTimeInputLabels(timeLocale) : timeInputLabels), [props.showTime, props.timeOnly, timeLocale]);
 
         const previousValue = usePrevious(props.value);
         const visible = props.inline || (props.onVisibleChange ? props.visible : overlayVisibleState);
@@ -103,7 +81,6 @@ export const Calendar = React.memo(
                 if (valid) {
                     if (type === 'outside') {
                         if (!isOverlayClicked.current && !isNavIconClicked(event.target)) {
-                            finishTimeEdit();
                             hide('outside');
                         }
                     } else if ((context && context.hideOverlaysOnDocumentScrolling) || MantleUI.hideOverlaysOnDocumentScrolling) {
@@ -164,11 +141,8 @@ export const Calendar = React.memo(
                 }
 
                 case 'Escape': {
-                    if (!props.inline && visible && props.closeOnEscape) {
-                        event.preventDefault();
-                        hide(null, reFocusInputField);
-                    }
-
+                    hide();
+                    props.touchUI && disableModality();
                     break;
                 }
 
@@ -285,7 +259,7 @@ export const Calendar = React.memo(
         };
 
         const onPickerKeyDown = (event, type, direction) => {
-            if (event.key === 'Enter' || event.code === 'Space') {
+            if (event.key === 'Enter' || event.key === 'Space') {
                 onTimePickerElementMouseDown(event, type, direction);
                 event.preventDefault();
 
@@ -296,7 +270,7 @@ export const Calendar = React.memo(
         };
 
         const onPickerKeyUp = (event) => {
-            if (event.key === 'Enter' || event.code === 'Space') {
+            if (event.key === 'Enter' || event.key === 'Space') {
                 onTimePickerElementMouseUp();
                 event.preventDefault();
 
@@ -593,7 +567,6 @@ export const Calendar = React.memo(
         };
 
         const onClearButtonClick = (event) => {
-            clearTimeEdit();
             isClearClicked.current = true;
 
             updateModel(event, null);
@@ -617,143 +590,8 @@ export const Calendar = React.memo(
             onPanelClick(event);
         };
 
-        const updateTimeEdit = (edit) => {
-            timeEditRef.current = edit;
-            setTimeEdit(edit);
-        };
-
-        const clearTimeEdit = () => {
-            if (timeEditRef.current) {
-                updateTimeEdit(null);
-            }
-        };
-
-        const finishTimeEdit = () => {
-            const picker = timePickerRef.current;
-            const active = picker?.ownerDocument.activeElement;
-
-            if (timeEditRef.current && active && picker.contains(active)) {
-                active.blur();
-            }
-
-            clearTimeEdit();
-        };
-
-        const onTimeInputChange = (event, unit) => {
-            const value = event.currentTarget.value;
-
-            if (/^\d*$/.test(value) && value.length <= 2) {
-                updateTimeEdit({ ...timeEditRef.current, [unit]: value });
-            }
-        };
-
-        const commitTimeEdit = (event, retainUnresolved) => {
-            const edit = timeEditRef.current;
-
-            if (!edit || props.disabled) {
-                clearTimeEdit();
-
-                return;
-            }
-
-            const currentTime = getCurrentDateTime();
-            const twelveHours = props.hourFormat === '12';
-            const limits = { hour: [twelveHours ? 1 : 0, twelveHours ? 12 : 23], minute: [0, 59] };
-            const valid = Object.fromEntries(
-                Object.entries(edit).filter(([unit, text]) => {
-                    const [minimum, maximum] = limits[unit];
-                    const value = Number(text);
-
-                    return text !== '' && value >= minimum && value <= maximum;
-                })
-            );
-
-            if (!Object.keys(valid).length || !isValidDate(currentTime)) {
-                clearTimeEdit();
-
-                return;
-            }
-
-            // A legal field value can produce an illegal time until another unit is edited.
-            const unresolved = () => {
-                if (!retainUnresolved) {
-                    clearTimeEdit();
-                } else if (Object.keys(valid).length !== Object.keys(edit).length) {
-                    updateTimeEdit(valid);
-                }
-            };
-
-            const hour = valid.hour === undefined ? currentTime.getHours() : convertTo24Hour(Number(valid.hour), currentTime.getHours() >= 12);
-            const minute = valid.minute === undefined ? currentTime.getMinutes() : Number(valid.minute);
-            const next = cloneDate(currentTime);
-
-            next.setHours(hour, minute);
-
-            if (next.getHours() !== hour || next.getMinutes() !== minute) {
-                unresolved();
-
-                return;
-            }
-
-            const bound = props.minDate && next < props.minDate ? props.minDate : props.maxDate && next > props.maxDate ? props.maxDate : null;
-
-            if (bound) {
-                // A boundary may differ only in time units that the picker does not display.
-                const precision = props.showMillisec ? 1 : props.showSeconds ? 1000 : 60000;
-
-                if (Math.floor(next.getTime() / precision) !== Math.floor(bound.getTime() / precision)) {
-                    unresolved();
-
-                    return;
-                }
-
-                next.setTime(bound.getTime());
-            }
-
-            if (isRangeSelection() && props.value?.[1] && next < props.value[0]) {
-                unresolved();
-
-                return;
-            }
-
-            clearTimeEdit();
-
-            if (next.getTime() !== currentTime.getTime()) {
-                updateTime(event, next.getHours(), next.getMinutes(), next.getSeconds(), next.getMilliseconds());
-            }
-        };
-
-        const onTimeInputKeyDown = (event) => {
-            if (event.nativeEvent.isComposing) {
-                return;
-            }
-
-            if (event.key === 'Enter') {
-                event.preventDefault();
-                event.stopPropagation();
-                commitTimeEdit(event, true);
-            } else if (event.key === 'Tab' && !props.inline) {
-                trapFocus(event);
-            }
-        };
-
-        const onTimePickerKeyDownCapture = (event) => {
-            if (event.key === 'Escape' && !event.nativeEvent.isComposing && timeEditRef.current) {
-                event.preventDefault();
-                event.stopPropagation();
-                clearTimeEdit();
-            }
-        };
-
-        const onTimePickerBlur = (event) => {
-            if (!event.currentTarget.contains(event.relatedTarget)) {
-                clearTimeEdit();
-            }
-        };
-
         const onTimePickerElementMouseDown = (event, type, direction) => {
             if (!props.disabled) {
-                clearTimeEdit();
                 repeat(event, null, type, direction);
                 event.preventDefault();
             }
@@ -1054,7 +892,6 @@ export const Calendar = React.memo(
         };
 
         const toggleAmPm = (event) => {
-            clearTimeEdit();
             const currentTime = getCurrentDateTime();
             const currentHour = currentTime.getHours();
             const newHour = currentHour >= 12 ? currentHour - 12 : currentHour + 12;
@@ -2130,7 +1967,7 @@ export const Calendar = React.memo(
                 overlayEventListener.current = null;
             };
 
-            disableModality();
+            props.touchUI && disableModality();
 
             if (props.onVisibleChange) {
                 props.onVisibleChange({
@@ -2198,7 +2035,6 @@ export const Calendar = React.memo(
         };
 
         const onOverlayExited = () => {
-            clearTimeEdit();
             ZIndexUtils.clear(overlayRef.current);
 
             props.onHide && props.onHide();
@@ -2231,22 +2067,19 @@ export const Calendar = React.memo(
 
         const enableModality = () => {
             if (!touchUIMask.current) {
-                const ownerDocument = overlayRef.current?.ownerDocument || document;
-
-                touchUIMask.current = ownerDocument.createElement('div');
+                touchUIMask.current = document.createElement('div');
                 touchUIMask.current.style.zIndex = String(ZIndexUtils.get(overlayRef.current) - 1);
                 !isUnstyled() && DomHandler.addMultipleClasses(touchUIMask.current, 'p-component-overlay p-datepicker-mask p-datepicker-mask-scrollblocker p-component-overlay-enter');
 
                 touchUIMaskClickListener.current = () => {
-                    finishTimeEdit();
                     disableModality();
                     hide();
                 };
 
                 touchUIMask.current.addEventListener('click', touchUIMaskClickListener.current);
 
-                ownerDocument.body.appendChild(touchUIMask.current);
-                releaseTouchScrollLock.current = DomHandler.acquireBodyScrollLock(ownerDocument);
+                document.body.appendChild(touchUIMask.current);
+                DomHandler.blockBodyScroll();
             }
         };
 
@@ -2271,13 +2104,26 @@ export const Calendar = React.memo(
         const destroyMask = () => {
             if (touchUIMask.current) {
                 touchUIMask.current.removeEventListener('click', touchUIMaskClickListener.current);
-                touchUIMask.current.remove();
                 touchUIMaskClickListener.current = null;
+                document.body.removeChild(touchUIMask.current);
                 touchUIMask.current = null;
             }
 
-            releaseTouchScrollLock.current?.();
-            releaseTouchScrollLock.current = null;
+            let bodyChildren = document.body.children;
+            let hasBlockerMasks;
+
+            for (let i = 0; i < bodyChildren.length; i++) {
+                let bodyChild = bodyChildren[i];
+
+                if (DomHandler.hasClass(bodyChild, 'p-datepicker-mask-scrollblocker')) {
+                    hasBlockerMasks = true;
+                    break;
+                }
+            }
+
+            if (!hasBlockerMasks) {
+                DomHandler.unblockBodyScroll();
+            }
         };
 
         const isOutsideClicked = (event) => {
@@ -3285,8 +3131,10 @@ export const Calendar = React.memo(
 
                 if (!props.disabled) {
                     initFocusableCell();
-                    // Inline content must size from the current grid. Mounting can precede
-                    // runtime theme styles and the caller may supply a panel width.
+
+                    if (props.numberOfMonths === 1) {
+                        overlayRef.current.style.width = DomHandler.getOuterWidth(overlayRef.current) + 'px';
+                    }
                 }
             } else {
                 // @todo
@@ -3420,7 +3268,11 @@ export const Calendar = React.memo(
         });
 
         useUnmountEffect(() => {
-            destroyMask();
+            if (touchUIMask.current) {
+                disableModality();
+                touchUIMask.current = null;
+            }
+
             ZIndexUtils.clear(overlayRef.current);
         });
 
@@ -3747,7 +3599,6 @@ export const Calendar = React.memo(
             return (
                 <div {...titleProps} key="title">
                     {showMonthAfterYear ? year : month}
-                    {month && year ? ' ' : null}
                     {showMonthAfterYear ? month : year}
                     {decade}
                 </div>
@@ -3804,9 +3655,7 @@ export const Calendar = React.memo(
             const dayLabelProps = mergeProps(
                 {
                     className: cx('dayLabel', { className }),
-                    role: 'button',
-                    // The focused day needs month and year even if the input format only displays the day.
-                    'aria-label': formatDate(new Date(date.year, date.month, date.day), 'DD, MM d, yy'),
+                    'aria-selected': selected,
                     'aria-disabled': !date.selectable,
                     onMouseDown: (e) => e.preventDefault(),
                     onClick: (e) => onDateSelect(e, date),
@@ -3840,9 +3689,7 @@ export const Calendar = React.memo(
                 const dayProps = mergeProps(
                     {
                         className: cx('day', { date }),
-                        role: 'gridcell',
                         'aria-label': formattedValue,
-                        'aria-selected': content ? selected : undefined,
                         'data-p-today': date.today,
                         'data-p-other-month': date.otherMonth,
                         'data-p-day': date.day,
@@ -3929,7 +3776,7 @@ export const Calendar = React.memo(
 
             return (
                 currentView === 'date' && (
-                    <div {...containerProps}>
+                    <div {...containerProps} key={UniqueComponentId('calendar_container_')}>
                         <table {...tableProps}>
                             <thead {...tableHeaderProps}>
                                 <tr {...tableHeaderRowProps}>{dayNames}</tr>
@@ -4092,31 +3939,13 @@ export const Calendar = React.memo(
         const incrementIcon = IconUtils.getJSXIcon(props.incrementIcon || <ChevronUpIcon {...incrementIconProps} />, { ...incrementIconProps }, { props });
         const decrementIcon = IconUtils.getJSXIcon(props.decrementIcon || <ChevronDownIcon {...decrementIconProps} />, { ...decrementIconProps }, { props });
 
-        const createTimeInput = (unit, value) => {
-            const inputProps = mergeProps(
-                {
-                    type: 'text',
-                    inputMode: 'numeric',
-                    autoComplete: 'off',
-                    maxLength: 2,
-                    size: 2,
-                    disabled: props.disabled,
-                    'aria-label': timeLabels[unit],
-                    className: cx('timeInput'),
-                    value: timeEdit?.[unit] ?? String(value).padStart(2, '0'),
-                    onChange: (event) => onTimeInputChange(event, unit),
-                    onBlur: (event) => commitTimeEdit(event, timePickerRef.current?.contains(event.relatedTarget)),
-                    onKeyDown: onTimeInputKeyDown
-                },
-                ptm(unit + 'Input')
-            );
-
-            return <input {...inputProps} />;
-        };
-
         const createHourPicker = () => {
             const currentTime = getCurrentDateTime();
+            const minute = doStepMinute(currentTime.getMinutes());
             let hour = currentTime.getHours();
+
+            // #3770 account for step minutes rolling to next hour
+            hour = minute > 59 ? hour + 1 : hour;
 
             if (props.hourFormat === '12') {
                 if (hour === 0) {
@@ -4128,6 +3957,7 @@ export const Calendar = React.memo(
 
             const hourProps = mergeProps(ptm('hour'));
             const { nextHour, prevHour } = localeOptions(props.locale);
+            const hourDisplay = hour < 10 ? '0' + hour : hour;
             const hourPickerProps = mergeProps(
                 {
                     className: cx('hourPicker')
@@ -4138,7 +3968,6 @@ export const Calendar = React.memo(
             const incrementButtonProps = mergeProps(
                 {
                     type: 'button',
-                    disabled: props.disabled,
                     className: cx('incrementButton'),
                     'aria-label': nextHour,
                     onMouseDown: (e) => onTimePickerElementMouseDown(e, 0, 1),
@@ -4153,7 +3982,6 @@ export const Calendar = React.memo(
             const decrementButtonProps = mergeProps(
                 {
                     type: 'button',
-                    disabled: props.disabled,
                     className: cx('decrementButton'),
                     'aria-label': prevHour,
                     onMouseDown: (e) => onTimePickerElementMouseDown(e, 0, -1),
@@ -4171,7 +3999,7 @@ export const Calendar = React.memo(
                         <React.Fragment key="icon">{incrementIcon}</React.Fragment>
                         <Ripple key="ripple" />
                     </button>
-                    <span {...hourProps}>{createTimeInput('hour', hour)}</span>
+                    <span {...hourProps}>{hourDisplay}</span>
                     <button {...decrementButtonProps}>
                         <React.Fragment key="icon">{decrementIcon}</React.Fragment>
                         <Ripple key="ripple" />
@@ -4182,9 +4010,12 @@ export const Calendar = React.memo(
 
         const createMinutePicker = () => {
             const currentTime = getCurrentDateTime();
-            const minute = currentTime.getMinutes();
+            let minute = doStepMinute(currentTime.getMinutes());
+
+            minute = minute > 59 ? minute - 60 : minute;
             const minuteProps = mergeProps(ptm('minute'));
             const { nextMinute, prevMinute } = localeOptions(props.locale);
+            const minuteDisplay = minute < 10 ? '0' + minute : minute;
             const minutePickerProps = mergeProps(
                 {
                     className: cx('minutePicker')
@@ -4195,7 +4026,6 @@ export const Calendar = React.memo(
             const incrementButtonProps = mergeProps(
                 {
                     type: 'button',
-                    disabled: props.disabled,
                     className: cx('incrementButton'),
                     'aria-label': nextMinute,
                     onMouseDown: (e) => onTimePickerElementMouseDown(e, 1, 1),
@@ -4210,7 +4040,6 @@ export const Calendar = React.memo(
             const decrementButtonProps = mergeProps(
                 {
                     type: 'button',
-                    disabled: props.disabled,
                     className: cx('decrementButton'),
                     'aria-label': prevMinute,
                     onMouseDown: (e) => onTimePickerElementMouseDown(e, 1, -1),
@@ -4228,7 +4057,7 @@ export const Calendar = React.memo(
                         <React.Fragment key="icon">{incrementIcon}</React.Fragment>
                         <Ripple key="ripple" />
                     </button>
-                    <span {...minuteProps}>{createTimeInput('minute', minute)}</span>
+                    <span {...minuteProps}>{minuteDisplay}</span>
                     <button {...decrementButtonProps}>
                         <React.Fragment key="icon">{decrementIcon}</React.Fragment>
                         <Ripple key="ripple" />
@@ -4243,6 +4072,7 @@ export const Calendar = React.memo(
                 const { nextSecond, prevSecond } = localeOptions(props.locale);
                 const secondProps = mergeProps(ptm('second'));
                 const second = currentTime.getSeconds();
+                const secondDisplay = second < 10 ? '0' + second : second;
                 const secondPickerProps = mergeProps(
                     {
                         className: cx('secondPicker')
@@ -4253,7 +4083,6 @@ export const Calendar = React.memo(
                 const incrementButtonProps = mergeProps(
                     {
                         type: 'button',
-                        disabled: props.disabled,
                         className: cx('incrementButton'),
                         'aria-label': nextSecond,
                         onMouseDown: (e) => onTimePickerElementMouseDown(e, 2, 1),
@@ -4268,7 +4097,6 @@ export const Calendar = React.memo(
                 const decrementButtonProps = mergeProps(
                     {
                         type: 'button',
-                        disabled: props.disabled,
                         className: cx('decrementButton'),
                         'aria-label': prevSecond,
                         onMouseDown: (e) => onTimePickerElementMouseDown(e, 2, -1),
@@ -4286,7 +4114,7 @@ export const Calendar = React.memo(
                             <React.Fragment key="icon">{incrementIcon}</React.Fragment>
                             <Ripple key="ripple" />
                         </button>
-                        <span {...secondProps}>{String(second).padStart(2, '0')}</span>
+                        <span {...secondProps}>{secondDisplay}</span>
                         <button {...decrementButtonProps}>
                             <React.Fragment key="icon">{decrementIcon}</React.Fragment>
                             <Ripple key="ripple" />
@@ -4304,6 +4132,7 @@ export const Calendar = React.memo(
                 const { nextMilliSecond, prevMilliSecond } = localeOptions(props.locale);
                 const millisecondProps = mergeProps(ptm('millisecond'));
                 const millisecond = currentTime.getMilliseconds();
+                const millisecondDisplay = millisecond < 100 ? (millisecond < 10 ? '00' : '0') + millisecond : millisecond;
                 const millisecondPickerProps = mergeProps(
                     {
                         className: cx('millisecondPicker')
@@ -4314,7 +4143,6 @@ export const Calendar = React.memo(
                 const incrementButtonProps = mergeProps(
                     {
                         type: 'button',
-                        disabled: props.disabled,
                         className: cx('incrementButton'),
                         'aria-label': nextMilliSecond,
                         onMouseDown: (e) => onTimePickerElementMouseDown(e, 3, 1),
@@ -4329,7 +4157,6 @@ export const Calendar = React.memo(
                 const decrementButtonProps = mergeProps(
                     {
                         type: 'button',
-                        disabled: props.disabled,
                         className: cx('decrementButton'),
                         'aria-label': prevMilliSecond,
                         onMouseDown: (e) => onTimePickerElementMouseDown(e, 3, -1),
@@ -4347,7 +4174,7 @@ export const Calendar = React.memo(
                             <React.Fragment key="icon">{incrementIcon}</React.Fragment>
                             <Ripple key="ripple" />
                         </button>
-                        <span {...millisecondProps}>{String(millisecond).padStart(3, '0')}</span>
+                        <span {...millisecondProps}>{millisecondDisplay}</span>
                         <button {...decrementButtonProps}>
                             <React.Fragment key="icon">{decrementIcon}</React.Fragment>
                             <Ripple key="ripple" />
@@ -4376,7 +4203,6 @@ export const Calendar = React.memo(
                 const incrementButtonProps = mergeProps(
                     {
                         type: 'button',
-                        disabled: props.disabled,
                         className: cx('incrementButton'),
                         'aria-label': am,
                         onClick: (e) => toggleAmPm(e)
@@ -4387,7 +4213,6 @@ export const Calendar = React.memo(
                 const decrementButtonProps = mergeProps(
                     {
                         type: 'button',
-                        disabled: props.disabled,
                         className: cx('decrementButton'),
                         'aria-label': pm,
                         onClick: (e) => toggleAmPm(e)
@@ -4434,10 +4259,7 @@ export const Calendar = React.memo(
             if ((props.showTime || props.timeOnly) && currentView === 'date') {
                 const timePickerProps = mergeProps(
                     {
-                        ref: timePickerRef,
-                        className: cx('timePicker'),
-                        onBlur: onTimePickerBlur,
-                        onKeyDownCapture: onTimePickerKeyDownCapture
+                        className: cx('timePicker')
                     },
                     ptm('timePicker')
                 );
@@ -4575,15 +4397,7 @@ export const Calendar = React.memo(
                             pt={ptm('todayButton')}
                             style={isHidden ? { visibility: 'hidden' } : undefined}
                         />
-                        <Button
-                            type="button"
-                            label={clear}
-                            onMouseDown={clearTimeEdit}
-                            onClick={onClearButtonClick}
-                            onKeyDown={(e) => onContainerButtonKeydown(e)}
-                            className={classNames(props.clearButtonClassName, cx('clearButton'))}
-                            pt={ptm('clearButton')}
-                        />
+                        <Button type="button" label={clear} onClick={onClearButtonClick} onKeyDown={(e) => onContainerButtonKeydown(e)} className={classNames(props.clearButtonClassName, cx('clearButton'))} pt={ptm('clearButton')} />
                     </div>
                 );
             }

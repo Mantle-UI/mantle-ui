@@ -145,11 +145,6 @@ const styles = `
         outline: none;
     }
     
-    .p-multiselect-item > .p-multiselect-checkbox {
-        flex-shrink: 0;
-        margin-inline-end: var(--mantle-multiselect-option-gap, .5rem);
-    }
-
     .p-multiselect-header {
         display: flex;
         align-items: center;

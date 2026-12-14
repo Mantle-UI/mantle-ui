@@ -99,17 +99,19 @@ export const Sidebar = React.forwardRef((inProps, ref) => {
         if (props.dismissable && !props.modal) {
             bindDocumentClickListener();
         }
+
+        if (props.blockScroll) {
+            DomHandler.blockBodyScroll();
+        }
     };
 
     const disableDocumentSettings = () => {
         unbindDocumentClickListener();
-    };
 
-    React.useEffect(() => {
-        if (visibleState && props.blockScroll) {
-            return DomHandler.acquireBodyScrollLock(sidebarRef.current?.ownerDocument);
+        if (props.blockScroll) {
+            DomHandler.unblockBodyScroll();
         }
-    }, [props.blockScroll, visibleState]);
+    };
 
     React.useImperativeHandle(ref, () => ({
         props,

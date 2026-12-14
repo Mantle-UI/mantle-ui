@@ -76,10 +76,12 @@ export const InputSwitch = React.memo(
             {
                 className: classNames(props.className, cx('root', { checked })),
                 style: props.style,
+                role: 'checkbox',
+                'aria-checked': checked,
                 'data-p-highlight': checked,
                 'data-p-disabled': props.disabled
             },
-            ObjectUtils.getDiffProps(otherProps, ariaProps)
+            otherProps
         );
 
         const inputProps = mergeProps(

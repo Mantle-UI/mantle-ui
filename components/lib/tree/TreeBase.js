@@ -46,7 +46,7 @@ const styles = `
         overflow: auto;
     }
 
-    :where(.p-treenode-children) {
+    .p-treenode-children {
         margin: 0;
         padding: 0;
         list-style-type: none;

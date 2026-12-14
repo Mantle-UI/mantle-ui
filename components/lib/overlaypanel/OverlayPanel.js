@@ -28,7 +28,7 @@ export const OverlayPanel = React.forwardRef((inProps, ref) => {
     const attributeSelector = React.useRef('');
     const overlayRef = React.useRef(null);
     const currentTargetRef = React.useRef(null);
-    const isPanelClicked = React.useRef(false);
+    const panelClickEvent = React.useRef(null);
     const styleElement = React.useRef(null);
     const overlayEventListener = React.useRef(null);
     const pendingTargetRef = React.useRef(null);
@@ -40,16 +40,16 @@ export const OverlayPanel = React.forwardRef((inProps, ref) => {
         overlay: overlayRef,
         listener: (event, { type, valid }) => {
             if (type === 'outside') {
-                const panelWasClicked = isPanelClicked.current;
+                const fromPanel = panelClickEvent.current === event;
 
-                // The inside click (including a portaled child) must not affect the next click.
-                isPanelClicked.current = false;
+                // Only the click that came from the panel may suppress dismissal.
+                panelClickEvent.current = null;
 
                 // A trigger switching this panel is not an outside dismissal, even before exit unbinds.
                 const nextTarget = pendingTargetRef.current;
                 const onPendingTrigger = nextTarget && (event.composedPath?.().includes(nextTarget) || nextTarget.contains?.(event.target));
 
-                if (valid && props.dismissable && !panelWasClicked && !onPendingTrigger) {
+                if (valid && props.dismissable && !fromPanel && !onPendingTrigger) {
                     hide();
                 }
             } else if (valid) {
@@ -84,8 +84,12 @@ export const OverlayPanel = React.forwardRef((inProps, ref) => {
         event.preventDefault();
     };
 
+    const markPanelClick = (event) => {
+        panelClickEvent.current = event.nativeEvent ?? event;
+    };
+
     const onPanelClick = (event) => {
-        isPanelClicked.current = true;
+        markPanelClick(event);
 
         OverlayService.emit('overlay-click', {
             originalEvent: event,
@@ -93,9 +97,7 @@ export const OverlayPanel = React.forwardRef((inProps, ref) => {
         });
     };
 
-    const onContentClick = () => {
-        isPanelClicked.current = true;
-    };
+    const onContentClick = markPanelClick;
 
     const toggle = (event, target) => {
         const nextTarget = resolveTarget(event, target);
@@ -116,13 +118,15 @@ export const OverlayPanel = React.forwardRef((inProps, ref) => {
 
     const openAt = (target) => {
         // A close button click can bubble through the panel after the old session closed.
-        isPanelClicked.current = false;
+        panelClickEvent.current = null;
         currentTargetRef.current = target;
         setVisibleState(true);
 
         if (!overlayEventListener.current) {
             overlayEventListener.current = (e) => {
-                !isOutsideClicked(e.target) && (isPanelClicked.current = true);
+                if (e.originalEvent && !isOutsideClicked(e.target)) {
+                    markPanelClick(e.originalEvent);
+                }
             };
 
             OverlayService.on('overlay-click', overlayEventListener.current);
@@ -144,7 +148,7 @@ export const OverlayPanel = React.forwardRef((inProps, ref) => {
     };
 
     const close = () => {
-        isPanelClicked.current = false;
+        panelClickEvent.current = null;
         setVisibleState(false);
 
         OverlayService.off('overlay-click', overlayEventListener.current);

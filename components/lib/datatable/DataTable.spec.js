@@ -255,6 +255,8 @@ describe('DataTable keyboard access with pagination', () => {
         expect(firstRow).toHaveAttribute('tabindex', '0');
         expect(secondRow).toHaveAttribute('tabindex', '-1');
     });
+});
+
 it('names group disclosure buttons with their group value', () => {
     const rows = [
         { id: 1, country: 'DE', name: 'Berlin' },

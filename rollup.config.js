@@ -217,6 +217,8 @@ function addEntry(name, input, output, isComponent = true) {
                     : [
                           {
                               format: 'cjs',
+                              // The API bundle has named exports alongside its default config.
+                              interop: (id) => (id === '@mantle-ui/react/api' ? 'esModule' : 'default'),
                               file: `${output}.cjs${isMinify ? '.min' : ''}.js`,
                               exports,
                               banner: "'use client';" // This line is required for SSR.

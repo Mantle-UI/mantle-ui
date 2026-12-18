@@ -116,7 +116,7 @@ These scripts perform:
 
 ## Release Workflow
 
-Releases are created manually from GitHub Actions with the `Release` workflow on `main`.
+Stable releases are created manually from GitHub Actions with the `Release` workflow on `main`.
 
 The workflow does not publish to npm directly. It prepares the release and creates the GitHub Release, and `.github/workflows/npm-publish.yml` publishes to npm afterwards.
 
@@ -130,7 +130,7 @@ The workflow authenticates as a dedicated GitHub App for checkout, pushes, tags,
 - set repository variable `RELEASE_APP_CLIENT_ID`
 - set repository secret `RELEASE_APP_PRIVATE_KEY`
 
-Release bump detection is based on merged pull requests since the latest tag:
+Release bump detection is based on merged pull requests since the latest reachable stable tag. Prerelease tags are ignored:
 
 - `breaking-change` label on the PR or any linked issue => major
 - linked issue type `feature` => minor
@@ -144,6 +144,35 @@ Linked issues are resolved from:
 - GitHub-linked issue relationships on the pull request
 
 `bug` and `feature` labels do not affect version bumps.
+
+### Create a release candidate
+
+Use **Actions → Release → Run workflow** on `main`.
+
+- **Stable:** Leave **Publish a release candidate** unchecked and the RC PR
+  field empty.
+- **RC:** Add **Release Candidate** to an open same-repository PR targeting
+  `main`. Draft PRs are eligible. The label is a marker, not a workflow trigger.
+  Check **Publish a release candidate** and run the workflow. When exactly
+  one open PR is marked, leave the RC PR field empty. If several are marked,
+  enter the PR number you want. Without an explicit selection the run stops
+  and lists the candidates, without publishing anything.
+
+There is one reusable label for all candidates. Closed and merged PRs are
+automatically excluded; no label is removed. The usual actor allowlist and
+protected `release` environment still apply. The selected branch must carry
+the same `npm-publish.yml` workflow as `main`.
+
+The action derives the RC version from the PR, its linked issues and existing
+tags. It rechecks the selected PR, its label, and the candidate commit before
+pushing a tag. It tags a detached version-only commit without updating either
+branch. GitHub marks it as a prerelease, never as latest. **Publish to npm**
+puts it under `next` rather than `latest`.
+
+If a run fails after the tag was pushed, verify the existing tag and recover
+the failed stage rather than starting a new RC or moving the tag. After
+success, check `npm dist-tag ls @mantle-ui/react`. Testers can install
+`npm install @mantle-ui/react@next` or pin the exact RC version.
 
 ## Developing the Library Against Another App
 

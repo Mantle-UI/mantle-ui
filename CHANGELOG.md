@@ -1,5 +1,21 @@
 # Changelog
 
+## [10.15.2](https://github.com/Mantle-UI/mantle-ui/compare/v10.15.1...v10.15.2) (2026-12-17)
+
+[Full Changelog](https://github.com/Mantle-UI/mantle-ui/compare/v10.15.1...v10.15.2)
+
+## Bug Fixes
+
+- Reduce standalone Aura bundle size and fix visual regressions [#489](https://github.com/Mantle-UI/mantle-ui/pull/489) (issues: #488)
+- Allow static builds to omit runtime appearance [#491](https://github.com/Mantle-UI/mantle-ui/pull/491)
+- fix(datatable): keep rows keyboard reachable on paginated pages [#499](https://github.com/Mantle-UI/mantle-ui/pull/499) (issues: #498)
+- Fix OverlayPanel outside dismissal after interaction [#502](https://github.com/Mantle-UI/mantle-ui/pull/502) (issues: #58)
+- fix: restore CommonJS config fallback without MantleProvider [#506](https://github.com/Mantle-UI/mantle-ui/pull/506) (issues: #505)
+## Dependencies
+
+- Patch v10 dependency advisories [#504](https://github.com/Mantle-UI/mantle-ui/pull/504)
+- Bump semver from 6.3.1 to 6.3.2 in the npm_and_yarn group across 1 directory [#507](https://github.com/Mantle-UI/mantle-ui/pull/507)
+
 ## [10.15.1](https://github.com/Mantle-UI/mantle-ui/compare/v10.15.0...v10.15.1) (2026-12-03)
 
 [Full Changelog](https://github.com/Mantle-UI/mantle-ui/compare/v10.15.0...v10.15.1)

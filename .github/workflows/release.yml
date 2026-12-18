@@ -160,7 +160,7 @@ jobs:
       - name: Validate release candidate and preview
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash scripts/release-candidate.sh preview
+        run: node ./scripts/release-candidate.js preview
 
       - name: Create GitHub App token
         if: inputs.publish_rc
@@ -176,4 +176,4 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           RELEASE_APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
-        run: bash scripts/release-candidate.sh publish
+        run: node ./scripts/release-candidate.js publish

@@ -5,6 +5,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { test } = require('node:test');
 const { releaseCandidate } = require('./release-candidate');
+const { resolvePullRequestReleaseInfo } = require('./release');
 
 const branch = 'feature/v11-theming-recovery';
 const tag = 'v11.0.0-rc.1';
@@ -66,7 +67,6 @@ function fixture(t) {
         GITHUB_REF: 'refs/heads/main',
         ACTOR: 'release-user',
         ALLOWED_RELEASE_ACTORS: 'other; release-user',
-        RC_SOURCE: branch,
         RUNNER_TEMP: runner,
         RELEASE_APP_SLUG: 'release-test'
     };
@@ -75,7 +75,8 @@ function fixture(t) {
     const github = {
         releases: [[]],
         failCreate: false,
-        prs: [{ number: 497, body: 'Closes #492', labels: [{ name: 'breaking-change' }], head: { repo, ref: branch, sha: source }, base: { repo, ref: 'main' } }],
+        labelPresent: true,
+        prs: [{ number: 497, state: 'open', draft: true, body: 'Closes #492', labels: [{ name: 'breaking-change' }], head: { repo, ref: branch, sha: source }, base: { repo, ref: 'main' } }],
         linked: [{ number: 492, repository: { nameWithOwner: repo.full_name } }],
         issues: { 492: { number: 492, labels: [{ name: 'bug' }] } }
     };
@@ -100,8 +101,16 @@ function fixture(t) {
 
             const route = args.at(-1);
 
+            const prs = github.prs.map((pr) => ({ ...pr, labels: [...pr.labels, ...(github.labelPresent ? [{ name: 'Release Candidate' }] : [])] }));
+
             if (route.includes('/pulls?')) {
-                return { status: 0, stdout: JSON.stringify([github.prs]) };
+                return { status: 0, stdout: JSON.stringify([prs]) };
+            }
+
+            if (route.includes('/pulls/')) {
+                const pr = prs.find((item) => item.number === Number(route.split('/').at(-1)));
+
+                return { status: 0, stdout: JSON.stringify(pr || null) };
             }
 
             if (route.includes('/issues/')) {
@@ -167,14 +176,12 @@ test('publish creates only an annotated tag on a version-only commit, then a Git
     assert.deepEqual(f.calls.at(-1), ['release', 'create', tag, '--repo', 'Mantle-UI/mantle-ui', '--verify-tag', '--prerelease', '--latest=false', '--title', tag, '--notes', 'Release candidate based on commit ' + f.source + '.']);
 });
 
-test('rejects unauthorized actors, missing or unapproved branches, and publication without an internal plan', async (t) => {
+test('rejects unauthorized actors, invalid PR numbers, and publication without an internal plan', async (t) => {
     const f = fixture(t);
 
     await assert.rejects(f.invoke('plan', { ACTOR: 'unknown' }), /RELEASE_ALLOWED_ACTORS/);
-    await assert.rejects(f.invoke('plan', { RC_SOURCE: '' }), /Specify an approved candidate branch/);
+    await assert.rejects(f.invoke('plan', { RC_PR: 'main' }), /Enter a pull request number/);
     await assert.rejects(f.invoke('publish'), /plan from this Release run is required/);
-    await assert.rejects(f.invoke('plan', { RC_SOURCE: f.source }), /not in RELEASE_RC_SOURCE_BRANCHES/);
-    await assert.rejects(f.invoke('plan', { RC_SOURCE: 'main' }), /not in RELEASE_RC_SOURCE_BRANCHES/);
     assert.equal(f.calls.length, 0);
     f.noTags();
 });
@@ -185,6 +192,7 @@ test('refuses a candidate with a different publish workflow', async (t) => {
     f.git(['switch', branch]);
     fs.appendFileSync(path.join(f.cwd, f.workflow), '# different workflow\n');
     f.git(['commit', '-am', 'Different workflow']);
+    f.github.prs[0].head.sha = f.git(['rev-parse', 'HEAD']);
     f.git(['push', 'origin', branch]);
     f.git(['switch', 'main']);
     await assert.rejects(f.invoke('plan'), /same npm publishing workflow/);
@@ -246,15 +254,52 @@ test('uses the highest linked issue label and refuses to guess from a documentat
     f.noTags();
 });
 
-test('refuses an ambiguous or out-of-date PR', async (t) => {
+test('multiple marked PRs require an explicit selection and list the candidates', async (t) => {
     const f = fixture(t);
+    const other = 'feature/next-major';
 
-    f.github.prs.push({ ...f.github.prs[0], number: 498 });
-    await assert.rejects(f.invoke('plan'), /exactly one open PR/);
-    f.github.prs.pop();
-    f.github.prs[0].head.sha = f.main;
-    await assert.rejects(f.invoke('plan'), /exactly one open PR/);
+    f.git(['push', 'origin', f.source + ':refs/heads/' + other]);
+    f.github.prs.push({ ...f.github.prs[0], number: 498, head: { ...f.github.prs[0].head, ref: other } });
+    await assert.rejects(f.invoke('plan'), /Multiple release candidates: #497 .*#498 \(feature\/next-major\)/);
+    const selected = await f.invoke('plan', { RC_PR: '#498' });
+
+    assert.match(selected, /from feature\/next-major/);
+    assert.match(selected, /PR #498/);
     f.noTags();
+});
+
+test('open drafts are eligible, but closed, merged, unmarked, and fork PRs are not', async (t) => {
+    const f = fixture(t);
+    const pr = f.github.prs[0];
+
+    f.github.prs.push({ ...pr, number: 498, state: 'closed', merged_at: '2026-12-18T12:00:00Z' });
+    f.github.prs.push({ ...pr, number: 499, state: 'closed' });
+    f.github.prs.push({ ...pr, number: 500, head: { ...pr.head, repo: { full_name: 'someone/mantle-ui' } } });
+    assert.match(await f.invoke('plan'), /PR #497/);
+    for (const number of [498, 499, 500]) {
+        await assert.rejects(f.invoke('plan', { RC_PR: String(number) }), /must be open/);
+    }
+
+    f.github.labelPresent = false;
+    await assert.rejects(f.invoke('plan'), /No open PRs/);
+    await assert.rejects(f.invoke('plan', { RC_PR: '497' }), /must be open/);
+    f.noTags();
+});
+
+test('if the selected PR closes after planning, do not publish from it', async (t) => {
+    const f = fixture(t);
+    const plan = await f.planToken();
+
+    f.github.prs[0].state = 'closed';
+    await assert.rejects(f.invoke('publish', { RC_PR: '497', RC_PLAN: plan }), /must be open/);
+    f.noTags();
+});
+
+test('the marker label alone does not affect a stable release', () => {
+    const info = resolvePullRequestReleaseInfo({ labels: [{ name: 'Release Candidate' }] }, new Map(), []);
+
+    assert.deepEqual(info.releaseLabels, []);
+    assert.equal(info.effectiveLabel, null);
 });
 
 test('changed labels invalidate the internal plan', async (t) => {
@@ -276,14 +321,14 @@ test('preserves the PR release series and increments past the highest remote RC 
     assert.match(await f.invoke('plan'), /v11\.0\.0-rc\.4/);
 });
 
-test('prefers the approved branch over another branch pointing at the same commit', async (t) => {
+test('can publish from a marked PR on another branch without a branch allowlist', async (t) => {
     const f = fixture(t);
-    const other = 'feature/also-approved';
+    const other = 'feature/next-major';
 
     f.git(['push', 'origin', f.source + ':refs/heads/' + other]);
-    const options = { ALLOWED_RC_SOURCE_BRANCHES: other + ',' + branch };
-    const rcPlan = await f.planToken(options);
+    f.github.prs[0].head.ref = other;
+    const plan = await f.planToken();
 
-    await assert.rejects(f.invoke('plan', { ...options, RC_SOURCE: rcPlan }), /not in RELEASE_RC_SOURCE_BRANCHES/);
-    assert.equal(await f.invoke('publish', { ...options, RC_PLAN: rcPlan }), 'Fixture prerelease URL');
+    assert.equal(await f.invoke('publish', { RC_PLAN: plan }), 'Fixture prerelease URL');
+    assert.equal(f.git(['rev-parse', other], f.remote), f.source);
 });

@@ -7,8 +7,8 @@ on:
         description: Publish a release candidate
         type: boolean
         default: false
-      rc_source:
-        description: Candidate branch (only when publishing an RC)
+      rc_pr:
+        description: 'RC PR number (optional if exactly one open PR is labeled Release Candidate)'
         type: string
 
 permissions:
@@ -27,10 +27,10 @@ jobs:
         env:
           ACTOR: ${{ github.actor }}
           ALLOWED_RELEASE_ACTORS: ${{ vars.RELEASE_ALLOWED_ACTORS }}
-          RC_SOURCE: ${{ inputs.rc_source }}
+          RC_PR: ${{ inputs.rc_pr }}
         run: |
-          if [ -n "$RC_SOURCE" ]; then
-            echo "::error::Select Publish a release candidate to use a candidate branch. Stable releases require an empty branch field."
+          if [ -n "$RC_PR" ]; then
+            echo "::error::Select Publish a release candidate to use a PR number. Stable releases require an empty RC PR field."
             exit 1
           fi
 
@@ -134,8 +134,8 @@ jobs:
     env:
       ACTOR: ${{ github.actor }}
       ALLOWED_RELEASE_ACTORS: ${{ vars.RELEASE_ALLOWED_ACTORS }}
-      ALLOWED_RC_SOURCE_BRANCHES: ${{ vars.RELEASE_RC_SOURCE_BRANCHES }}
-      RC_SOURCE: ${{ inputs.rc_source }}
+      ALLOWED_RC_PR_BRANCHES: ${{ vars.RELEASE_RC_PR_BRANCHES }}
+      RC_PR: ${{ inputs.rc_pr }}
 
     steps:
       - uses: actions/checkout@v7

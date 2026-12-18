@@ -8,7 +8,7 @@ const BUMP_PRIORITY = {
     'breaking-change': 3
 };
 const FEATURE_LABELS = new Set(['enhancement', 'feature', 'type: new feature']);
-const IGNORED_RELEASE_LABELS = new Set(['status: needs triage']);
+const IGNORED_RELEASE_LABELS = new Set(['status: needs triage', 'release candidate']);
 const STABLE_RELEASE_TAG = /^v(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/;
 const CLOSING_KEYWORDS_PATTERN = /\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+#(\d+)\b/gi;
 

@@ -142,26 +142,27 @@ Linked issues are resolved from:
 
 Use **Actions → Release → Run workflow** on `main`.
 
-- For a stable release, leave **Publish a release candidate** unchecked and
-  leave the candidate branch empty. A branch without the checkbox is rejected
-  rather than starting a stable release.
-- For an RC, check **Publish a release candidate** and enter the candidate
-  branch. This publishes in a single run. There is no version field, separate
-  preview run, or confirmation code to copy. The usual actor allowlist and
-  protected `release` environment still apply.
+- **Stable:** Leave **Publish a release candidate** unchecked and the RC PR
+  field empty.
+- **RC:** Add **Release Candidate** to an open same-repository PR targeting
+  `main`. Draft PRs are eligible. The label is a marker, not a workflow trigger.
+  Check **Publish a release candidate** and run the workflow. When exactly
+  one open PR is marked, leave the RC PR field empty. If several are marked,
+  enter the PR number you want. Without an explicit selection the run stops
+  and lists the candidates, without publishing anything.
 
-The default allowed branch is `feature/v11-theming-recovery`. To authorize
-others, set `RELEASE_RC_SOURCE_BRANCHES` to their exact names separated by
-commas or newlines. The branch must have one open PR into `main` and the same
-`npm-publish.yml` workflow as `main`.
+There is one reusable label for all candidates. Closed and merged PRs are
+automatically excluded; no label is removed. The usual actor allowlist and
+protected `release` environment still apply. The selected branch must carry
+the same `npm-publish.yml` workflow as `main`.
 
 The action derives the RC version from the PR, its linked issues and existing
-tags. It checks that the candidate and version do not change between validation
-and publication. It tags a detached version-only commit without updating
-either branch. GitHub marks it as a prerelease, never as latest. **Publish to
-npm** puts it under `next` rather than `latest`.
+tags. It rechecks the selected PR, its label, and the candidate commit before
+pushing a tag. It tags a detached version-only commit without updating either
+branch. GitHub marks it as a prerelease, never as latest. **Publish to npm**
+puts it under `next` rather than `latest`.
 
-If a run fails after the tag was pushed, inspect the existing tag and recover
+If a run fails after the tag was pushed, verify the existing tag and recover
 the failed stage rather than starting a new RC or moving the tag. After
 success, check `npm dist-tag ls @mantle-ui/react`. Testers can install
 `npm install @mantle-ui/react@next` or pin the exact RC version.

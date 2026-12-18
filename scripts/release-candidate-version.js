@@ -4,6 +4,7 @@ const { findLastStableTag, incrementVersion, resolvePullRequestReleaseInfo } = r
 const VERSION_NUMBER = '((?:0|[1-9]\\d*)\\.(?:0|[1-9]\\d*)\\.(?:0|[1-9]\\d*))';
 const RC_TAG = new RegExp('^v' + VERSION_NUMBER + '-rc\\.(0|[1-9]\\d*)$');
 const STABLE_TAG = new RegExp('^v' + VERSION_NUMBER + '$');
+const RC_LABEL = 'Release Candidate';
 const BUMPS = [
     ['breaking-change', ['breaking-change']],
     ['feature', ['feature', 'enhancement', 'type: new feature']],
@@ -32,16 +33,73 @@ function pages(gh, route) {
     return result.flat();
 }
 
-function findCandidatePr(repository, branch, sha, gh) {
-    const [owner, name] = repository.split('/');
-    const route = 'repos/' + repository + '/pulls?state=open&base=main&per_page=100&head=' + encodeURIComponent(owner + ':' + branch);
-    const matches = pages(gh, route).filter((pr) => pr.head?.repo?.full_name === repository && pr.head.ref === branch && pr.head.sha === sha && pr.base?.repo?.full_name === repository && pr.base.ref === 'main');
+function eligible(pr, repository) {
+    return (
+        pr?.state === 'open' &&
+        !pr.merged_at &&
+        pr.base?.repo?.full_name === repository &&
+        pr.base.ref === 'main' &&
+        pr.head?.repo?.full_name === repository &&
+        typeof pr.head.ref === 'string' &&
+        Boolean(pr.head.ref) &&
+        pr.head.ref !== 'main' &&
+        /^[0-9a-f]{40}$/.test(pr.head.sha) &&
+        Number.isSafeInteger(pr.number) &&
+        pr.number > 0 &&
+        pr.labels?.some((label) => label.name === RC_LABEL)
+    );
+}
 
-    if (matches.length !== 1 || !Number.isSafeInteger(matches[0].number) || matches[0].number <= 0) {
-        throw new Error('Expected exactly one open PR from the approved candidate commit to main.');
+function readPr(repository, number, gh) {
+    const pr = JSON.parse(gh(['api', 'repos/' + repository + '/pulls/' + number], 'Cannot read PR #' + number + '.'));
+
+    if (!eligible(pr, repository) || pr.number !== number) {
+        throw new Error('PR #' + number + ' must be open (drafts allowed), target main from this repository, and have the Release Candidate label.');
     }
 
-    const pr = matches[0];
+    return pr;
+}
+
+function selectCandidate(repository, requestedPr, gh) {
+    const request = requestedPr?.trim();
+
+    if (request) {
+        const match = /^#?([1-9]\d*)$/.exec(request);
+        const number = Number(match?.[1]);
+
+        if (!Number.isSafeInteger(number)) {
+            throw new Error('Enter a pull request number, for example 497.');
+        }
+
+        return readPr(repository, number, gh);
+    }
+
+    const route = 'repos/' + repository + '/pulls?state=open&base=main&per_page=100';
+    const candidates = pages(gh, route)
+        .filter((pr) => eligible(pr, repository))
+        .sort((a, b) => a.number - b.number);
+
+    if (candidates.length === 0) {
+        throw new Error('No open PRs (including drafts) into main have the Release Candidate label.');
+    }
+
+    if (candidates.length > 1) {
+        const choices = candidates.map((pr) => '#' + pr.number + ' (' + pr.head.ref + ')').join(', ');
+
+        throw new Error('Multiple release candidates: ' + choices + '. Enter one PR number in the Release workflow.');
+    }
+
+    return candidates[0];
+}
+
+function findCandidatePr(repository, branch, sha, prNumber, gh) {
+    const [owner, name] = repository.split('/');
+    const pr = readPr(repository, prNumber, gh);
+
+    if (pr.head.sha !== sha || pr.head.ref !== branch) {
+        throw new Error('The selected PR no longer points to the pinned candidate branch and commit.');
+    }
+
     const response = JSON.parse(gh(['api', 'graphql', '-f', 'query=' + CLOSING_ISSUES_QUERY, '-f', 'owner=' + owner, '-f', 'name=' + name, '-F', 'number=' + pr.number], 'Cannot read the candidate PR linked issues.'));
     const links = response.data?.repository?.pullRequest?.closingIssuesReferences;
 
@@ -125,8 +183,8 @@ function isNewer(candidate, stable) {
     return firstDifference !== -1 && left[firstDifference] > right[firstDifference];
 }
 
-function planCandidateVersion({ repository, branch, sourceSha, cwd, gh, gitOutput }) {
-    const pr = findCandidatePr(repository, branch, sourceSha, gh);
+function planCandidateVersion({ repository, branch, sourceSha, prNumber, cwd, gh, gitOutput }) {
+    const pr = findCandidatePr(repository, branch, sourceSha, prNumber, gh);
     const baseline = findLastStableTag(cwd);
     const tags = remoteTags(gitOutput);
     const target = previousSeries(gitOutput, tags, pr.number) || incrementVersion(baseline.slice(1), pr.bump);
@@ -159,4 +217,4 @@ function planCandidateVersion({ repository, branch, sourceSha, cwd, gh, gitOutpu
     return { ...pr, baseline, tag, confirmation: sourceSha + '.' + fingerprint + ':' + branch };
 }
 
-module.exports = { planCandidateVersion };
+module.exports = { planCandidateVersion, selectCandidate };

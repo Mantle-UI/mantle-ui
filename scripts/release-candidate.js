@@ -2,10 +2,9 @@ const assert = require('node:assert/strict');
 const { spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
-const { planCandidateVersion } = require('./release-candidate-version');
+const { planCandidateVersion, selectCandidate } = require('./release-candidate-version');
 
 const REPOSITORY = 'Mantle-UI/mantle-ui';
-const DEFAULT_CANDIDATE_BRANCH = 'feature/v11-theming-recovery';
 const PUBLISH_WORKFLOW = '.github/workflows/npm-publish.yml';
 const MANIFESTS = ['package.json', 'package-lock.json'];
 const PACKAGE_NAME = '@mantle-ui/react';
@@ -124,37 +123,18 @@ async function releaseCandidate(mode, { env = process.env, cwd = process.cwd(), 
         throw new Error('The actor is not in RELEASE_ALLOWED_ACTORS.');
     }
 
-    const sourceBranch = env.RC_SOURCE?.trim();
-
-    if (!sourceBranch) {
-        throw new Error('Specify an approved candidate branch for the RC.');
-    }
-
     if (mode === 'publish' && !env.RC_PLAN) {
         throw new Error('The RC plan from this Release run is required.');
     }
 
     const git = (args, dir = cwd) => exec('git', args, { cwd: dir });
     const gh = (args, message) => requireSuccess(exec('gh', args, { cwd }), message);
-    const allowedBranches = splitList(env.ALLOWED_RC_SOURCE_BRANCHES || DEFAULT_CANDIDATE_BRANCH);
-
-    if (allowedBranches.length === 0 || allowedBranches.some((branch) => branch === 'main' || branch.startsWith('refs/'))) {
-        throw new Error('Configure RELEASE_RC_SOURCE_BRANCHES with approved short branch names other than main.');
-    }
-
-    const allowedRefs = allowedBranches.map((branch) => 'refs/heads/' + branch);
-
-    for (const ref of allowedRefs) {
-        requireSuccess(git(['check-ref-format', ref]), 'Invalid branch in RELEASE_RC_SOURCE_BRANCHES.');
-    }
-
+    const candidatePr = selectCandidate(REPOSITORY, env.RC_PR, gh);
+    const sourceBranch = candidatePr.head.ref;
     const sourceRef = 'refs/heads/' + sourceBranch;
+    const sourceSha = candidatePr.head.sha;
 
-    if (!allowedRefs.includes(sourceRef)) {
-        throw new Error('The branch is not in RELEASE_RC_SOURCE_BRANCHES.');
-    }
-
-    const sourceSha = readCandidateTip(sourceRef, git);
+    requireSuccess(git(['check-ref-format', sourceRef]), 'The PR head is not a valid Git branch.');
     const controlSha = requireSuccess(git(['rev-parse', 'HEAD']), 'Cannot resolve the Release workflow commit.');
     const checkSourceTip = () => {
         if (readCandidateTip(sourceRef, git) !== sourceSha) {
@@ -182,7 +162,16 @@ async function releaseCandidate(mode, { env = process.env, cwd = process.cwd(), 
         }
     }
 
-    const planVersion = () => planCandidateVersion({ repository: REPOSITORY, branch: sourceBranch, sourceSha, cwd, gh, gitOutput: (args, message) => requireSuccess(git(args), message) });
+    const planVersion = () =>
+        planCandidateVersion({
+            repository: REPOSITORY,
+            branch: sourceBranch,
+            sourceSha,
+            prNumber: candidatePr.number,
+            cwd,
+            gh,
+            gitOutput: (args, message) => requireSuccess(git(args), message)
+        });
     const plan = planVersion();
 
     if (mode === 'publish' && env.RC_PLAN !== plan.confirmation) {

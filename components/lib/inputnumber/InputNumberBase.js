@@ -31,104 +31,104 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-inputnumber {
+    .mantle-inputnumber {
         display: inline-flex;
     }
     
-    .p-inputnumber-button {
+    .mantle-inputnumber-button {
         display: flex;
         align-items: center;
         justify-content: center;
         flex: 0 0 auto;
     }
     
-    .p-inputnumber-buttons-stacked .p-button.p-inputnumber-button .p-button-label,
-    .p-inputnumber-buttons-horizontal .p-button.p-inputnumber-button .p-button-label {
+    .mantle-inputnumber-buttons-stacked .mantle-button.mantle-inputnumber-button .mantle-button-label,
+    .mantle-inputnumber-buttons-horizontal .mantle-button.mantle-inputnumber-button .mantle-button-label {
         display: none;
     }
     
-    .p-inputnumber-buttons-stacked .p-button.p-inputnumber-button-up {
+    .mantle-inputnumber-buttons-stacked .mantle-button.mantle-inputnumber-button-up {
         border-top-left-radius: 0;
         border-bottom-left-radius: 0;
         border-bottom-right-radius: 0;
         padding: 0;
     }
     
-    .p-inputnumber-buttons-stacked .p-inputnumber-input {
+    .mantle-inputnumber-buttons-stacked .mantle-inputnumber-input {
         border-top-right-radius: 0;
         border-bottom-right-radius: 0;
     }
     
-    .p-inputnumber-buttons-stacked .p-button.p-inputnumber-button-down {
+    .mantle-inputnumber-buttons-stacked .mantle-button.mantle-inputnumber-button-down {
         border-top-left-radius: 0;
         border-top-right-radius: 0;
         border-bottom-left-radius: 0;
         padding: 0;
     }
     
-    .p-inputnumber-buttons-stacked .p-inputnumber-button-group {
+    .mantle-inputnumber-buttons-stacked .mantle-inputnumber-button-group {
         display: flex;
         flex-direction: column;
     }
     
-    .p-inputnumber-buttons-stacked .p-inputnumber-button-group .p-button.p-inputnumber-button {
+    .mantle-inputnumber-buttons-stacked .mantle-inputnumber-button-group .mantle-button.mantle-inputnumber-button {
         flex: 1 1 auto;
     }
     
-    .p-inputnumber-buttons-horizontal .p-button.p-inputnumber-button-up {
+    .mantle-inputnumber-buttons-horizontal .mantle-button.mantle-inputnumber-button-up {
         order: 3;
         border-top-left-radius: 0;
         border-bottom-left-radius: 0;
     }
     
-    .p-inputnumber-buttons-horizontal .p-inputnumber-input {
+    .mantle-inputnumber-buttons-horizontal .mantle-inputnumber-input {
         order: 2;
         border-radius: 0;
     }
     
-    .p-inputnumber-buttons-horizontal .p-button.p-inputnumber-button-down {
+    .mantle-inputnumber-buttons-horizontal .mantle-button.mantle-inputnumber-button-down {
         order: 1;
         border-top-right-radius: 0;
         border-bottom-right-radius: 0;
     }
     
-    .p-inputnumber-buttons-vertical {
+    .mantle-inputnumber-buttons-vertical {
         flex-direction: column;
     }
     
-    .p-inputnumber-buttons-vertical .p-button.p-inputnumber-button-up {
+    .mantle-inputnumber-buttons-vertical .mantle-button.mantle-inputnumber-button-up {
         order: 1;
         border-bottom-left-radius: 0;
         border-bottom-right-radius: 0;
         width: 100%;
     }
     
-    .p-inputnumber-buttons-vertical .p-inputnumber-input {
+    .mantle-inputnumber-buttons-vertical .mantle-inputnumber-input {
         order: 2;
         border-radius: 0;
         text-align: center;
     }
     
-    .p-inputnumber-buttons-vertical .p-button.p-inputnumber-button-down {
+    .mantle-inputnumber-buttons-vertical .mantle-button.mantle-inputnumber-button-down {
         order: 3;
         border-top-left-radius: 0;
         border-top-right-radius: 0;
         width: 100%;
     }
     
-    .p-inputnumber-input {
+    .mantle-inputnumber-input {
         flex: 1 1 auto;
     }
     
-    .p-fluid .p-inputnumber {
+    :is(.mantle-fluid,.p-fluid) .mantle-inputnumber {
         width: 100%;
     }
     
-    .p-fluid .p-inputnumber .p-inputnumber-input {
+    :is(.mantle-fluid,.p-fluid) .mantle-inputnumber .mantle-inputnumber-input {
         width: 1%;
     }
     
-    .p-fluid .p-inputnumber-buttons-vertical .p-inputnumber-input {
+    :is(.mantle-fluid,.p-fluid) .mantle-inputnumber-buttons-vertical .mantle-inputnumber-input {
         width: 100%;
     }
 }

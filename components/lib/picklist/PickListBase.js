@@ -26,25 +26,25 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-picklist {
+    .mantle-picklist {
         display: flex;
     }
 
-    .p-picklist-buttons {
+    .mantle-picklist-buttons {
         display: flex;
         flex-direction: column;
         justify-content: center;
     }
 
-    .p-picklist-transfer-buttons .p-picklist-horizontal-transfer-icon:dir(rtl) {
+    .mantle-picklist-transfer-buttons .mantle-picklist-horizontal-transfer-icon:dir(rtl) {
         transform: scaleX(-1);
     }
 
-    .p-picklist-list-wrapper {
+    .mantle-picklist-list-wrapper {
         flex: 1 1 50%;
     }
 
-    .p-picklist-list {
+    .mantle-picklist-list {
         list-style-type: none;
         margin: 0;
         padding: 0;
@@ -53,27 +53,27 @@ const styles = `
         max-height: 24rem;
     }
 
-    .p-picklist-item {
+    .mantle-picklist-item {
         cursor: pointer;
         overflow: hidden;
         position: relative;
     }
 
-    .p-picklist-item .p-ink {
+    .mantle-picklist-item .mantle-ink {
         pointer-events: none;
     }
 
-    .p-picklist-filter {
+    .mantle-picklist-filter {
         position: relative;
     }
 
-    .p-picklist-filter-icon {
+    .mantle-picklist-filter-icon {
         position: absolute;
         top: 50%;
         margin-top: -.5rem;
     }
 
-    .p-picklist-filter-input {
+    .mantle-picklist-filter-input {
         width: 100%;
     }
 }

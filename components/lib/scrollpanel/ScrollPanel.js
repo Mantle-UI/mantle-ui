@@ -75,8 +75,8 @@ export const ScrollPanel = React.forwardRef((inProps, ref) => {
             const hiddenX = maxX <= 0;
             const hiddenY = maxY <= 0;
 
-            xBar.classList.toggle('p-scrollpanel-hidden', hiddenX);
-            yBar.classList.toggle('p-scrollpanel-hidden', hiddenY);
+            DomHandler.toggleClass(xBar, 'p-scrollpanel-hidden', hiddenX);
+            DomHandler.toggleClass(yBar, 'p-scrollpanel-hidden', hiddenY);
 
             if (!hiddenX) {
                 const thumbWidth = Math.max((clientWidth / scrollWidth) * 100, 10) + '%';

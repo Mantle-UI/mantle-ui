@@ -14,12 +14,12 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-inputtextarea-resizable {
+    .mantle-inputtextarea-resizable {
         overflow: hidden;
         resize: none;
     }
     
-    .p-fluid .p-inputtextarea {
+    :is(.mantle-fluid,.p-fluid) .mantle-inputtextarea {
         width: 100%;
     }
 }

@@ -53,6 +53,6 @@ describe('Card', () => {
             </Card>
         );
 
-        expect(screen.getAllByText('0').map((region) => region.className)).toEqual(['p-card-header', 'p-card-title', 'p-card-subtitle', 'p-card-content', 'p-card-footer']);
+        expect(screen.getAllByText('0').map((region) => [...region.classList])).toEqual(['header', 'title', 'subtitle', 'content', 'footer'].map((part) => ['p-card-' + part, 'mantle-card-' + part]));
     });
 });

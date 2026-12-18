@@ -3,7 +3,7 @@ import { classNames } from '../utils/Utils';
 
 const styles = `
 @layer primereact {
-    .p-mobilenav-mask {
+    .mantle-mobilenav-mask {
         position: fixed;
         inset: 0;
         z-index: 1101;
@@ -12,12 +12,12 @@ const styles = `
         transition: background-color .5s;
     }
 
-    .p-mobilenav-mask-active {
+    .mantle-mobilenav-mask-active {
         pointer-events: auto;
         background: rgba(0, 0, 0, .4);
     }
 
-    .p-mobilenav {
+    .mantle-mobilenav {
         position: fixed;
         top: 0;
         left: 0;
@@ -35,38 +35,38 @@ const styles = `
         transition: transform .4s cubic-bezier(.05,.74,.2,.99), opacity .3s;
     }
 
-    .p-mobilenav-active { opacity: 1; transform: translateX(0); }
+    .mantle-mobilenav-active { opacity: 1; transform: translateX(0); }
 
     @supports (color: light-dark(white, black)) and (background: color-mix(in srgb, black, transparent)) {
         /* Mantle themes set color-scheme, allowing the component to select an
          * opaque light surface and a frosted dark surface without app classes. */
-        .p-mobilenav {
+        .mantle-mobilenav {
             background: light-dark(var(--surface-overlay), color-mix(in srgb, var(--surface-overlay) 30%, transparent)) !important;
         }
     }
 
-    .p-mobilenav-mask {
+    .mantle-mobilenav-mask {
         background-color: rgba(0, 0, 0, 0.4);
     }
 
-    .p-mobilenav nav {
+    .mantle-mobilenav nav {
         padding: 1rem !important;
         height: 100%;
         overflow: auto;
     }
 
-    .p-mobilenav-list,
-    .p-mobilenav-sublist {
+    .mantle-mobilenav-list,
+    .mantle-mobilenav-sublist {
         list-style: none;
         margin: 0;
         padding: 0;
     }
 
-    .p-mobilenav-list > .p-mobilenav-item {
+    .mantle-mobilenav-list > .mantle-mobilenav-item {
         margin-bottom: .25rem;
     }
 
-    .p-mobilenav-item-content {
+    .mantle-mobilenav-item-content {
         display: flex;
         width: 100%;
         align-items: center;
@@ -83,17 +83,17 @@ const styles = `
         transition: color .2s;
     }
 
-    .p-mobilenav-item-content:focus-visible {
+    .mantle-mobilenav-item-content:focus-visible {
         outline: 0 none;
         box-shadow: inset var(--focus-ring);
     }
 
-    .p-mobilenav-item-content:hover,
-    .p-mobilenav-item-active > .p-mobilenav-item-content {
+    .mantle-mobilenav-item-content:hover,
+    .mantle-mobilenav-item-active > .mantle-mobilenav-item-content {
         color: var(--primary-color);
     }
 
-    .p-mobilenav-icon {
+    .mantle-mobilenav-icon {
         display: inline-flex;
         width: 2rem;
         height: 2rem;
@@ -106,12 +106,12 @@ const styles = `
         transition: color .2s;
     }
 
-    .p-mobilenav-item-content:hover .p-mobilenav-icon,
-    .p-mobilenav-item-active > .p-mobilenav-item-content .p-mobilenav-icon {
+    .mantle-mobilenav-item-content:hover .mantle-mobilenav-icon,
+    .mantle-mobilenav-item-active > .mantle-mobilenav-item-content .mantle-mobilenav-icon {
         color: var(--primary-color);
     }
 
-    .p-mobilenav-toggle-icon {
+    .mantle-mobilenav-toggle-icon {
         flex: 0 0 .875rem;
         width: .875rem;
         height: .875rem;
@@ -120,24 +120,24 @@ const styles = `
         transition: transform .2s, color .2s;
     }
 
-    .p-mobilenav-item-expanded > .p-mobilenav-item-content .p-mobilenav-toggle-icon {
+    .mantle-mobilenav-item-expanded > .mantle-mobilenav-item-content .mantle-mobilenav-toggle-icon {
         transform: rotate(180deg);
     }
 
-    .p-mobilenav-item-content[aria-expanded="true"] .p-mobilenav-toggle-icon {
+    .mantle-mobilenav-item-content[aria-expanded="true"] .mantle-mobilenav-toggle-icon {
         transform: rotate(180deg);
     }
 
-    .p-mobilenav-sublist {
+    .mantle-mobilenav-sublist {
         margin-left: 1rem;
         padding: .25rem 0;
     }
 
-    .p-mobilenav-submenu-wrapper {
+    .mantle-mobilenav-submenu-wrapper {
         overflow-y: hidden;
     }
 
-    .p-mobilenav-sublist .p-mobilenav-item-content {
+    .mantle-mobilenav-sublist .mantle-mobilenav-item-content {
         padding-inline-start: 1rem;
         color: var(--surface-700);
         font-weight: 450;
@@ -145,17 +145,17 @@ const styles = `
         border-radius: 0;
     }
 
-    .p-mobilenav-sublist .p-mobilenav-item-content:hover,
-    .p-mobilenav-sublist .p-mobilenav-item-active > .p-mobilenav-item-content {
+    .mantle-mobilenav-sublist .mantle-mobilenav-item-content:hover,
+    .mantle-mobilenav-sublist .mantle-mobilenav-item-active > .mantle-mobilenav-item-content {
         color: var(--primary-color);
         border-left-color: var(--primary-color);
     }
 
-    .p-mobilenav-sublist .p-mobilenav-icon {
+    .mantle-mobilenav-sublist .mantle-mobilenav-icon {
         display: none;
     }
 
-    .p-mobilenav-group-label {
+    .mantle-mobilenav-group-label {
         display: flex;
         padding: .5rem .5rem .5rem 0;
         margin-bottom: .25rem;
@@ -165,15 +165,15 @@ const styles = `
         letter-spacing: 1px;
     }
 
-    .p-mobilenav-sublist > .p-mobilenav-item:has(> .p-mobilenav-group-label) {
+    .mantle-mobilenav-sublist > .mantle-mobilenav-item:has(> .mantle-mobilenav-group-label) {
         margin-top: 1rem;
     }
 
-    .p-mobilenav-sublist > .p-mobilenav-item:has(> .p-mobilenav-group-label):first-child {
+    .mantle-mobilenav-sublist > .mantle-mobilenav-item:has(> .mantle-mobilenav-group-label):first-child {
         margin-top: 0;
     }
 
-    .p-mobilenav-separator {
+    .mantle-mobilenav-separator {
         height: 1px;
         margin: .5rem 0;
         background: var(--surface-border);

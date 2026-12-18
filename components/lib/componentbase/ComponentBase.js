@@ -3,13 +3,13 @@ import MantleUI from '../api/Api';
 import { useMountEffect, useStyle, useUnmountEffect, useUpdateEffect } from '../hooks/Hooks';
 import { getThemeCompiler, Theme } from '../themebridge/themebridge';
 import { encodeThemeId, useThemeId } from '../themes/ThemeScope';
-import { ObjectUtils, classNames, mergeProps } from '../utils/Utils';
+import { ObjectUtils, classNames, mergeProps, withMantleClassNames } from '../utils/Utils';
 
 // Keep instance tokens available to the first client paint.
 const useLocalThemeStyleEffect = React.useInsertionEffect ?? React.useEffect;
 
 const baseStyle = `
-.p-hidden-accessible {
+.mantle-hidden-accessible {
     border: 0;
     clip: rect(0 0 0 0);
     height: 1px;
@@ -23,14 +23,14 @@ const baseStyle = `
     width: 1px;
 }
 
-.p-overflow-hidden {
+.mantle-overflow-hidden {
     overflow: hidden;
     padding-right: var(--scrollbar-width);
 }
 `;
 
 const buttonStyles = `
-.p-button {
+.mantle-button {
     margin: 0;
     display: inline-flex;
     cursor: pointer;
@@ -42,121 +42,121 @@ const buttonStyles = `
     position: relative;
 }
 
-.p-button-label {
+.mantle-button-label {
     flex: 1 1 auto;
 }
 
-.p-button-icon {
+.mantle-button-icon {
     pointer-events: none;
 }
 
-.p-button-icon-right {
+.mantle-button-icon-right {
     order: 1;
 }
 
-.p-button:disabled {
+.mantle-button:disabled {
     cursor: default;
 }
 
-.p-button-icon-only {
+.mantle-button-icon-only {
     justify-content: center;
 }
 
-.p-button-icon-only .p-button-label {
+.mantle-button-icon-only .mantle-button-label {
     display: none;
     visibility: hidden;
     width: 0;
     flex: 0 0 auto;
 }
 
-.p-button-vertical {
+.mantle-button-vertical {
     flex-direction: column;
 }
 
-.p-button-icon-bottom {
+.mantle-button-icon-bottom {
     order: 2;
 }
 
-.p-button-group .p-button {
+.mantle-button-group .mantle-button {
     margin: 0;
 }
 
-.p-button-group .p-button:not(:last-child) {
+.mantle-button-group .mantle-button:not(:last-child) {
     border-inline-end: 0 none;
 }
 
-.p-button-group .p-button:not(:first-of-type):not(:last-of-type) {
+.mantle-button-group .mantle-button:not(:first-of-type):not(:last-of-type) {
     border-radius: 0;
 }
 
-.p-button-group .p-button:first-of-type {
+.mantle-button-group .mantle-button:first-of-type {
     border-start-end-radius: 0;
     border-end-end-radius: 0;
 }
 
-.p-button-group .p-button:last-of-type {
+.mantle-button-group .mantle-button:last-of-type {
     border-start-start-radius: 0;
     border-end-start-radius: 0;
 }
 
-.p-button-group .p-button:focus {
+.mantle-button-group .mantle-button:focus {
     position: relative;
     z-index: 1;
 }
 
-.p-button-group-single .p-button:first-of-type {
+.mantle-button-group-single .mantle-button:first-of-type {
     border-start-end-radius: var(--border-radius) !important;
     border-end-end-radius: var(--border-radius) !important;
 }
 
-.p-button-group-single .p-button:last-of-type {
+.mantle-button-group-single .mantle-button:last-of-type {
     border-start-start-radius: var(--border-radius) !important;
     border-end-start-radius: var(--border-radius) !important;
 }
 `;
 const inputTextStyles = `
-.p-inputtext {
+.mantle-inputtext {
     margin: 0;
 }
 
-.p-fluid .p-inputtext {
+:is(.mantle-fluid,.p-fluid) .mantle-inputtext {
     width: 100%;
 }
 
 /* InputGroup */
-.p-inputgroup {
+.mantle-inputgroup {
     display: flex;
     align-items: stretch;
     width: 100%;
 }
 
-.p-inputgroup-addon {
+.mantle-inputgroup-addon {
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-.p-inputgroup .p-float-label {
+.mantle-inputgroup :is(.mantle-float-label,.p-float-label) {
     display: flex;
     align-items: stretch;
     width: 100%;
 }
 
-.p-inputgroup .p-inputtext,
-.p-fluid .p-inputgroup .p-inputtext,
-.p-inputgroup .p-inputwrapper,
-.p-fluid .p-inputgroup .p-input {
+.mantle-inputgroup .mantle-inputtext,
+:is(.mantle-fluid,.p-fluid) .mantle-inputgroup .mantle-inputtext,
+.mantle-inputgroup .mantle-inputwrapper,
+:is(.mantle-fluid,.p-fluid) .mantle-inputgroup .mantle-input {
     flex: 1 1 auto;
     width: 1%;
 }
 
 /* Floating Label */
-.p-float-label {
+:is(.mantle-float-label,.p-float-label) {
     display: block;
     position: relative;
 }
 
-.p-float-label label {
+:is(.mantle-float-label,.p-float-label) label {
     position: absolute;
     pointer-events: none;
     top: 50%;
@@ -166,78 +166,78 @@ const inputTextStyles = `
     line-height: 1;
 }
 
-.p-float-label textarea ~ label,
-.p-float-label .p-mention ~ label {
+:is(.mantle-float-label,.p-float-label) textarea ~ label,
+:is(.mantle-float-label,.p-float-label) .mantle-mention ~ label {
     top: 1rem;
 }
 
-.p-float-label input:focus ~ label,
-.p-float-label input:-webkit-autofill ~ label,
-.p-float-label input.p-filled ~ label,
-.p-float-label textarea:focus ~ label,
-.p-float-label textarea.p-filled ~ label,
-.p-float-label .p-inputwrapper-focus ~ label,
-.p-float-label .p-inputwrapper-filled ~ label,
-.p-float-label .p-tooltip-target-wrapper ~ label {
+:is(.mantle-float-label,.p-float-label) input:focus ~ label,
+:is(.mantle-float-label,.p-float-label) input:-webkit-autofill ~ label,
+:is(.mantle-float-label,.p-float-label) input.mantle-filled ~ label,
+:is(.mantle-float-label,.p-float-label) textarea:focus ~ label,
+:is(.mantle-float-label,.p-float-label) textarea.mantle-filled ~ label,
+:is(.mantle-float-label,.p-float-label) .mantle-inputwrapper-focus ~ label,
+:is(.mantle-float-label,.p-float-label) .mantle-inputwrapper-filled ~ label,
+:is(.mantle-float-label,.p-float-label) .mantle-tooltip-target-wrapper ~ label {
     top: -0.75rem;
     font-size: 12px;
 }
 
-.p-float-label .p-placeholder,
-.p-float-label input::placeholder,
-.p-float-label .p-inputtext::placeholder {
+:is(.mantle-float-label,.p-float-label) .mantle-placeholder,
+:is(.mantle-float-label,.p-float-label) input::placeholder,
+:is(.mantle-float-label,.p-float-label) .mantle-inputtext::placeholder {
     opacity: 0;
     transition-property: all;
     transition-timing-function: ease;
 }
 
-.p-float-label .p-focus .p-placeholder,
-.p-float-label input:focus::placeholder,
-.p-float-label .p-inputtext:focus::placeholder {
+:is(.mantle-float-label,.p-float-label) .mantle-focus .mantle-placeholder,
+:is(.mantle-float-label,.p-float-label) input:focus::placeholder,
+:is(.mantle-float-label,.p-float-label) .mantle-inputtext:focus::placeholder {
     opacity: 1;
     transition-property: all;
     transition-timing-function: ease;
 }
 
-.p-input-icon-left,
-.p-input-icon-right {
+.mantle-input-icon-left,
+.mantle-input-icon-right {
     position: relative;
     display: inline-block;
 }
 
-.p-input-icon-left > i,
-.p-input-icon-right > i,
-.p-input-icon-left > svg,
-.p-input-icon-right > svg,
-.p-input-icon-left > .p-input-prefix,
-.p-input-icon-right > .p-input-suffix {
+.mantle-input-icon-left > i,
+.mantle-input-icon-right > i,
+.mantle-input-icon-left > svg,
+.mantle-input-icon-right > svg,
+.mantle-input-icon-left > .mantle-input-prefix,
+.mantle-input-icon-right > .mantle-input-suffix {
     position: absolute;
     top: 50%;
     margin-top: -0.5rem;
 }
 
-.p-fluid .p-input-icon-left,
-.p-fluid .p-input-icon-right {
+:is(.mantle-fluid,.p-fluid) .mantle-input-icon-left,
+:is(.mantle-fluid,.p-fluid) .mantle-input-icon-right {
     display: block;
     width: 100%;
 }
 `;
 const iconStyles = `
-.p-icon {
+.mantle-icon {
     display: inline-block;
 }
 
-.p-icon-spin {
+.mantle-icon-spin {
     -webkit-animation: p-icon-spin 2s infinite linear;
     animation: p-icon-spin 2s infinite linear;
 }
 
-svg.p-icon {
+svg.mantle-icon {
     pointer-events: auto;
 }
 
-svg.p-icon g,
-.p-disabled svg.p-icon {
+svg.mantle-icon g,
+.mantle-disabled svg.mantle-icon {
     pointer-events: none;
 }
 
@@ -265,19 +265,19 @@ svg.p-icon g,
 `;
 const commonStyle = `
 @layer primereact {
-    .p-component, .p-component * {
+    .mantle-component, .mantle-component * {
         box-sizing: border-box;
     }
 
-    .p-hidden {
+    .mantle-hidden {
         display: none;
     }
 
-    .p-hidden-space {
+    .mantle-hidden-space {
         visibility: hidden;
     }
 
-    .p-reset {
+    .mantle-reset {
         margin: 0;
         padding: 0;
         border: 0;
@@ -287,13 +287,13 @@ const commonStyle = `
         list-style: none;
     }
 
-    .p-disabled, .p-disabled * {
+    .mantle-disabled, .mantle-disabled * {
         cursor: default;
         pointer-events: none;
         user-select: none;
     }
 
-    .p-component-overlay {
+    .mantle-component-overlay {
         position: fixed;
         top: 0;
         left: 0;
@@ -301,11 +301,11 @@ const commonStyle = `
         height: 100%;
     }
 
-    .p-unselectable-text {
+    .mantle-unselectable-text {
         user-select: none;
     }
 
-    .p-scrollbar-measure {
+    .mantle-scrollbar-measure {
         width: 100px;
         height: 100px;
         overflow: scroll;
@@ -322,7 +322,7 @@ const commonStyle = `
       100% { opacity: 1; }
     }
 
-    .p-link {
+    .mantle-link {
         text-align: left;
         background-color: transparent;
         margin: 0;
@@ -332,80 +332,80 @@ const commonStyle = `
         user-select: none;
     }
 
-    .p-link:disabled {
+    .mantle-link:disabled {
         cursor: default;
     }
 
     /* Non react overlay animations */
-    .p-connected-overlay {
+    .mantle-connected-overlay {
         opacity: 0;
         transform: scaleY(0.8);
         transition: transform .12s cubic-bezier(0, 0, 0.2, 1), opacity .12s cubic-bezier(0, 0, 0.2, 1);
     }
 
-    .p-connected-overlay-visible {
+    .mantle-connected-overlay-visible {
         opacity: 1;
         transform: scaleY(1);
     }
 
-    .p-connected-overlay-hidden {
+    .mantle-connected-overlay-hidden {
         opacity: 0;
         transform: scaleY(1);
         transition: opacity .1s linear;
     }
 
     /* React based overlay animations */
-    .p-connected-overlay-enter {
+    .mantle-connected-overlay-enter {
         opacity: 0;
         transform: scaleY(0.8);
     }
 
-    .p-connected-overlay-enter-active {
+    .mantle-connected-overlay-enter-active {
         opacity: 1;
         transform: scaleY(1);
         transition: transform .12s cubic-bezier(0, 0, 0.2, 1), opacity .12s cubic-bezier(0, 0, 0.2, 1);
     }
 
-    .p-connected-overlay-enter-done {
+    .mantle-connected-overlay-enter-done {
         transform: none;
     }
 
-    .p-connected-overlay-exit {
+    .mantle-connected-overlay-exit {
         opacity: 1;
     }
 
-    .p-connected-overlay-exit-active {
+    .mantle-connected-overlay-exit-active {
         opacity: 0;
         transition: opacity .1s linear;
     }
 
     /* Toggleable Content */
-    .p-toggleable-content-enter {
+    .mantle-toggleable-content-enter {
         max-height: 0;
     }
 
-    .p-toggleable-content-enter-active {
+    .mantle-toggleable-content-enter-active {
         overflow: hidden;
         max-height: 1000px;
         transition: max-height 1s ease-in-out;
     }
 
-    .p-toggleable-content-enter-done {
+    .mantle-toggleable-content-enter-done {
         transform: none;
     }
 
-    .p-toggleable-content-exit {
+    .mantle-toggleable-content-exit {
         max-height: 1000px;
     }
 
-    .p-toggleable-content-exit-active {
+    .mantle-toggleable-content-exit-active {
         overflow: hidden;
         max-height: 0;
         transition: max-height 0.45s cubic-bezier(0, 1, 0, 1);
     }
 
     /* @todo Refactor */
-    .p-menu .p-menuitem-link {
+    .mantle-menu .mantle-menuitem-link {
         cursor: pointer;
         display: flex;
         align-items: center;
@@ -533,7 +533,7 @@ export const ComponentBase = {
             };
 
             const cx = (key = '', params = {}) => {
-                return !isUnstyled() ? getOptionValue(css && css.classes, key, { props, state, ...params }) : undefined;
+                return !isUnstyled() ? withMantleClassNames(getOptionValue(css && css.classes, key, { props, state, ...params })) : undefined;
             };
 
             const sx = (key = '', params = {}, when = true) => {

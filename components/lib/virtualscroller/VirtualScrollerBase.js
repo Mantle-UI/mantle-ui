@@ -1,7 +1,7 @@
 import { ComponentBase } from '../componentbase/ComponentBase';
 
 const styles = `
-.p-virtualscroller {
+.mantle-virtualscroller {
     position: relative;
     overflow: auto;
     contain: strict;
@@ -9,7 +9,7 @@ const styles = `
     will-change: scroll-position;
 }
 
-.p-virtualscroller-content {
+.mantle-virtualscroller-content {
     position: absolute;
     top: 0;
     inset-inline-start: 0;
@@ -19,7 +19,7 @@ const styles = `
     will-change: transform;
 }
 
-.p-virtualscroller-spacer {
+.mantle-virtualscroller-spacer {
     position: absolute;
     top: 0;
     inset-inline-start: 0;
@@ -29,7 +29,7 @@ const styles = `
     pointer-events: none;
 }
 
-.p-virtualscroller-loader {
+.mantle-virtualscroller-loader {
     position: sticky;
     top: 0;
     inset-inline-start: 0;
@@ -37,28 +37,28 @@ const styles = `
     height: 100%;
 }
 
-.p-virtualscroller-loader.p-component-overlay {
+.mantle-virtualscroller-loader.mantle-component-overlay {
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-.p-virtualscroller-loading-icon {
+.mantle-virtualscroller-loading-icon {
     font-size: 2rem;
 }
 
-.p-virtualscroller-horizontal > .p-virtualscroller-content {
+.mantle-virtualscroller-horizontal > .mantle-virtualscroller-content {
     display: flex;
 }
 
 /* Inline */
-.p-virtualscroller-inline .p-virtualscroller-content {
+.mantle-virtualscroller-inline .mantle-virtualscroller-content {
     position: static;
 }
 `;
 
 const styledSizing = `
-:where(.p-virtualscroller-sizing) {
+:where(.mantle-virtualscroller-sizing) {
     box-sizing: border-box;
 }
 `;

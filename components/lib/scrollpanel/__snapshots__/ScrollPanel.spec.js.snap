@@ -3,18 +3,18 @@
 exports[`ScrollPanel ScrollPanel full settings 1`] = `
 <div>
   <div
-    class="jest p-scrollpanel p-component"
+    class="jest p-scrollpanel p-component mantle-scrollpanel mantle-component"
     data-pc-name="scrollpanel"
     data-pc-section="root"
     id="scrollpanel"
     style="width: 100%; height: 200px;"
   >
     <div
-      class="p-scrollpanel-wrapper"
+      class="p-scrollpanel-wrapper mantle-scrollpanel-wrapper"
       data-pc-section="wrapper"
     >
       <div
-        class="p-scrollpanel-content"
+        class="p-scrollpanel-content mantle-scrollpanel-content"
         data-pc-section="content"
       >
         <div
@@ -28,7 +28,7 @@ exports[`ScrollPanel ScrollPanel full settings 1`] = `
       aria-controls="scrollpanel_content"
       aria-orientation="horizontal"
       aria-valuenow="0"
-      class="p-scrollpanel-bar p-scrollpanel-bar-x"
+      class="p-scrollpanel-bar p-scrollpanel-bar-x mantle-scrollpanel-bar mantle-scrollpanel-bar-x"
       data-pc-section="barx"
       role="scrollbar"
       tabindex="0"
@@ -37,7 +37,7 @@ exports[`ScrollPanel ScrollPanel full settings 1`] = `
       aria-controls="scrollpanel_content"
       aria-orientation="vertical"
       aria-valuenow="0"
-      class="p-scrollpanel-bar p-scrollpanel-bar-y"
+      class="p-scrollpanel-bar p-scrollpanel-bar-y mantle-scrollpanel-bar mantle-scrollpanel-bar-y"
       data-pc-section="bary"
       role="scrollbar"
       tabindex="0"
@@ -49,18 +49,18 @@ exports[`ScrollPanel ScrollPanel full settings 1`] = `
 exports[`ScrollPanel refresh method 1`] = `
 <div>
   <div
-    class="jest p-scrollpanel p-component"
+    class="jest p-scrollpanel p-component mantle-scrollpanel mantle-component"
     data-pc-name="scrollpanel"
     data-pc-section="root"
     id="scrollpanel"
     style="width: 100%; height: 200px;"
   >
     <div
-      class="p-scrollpanel-wrapper"
+      class="p-scrollpanel-wrapper mantle-scrollpanel-wrapper"
       data-pc-section="wrapper"
     >
       <div
-        class="p-scrollpanel-content"
+        class="p-scrollpanel-content mantle-scrollpanel-content"
         data-pc-section="content"
       >
         <div
@@ -74,7 +74,7 @@ exports[`ScrollPanel refresh method 1`] = `
       aria-controls="scrollpanel_content"
       aria-orientation="horizontal"
       aria-valuenow="0"
-      class="p-scrollpanel-bar p-scrollpanel-bar-x"
+      class="p-scrollpanel-bar p-scrollpanel-bar-x mantle-scrollpanel-bar mantle-scrollpanel-bar-x"
       data-pc-section="barx"
       role="scrollbar"
       tabindex="0"
@@ -83,7 +83,7 @@ exports[`ScrollPanel refresh method 1`] = `
       aria-controls="scrollpanel_content"
       aria-orientation="vertical"
       aria-valuenow="0"
-      class="p-scrollpanel-bar p-scrollpanel-bar-y"
+      class="p-scrollpanel-bar p-scrollpanel-bar-y mantle-scrollpanel-bar mantle-scrollpanel-bar-y"
       data-pc-section="bary"
       role="scrollbar"
       tabindex="0"

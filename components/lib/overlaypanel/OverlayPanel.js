@@ -7,7 +7,7 @@ import { TimesIcon } from '../icons/times';
 import { OverlayService } from '../overlayservice/OverlayService';
 import { Portal } from '../portal/Portal';
 import { Ripple } from '../ripple/Ripple';
-import { DomHandler, IconUtils, UniqueComponentId, ZIndexUtils, classNames } from '../utils/Utils';
+import { DomHandler, IconUtils, UniqueComponentId, ZIndexUtils, classNames, mantleCssSelectors } from '../utils/Utils';
 import { OverlayPanelBase } from './OverlayPanelBase';
 
 export const OverlayPanel = React.forwardRef((inProps, ref) => {
@@ -257,7 +257,7 @@ export const OverlayPanel = React.forwardRef((inProps, ref) => {
 
             overlay.style.setProperty('--overlayArrowLeft', `${arrowLeft}px`);
             overlay.setAttribute('data-p-overlaypanel-flipped', String(flipped));
-            overlay.classList.toggle('p-overlaypanel-flipped', flipped);
+            DomHandler.toggleClass(overlay, 'p-overlaypanel-flipped', flipped);
         }
     };
 
@@ -272,14 +272,14 @@ export const OverlayPanel = React.forwardRef((inProps, ref) => {
                     innerHTML +
                     `
                     @media screen and (max-width: ${breakpoint}) {
-                        .p-overlaypanel[${attributeSelector.current}] {
+                        .mantle-overlaypanel[${attributeSelector.current}] {
                             width: ${props.breakpoints[breakpoint]};
                         }
                     }
                 `;
             }
 
-            styleElement.current.innerHTML = innerHTML;
+            styleElement.current.innerHTML = mantleCssSelectors(innerHTML);
         }
     };
 

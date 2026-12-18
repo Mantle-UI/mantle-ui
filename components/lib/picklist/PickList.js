@@ -2,7 +2,7 @@ import * as React from 'react';
 import MantleUI, { FilterService, MantleContext } from '../api/Api';
 import { useHandleStyle } from '../componentbase/ComponentBase';
 import { useMergeProps, useUpdateEffect } from '../hooks/Hooks';
-import { DomHandler, ObjectUtils, UniqueComponentId, classNames } from '../utils/Utils';
+import { DomHandler, ObjectUtils, UniqueComponentId, classNames, mantleCssSelectors } from '../utils/Utils';
 import { PickListBase } from './PickListBase';
 import { PickListControls } from './PickListControls';
 import { PickListSubList } from './PickListSubList';
@@ -539,27 +539,27 @@ export const PickList = React.memo(
 
                 let innerHTML = `
 @media screen and (max-width: ${props.breakpoint}) {
-    .p-picklist[${attributeSelectorState}] {
+    .mantle-picklist[${attributeSelectorState}] {
         flex-direction: column;
     }
 
-    .p-picklist[${attributeSelectorState}] .p-picklist-buttons {
+    .mantle-picklist[${attributeSelectorState}] .mantle-picklist-buttons {
         padding: var(--content-padding);
         flex-direction: row;
     }
 
-    .p-picklist[${attributeSelectorState}] .p-picklist-buttons .p-button {
+    .mantle-picklist[${attributeSelectorState}] .mantle-picklist-buttons .mantle-button {
         margin-right: var(--inline-spacing);
         margin-bottom: 0;
     }
 
-    .p-picklist[${attributeSelectorState}] .p-picklist-buttons .p-button:last-child {
+    .mantle-picklist[${attributeSelectorState}] .mantle-picklist-buttons .mantle-button:last-child {
         margin-right: 0;
     }
 }
 `;
 
-                styleElementRef.current.innerHTML = innerHTML;
+                styleElementRef.current.innerHTML = mantleCssSelectors(innerHTML);
             }
         };
 

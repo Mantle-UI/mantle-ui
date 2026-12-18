@@ -11,12 +11,12 @@ const classes = {
 
 const styles = `
 @layer primereact {
-  .p-progressbar {
+  .mantle-progressbar {
       position: relative;
       overflow: hidden;
   }
   
-  .p-progressbar-determinate .p-progressbar-value {
+  .mantle-progressbar-determinate .mantle-progressbar-value {
       height: 100%;
       width: 0%;
       position: absolute;
@@ -28,11 +28,11 @@ const styles = `
       overflow: hidden;
   }
   
-  .p-progressbar-determinate .p-progressbar-label {
+  .mantle-progressbar-determinate .mantle-progressbar-label {
       display: inline-flex;
   }
   
-  .p-progressbar-determinate .p-progressbar-label-overlay {
+  .mantle-progressbar-determinate .mantle-progressbar-label-overlay {
       position: absolute;
       inset-block: 0;
       inset-inline-start: 0;
@@ -42,7 +42,7 @@ const styles = `
       justify-content: center;
   }
 
-  .p-progressbar-determinate .p-progressbar-label-overlay > .p-progressbar-label {
+  .mantle-progressbar-determinate .mantle-progressbar-label-overlay > .mantle-progressbar-label {
       display: block;
       min-inline-size: 0;
       overflow: hidden;
@@ -50,7 +50,7 @@ const styles = `
       text-overflow: ellipsis;
   }
 
-  .p-progressbar-determinate .p-progressbar-label-overlay-track {
+  .mantle-progressbar-determinate .mantle-progressbar-label-overlay-track {
       inset-inline-start: var(--p-progressbar-value-size);
       inset-inline-end: 0;
       inline-size: auto;
@@ -58,7 +58,7 @@ const styles = `
       justify-content: flex-start;
   }
 
-  .p-progressbar-determinate .p-progressbar-label-overlay-track-overlap {
+  .mantle-progressbar-determinate .mantle-progressbar-label-overlay-track-overlap {
       inline-size: 100%;
       box-sizing: border-box;
       padding-inline: .125rem;
@@ -66,18 +66,18 @@ const styles = `
 
   /* Track captions use a paired overlay surface and ink instead of assuming
      that the unfilled track follows the document's light/dark palette. */
-  .p-progressbar-determinate .p-progressbar-label-overlay-track > .p-progressbar-label,
-  .p-progressbar-determinate .p-progressbar-label-overlay-track-overlap > .p-progressbar-label {
+  .mantle-progressbar-determinate .mantle-progressbar-label-overlay-track > .mantle-progressbar-label,
+  .mantle-progressbar-determinate .mantle-progressbar-label-overlay-track-overlap > .mantle-progressbar-label {
       padding-inline: .25rem;
       border-radius: .25rem;
       background: var(--mantle-overlay-background, var(--mantle-surface-overlay, Canvas));
   }
 
-  .p-progressbar-determinate .p-progressbar-value-animate {
+  .mantle-progressbar-determinate .mantle-progressbar-value-animate {
       transition: width 1s ease-in-out;
   }
   
-  .p-progressbar-indeterminate .p-progressbar-value::before {
+  .mantle-progressbar-indeterminate .mantle-progressbar-value::before {
         content: '';
         position: absolute;
         background-color: inherit;
@@ -89,7 +89,7 @@ const styles = `
                 animation: p-progressbar-indeterminate-anim 2.1s cubic-bezier(0.65, 0.815, 0.735, 0.395) infinite;
   }
   
-  .p-progressbar-indeterminate .p-progressbar-value::after {
+  .mantle-progressbar-indeterminate .mantle-progressbar-value::after {
       content: '';
       position: absolute;
       background-color: inherit;

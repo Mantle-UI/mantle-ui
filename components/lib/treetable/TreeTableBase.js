@@ -4,25 +4,25 @@ import { classNames } from '../utils/Utils';
 
 const styles = `
 @layer primereact {
-    .p-treetable {
+    .mantle-treetable {
         position: relative;
     }
-    .p-treetable > .p-treetable-wrapper {
+    .mantle-treetable > .mantle-treetable-wrapper {
         overflow: auto;
     }
-    .p-treetable table {
+    .mantle-treetable table {
         border-collapse: collapse;
         width: 100%;
         table-layout: fixed;
     }
-    .p-treetable .p-sortable-column {
+    .mantle-treetable .mantle-sortable-column {
         cursor: pointer;
         user-select: none;
     }
-    .p-treetable-selectable .p-treetable-tbody > tr {
+    .mantle-treetable-selectable .mantle-treetable-tbody > tr {
         cursor: pointer;
     }
-    .p-treetable-toggler {
+    .mantle-treetable-toggler {
         cursor: pointer;
         user-select: none;
         display: inline-flex;
@@ -34,30 +34,30 @@ const styles = `
         overflow: hidden;
         position: relative;
     }
-    .p-treetable-toggler + .p-checkbox {
+    .mantle-treetable-toggler + .mantle-checkbox {
         margin-inline-end: 0.5rem;
         vertical-align: middle;
     }
-    .p-treetable-toggler + .p-checkbox + span {
+    .mantle-treetable-toggler + .mantle-checkbox + span {
         vertical-align: middle;
     }
     /* Resizable */
-    .p-treetable-resizable > .p-treetable-wrapper {
+    .mantle-treetable-resizable > .mantle-treetable-wrapper {
         overflow-x: auto;
     }
-    .p-treetable-resizable .p-treetable-thead > tr > th,
-    .p-treetable-resizable .p-treetable-tfoot > tr > td,
-    .p-treetable-resizable .p-treetable-tbody > tr > td {
+    .mantle-treetable-resizable .mantle-treetable-thead > tr > th,
+    .mantle-treetable-resizable .mantle-treetable-tfoot > tr > td,
+    .mantle-treetable-resizable .mantle-treetable-tbody > tr > td {
         overflow: hidden;
     }
-    .p-treetable-resizable .p-resizable-column {
+    .mantle-treetable-resizable .mantle-resizable-column {
         background-clip: padding-box;
         position: relative;
     }
-    .p-treetable-resizable-fit .p-resizable-column:last-child .p-column-resizer {
+    .mantle-treetable-resizable-fit .mantle-resizable-column:last-child .mantle-column-resizer {
         display: none;
     }
-    .p-treetable .p-column-resizer {
+    .mantle-treetable .mantle-column-resizer {
         display: block;
         position: absolute;
         top: 0;
@@ -69,45 +69,45 @@ const styles = `
         cursor: col-resize;
         border: 1px solid transparent;
     }
-    .p-treetable .p-column-resizer-helper {
+    .mantle-treetable .mantle-column-resizer-helper {
         width: 1px;
         position: absolute;
         z-index: 10;
         display: none;
     }
     /* Scrollable */
-    .p-treetable-scrollable-wrapper {
+    .mantle-treetable-scrollable-wrapper {
         position: relative;
     }
-    .p-treetable-scrollable-header,
-    .p-treetable-scrollable-footer {
+    .mantle-treetable-scrollable-header,
+    .mantle-treetable-scrollable-footer {
         overflow: hidden;
         border: 0 none;
     }
-    .p-treetable-scrollable-body {
+    .mantle-treetable-scrollable-body {
         overflow: auto;
         position: relative;
     }
-    .p-treetable-virtual-table {
+    .mantle-treetable-virtual-table {
         position: absolute;
     }
     /* Frozen Columns */
-    .p-treetable-frozen-view .p-treetable-scrollable-body {
+    .mantle-treetable-frozen-view .mantle-treetable-scrollable-body {
         overflow: hidden;
     }
-    .p-treetable-unfrozen-view {
+    .mantle-treetable-unfrozen-view {
         position: absolute;
         top: 0px;
         left: 0px;
     }
     /* Reorder */
-    .p-treetable-reorder-indicator-up,
-    .p-treetable-reorder-indicator-down {
+    .mantle-treetable-reorder-indicator-up,
+    .mantle-treetable-reorder-indicator-down {
         position: absolute;
         display: none;
     }
     /* Loader */
-    .p-treetable .p-treetable-loading-overlay {
+    .mantle-treetable .mantle-treetable-loading-overlay {
         position: absolute;
         display: flex;
         align-items: center;
@@ -115,21 +115,21 @@ const styles = `
         z-index: 2;
     }
     /* Alignment */
-    .p-treetable .p-treetable-thead > tr > th.p-align-left > .p-column-header-content,
-    .p-treetable .p-treetable-tbody > tr > td.p-align-left,
-    .p-treetable .p-treetable-tfoot > tr > td.p-align-left {
+    .mantle-treetable .mantle-treetable-thead > tr > th.mantle-align-left > .mantle-column-header-content,
+    .mantle-treetable .mantle-treetable-tbody > tr > td.mantle-align-left,
+    .mantle-treetable .mantle-treetable-tfoot > tr > td.mantle-align-left {
         text-align: left;
         justify-content: flex-start;
     }
-    .p-treetable .p-treetable-thead > tr > th.p-align-right > .p-column-header-content,
-    .p-treetable .p-treetable-tbody > tr > td.p-align-right,
-    .p-treetable .p-treetable-tfoot > tr > td.p-align-right {
+    .mantle-treetable .mantle-treetable-thead > tr > th.mantle-align-right > .mantle-column-header-content,
+    .mantle-treetable .mantle-treetable-tbody > tr > td.mantle-align-right,
+    .mantle-treetable .mantle-treetable-tfoot > tr > td.mantle-align-right {
         text-align: right;
         justify-content: flex-end;
     }
-    .p-treetable .p-treetable-thead > tr > th.p-align-center > .p-column-header-content,
-    .p-treetable .p-treetable-tbody > tr > td.p-align-center,
-    .p-treetable .p-treetable-tfoot > tr > td.p-align-center {
+    .mantle-treetable .mantle-treetable-thead > tr > th.mantle-align-center > .mantle-column-header-content,
+    .mantle-treetable .mantle-treetable-tbody > tr > td.mantle-align-center,
+    .mantle-treetable .mantle-treetable-tfoot > tr > td.mantle-align-center {
         text-align: center;
         justify-content: center;
     }

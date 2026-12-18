@@ -14,7 +14,7 @@ export function positionCascadingSubmenu(submenu) {
     const flipped = preferredSpace < submenuWidth && alternateSpace > preferredSpace;
     const openLeft = flipped ? !preferLeft : preferLeft;
 
-    submenu.classList.toggle('p-submenu-list-flipped', flipped);
+    DomHandler.toggleClass(submenu, 'p-submenu-list-flipped', flipped);
     submenu.style.left = (openLeft ? -submenuWidth : width) + 'px';
     submenu.style.top = Math.min(0, viewport.clientHeight - top - submenu.offsetHeight) + 'px';
 }

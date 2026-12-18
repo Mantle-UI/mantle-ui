@@ -4,19 +4,19 @@ import { classNames } from '../utils/Utils';
 
 const styles = `
 @layer primereact {
-    .p-contextmenu ul {
+    .mantle-contextmenu ul {
         margin: 0;
         padding: 0;
         list-style: none;
     }
 
-    .p-contextmenu .p-submenu-list {
+    .mantle-contextmenu .mantle-submenu-list {
         position: absolute;
         min-width: 100%;
         z-index: 1;
     }
 
-    .p-contextmenu .p-menuitem-link {
+    .mantle-contextmenu .mantle-menuitem-link {
         cursor: pointer;
         display: flex;
         align-items: center;
@@ -25,27 +25,27 @@ const styles = `
         position: relative;
     }
 
-    .p-contextmenu .p-menuitem-text {
+    .mantle-contextmenu .mantle-menuitem-text {
         line-height: 1;
     }
 
-    .p-contextmenu .p-menuitem {
+    .mantle-contextmenu .mantle-menuitem {
         position: relative;
     }
 
-    .p-contextmenu [data-mantle-default-cascade-arrow]:dir(rtl) {
+    .mantle-contextmenu [data-mantle-default-cascade-arrow]:dir(rtl) {
         transform: scaleX(-1);
     }
 
-    .p-contextmenu .p-menuitem-link .p-submenu-icon {
+    .mantle-contextmenu .mantle-menuitem-link .mantle-submenu-icon {
         margin-inline-start: auto;
     }
 
-    .p-contextmenu-enter {
+    .mantle-contextmenu-enter {
         opacity: 0;
     }
 
-    .p-contextmenu-enter-active {
+    .mantle-contextmenu-enter-active {
         opacity: 1;
         transition: opacity 250ms;
     }

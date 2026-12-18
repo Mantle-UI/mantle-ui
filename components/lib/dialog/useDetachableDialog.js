@@ -1,3 +1,4 @@
+import { DomHandler } from '../utils/Utils';
 import * as React from 'react';
 import { createPortal } from 'react-dom';
 
@@ -69,7 +70,7 @@ function mirrorAppearance(source, target, nonce) {
             }
 
             if (isBody) {
-                copy.classList.toggle('p-overflow-hidden', bodyLocked);
+                DomHandler.toggleClass(copy, 'p-overflow-hidden', bodyLocked);
 
                 if (localScrollbarWidth) {
                     copy.style.setProperty('--scrollbar-width', localScrollbarWidth);

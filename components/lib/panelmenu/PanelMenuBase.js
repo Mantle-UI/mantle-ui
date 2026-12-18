@@ -33,7 +33,7 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-panelmenu .p-panelmenu-header-link {
+    .mantle-panelmenu .mantle-panelmenu-header-link {
         display: flex;
         align-items: center;
         user-select: none;
@@ -42,17 +42,17 @@ const styles = `
         text-decoration: none;
     }
 
-    .p-panelmenu .p-panelmenu-header-link:focus {
+    .mantle-panelmenu .mantle-panelmenu-header-link:focus {
         z-index: 1;
     }
 
-    .p-panelmenu .p-submenu-list {
+    .mantle-panelmenu .mantle-submenu-list {
         margin: 0;
         padding: 0;
         list-style: none;
     }
 
-    .p-panelmenu .p-menuitem-link {
+    .mantle-panelmenu .mantle-menuitem-link {
         display: flex;
         align-items: center;
         user-select: none;
@@ -63,7 +63,7 @@ const styles = `
         overflow: hidden;
     }
 
-    .p-panelmenu .p-menuitem-text {
+    .mantle-panelmenu .mantle-menuitem-text {
         line-height: 1;
     }
 }

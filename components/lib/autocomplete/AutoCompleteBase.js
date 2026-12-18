@@ -43,12 +43,12 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-autocomplete {
+    .mantle-autocomplete {
         display: inline-flex;
         position: relative;
     }
     
-    .p-autocomplete-loader {
+    .mantle-autocomplete-loader {
         position: relative;
         align-self: center;
         flex: 0 0 1rem;
@@ -58,46 +58,46 @@ const styles = `
         pointer-events: none;
     }
     
-    .p-autocomplete-dd .p-autocomplete-input {
+    .mantle-autocomplete-dd .mantle-autocomplete-input {
         flex: 1 1 auto;
         width: 1%;
     }
     
-    .p-autocomplete-dd .p-autocomplete-input,
-    .p-autocomplete-dd .p-autocomplete-multiple-container {
+    .mantle-autocomplete-dd .mantle-autocomplete-input,
+    .mantle-autocomplete-dd .mantle-autocomplete-multiple-container {
          border-top-right-radius: 0;
          border-bottom-right-radius: 0;
      }
     
-    .p-autocomplete-dd .p-autocomplete-dropdown {
+    .mantle-autocomplete-dd .mantle-autocomplete-dropdown {
          border-top-left-radius: 0;
          border-bottom-left-radius: 0px;
     }
     
-    .p-autocomplete .p-autocomplete-panel {
+    .mantle-autocomplete .mantle-autocomplete-panel {
         min-width: 100%;
     }
     
-    .p-autocomplete-panel {
+    .mantle-autocomplete-panel {
         position: absolute;
         top: 0;
         left: 0;
     }
     
-    .p-autocomplete-items {
+    .mantle-autocomplete-items {
         margin: 0;
         padding: 0;
         list-style-type: none;
     }
     
-    .p-autocomplete-item {
+    .mantle-autocomplete-item {
         cursor: pointer;
         white-space: nowrap;
         position: relative;
         overflow: hidden;
     }
     
-    .p-autocomplete-multiple-container {
+    .mantle-autocomplete-multiple-container {
         margin: 0;
         padding: 0;
         list-style-type: none;
@@ -108,23 +108,23 @@ const styles = `
         flex-wrap: wrap;
     }
     
-    .p-autocomplete-token {
+    .mantle-autocomplete-token {
         cursor: default;
         display: inline-flex;
         align-items: center;
         flex: 0 0 auto;
     }
     
-    .p-autocomplete-token-icon {
+    .mantle-autocomplete-token-icon {
         cursor: pointer;
     }
     
-    .p-autocomplete-input-token {
+    .mantle-autocomplete-input-token {
         flex: 1 1 auto;
         display: inline-flex;
     }
     
-    .p-autocomplete-input-token input {
+    .mantle-autocomplete-input-token input {
         border: 0 none;
         outline: 0 none;
         background-color: transparent;
@@ -135,15 +135,15 @@ const styles = `
         width: 100%;
     }
     
-    .p-fluid .p-autocomplete {
+    :is(.mantle-fluid,.p-fluid) .mantle-autocomplete {
         display: flex;
     }
     
-    .p-fluid .p-autocomplete-dd .p-autocomplete-input {
+    :is(.mantle-fluid,.p-fluid) .mantle-autocomplete-dd .mantle-autocomplete-input {
         width: 1%;
     }
     
-    .p-autocomplete-items-wrapper {
+    .mantle-autocomplete-items-wrapper {
         overflow: auto;
     } 
 }

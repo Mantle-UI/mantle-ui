@@ -7,7 +7,7 @@ const classes = {
 };
 const styles = `
 @layer primereact {
-    .p-progress-spinner {
+    .mantle-progress-spinner {
         position: relative;
         margin: 0 auto;
         width: 100px;
@@ -15,13 +15,13 @@ const styles = `
         display: inline-block;
     }
     
-    .p-progress-spinner::before {
+    .mantle-progress-spinner::before {
         content: '';
         display: block;
         padding-top: 100%;
     }
     
-    .p-progress-spinner-svg {
+    .mantle-progress-spinner-svg {
         animation: p-progress-spinner-rotate 2s linear infinite;
         height: 100%;
         transform-origin: center center;
@@ -34,7 +34,7 @@ const styles = `
         margin: auto;
     }
     
-    .p-progress-spinner-circle {
+    .mantle-progress-spinner-circle {
         stroke-dasharray: 89, 200;
         stroke-dashoffset: 0;
         stroke: #d62d20;

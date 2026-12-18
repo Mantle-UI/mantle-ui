@@ -39,25 +39,25 @@ const classes = {
 };
 
 const styles = `
-    .p-tree-container {
+    .mantle-tree-container {
         margin: 0;
         padding: 0;
         list-style-type: none;
         overflow: auto;
     }
 
-    :where(.p-treenode-children) {
+    :where(.mantle-treenode-children) {
         margin: 0;
         padding: 0;
         list-style-type: none;
     }
 
-    .p-treenode-selectable {
+    .mantle-treenode-selectable {
         cursor: pointer;
         user-select: none;
     }
 
-    .p-tree-toggler {
+    .mantle-tree-toggler {
         cursor: pointer;
         user-select: none;
         display: inline-flex;
@@ -68,41 +68,41 @@ const styles = `
         position: relative;
     }
 
-    .p-tree-toggler [data-p-tree-expand-icon]:dir(rtl) {
+    .mantle-tree-toggler [data-p-tree-expand-icon]:dir(rtl) {
         transform: scaleX(-1);
     }
 
-    .p-treenode-leaf > .p-treenode-content .p-tree-toggler {
+    .mantle-treenode-leaf > .mantle-treenode-content .mantle-tree-toggler {
         visibility: hidden;
     }
 
-    .p-treenode-content {
+    .mantle-treenode-content {
         display: flex;
         align-items: center;
     }
 
-    .p-tree-filter {
+    .mantle-tree-filter {
         width: 100%;
     }
 
-    .p-tree-filter-container {
+    .mantle-tree-filter-container {
         position: relative;
         display: block;
         width: 100%;
     }
 
-    .p-tree-filter-icon {
+    .mantle-tree-filter-icon {
         position: absolute;
         top: 50%;
         margin-top: -.5rem;
     }
 
-    .p-tree-loading {
+    .mantle-tree-loading {
         position: relative;
         min-height: 4rem;
     }
 
-    .p-tree .p-tree-loading-overlay {
+    .mantle-tree .mantle-tree-loading-overlay {
         position: absolute;
         z-index: 1;
         display: flex;

@@ -84,29 +84,29 @@ for (const owner of names) {
 }
 
 // Include component values referenced by appearance rules. Prefer an explicit
-// composite selector to a reusable child class (e.g. .p-calendar .p-inputtext).
+// composite selector to a reusable child class (e.g. .mantle-calendar .mantle-inputtext).
 // Keep structural shared values and manual links above for emitters using raw
 // markers rather than importing a React component.
 const cssAliases = new Map([
-    ['p-datepicker', 'calendar'],
-    ['p-monthpicker', 'calendar'],
-    ['p-yearpicker', 'calendar'],
-    ['p-timepicker', 'calendar'],
-    ['p-float-label', 'floatlabel'],
-    ['p-input-icon', 'inputicon'],
-    ['p-icon-field', 'iconfield'],
-    ['p-button-group', 'buttongroup'],
-    ['p-confirm-dialog', 'confirmdialog'],
-    ['p-confirm-popup', 'confirmpopup'],
-    ['p-inline-message', 'message'],
-    ['p-treenode', 'tree'],
-    ['p-column-filter-overlay', 'datatable']
+    ['mantle-datepicker', 'calendar'],
+    ['mantle-monthpicker', 'calendar'],
+    ['mantle-yearpicker', 'calendar'],
+    ['mantle-timepicker', 'calendar'],
+    ['mantle-float-label', 'floatlabel'],
+    ['mantle-input-icon', 'inputicon'],
+    ['mantle-icon-field', 'iconfield'],
+    ['mantle-button-group', 'buttongroup'],
+    ['mantle-confirm-dialog', 'confirmdialog'],
+    ['mantle-confirm-popup', 'confirmpopup'],
+    ['mantle-inline-message', 'message'],
+    ['mantle-treenode', 'tree'],
+    ['mantle-column-filter-overlay', 'datatable']
 ]);
 const classOwner = (name) => {
     const matched = [...cssAliases].find(([alias]) => name === alias || name.startsWith(alias + '-'));
     if (matched) return known.has(matched[1]) ? matched[1] : undefined;
-    if (!name.startsWith('p-')) return;
-    const bits = name.slice(2).split('-');
+    if (!name.startsWith('mantle-')) return;
+    const bits = name.slice('mantle-'.length).split('-');
     while (bits.length) {
         const key = bits.join('');
         if (known.has(key)) return key;

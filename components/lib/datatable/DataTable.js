@@ -8,7 +8,7 @@ import { ArrowDownIcon } from '../icons/arrowdown';
 import { ArrowUpIcon } from '../icons/arrowup';
 import { SpinnerIcon } from '../icons/spinner';
 import { Paginator } from '../paginator/Paginator';
-import { DomHandler, IconUtils, ObjectUtils, UniqueComponentId, classNames } from '../utils/Utils';
+import { DomHandler, IconUtils, ObjectUtils, UniqueComponentId, classNames, mantleCssSelectors } from '../utils/Utils';
 import { VirtualScroller } from '../virtualscroller/VirtualScroller';
 import { DataTableBase } from './DataTableBase';
 import { useFrozenColumnLayout } from './FrozenColumn';
@@ -420,7 +420,7 @@ export const DataTable = React.forwardRef((inProps, ref) => {
             `;
         });
 
-        styleElement.current.innerHTML = innerHTML;
+        styleElement.current.innerHTML = mantleCssSelectors(innerHTML);
     };
 
     const restoreColumnWidths = () => {
@@ -669,7 +669,7 @@ export const DataTable = React.forwardRef((inProps, ref) => {
             `;
         });
 
-        styleElement.current.innerHTML = innerHTML;
+        styleElement.current.innerHTML = mantleCssSelectors(innerHTML);
     };
 
     const bindColumnResizeEvents = () => {
@@ -867,7 +867,7 @@ export const DataTable = React.forwardRef((inProps, ref) => {
 }
         `;
 
-        beforeResizeStyleElement.current.innerHTML = innerHTML;
+        beforeResizeStyleElement.current.innerHTML = mantleCssSelectors(innerHTML);
     };
 
     const createStyleElement = () => {
@@ -883,35 +883,35 @@ export const DataTable = React.forwardRef((inProps, ref) => {
             let gridLinesSelector = `.p-datatable[${attributeSelector.current}].p-datatable-gridlines > ${tableSelector}`;
             let innerHTML = `
 @media screen and (max-width: ${props.breakpoint}) {
-    ${selector} > .p-datatable-thead > tr > th,
-    ${selector} > .p-datatable-tfoot > tr > td {
+    ${selector} > .mantle-datatable-thead > tr > th,
+    ${selector} > .mantle-datatable-tfoot > tr > td {
         display: none;
     }
 
-    ${selector} > .p-datatable-tbody > tr > td {
+    ${selector} > .mantle-datatable-tbody > tr > td {
         display: flex;
         width: 100%;
         align-items: center;
         justify-content: space-between;
     }
 
-    ${selector} > .p-datatable-tbody > tr > td:not(:last-child) {
+    ${selector} > .mantle-datatable-tbody > tr > td:not(:last-child) {
         border: 0 none;
     }
 
-    ${gridLinesSelector} > .p-datatable-tbody > tr > td:last-child {
+    ${gridLinesSelector} > .mantle-datatable-tbody > tr > td:last-child {
         border-top: 0;
         border-right: 0;
         border-left: 0;
     }
 
-    ${selector} > .p-datatable-tbody > tr > td > .p-column-title {
+    ${selector} > .mantle-datatable-tbody > tr > td > .mantle-column-title {
         display: block;
     }
 }
 `;
 
-            responsiveStyleElement.current.innerHTML = innerHTML;
+            responsiveStyleElement.current.innerHTML = mantleCssSelectors(innerHTML);
         }
     };
 

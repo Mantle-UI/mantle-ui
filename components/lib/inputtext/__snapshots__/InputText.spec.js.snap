@@ -3,7 +3,7 @@
 exports[`InputText when input has className only 1 className is printed 1`] = `
 <div>
   <input
-    class="jest p-inputtext p-component p-filled"
+    class="jest p-inputtext p-component mantle-inputtext mantle-component p-filled mantle-filled"
     data-mantle-standalone-inputtext=""
     data-pc-name="inputtext"
     data-pc-section="root"
@@ -14,7 +14,7 @@ exports[`InputText when input has className only 1 className is printed 1`] = `
 exports[`InputText when input is blank it should not have filled state 1`] = `
 <div>
   <input
-    class="p-inputtext p-component"
+    class="p-inputtext p-component mantle-inputtext mantle-component"
     data-mantle-standalone-inputtext=""
     data-pc-name="inputtext"
     data-pc-section="root"
@@ -25,7 +25,7 @@ exports[`InputText when input is blank it should not have filled state 1`] = `
 exports[`InputText when input is disabled it should render as disabled 1`] = `
 <div>
   <input
-    class="p-inputtext p-component p-disabled"
+    class="p-inputtext p-component p-disabled mantle-inputtext mantle-component mantle-disabled"
     data-mantle-standalone-inputtext=""
     data-pc-name="inputtext"
     data-pc-section="root"
@@ -37,7 +37,7 @@ exports[`InputText when input is disabled it should render as disabled 1`] = `
 exports[`InputText when input is enabled then input accepts data entry and have filled state 1`] = `
 <div>
   <input
-    class="p-inputtext p-component p-filled"
+    class="p-inputtext p-component mantle-inputtext mantle-component p-filled mantle-filled"
     data-mantle-standalone-inputtext=""
     data-pc-name="inputtext"
     data-pc-section="root"
@@ -48,7 +48,7 @@ exports[`InputText when input is enabled then input accepts data entry and have 
 exports[`InputText when input is is set for validation only 1`] = `
 <div>
   <input
-    class="p-inputtext p-component p-filled"
+    class="p-inputtext p-component mantle-inputtext mantle-component p-filled mantle-filled"
     data-mantle-standalone-inputtext=""
     data-pc-name="inputtext"
     data-pc-section="root"

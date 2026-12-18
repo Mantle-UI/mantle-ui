@@ -269,7 +269,7 @@ export const GalleriaItem = React.memo(
             return (
                 <li {...indicatorProps} key={key}>
                     {indicator || (
-                        <button {...tabProps} type="button" className="p-link">
+                        <button {...tabProps} type="button" className="p-link mantle-link">
                             <Ripple />
                         </button>
                     )}

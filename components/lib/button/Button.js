@@ -126,7 +126,7 @@ export const Button = React.memo(
         return (
             <>
                 {useTooltipWrapper ? (
-                    <div ref={tooltipTargetRef} className="p-tooltip-target-wrapper">
+                    <div ref={tooltipTargetRef} className="p-tooltip-target-wrapper mantle-tooltip-target-wrapper">
                         {button}
                     </div>
                 ) : (

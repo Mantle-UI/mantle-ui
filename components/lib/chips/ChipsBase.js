@@ -3,11 +3,11 @@ import { classNames } from '../utils/Utils';
 
 const styles = `
 @layer primereact {
-    .p-chips {
+    .mantle-chips {
         display: inline-flex;
     }
     
-    .p-chips-multiple-container {
+    .mantle-chips-multiple-container {
         margin: 0;
         padding: 0;
         list-style-type: none;
@@ -18,23 +18,23 @@ const styles = `
         flex-wrap: wrap;
     }
     
-    .p-chips-token {
+    .mantle-chips-token {
         cursor: default;
         display: inline-flex;
         align-items: center;
         flex: 0 0 auto;
     }
     
-    .p-chips-input-token {
+    .mantle-chips-input-token {
         flex: 1 1 auto;
         display: inline-flex;
     }
     
-    .p-chips-token-icon {
+    .mantle-chips-token-icon {
         cursor: pointer;
     }
     
-    .p-chips-input-token input {
+    .mantle-chips-input-token input {
         border: 0 none;
         outline: 0 none;
         background-color: transparent;
@@ -45,29 +45,29 @@ const styles = `
         width: 100%;
     }
     
-    .p-fluid .p-chips {
+    :is(.mantle-fluid,.p-fluid) .mantle-chips {
         display: flex;
     }
     
-    .p-chips-icon-left,
-    .p-chips-icon-right {
+    .mantle-chips-icon-left,
+    .mantle-chips-icon-right {
         position: relative;
         display: inline-block;
     }
     
-    .p-chips-icon-left > i,
-    .p-chips-icon-right > i,
-    .p-chips-icon-left > svg,
-    .p-chips-icon-right > svg,
-    .p-chips-icon-left > .p-chips-prefix,
-    .p-chips-icon-right > .p-chips-suffix {
+    .mantle-chips-icon-left > i,
+    .mantle-chips-icon-right > i,
+    .mantle-chips-icon-left > svg,
+    .mantle-chips-icon-right > svg,
+    .mantle-chips-icon-left > .mantle-chips-prefix,
+    .mantle-chips-icon-right > .mantle-chips-suffix {
         position: absolute;
         top: 50%;
         margin-top: -0.5rem;
     }
     
-    .p-fluid .p-chips-icon-left,
-    .p-fluid .p-chips-icon-right {
+    :is(.mantle-fluid,.p-fluid) .mantle-chips-icon-left,
+    :is(.mantle-fluid,.p-fluid) .mantle-chips-icon-right {
         display: block;
         width: 100%;
     }

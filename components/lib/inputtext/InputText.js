@@ -102,7 +102,7 @@ export const InputText = React.memo(
         return (
             <>
                 {useTooltipWrapper ? (
-                    <div className="p-tooltip-target-wrapper p-inputwrapper" ref={tooltipTargetRef}>
+                    <div className="p-tooltip-target-wrapper p-inputwrapper mantle-tooltip-target-wrapper mantle-inputwrapper" ref={tooltipTargetRef}>
                         {input}
                     </div>
                 ) : (

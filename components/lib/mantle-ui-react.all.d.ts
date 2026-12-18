@@ -774,7 +774,7 @@ export type {
 } from './treetable/treetable';
 export { TriStateCheckbox } from './tristatecheckbox/tristatecheckbox';
 export type { TriStateCheckboxPassThroughType, TriStateCheckboxPassThroughMethodOptions, TriStateCheckboxPassThroughOptions, TriStateCheckboxChangeEvent, TriStateCheckboxProps } from './tristatecheckbox/tristatecheckbox';
-export { classNames, mergeProps, EventBus, mask, UniqueComponentId, DomHandler, ObjectUtils, IconUtils, ZIndexUtils } from './utils/utils';
+export { classNames, mergeProps, EventBus, mask, UniqueComponentId, withMantleClassNames, mantleCssSelectors, mantleTransitionClassNames, DomHandler, ObjectUtils, IconUtils, ZIndexUtils } from './utils/utils';
 export type { IconOptions, IconType, TemplateType, PassThroughType } from './utils/utils';
 export { VirtualScroller } from './virtualscroller/virtualscroller';
 export type {

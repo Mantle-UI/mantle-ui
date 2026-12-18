@@ -3825,7 +3825,7 @@ export const Calendar = React.memo(
             return (
                 <span {...dayLabelProps}>
                     {content}
-                    {selected && <div aria-live="polite" className="p-hidden-accessible" data-p-hidden-accessible={true} pt={ptm('hiddenSelectedDay')} />}
+                    {selected && <div aria-live="polite" className="p-hidden-accessible mantle-hidden-accessible" data-p-hidden-accessible={true} pt={ptm('hiddenSelectedDay')} />}
                 </span>
             );
         };
@@ -4646,7 +4646,7 @@ export const Calendar = React.memo(
                                 <span key={`month${i + 1}`} {...monthProps}>
                                     {m}
                                     {selected && (
-                                        <div key="selected-month" aria-live="polite" className="p-hidden-accessible" data-p-hidden-accessible={true} pt={ptm('hiddenMonth')}>
+                                        <div key="selected-month" aria-live="polite" className="p-hidden-accessible mantle-hidden-accessible" data-p-hidden-accessible={true} pt={ptm('hiddenMonth')}>
                                             {m}
                                         </div>
                                     )}
@@ -4696,7 +4696,7 @@ export const Calendar = React.memo(
                                 <span key={`year${i + 1}`} {...yearProps}>
                                     {y}
                                     {selected && (
-                                        <div key="selected-year" aria-live="polite" className="p-hidden-accessible" data-p-hidden-accessible={true} pt={ptm('hiddenYear')}>
+                                        <div key="selected-year" aria-live="polite" className="p-hidden-accessible mantle-hidden-accessible" data-p-hidden-accessible={true} pt={ptm('hiddenYear')}>
                                             {y}
                                         </div>
                                     )}

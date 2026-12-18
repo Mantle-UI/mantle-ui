@@ -9,7 +9,7 @@ import { WindowMaximizeIcon } from '../icons/windowmaximize';
 import { WindowMinimizeIcon } from '../icons/windowminimize';
 import { Portal } from '../portal/Portal';
 import { Ripple } from '../ripple/Ripple';
-import { DomHandler, IconUtils, ObjectUtils, UniqueComponentId, ZIndexUtils, classNames } from '../utils/Utils';
+import { DomHandler, IconUtils, ObjectUtils, UniqueComponentId, ZIndexUtils, classNames, mantleCssSelectors } from '../utils/Utils';
 import { DialogBase } from './DialogBase';
 import { useDetachableDialog } from './useDetachableDialog';
 
@@ -378,7 +378,7 @@ export const Dialog = React.forwardRef((inProps, ref) => {
             `;
         }
 
-        styleElement.current.innerHTML = innerHTML;
+        styleElement.current.innerHTML = mantleCssSelectors(innerHTML);
     };
 
     const destroyStyle = () => {
@@ -667,7 +667,7 @@ export const Dialog = React.forwardRef((inProps, ref) => {
 
     const createResizer = () => {
         if (props.resizable && !minimized && !detached) {
-            return <span className="p-resizable-handle" style={{ zIndex: 90 }} onMouseDown={onResizeStart} />;
+            return <span className="p-resizable-handle mantle-resizable-handle" style={{ zIndex: 90 }} onMouseDown={onResizeStart} />;
         }
 
         return null;

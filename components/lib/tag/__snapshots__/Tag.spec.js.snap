@@ -3,12 +3,12 @@
 exports[`Tag default 1`] = `
 <div>
   <span
-    class="p-tag p-component"
+    class="p-tag p-component mantle-tag mantle-component"
     data-pc-name="tag"
     data-pc-section="root"
   >
     <span
-      class="p-tag-value"
+      class="p-tag-value mantle-tag-value"
       data-pc-section="value"
     />
   </span>
@@ -18,16 +18,16 @@ exports[`Tag default 1`] = `
 exports[`Tag icon 1`] = `
 <div>
   <span
-    class="p-tag p-component"
+    class="p-tag p-component mantle-tag mantle-component"
     data-pc-name="tag"
     data-pc-section="root"
   >
     <span
-      class="p-tag-icon pi pi-check"
+      class="p-tag-icon mantle-tag-icon pi pi-check"
       data-pc-section="icon"
     />
     <span
-      class="p-tag-value"
+      class="p-tag-value mantle-tag-value"
       data-pc-section="value"
     />
   </span>
@@ -37,12 +37,12 @@ exports[`Tag icon 1`] = `
 exports[`Tag rounded 1`] = `
 <div>
   <span
-    class="p-tag p-component p-tag-rounded"
+    class="p-tag p-component p-tag-rounded mantle-tag mantle-component mantle-tag-rounded"
     data-pc-name="tag"
     data-pc-section="root"
   >
     <span
-      class="p-tag-value"
+      class="p-tag-value mantle-tag-value"
       data-pc-section="value"
     />
   </span>
@@ -52,12 +52,12 @@ exports[`Tag rounded 1`] = `
 exports[`Tag sevrity danger 1`] = `
 <div>
   <span
-    class="p-tag p-component p-tag-danger"
+    class="p-tag p-component p-tag-danger mantle-tag mantle-component mantle-tag-danger"
     data-pc-name="tag"
     data-pc-section="root"
   >
     <span
-      class="p-tag-value"
+      class="p-tag-value mantle-tag-value"
       data-pc-section="value"
     />
   </span>
@@ -67,12 +67,12 @@ exports[`Tag sevrity danger 1`] = `
 exports[`Tag sevrity info 1`] = `
 <div>
   <span
-    class="p-tag p-component p-tag-info"
+    class="p-tag p-component p-tag-info mantle-tag mantle-component mantle-tag-info"
     data-pc-name="tag"
     data-pc-section="root"
   >
     <span
-      class="p-tag-value"
+      class="p-tag-value mantle-tag-value"
       data-pc-section="value"
     />
   </span>
@@ -82,12 +82,12 @@ exports[`Tag sevrity info 1`] = `
 exports[`Tag sevrity success 1`] = `
 <div>
   <span
-    class="p-tag p-component p-tag-success"
+    class="p-tag p-component p-tag-success mantle-tag mantle-component mantle-tag-success"
     data-pc-name="tag"
     data-pc-section="root"
   >
     <span
-      class="p-tag-value"
+      class="p-tag-value mantle-tag-value"
       data-pc-section="value"
     />
   </span>
@@ -97,12 +97,12 @@ exports[`Tag sevrity success 1`] = `
 exports[`Tag sevrity warning 1`] = `
 <div>
   <span
-    class="p-tag p-component p-tag-warning"
+    class="p-tag p-component p-tag-warning mantle-tag mantle-component mantle-tag-warning"
     data-pc-name="tag"
     data-pc-section="root"
   >
     <span
-      class="p-tag-value"
+      class="p-tag-value mantle-tag-value"
       data-pc-section="value"
     />
   </span>
@@ -112,12 +112,12 @@ exports[`Tag sevrity warning 1`] = `
 exports[`Tag templating 1`] = `
 <div>
   <span
-    class="p-tag p-component"
+    class="p-tag p-component mantle-tag mantle-component"
     data-pc-name="tag"
     data-pc-section="root"
   >
     <span
-      class="p-tag-value"
+      class="p-tag-value mantle-tag-value"
       data-pc-section="value"
     />
     <span>
@@ -132,12 +132,12 @@ exports[`Tag templating 1`] = `
 exports[`Tag value 1`] = `
 <div>
   <span
-    class="p-tag p-component"
+    class="p-tag p-component mantle-tag mantle-component"
     data-pc-name="tag"
     data-pc-section="root"
   >
     <span
-      class="p-tag-value"
+      class="p-tag-value mantle-tag-value"
       data-pc-section="value"
     >
       jest

@@ -471,7 +471,7 @@ export const Tree = React.memo(
 
             return (
                 <li {...emptyMessageProps}>
-                    <span className="p-treenode-content">{message}</span>
+                    <span className="p-treenode-content mantle-treenode-content">{message}</span>
                 </li>
             );
         };

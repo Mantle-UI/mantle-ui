@@ -25,6 +25,8 @@ import { Checkbox } from '@mantle-ui/react/checkbox';
 import { Dialog } from '@mantle-ui/react/dialog';
 import { Dropdown } from '@mantle-ui/react/dropdown';
 import { InputSwitch } from '@mantle-ui/react/inputswitch';
+import { FloatLabel } from '@mantle-ui/react/floatlabel';
+import { MultiSelect } from '@mantle-ui/react/multiselect';
 import { InputText } from '@mantle-ui/react/inputtext';
 import { Tag } from '@mantle-ui/react/tag';
 IMPORT_PRESET
@@ -37,7 +39,8 @@ function App() {
     return h('section', {style:{display:'grid',gap:12,maxWidth:260,margin:20}},
         h(Button, {id:'action',label:'Run',onClick:()=>setCount(n=>n+1)}),
         h(Button, {id:'blocked',label:'Blocked',disabled:true,onClick:()=>setCount(n=>n+1)}),
-        h(InputText, {id:'name',placeholder:'Name', 'aria-label':'Name'}),
+        h(FloatLabel, null,h(InputText, {id:'name', 'aria-label':'Name'}),h('label',{htmlFor:'name'},'Name')),
+        h(MultiSelect,{id:'classes-multi', display:'chip', options:[{label:'Alpha', value:'alpha'}], value:['alpha']}),
         h(Checkbox, {id:'check',inputId:'check-input',checked,onChange:event=>setChecked(event.checked),'aria-label':'Check'}),
         h(InputSwitch, {id:'switch',inputId:'switch-input',checked:switchOn,onChange:event=>setSwitchOn(event.value),'aria-label':'Switch'}),
         h(Dropdown, {id:'choice',inputId:'choice-input',value:choice,onChange:event=>setChoice(event.value),
@@ -113,6 +116,22 @@ async function run(page, url, mode, scheme) {
         await name.fill('Mantle');
         assert.equal(await name.inputValue(), 'Mantle');
 
+        lastStep = 'style namespace, legacy overrides and imperative state';
+        const widget = page.locator('#classes-multi');
+        const chip = widget.locator('.mantle-multi-select-token.p-multiselect-token');
+        await chip.waitFor();
+        assert.equal(await widget.getAttribute('data-pc-name'), 'multiselect');
+        await page.addStyleTag({ content: '.p-multiselect-token { --legacy-chip-override: preserved; }' });
+        assert.equal(await chip.evaluate((element) => getComputedStyle(element).getPropertyValue('--legacy-chip-override').trim()), 'preserved');
+        await name.blur();
+        assert.equal(await name.evaluate((element) => element.classList.contains('mantle-filled') && element.classList.contains('p-filled')), true);
+        const label = page.locator('label[for=name]');
+        const floated = await label.evaluate((element) => getComputedStyle(element).top);
+        await name.fill('');
+        await name.blur();
+        assert.equal(await name.evaluate((element) => element.classList.contains('mantle-filled') || element.classList.contains('p-filled')), false);
+        assert.notEqual(await label.evaluate((element) => getComputedStyle(element).top), floated);
+
         lastStep = 'native Checkbox and Switch transitions';
         await check.focus();
         await page.keyboard.press('Space');
@@ -151,7 +170,7 @@ async function run(page, url, mode, scheme) {
     }
 }
 
-const report = await runPackedAuraBrowser({ fixture, verify: run, name: 'theme-matrix', presetNames: selected });
+const report = await runPackedAuraBrowser({ fixture, verify: run, name: 'theme-matrix', presetNames: selected, useInstalledPackage: process.env.MANTLE_TEST_INSTALLED === '1' });
 const pairs = report
     .filter(({ mode }) => mode === 'static')
     .map((row) => {

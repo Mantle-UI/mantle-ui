@@ -28,24 +28,24 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-splitbutton {
+    .mantle-splitbutton {
         display: inline-flex;
         position: relative;
     }
 
-    .p-splitbutton .p-splitbutton-defaultbutton,
-    .p-splitbutton.p-button-rounded > .p-splitbutton-defaultbutton.p-button,
-    .p-splitbutton.p-button-outlined > .p-splitbutton-defaultbutton.p-button,
-    .p-splitbutton.p-button-outlined > .p-splitbutton-defaultbutton.p-button-outlined.p-button:hover {
+    .mantle-splitbutton .mantle-splitbutton-defaultbutton,
+    .mantle-splitbutton.mantle-button-rounded > .mantle-splitbutton-defaultbutton.mantle-button,
+    .mantle-splitbutton.mantle-button-outlined > .mantle-splitbutton-defaultbutton.mantle-button,
+    .mantle-splitbutton.mantle-button-outlined > .mantle-splitbutton-defaultbutton.mantle-button-outlined.mantle-button:hover {
         flex: 1 1 auto;
         border-start-end-radius: 0;
         border-end-end-radius: 0;
         border-inline-end: 0 none;
     }
 
-    .p-splitbutton-menubutton,
-    .p-splitbutton.p-button-rounded > .p-splitbutton-menubutton.p-button,
-    .p-splitbutton.p-button-outlined > .p-splitbutton-menubutton.p-button {
+    .mantle-splitbutton-menubutton,
+    .mantle-splitbutton.mantle-button-rounded > .mantle-splitbutton-menubutton.mantle-button,
+    .mantle-splitbutton.mantle-button-outlined > .mantle-splitbutton-menubutton.mantle-button {
         display: flex;
         align-items: center;
         justify-content: center;
@@ -53,11 +53,11 @@ const styles = `
         border-end-start-radius: 0;
     }
 
-    .p-splitbutton .p-menu {
+    .mantle-splitbutton .mantle-menu {
         min-width: 100%;
     }
 
-    .p-fluid .p-splitbutton  {
+    :is(.mantle-fluid,.p-fluid) .mantle-splitbutton  {
         display: flex;
     }
 }

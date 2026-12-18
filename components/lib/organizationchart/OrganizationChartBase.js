@@ -3,24 +3,24 @@ import { classNames } from '../utils/Utils';
 
 const styles = `
 @layer primereact {
-    .p-organizationchart-table {
+    .mantle-organizationchart-table {
         border-spacing: 0;
         border-collapse: separate;
         margin: 0 auto;
     }
     
-    .p-organizationchart-table > tbody > tr > td {
+    .mantle-organizationchart-table > tbody > tr > td {
         text-align: center;
         vertical-align: top;
         padding: 0 .75rem;
     }
     
-    .p-organizationchart-node-content {
+    .mantle-organizationchart-node-content {
         display: inline-block;
         position: relative;
     }
     
-    .p-organizationchart-node-content .p-node-toggler {
+    .mantle-organizationchart-node-content .mantle-node-toggler {
         position: absolute;
         bottom: -.75rem;
         margin-left: -.75rem;
@@ -33,26 +33,26 @@ const styles = `
         text-decoration: none;
     }
     
-    .p-organizationchart-node-content .p-node-toggler .p-node-toggler-icon {
+    .mantle-organizationchart-node-content .mantle-node-toggler .mantle-node-toggler-icon {
         position: relative;
         top: .25rem;
     }
     
-    .p-organizationchart-line-down {
+    .mantle-organizationchart-line-down {
         margin: 0 auto;
         height: 20px;
         width: 1px;
     }
     
-    .p-organizationchart-line-right {
+    .mantle-organizationchart-line-right {
         border-radius: 0px;
     }
     
-     .p-organizationchart-line-left {
+     .mantle-organizationchart-line-left {
         border-radius: 0;
     }
     
-    .p-organizationchart-selectable-node {
+    .mantle-organizationchart-selectable-node {
         cursor: pointer;
     }
 }

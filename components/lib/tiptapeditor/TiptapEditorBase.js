@@ -2,7 +2,7 @@ import { ComponentBase } from '../componentbase/ComponentBase';
 
 export const styles = `
 @layer primereact {
-    .p-tiptapeditor {
+    .mantle-tiptapeditor {
         border: 1px solid var(--tiptap-editor-root-border-color, var(--mantle-editor-root-border-color, #d1d5db));
         border-radius: var(--tiptap-editor-root-border-radius, var(--mantle-editor-root-border-radius, .375rem));
         background: var(--tiptap-editor-content-background, var(--mantle-editor-content-background, #fff));
@@ -12,7 +12,7 @@ export const styles = `
         overflow-wrap: anywhere;
     }
 
-    .p-tiptapeditor-toolbar {
+    .mantle-tiptapeditor-toolbar {
         display: flex;
         flex-wrap: wrap;
         gap: .25rem;
@@ -24,7 +24,7 @@ export const styles = `
         border-start-end-radius: inherit;
     }
 
-    .p-tiptapeditor-toolbar-button {
+    .mantle-tiptapeditor-toolbar-button {
         display: inline-flex;
         justify-content: center;
         align-items: center;
@@ -39,31 +39,31 @@ export const styles = `
         cursor: pointer;
     }
 
-    .p-tiptapeditor-toolbar-button:not(:disabled):hover {
+    .mantle-tiptapeditor-toolbar-button:not(:disabled):hover {
         color: var(--tiptap-editor-tool-hover-color, var(--mantle-editor-tool-hover-color, inherit));
         background: var(--tiptap-editor-tool-hover-background, var(--mantle-editor-tool-hover-background, transparent));
     }
 
-    .p-tiptapeditor-toolbar-button[aria-pressed="true"] {
+    .mantle-tiptapeditor-toolbar-button[aria-pressed="true"] {
         color: var(--tiptap-editor-tool-active-color, var(--mantle-editor-tool-active-color, inherit));
         border-color: currentColor;
     }
 
-    .p-tiptapeditor-toolbar-button:focus-visible {
+    .mantle-tiptapeditor-toolbar-button:focus-visible {
         outline: 2px solid currentColor;
         outline-offset: -2px;
     }
 
-    .p-tiptapeditor-toolbar-button:disabled {
+    .mantle-tiptapeditor-toolbar-button:disabled {
         opacity: var(--tiptap-editor-root-disabled-opacity, var(--mantle-editor-root-disabled-opacity, .6));
         cursor: default;
     }
 
-    .p-tiptapeditor-content {
+    .mantle-tiptapeditor-content {
         position: relative;
     }
 
-    .p-tiptapeditor-content > div > .tiptap {
+    .mantle-tiptapeditor-content > div > .tiptap {
         box-sizing: border-box;
         min-height: 8rem;
         padding: .75rem;
@@ -71,36 +71,36 @@ export const styles = `
         outline-offset: -2px;
     }
 
-    .p-tiptapeditor-content .tiptap:focus {
+    .mantle-tiptapeditor-content .tiptap:focus {
         outline: 2px solid var(--tiptap-editor-root-focus-border-color, var(--mantle-editor-root-focus-border-color, currentColor));
     }
 
-    .p-tiptapeditor-content .tiptap[aria-disabled="true"] {
+    .mantle-tiptapeditor-content .tiptap[aria-disabled="true"] {
         opacity: var(--tiptap-editor-root-disabled-opacity, var(--mantle-editor-root-disabled-opacity, .6));
     }
 
-    .p-tiptapeditor-content .tiptap > :first-child {
+    .mantle-tiptapeditor-content .tiptap > :first-child {
         margin-block-start: 0;
     }
 
-    .p-tiptapeditor-content .tiptap ol {
+    .mantle-tiptapeditor-content .tiptap ol {
         list-style: decimal;
     }
 
-    .p-tiptapeditor-content .tiptap ul {
+    .mantle-tiptapeditor-content .tiptap ul {
         list-style: disc;
     }
 
-    .p-tiptapeditor-content .tiptap :is(ul, ol) {
+    .mantle-tiptapeditor-content .tiptap :is(ul, ol) {
         padding-inline-start: 1.5rem;
     }
 
-    .p-tiptapeditor-content .tiptap blockquote {
+    .mantle-tiptapeditor-content .tiptap blockquote {
         border-inline-start: 2px solid currentColor;
         padding-inline-start: .75rem;
     }
 
-    .p-tiptapeditor-placeholder {
+    .mantle-tiptapeditor-placeholder {
         position: absolute;
         inset-block-start: .75rem;
         inset-inline-start: .75rem;

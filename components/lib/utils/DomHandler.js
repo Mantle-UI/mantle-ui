@@ -1,3 +1,5 @@
+import { mantleClassName, withMantleClassNames } from './MantleClassNames';
+
 const bodyScrollLocks = new WeakMap();
 
 export default class DomHandler {
@@ -164,58 +166,54 @@ export default class DomHandler {
 
     static addMultipleClasses(element, className) {
         if (element && className) {
+            const names = withMantleClassNames(className).trim().split(/\s+/).filter(Boolean);
+
             if (element.classList) {
-                let styles = className.split(' ');
-
-                for (let i = 0; i < styles.length; i++) {
-                    element.classList.add(styles[i]);
-                }
+                element.classList.add(...names);
             } else {
-                let styles = className.split(' ');
-
-                for (let i = 0; i < styles.length; i++) {
-                    element.className = element.className + (' ' + styles[i]);
-                }
+                element.className += ' ' + names.join(' ');
             }
         }
     }
 
     static removeMultipleClasses(element, className) {
         if (element && className) {
+            const names = withMantleClassNames(className).trim().split(/\s+/).filter(Boolean);
+
             if (element.classList) {
-                let styles = className.split(' ');
-
-                for (let i = 0; i < styles.length; i++) {
-                    element.classList.remove(styles[i]);
-                }
+                element.classList.remove(...names);
             } else {
-                let styles = className.split(' ');
+                const remove = new Set(names);
 
-                for (let i = 0; i < styles.length; i++) {
-                    element.className = element.className.replace(new RegExp('(^|\\b)' + styles[i].split(' ').join('|') + '(\\b|$)', 'gi'), ' ');
-                }
+                element.className = element.className
+                    .split(/\s+/)
+                    .filter((name) => !remove.has(name))
+                    .join(' ');
             }
         }
     }
 
     static addClass(element, className) {
-        if (element && className) {
-            if (element.classList) {
-                element.classList.add(className);
-            } else {
-                element.className = element.className + (' ' + className);
-            }
-        }
+        this.addMultipleClasses(element, className);
     }
 
     static removeClass(element, className) {
-        if (element && className) {
-            if (element.classList) {
-                element.classList.remove(className);
-            } else {
-                element.className = element.className.replace(new RegExp('(^|\\b)' + className.split(' ').join('|') + '(\\b|$)', 'gi'), ' ');
-            }
+        this.removeMultipleClasses(element, className);
+    }
+
+    static toggleClass(element, className, force) {
+        if (!element?.classList || !className) {
+            return false;
         }
+
+        const active = typeof force === 'boolean' ? element.classList.toggle(className, force) : element.classList.toggle(className);
+        const alias = mantleClassName(className);
+
+        if (alias !== className) {
+            element.classList.toggle(alias, active);
+        }
+
+        return active;
     }
 
     static hasClass(element, className) {
@@ -869,7 +867,7 @@ export default class DomHandler {
 
         let scrollDiv = document.createElement('div');
 
-        scrollDiv.className = 'p-scrollbar-measure';
+        scrollDiv.className = withMantleClassNames('p-scrollbar-measure');
         document.body.appendChild(scrollDiv);
 
         let scrollbarWidth = scrollDiv.offsetWidth - scrollDiv.clientWidth;

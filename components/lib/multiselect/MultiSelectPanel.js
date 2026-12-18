@@ -95,7 +95,7 @@ export const MultiSelectPanel = React.memo(
             if (props.panelFooterTemplate) {
                 const content = ObjectUtils.getJSXElement(props.panelFooterTemplate, props, props.onOverlayHide);
 
-                return <div className="p-multiselect-footer">{content}</div>;
+                return <div className="p-multiselect-footer mantle-multi-select-footer">{content}</div>;
             }
 
             return null;

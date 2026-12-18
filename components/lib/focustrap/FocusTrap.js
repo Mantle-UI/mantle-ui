@@ -99,7 +99,7 @@ export const FocusTrap = React.memo(
                 return (
                     <span
                         ref={inRef}
-                        className={'p-hidden-accessible p-hidden-focusable'}
+                        className={'p-hidden-accessible p-hidden-focusable mantle-hidden-accessible mantle-hidden-focusable'}
                         tabIndex={disabled ? -1 : tabIndex}
                         role={'presentation'}
                         aria-hidden={true}

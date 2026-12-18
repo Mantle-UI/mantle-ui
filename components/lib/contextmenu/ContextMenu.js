@@ -4,7 +4,7 @@ import { useHandleStyle } from '../componentbase/ComponentBase';
 import { CSSTransition } from '../csstransition/CSSTransition';
 import { useEventListener, useMatchMedia, useMergeProps, useMountEffect, useResizeListener, useUnmountEffect, useUpdateEffect } from '../hooks/Hooks';
 import { Portal } from '../portal/Portal';
-import { DomHandler, ObjectUtils, UniqueComponentId, ZIndexUtils, classNames } from '../utils/Utils';
+import { DomHandler, ObjectUtils, UniqueComponentId, ZIndexUtils, classNames, mantleCssSelectors } from '../utils/Utils';
 import { ContextMenuBase } from './ContextMenuBase';
 import { ContextMenuSub } from './ContextMenuSub';
 
@@ -84,33 +84,33 @@ export const ContextMenu = React.memo(
                 const selector = `${attributeSelectorState}`;
                 const innerHTML = `
 @media screen and (max-width: ${props.breakpoint}) {
-    .p-contextmenu[${selector}] > ul {
+    .mantle-contextmenu[${selector}] > ul {
         max-height: ${props.scrollHeight};
         overflow: ${props.scrollHeight ? 'auto' : ''};
     }
 
-    .p-contextmenu[${selector}] .p-submenu-list {
+    .mantle-contextmenu[${selector}] .mantle-submenu-list {
         position: relative;
     }
 
-    .p-contextmenu[${selector}] .p-menuitem-active > .p-submenu-list {
+    .mantle-contextmenu[${selector}] .mantle-menuitem-active > .mantle-submenu-list {
         left: 0;
         box-shadow: none;
         border-radius: 0;
         padding: 0 0 0 calc(var(--inline-spacing) * 2); /* @todo */
     }
 
-    .p-contextmenu[${selector}] .p-menuitem-active > .p-menuitem-link > .p-submenu-icon {
+    .mantle-contextmenu[${selector}] .mantle-menuitem-active > .mantle-menuitem-link > .mantle-submenu-icon {
         transform: rotate(-180deg);
     }
 
-    .p-contextmenu[${selector}] .p-submenu-icon:before {
+    .mantle-contextmenu[${selector}] .mantle-submenu-icon:before {
         content: "\\e930";
     }
 }
 `;
 
-                styleElementRef.current.innerHTML = innerHTML;
+                styleElementRef.current.innerHTML = mantleCssSelectors(innerHTML);
             }
         };
 

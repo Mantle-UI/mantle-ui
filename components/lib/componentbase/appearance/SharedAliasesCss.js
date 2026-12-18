@@ -55,7 +55,7 @@ ${
     color-scheme: var(--${prefix}-color-scheme-value);
 }
 
-.p-component {
+.mantle-component {
     font-family: var(--${prefix}-typography-font-family);
     font-size: var(--${prefix}-typography-component-font-size, inherit);
     font-feature-settings: var(--${prefix}-typography-feature-settings, inherit);

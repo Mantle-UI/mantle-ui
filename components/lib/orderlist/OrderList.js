@@ -2,7 +2,7 @@ import * as React from 'react';
 import MantleUI, { FilterService, MantleContext } from '../api/Api';
 import { useHandleStyle } from '../componentbase/ComponentBase';
 import { useMergeProps, useMountEffect, useUpdateEffect } from '../hooks/Hooks';
-import { DomHandler, ObjectUtils, UniqueComponentId, classNames } from '../utils/Utils';
+import { DomHandler, ObjectUtils, UniqueComponentId, classNames, mantleCssSelectors } from '../utils/Utils';
 import { OrderListBase } from './OrderListBase';
 import { OrderListControls } from './OrderListControls';
 import { OrderListSubList } from './OrderListSubList';
@@ -423,27 +423,27 @@ export const OrderList = React.memo(
 
                 let innerHTML = `
 @media screen and (max-width: ${props.breakpoint}) {
-    .p-orderlist[${attributeSelectorState}] {
+    .mantle-orderlist[${attributeSelectorState}] {
         flex-direction: column;
     }
 
-    .p-orderlist[${attributeSelectorState}] .p-orderlist-controls {
+    .mantle-orderlist[${attributeSelectorState}] .mantle-orderlist-controls {
         padding: var(--content-padding);
         flex-direction: row;
     }
 
-    .p-orderlist[${attributeSelectorState}] .p-orderlist-controls .p-button {
+    .mantle-orderlist[${attributeSelectorState}] .mantle-orderlist-controls .mantle-button {
         margin-right: var(--inline-spacing);
         margin-bottom: 0;
     }
 
-    .p-orderlist[${attributeSelectorState}] .p-orderlist-controls .p-button:last-child {
+    .mantle-orderlist[${attributeSelectorState}] .mantle-orderlist-controls .mantle-button:last-child {
         margin-right: 0;
     }
 }
 `;
 
-                styleElementRef.current.innerHTML = innerHTML;
+                styleElementRef.current.innerHTML = mantleCssSelectors(innerHTML);
             }
         };
 

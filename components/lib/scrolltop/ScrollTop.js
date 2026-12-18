@@ -131,7 +131,7 @@ export const ScrollTop = React.memo(
                         <Ripple />
                     </button>
                 </CSSTransition>
-                {isTargetParent && <span ref={helperRef} className="p-scrolltop-helper" />}
+                {isTargetParent && <span ref={helperRef} className="p-scrolltop-helper mantle-scrolltop-helper" />}
             </>
         );
     })

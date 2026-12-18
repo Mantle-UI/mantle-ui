@@ -3,12 +3,12 @@ import { ObjectUtils } from '../utils/Utils';
 
 const styles = `
 @layer primereact {
-    .p-ripple {
+    .mantle-ripple {
         overflow: hidden;
         position: relative;
     }
     
-    .p-ink {
+    .mantle-ink {
         display: block;
         position: absolute;
         background: rgba(255, 255, 255, 0.5);
@@ -16,11 +16,11 @@ const styles = `
         transform: scale(0);
     }
     
-    .p-ink-active {
+    .mantle-ink-active {
         animation: ripple 0.4s linear;
     }
     
-    .p-ripple-disabled .p-ink {
+    .mantle-ripple-disabled .mantle-ink {
         display: none;
     }
 }

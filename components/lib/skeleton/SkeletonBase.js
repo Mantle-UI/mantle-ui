@@ -11,12 +11,12 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-skeleton {
+    .mantle-skeleton {
         position: relative;
         overflow: hidden;
     }
     
-    .p-skeleton::after {
+    .mantle-skeleton::after {
         content: "";
         animation: p-skeleton-animation 1.2s infinite;
         height: 100%;
@@ -28,11 +28,11 @@ const styles = `
         z-index: 1;
     }
     
-    .p-skeleton-circle {
+    .mantle-skeleton-circle {
         border-radius: 50%;
     }
     
-    .p-skeleton-none::after {
+    .mantle-skeleton-none::after {
         animation: none;
     }
 }

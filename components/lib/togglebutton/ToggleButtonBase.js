@@ -23,14 +23,14 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-togglebutton {
+    .mantle-togglebutton {
         position: relative;
         display: inline-flex;
         user-select: none;
         vertical-align: bottom;
     }
 
-    .p-togglebutton > .p-togglebutton-input {
+    .mantle-togglebutton > .mantle-togglebutton-input {
         appearance: none;
         position: absolute;
         inset: 0;
@@ -43,11 +43,11 @@ const styles = `
         cursor: pointer;
     }
 
-    .p-togglebutton > .p-togglebutton-input:disabled {
+    .mantle-togglebutton > .mantle-togglebutton-input:disabled {
         cursor: default;
     }
 
-    .p-togglebutton > .p-button {
+    .mantle-togglebutton > .mantle-button {
         flex: 1 1 auto;
     }
 }

@@ -12,17 +12,17 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-terminal {
+    .mantle-terminal {
         height: 18rem;
         overflow: auto;
     }
     
-    .p-terminal-prompt-container {
+    .mantle-terminal-prompt-container {
         display: flex;
         align-items: center;
     }
     
-    .p-terminal-input {
+    .mantle-terminal-input {
         flex: 1 1 auto;
         border: 0 none;
         background-color: transparent;
@@ -31,7 +31,7 @@ const styles = `
         outline: 0 none;
     }
     
-    .p-terminal-input::-ms-clear {
+    .mantle-terminal-input::-ms-clear {
         display: none;
     }        
 }

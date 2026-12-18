@@ -70,7 +70,7 @@ describe('Aura component skins', () => {
         const values = createPresetCssWithStyles(preset, { darkModeSelector: false });
         const runtime = createPresetCss(preset, { darkModeSelector: false });
 
-        expect(values).not.toContain('.p-button');
+        expect(values).not.toContain('.mantle-button');
         expect(values).toContain('--mantle-button-root-background: ' + resolvePreset(Aura, colorScheme)['button.root.background']);
         expect(runtime).toBe(values + '\n\n' + createComponentStyles());
     });
@@ -174,7 +174,7 @@ describe('Aura component skins', () => {
         const disabled = new Map();
 
         css.walkRules((rule) => {
-            const variables = rule.selector === '.p-inputtext' ? defaults : rule.selectors.includes('.p-inputtext:disabled') ? disabled : null;
+            const variables = rule.selector === '.mantle-inputtext' ? defaults : rule.selectors.includes('.mantle-inputtext:disabled') ? disabled : null;
 
             if (variables) {
                 rule.walkDecls(/^--probe-inputtext-state-/, (declaration) => {
@@ -244,7 +244,7 @@ describe('Aura component skins', () => {
         const arrowSelectors = [];
 
         scoped.walkRules((rule) => {
-            if (rule.selector.startsWith('.p-overlaypanel') && rule.selector.includes(':before')) {
+            if (rule.selector.startsWith('.mantle-overlaypanel') && rule.selector.includes(':before')) {
                 arrowSelectors.push(rule.selector);
             }
         });

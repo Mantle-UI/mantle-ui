@@ -12,29 +12,29 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-splitter {
+    .mantle-splitter {
         display: flex;
         flex-wrap: nowrap;
     }
 
-    .p-splitter-vertical {
+    .mantle-splitter-vertical {
         flex-direction: column;
     }
 
-    .p-splitter-panel {
+    .mantle-splitter-panel {
         flex-grow: 1;
     }
 
-    .p-splitter-panel-nested {
+    .mantle-splitter-panel-nested {
         display: flex;
     }
 
-    .p-splitter-panel .p-splitter {
+    .mantle-splitter-panel .mantle-splitter {
         flex-grow: 1;
         border: 0 none;
     }
 
-    .p-splitter-gutter {
+    .mantle-splitter-gutter {
         flex-grow: 0;
         flex-shrink: 0;
         display: flex;
@@ -43,30 +43,30 @@ const styles = `
         cursor: col-resize;
     }
 
-    .p-splitter-horizontal.p-splitter-resizing {
+    .mantle-splitter-horizontal.mantle-splitter-resizing {
         cursor: col-resize;
         user-select: none;
     }
 
-    .p-splitter-horizontal > .p-splitter-gutter > .p-splitter-gutter-handle {
+    .mantle-splitter-horizontal > .mantle-splitter-gutter > .mantle-splitter-gutter-handle {
         height: 24px;
         width: 100%;
     }
 
-    .p-splitter-horizontal > .p-splitter-gutter {
+    .mantle-splitter-horizontal > .mantle-splitter-gutter {
         cursor: col-resize;
     }
 
-    .p-splitter-vertical.p-splitter-resizing {
+    .mantle-splitter-vertical.mantle-splitter-resizing {
         cursor: row-resize;
         user-select: none;
     }
 
-    .p-splitter-vertical > .p-splitter-gutter {
+    .mantle-splitter-vertical > .mantle-splitter-gutter {
         cursor: row-resize;
     }
 
-    .p-splitter-vertical > .p-splitter-gutter > .p-splitter-gutter-handle {
+    .mantle-splitter-vertical > .mantle-splitter-gutter > .mantle-splitter-gutter-handle {
         width: 24px;
         height: 100%;
     }

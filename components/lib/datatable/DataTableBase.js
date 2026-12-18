@@ -4,121 +4,121 @@ import { ObjectUtils, classNames } from '../utils/Utils';
 
 const styles = `
 @layer primereact {
-    .p-datatable {
+    .mantle-datatable {
         position: relative;
     }
 
-    .p-datatable > .p-datatable-wrapper {
+    .mantle-datatable > .mantle-datatable-wrapper {
         overflow: auto;
     }
 
-    .p-datatable-table {
+    .mantle-datatable-table {
         border-spacing: 0px;
         width: 100%;
     }
 
-    .p-datatable .p-sortable-disabled {
+    .mantle-datatable .mantle-sortable-disabled {
         cursor: auto;
     }
 
-    .p-datatable .p-sortable-column {
+    .mantle-datatable .mantle-sortable-column {
         cursor: pointer;
         user-select: none;
     }
 
-    .p-datatable .p-sortable-column .p-column-title,
-    .p-datatable .p-sortable-column .p-sortable-column-icon,
-    .p-datatable .p-sortable-column .p-sortable-column-badge {
+    .mantle-datatable .mantle-sortable-column .mantle-column-title,
+    .mantle-datatable .mantle-sortable-column .mantle-sortable-column-icon,
+    .mantle-datatable .mantle-sortable-column .mantle-sortable-column-badge {
         vertical-align: middle;
     }
 
-    .p-datatable .p-sortable-column .p-sortable-column-badge {
+    .mantle-datatable .mantle-sortable-column .mantle-sortable-column-badge {
         display: inline-flex;
         align-items: center;
         justify-content: center;
     }
 
-    .p-datatable-selectable .p-selectable-row,
-    .p-datatable-selectable-cell .p-selectable-cell {
+    .mantle-datatable-selectable .mantle-selectable-row,
+    .mantle-datatable-selectable-cell .mantle-selectable-cell {
         cursor: pointer;
     }
 
-    .p-datatable-drag-selection-helper {
+    .mantle-datatable-drag-selection-helper {
         position: absolute;
         z-index: 99999999;
     }
 
     /* Scrollable */
-    .p-datatable-scrollable > .p-datatable-wrapper {
+    .mantle-datatable-scrollable > .mantle-datatable-wrapper {
         position: relative;
     }
 
-    .p-datatable-scrollable-table > .p-datatable-thead {
+    .mantle-datatable-scrollable-table > .mantle-datatable-thead {
         position: sticky;
         top: 0;
         z-index: 2;
     }
 
-    .p-datatable.p-datatable-gridlines .p-datatable-scrollable-table > .p-datatable-thead {
+    .mantle-datatable.mantle-datatable-gridlines .mantle-datatable-scrollable-table > .mantle-datatable-thead {
         top: -1px;
     }
 
-    .p-datatable-scrollable-table > .p-datatable-frozen-tbody {
+    .mantle-datatable-scrollable-table > .mantle-datatable-frozen-tbody {
         position: sticky;
         z-index: 1;
     }
 
-    .p-datatable-scrollable-table > .p-datatable-tfoot {
+    .mantle-datatable-scrollable-table > .mantle-datatable-tfoot {
         position: sticky;
         bottom: 0;
         z-index: 1;
     }
 
-    .p-datatable-scrollable .p-frozen-column {
+    .mantle-datatable-scrollable .mantle-frozen-column {
         position: sticky;
         background: inherit;
     }
 
-    .p-datatable-scrollable th.p-frozen-column {
+    .mantle-datatable-scrollable th.mantle-frozen-column {
         z-index: 1;
     }
 
-    .p-datatable-flex-scrollable {
+    .mantle-datatable-flex-scrollable {
         display: flex;
         flex-direction: column;
         height: 100%;
     }
 
-    .p-datatable-flex-scrollable > .p-datatable-wrapper {
+    .mantle-datatable-flex-scrollable > .mantle-datatable-wrapper {
         display: flex;
         flex-direction: column;
         flex: 1;
         height: 100%;
     }
 
-    .p-datatable-scrollable-table > .p-datatable-tbody > .p-rowgroup-header {
+    .mantle-datatable-scrollable-table > .mantle-datatable-tbody > .mantle-rowgroup-header {
         position: sticky;
         z-index: 1;
     }
 
     /* Resizable */
-    .p-datatable-resizable-table > .p-datatable-thead > tr > th,
-    .p-datatable-resizable-table > .p-datatable-tfoot > tr > td,
-    .p-datatable-resizable-table > .p-datatable-tbody > tr > td {
+    .mantle-datatable-resizable-table > .mantle-datatable-thead > tr > th,
+    .mantle-datatable-resizable-table > .mantle-datatable-tfoot > tr > td,
+    .mantle-datatable-resizable-table > .mantle-datatable-tbody > tr > td {
         overflow: hidden;
         white-space: nowrap;
     }
 
-    .p-datatable-resizable-table > .p-datatable-thead > tr > th.p-resizable-column:not(.p-frozen-column) {
+    .mantle-datatable-resizable-table > .mantle-datatable-thead > tr > th.mantle-resizable-column:not(.mantle-frozen-column) {
         background-clip: padding-box;
         position: relative;
     }
 
-    .p-datatable-resizable-table-fit > .p-datatable-thead > tr > th.p-resizable-column:last-child .p-column-resizer {
+    .mantle-datatable-resizable-table-fit > .mantle-datatable-thead > tr > th.mantle-resizable-column:last-child .mantle-column-resizer {
         display: none;
     }
 
-    .p-datatable .p-column-resizer {
+    .mantle-datatable .mantle-column-resizer {
         display: block;
         position: absolute;
         top: 0;
@@ -131,21 +131,21 @@ const styles = `
         border: 1px solid transparent;
     }
 
-    .p-datatable .p-column-header-content {
+    .mantle-datatable .mantle-column-header-content {
         display: flex;
         align-items: center;
     }
 
-    .p-datatable .p-column-resizer-helper {
+    .mantle-datatable .mantle-column-resizer-helper {
         width: 1px;
         position: absolute;
         z-index: 10;
         display: none;
     }
 
-    .p-datatable .p-row-editor-init,
-    .p-datatable .p-row-editor-save,
-    .p-datatable .p-row-editor-cancel {
+    .mantle-datatable .mantle-row-editor-init,
+    .mantle-datatable .mantle-row-editor-save,
+    .mantle-datatable .mantle-row-editor-cancel {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -154,7 +154,7 @@ const styles = `
     }
 
     /* Expand */
-    .p-datatable .p-row-toggler {
+    .mantle-datatable .mantle-row-toggler {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -163,19 +163,19 @@ const styles = `
     }
 
     /* Reorder */
-    .p-datatable-reorder-indicator-up,
-    .p-datatable-reorder-indicator-down {
+    .mantle-datatable-reorder-indicator-up,
+    .mantle-datatable-reorder-indicator-down {
         position: absolute;
         display: none;
     }
 
-    .p-reorderable-column,
-    .p-datatable-reorderablerow-handle {
+    .mantle-reorderable-column,
+    .mantle-datatable-reorderablerow-handle {
         cursor: move;
     }
 
     /* Loader */
-    .p-datatable .p-datatable-loading-overlay {
+    .mantle-datatable .mantle-datatable-loading-overlay {
         position: absolute;
         display: flex;
         align-items: center;
@@ -184,24 +184,24 @@ const styles = `
     }
 
     /* Filter */
-    .p-column-filter-row {
+    .mantle-column-filter-row {
         display: flex;
         align-items: center;
         width: 100%;
     }
 
-    .p-column-filter-menu {
+    .mantle-column-filter-menu {
         display: inline-flex;
         margin-left: auto;
     }
 
-    .p-column-filter-row .p-column-filter-element {
+    .mantle-column-filter-row .mantle-column-filter-element {
         flex: 1 1 auto;
         width: 1%;
     }
 
-    .p-column-filter-menu-button,
-    .p-column-filter-clear-button {
+    .mantle-column-filter-menu-button,
+    .mantle-column-filter-clear-button {
         display: inline-flex;
         justify-content: center;
         align-items: center;
@@ -211,53 +211,53 @@ const styles = `
         position: relative;
     }
 
-    .p-column-filter-overlay {
+    .mantle-column-filter-overlay {
         position: absolute;
         top: 0;
         left: 0;
     }
 
-    .p-column-filter-row-items {
+    .mantle-column-filter-row-items {
         margin: 0;
         padding: 0;
         list-style: none;
     }
 
-    .p-column-filter-row-item {
+    .mantle-column-filter-row-item {
         cursor: pointer;
     }
 
-    .p-column-filter-add-button,
-    .p-column-filter-remove-button {
+    .mantle-column-filter-add-button,
+    .mantle-column-filter-remove-button {
         justify-content: center;
     }
 
-    .p-column-filter-add-button .p-button-label,
-    .p-column-filter-remove-button .p-button-label {
+    .mantle-column-filter-add-button .mantle-button-label,
+    .mantle-column-filter-remove-button .mantle-button-label {
         flex-grow: 0;
     }
 
-    .p-column-filter-buttonbar {
+    .mantle-column-filter-buttonbar {
         display: flex;
         align-items: center;
         justify-content: space-between;
     }
 
-    .p-column-filter-buttonbar .p-button:not(.p-button-icon-only) {
+    .mantle-column-filter-buttonbar .mantle-button:not(.mantle-button-icon-only) {
         width: auto;
     }
 
     /* Responsive */
-    .p-datatable .p-datatable-tbody > tr > td > .p-column-title {
+    .mantle-datatable .mantle-datatable-tbody > tr > td > .mantle-column-title {
         display: none;
     }
 
     /* VirtualScroller */
-    .p-datatable-virtualscroller-spacer {
+    .mantle-datatable-virtualscroller-spacer {
         display: flex;
     }
 
-    .p-datatable .p-virtualscroller .p-virtualscroller-loading {
+    .mantle-datatable .mantle-virtualscroller .mantle-virtualscroller-loading {
         transform: none;
         min-height: 0;
         position: sticky;
@@ -266,23 +266,23 @@ const styles = `
     }
 
     /* Alignment */
-    .p-datatable .p-datatable-thead > tr > th.p-align-left > .p-column-header-content,
-    .p-datatable .p-datatable-tbody > tr > td.p-align-left,
-    .p-datatable .p-datatable-tfoot > tr > td.p-align-left {
+    .mantle-datatable .mantle-datatable-thead > tr > th.mantle-align-left > .mantle-column-header-content,
+    .mantle-datatable .mantle-datatable-tbody > tr > td.mantle-align-left,
+    .mantle-datatable .mantle-datatable-tfoot > tr > td.mantle-align-left {
         text-align: left;
         justify-content: flex-start;
     }
 
-    .p-datatable .p-datatable-thead > tr > th.p-align-right > .p-column-header-content,
-    .p-datatable .p-datatable-tbody > tr > td.p-align-right,
-    .p-datatable .p-datatable-tfoot > tr > td.p-align-right {
+    .mantle-datatable .mantle-datatable-thead > tr > th.mantle-align-right > .mantle-column-header-content,
+    .mantle-datatable .mantle-datatable-tbody > tr > td.mantle-align-right,
+    .mantle-datatable .mantle-datatable-tfoot > tr > td.mantle-align-right {
         text-align: right;
         justify-content: flex-end;
     }
 
-    .p-datatable .p-datatable-thead > tr > th.p-align-center > .p-column-header-content,
-    .p-datatable .p-datatable-tbody > tr > td.p-align-center,
-    .p-datatable .p-datatable-tfoot > tr > td.p-align-center {
+    .mantle-datatable .mantle-datatable-thead > tr > th.mantle-align-center > .mantle-column-header-content,
+    .mantle-datatable .mantle-datatable-tbody > tr > td.mantle-align-center,
+    .mantle-datatable .mantle-datatable-tfoot > tr > td.mantle-align-center {
         text-align: center;
         justify-content: center;
     }

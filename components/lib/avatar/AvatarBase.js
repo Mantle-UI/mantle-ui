@@ -16,7 +16,7 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-avatar {
+    .mantle-avatar {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -25,28 +25,28 @@ const styles = `
         font-size: 1rem;
     }
     
-    .p-avatar.p-avatar-image {
+    .mantle-avatar.mantle-avatar-image {
         background-color: transparent;
     }
     
-    .p-avatar.p-avatar-circle {
+    .mantle-avatar.mantle-avatar-circle {
         border-radius: 50%;
     }
     
-    .p-avatar.p-avatar-circle img {
+    .mantle-avatar.mantle-avatar-circle img {
         border-radius: 50%;
     }
     
-    .p-avatar .p-avatar-icon {
+    .mantle-avatar .mantle-avatar-icon {
         font-size: 1rem;
     }
     
-    .p-avatar img {
+    .mantle-avatar img {
         width: 100%;
         height: 100%;
     }
     
-    .p-avatar-clickable {
+    .mantle-avatar-clickable {
         cursor: pointer;
     }
 }

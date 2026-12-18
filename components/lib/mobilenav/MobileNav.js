@@ -177,7 +177,7 @@ export const MobileNav = React.forwardRef((inProps, ref) => {
                     element.tabIndex = expanded && !element.disabled && element.getAttribute('aria-disabled') !== 'true' ? 0 : -1;
                 });
                 action.setAttribute('aria-expanded', String(expanded));
-                menuItem?.classList.toggle('p-mobilenav-item-expanded', expanded);
+                DomHandler.toggleClass(menuItem, 'p-mobilenav-item-expanded', expanded);
             }
 
             return;

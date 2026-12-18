@@ -7,7 +7,7 @@ import { ChevronLeftIcon } from '../icons/chevronleft';
 import { ChevronRightIcon } from '../icons/chevronright';
 import { ChevronUpIcon } from '../icons/chevronup';
 import { Ripple } from '../ripple/Ripple';
-import { DomHandler, IconUtils, ObjectUtils, UniqueComponentId, classNames } from '../utils/Utils';
+import { DomHandler, IconUtils, ObjectUtils, UniqueComponentId, classNames, mantleCssSelectors } from '../utils/Utils';
 import { CarouselBase } from './CarouselBase';
 
 const CarouselItem = React.memo((props) => {
@@ -315,7 +315,7 @@ export const Carousel = React.memo(
             }
 
             let innerHTML = `
-            .p-carousel[${attributeSelector.current}] .p-carousel-item {
+            .mantle-carousel[${attributeSelector.current}] .mantle-carousel-item {
                 flex: 1 0 ${100 / numVisibleState}%
             }
         `;
@@ -338,7 +338,7 @@ export const Carousel = React.memo(
                         innerHTML +
                         `
                     @media screen and (max-width: ${res.breakpoint}) {
-                        .p-carousel[${attributeSelector.current}] .p-carousel-item {
+                        .mantle-carousel[${attributeSelector.current}] .mantle-carousel-item {
                             flex: 1 0 ${100 / res.numVisible}%
                         }
                     }
@@ -348,7 +348,7 @@ export const Carousel = React.memo(
                 calculatePosition();
             }
 
-            carouselStyle.current.innerHTML = innerHTML;
+            carouselStyle.current.innerHTML = mantleCssSelectors(innerHTML);
         };
 
         const destroyStyle = () => {

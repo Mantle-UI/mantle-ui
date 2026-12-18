@@ -4,14 +4,14 @@ exports[`Divider default 1`] = `
 <div>
   <div
     aria-orientation="horizontal"
-    class="p-divider p-component p-divider-horizontal p-divider-solid p-divider-left"
+    class="p-divider p-component p-divider-horizontal p-divider-solid p-divider-left mantle-divider mantle-component mantle-divider-horizontal mantle-divider-solid mantle-divider-left"
     data-pc-name="divider"
     data-pc-section="root"
     role="separator"
     style="justify-content: center;"
   >
     <div
-      class="p-divider-content"
+      class="p-divider-content mantle-divider-content"
       data-pc-section="content"
     />
   </div>
@@ -22,14 +22,14 @@ exports[`Divider horizontal center 1`] = `
 <div>
   <div
     aria-orientation="horizontal"
-    class="p-divider p-component p-divider-horizontal p-divider-solid p-divider-center"
+    class="p-divider p-component p-divider-horizontal p-divider-solid p-divider-center mantle-divider mantle-component mantle-divider-horizontal mantle-divider-solid mantle-divider-center"
     data-pc-name="divider"
     data-pc-section="root"
     role="separator"
     style="justify-content: center;"
   >
     <div
-      class="p-divider-content"
+      class="p-divider-content mantle-divider-content"
       data-pc-section="content"
     />
   </div>
@@ -40,14 +40,14 @@ exports[`Divider horizontal left 1`] = `
 <div>
   <div
     aria-orientation="horizontal"
-    class="p-divider p-component p-divider-horizontal p-divider-solid p-divider-left"
+    class="p-divider p-component p-divider-horizontal p-divider-solid p-divider-left mantle-divider mantle-component mantle-divider-horizontal mantle-divider-solid mantle-divider-left"
     data-pc-name="divider"
     data-pc-section="root"
     role="separator"
     style="justify-content: flex-start;"
   >
     <div
-      class="p-divider-content"
+      class="p-divider-content mantle-divider-content"
       data-pc-section="content"
     />
   </div>
@@ -58,14 +58,14 @@ exports[`Divider horizontal right 1`] = `
 <div>
   <div
     aria-orientation="horizontal"
-    class="p-divider p-component p-divider-horizontal p-divider-solid p-divider-right"
+    class="p-divider p-component p-divider-horizontal p-divider-solid p-divider-right mantle-divider mantle-component mantle-divider-horizontal mantle-divider-solid mantle-divider-right"
     data-pc-name="divider"
     data-pc-section="root"
     role="separator"
     style="justify-content: flex-end;"
   >
     <div
-      class="p-divider-content"
+      class="p-divider-content mantle-divider-content"
       data-pc-section="content"
     />
   </div>
@@ -76,14 +76,14 @@ exports[`Divider type dashed 1`] = `
 <div>
   <div
     aria-orientation="horizontal"
-    class="p-divider p-component p-divider-horizontal p-divider-dashed p-divider-left"
+    class="p-divider p-component p-divider-horizontal p-divider-dashed p-divider-left mantle-divider mantle-component mantle-divider-horizontal mantle-divider-dashed mantle-divider-left"
     data-pc-name="divider"
     data-pc-section="root"
     role="separator"
     style="justify-content: center;"
   >
     <div
-      class="p-divider-content"
+      class="p-divider-content mantle-divider-content"
       data-pc-section="content"
     />
   </div>
@@ -94,14 +94,14 @@ exports[`Divider type dotted 1`] = `
 <div>
   <div
     aria-orientation="horizontal"
-    class="p-divider p-component p-divider-horizontal p-divider-dotted p-divider-left"
+    class="p-divider p-component p-divider-horizontal p-divider-dotted p-divider-left mantle-divider mantle-component mantle-divider-horizontal mantle-divider-dotted mantle-divider-left"
     data-pc-name="divider"
     data-pc-section="root"
     role="separator"
     style="justify-content: center;"
   >
     <div
-      class="p-divider-content"
+      class="p-divider-content mantle-divider-content"
       data-pc-section="content"
     />
   </div>
@@ -112,14 +112,14 @@ exports[`Divider vertical bottom 1`] = `
 <div>
   <div
     aria-orientation="vertical"
-    class="p-divider p-component p-divider-vertical p-divider-solid p-divider-bottom"
+    class="p-divider p-component p-divider-vertical p-divider-solid p-divider-bottom mantle-divider mantle-component mantle-divider-vertical mantle-divider-solid mantle-divider-bottom"
     data-pc-name="divider"
     data-pc-section="root"
     role="separator"
     style="align-items: flex-end;"
   >
     <div
-      class="p-divider-content"
+      class="p-divider-content mantle-divider-content"
       data-pc-section="content"
     />
   </div>
@@ -130,14 +130,14 @@ exports[`Divider vertical center 1`] = `
 <div>
   <div
     aria-orientation="vertical"
-    class="p-divider p-component p-divider-vertical p-divider-solid p-divider-center"
+    class="p-divider p-component p-divider-vertical p-divider-solid p-divider-center mantle-divider mantle-component mantle-divider-vertical mantle-divider-solid mantle-divider-center"
     data-pc-name="divider"
     data-pc-section="root"
     role="separator"
     style="align-items: center;"
   >
     <div
-      class="p-divider-content"
+      class="p-divider-content mantle-divider-content"
       data-pc-section="content"
     />
   </div>
@@ -148,14 +148,14 @@ exports[`Divider vertical top 1`] = `
 <div>
   <div
     aria-orientation="vertical"
-    class="p-divider p-component p-divider-vertical p-divider-solid p-divider-top"
+    class="p-divider p-component p-divider-vertical p-divider-solid p-divider-top mantle-divider mantle-component mantle-divider-vertical mantle-divider-solid mantle-divider-top"
     data-pc-name="divider"
     data-pc-section="root"
     role="separator"
     style="align-items: flex-start;"
   >
     <div
-      class="p-divider-content"
+      class="p-divider-content mantle-divider-content"
       data-pc-section="content"
     />
   </div>

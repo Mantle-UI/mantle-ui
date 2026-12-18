@@ -24,62 +24,62 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-fileupload-content {
+    .mantle-fileupload-content {
         position: relative;
     }
     
-    .p-fileupload-row {
+    .mantle-fileupload-row {
         display: flex;
         align-items: center;
     }
     
-    .p-fileupload-row > div {
+    .mantle-fileupload-row > div {
         flex: 1 1 auto;
         width: 25%;
     }
     
-    .p-fileupload-row > div:last-child {
+    .mantle-fileupload-row > div:last-child {
         text-align: right;
     }
     
-    .p-fileupload-content > .p-progressbar {
+    .mantle-fileupload-content > .mantle-progressbar {
         width: 100%;
         position: absolute;
         top: 0;
         left: 0;
     }
     
-    .p-button.p-fileupload-choose {
+    .mantle-button.mantle-fileupload-choose {
         position: relative;
         overflow: hidden;
     }
     
-    .p-fileupload-buttonbar {
+    .mantle-fileupload-buttonbar {
         display: flex;
         flex-wrap: wrap;
     }
     
-    .p-button.p-fileupload-choose input[type='file'] {
+    .mantle-button.mantle-fileupload-choose input[type='file'] {
         display: none;
     }
     
-    .p-fileupload-choose.p-fileupload-choose-selected input[type='file'] {
+    .mantle-fileupload-choose.mantle-fileupload-choose-selected input[type='file'] {
         display: none;
     }
     
-    .p-fileupload-filename {
+    .mantle-fileupload-filename {
         word-break: break-all;
     }
     
-    .p-fileupload-file-thumbnail {
+    .mantle-fileupload-file-thumbnail {
         flex-shrink: 0;
     }
     
-    .p-fileupload-file-badge {
+    .mantle-fileupload-file-badge {
         margin: 0.5rem;
     }
     
-    .p-fluid .p-fileupload .p-button {
+    :is(.mantle-fluid,.p-fluid) .mantle-fileupload .mantle-button {
         width: auto;
     }
 }

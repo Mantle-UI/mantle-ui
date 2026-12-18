@@ -3,12 +3,12 @@
 exports[`Ripple when Ripple is enabled, button should have ripple effect on desktop device 1`] = `
 <div>
   <button
-    class="p-button p-component"
+    class="p-button p-component mantle-button mantle-component"
     data-pc-name="button"
     data-pc-section="root"
   >
     <span
-      class="p-button-label p-c"
+      class="p-button-label p-c mantle-button-label mantle-c"
       data-pc-section="label"
     >
        
@@ -20,12 +20,12 @@ exports[`Ripple when Ripple is enabled, button should have ripple effect on desk
 exports[`Ripple when Ripple is enabled, button should have ripple effect on touch device 1`] = `
 <div>
   <button
-    class="p-button p-component"
+    class="p-button p-component mantle-button mantle-component"
     data-pc-name="button"
     data-pc-section="root"
   >
     <span
-      class="p-button-label p-c"
+      class="p-button-label p-c mantle-button-label mantle-c"
       data-pc-section="label"
     >
        

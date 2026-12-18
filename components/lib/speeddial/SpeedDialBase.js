@@ -3,13 +3,13 @@ import { classNames } from '../utils/Utils';
 
 const styles = `
 @layer primereact {
-    .p-speeddial {
+    .mantle-speeddial {
         position: absolute;
         display: flex;
         z-index: 1;
     }
 
-    .p-speeddial-list {
+    .mantle-speeddial-list {
         margin: 0;
         padding: 0;
         list-style: none;
@@ -20,14 +20,14 @@ const styles = `
         pointer-events: none;
     }
 
-    .p-speeddial-item {
+    .mantle-speeddial-item {
         transform: scale(0);
         opacity: 0;
         transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, opacity 0.8s;
         will-change: transform;
     }
 
-    .p-speeddial-action {
+    .mantle-speeddial-action {
         display: flex;
         align-items: center;
         justify-content: center;
@@ -37,13 +37,13 @@ const styles = `
         text-decoration: none;
     }
 
-    .p-speeddial-action-icon {
+    .mantle-speeddial-action-icon {
         pointer-events: none;
     }
 
-    .p-speeddial-circle .p-speeddial-list,
-    .p-speeddial-semi-circle .p-speeddial-list,
-    .p-speeddial-quarter-circle .p-speeddial-list {
+    .mantle-speeddial-circle .mantle-speeddial-list,
+    .mantle-speeddial-semi-circle .mantle-speeddial-list,
+    .mantle-speeddial-quarter-circle .mantle-speeddial-list {
         position: absolute;
         left: 0;
         top: 0;
@@ -51,18 +51,18 @@ const styles = `
         height: 100%;
     }
 
-    .p-speeddial-circle .p-speeddial-item,
-    .p-speeddial-semi-circle .p-speeddial-item,
-    .p-speeddial-quarter-circle .p-speeddial-item {
+    .mantle-speeddial-circle .mantle-speeddial-item,
+    .mantle-speeddial-semi-circle .mantle-speeddial-item,
+    .mantle-speeddial-quarter-circle .mantle-speeddial-item {
         position: absolute;
     }
 
-    .p-speeddial-rotate {
+    .mantle-speeddial-rotate {
         transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
         will-change: transform;
     }
 
-    .p-speeddial-mask {
+    .mantle-speeddial-mask {
         position: absolute;
         left: 0;
         top: 0;
@@ -72,19 +72,19 @@ const styles = `
         transition: opacity 250ms cubic-bezier(0.25, 0.8, 0.25, 1);
     }
 
-    .p-speeddial-mask-visible {
+    .mantle-speeddial-mask-visible {
         pointer-events: none;
         opacity: 1;
         transition: opacity 400ms cubic-bezier(0.25, 0.8, 0.25, 1);
     }
 
-    .p-speeddial-opened .p-speeddial-item {
+    .mantle-speeddial-opened .mantle-speeddial-item {
         pointer-events: auto;
         transform: scale(1);
         opacity: 1;
     }
 
-    .p-speeddial-opened .p-speeddial-rotate {
+    .mantle-speeddial-opened .mantle-speeddial-rotate {
         transform: rotate(45deg);
     }
 }

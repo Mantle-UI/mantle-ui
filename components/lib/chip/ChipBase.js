@@ -13,25 +13,25 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-chip {
+    .mantle-chip {
         display: inline-flex;
         align-items: center;
     }
     
-    .p-chip-text {
+    .mantle-chip-text {
         line-height: 1.5;
     }
     
-    .p-chip-icon.pi {
+    .mantle-chip-icon.pi {
         line-height: 1.5;
     }
     
-    .p-chip .p-chip-remove-icon {
+    .mantle-chip .mantle-chip-remove-icon {
         line-height: 1.5;
         cursor: pointer;
     }
     
-    .p-chip img {
+    .mantle-chip img {
         border-radius: 50%;
     }
 }

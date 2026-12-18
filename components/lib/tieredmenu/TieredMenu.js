@@ -5,7 +5,7 @@ import { CSSTransition } from '../csstransition/CSSTransition';
 import { useEventListener, useMatchMedia, useMergeProps, useMountEffect, useResizeListener, useUnmountEffect, useUpdateEffect } from '../hooks/Hooks';
 import { OverlayService } from '../overlayservice/OverlayService';
 import { Portal } from '../portal/Portal';
-import { DomHandler, ObjectUtils, UniqueComponentId, ZIndexUtils, classNames } from '../utils/Utils';
+import { DomHandler, ObjectUtils, UniqueComponentId, ZIndexUtils, classNames, mantleCssSelectors } from '../utils/Utils';
 import { TieredMenuBase } from './TieredMenuBase';
 import { TieredMenuSub } from './TieredMenuSub';
 
@@ -534,35 +534,35 @@ export const TieredMenu = React.memo(
                 const selector = `${attributeSelectorState}`;
                 const innerHTML = `
 @media screen and (max-width: ${props.breakpoint}) {
-    .p-tieredmenu[${selector}] > ul {
+    .mantle-tieredmenu[${selector}] > ul {
         max-height: ${props.scrollHeight};
         overflow: ${props.scrollHeight ? 'auto' : ''};
     }
 
-    .p-tieredmenu[${selector}] .p-submenu-list {
+    .mantle-tieredmenu[${selector}] .mantle-submenu-list {
         position: relative;
     }
 
-    .p-tieredmenu[${selector}] .p-menuitem-active > .p-submenu-list {
+    .mantle-tieredmenu[${selector}] .mantle-menuitem-active > .mantle-submenu-list {
         left: 0;
         box-shadow: none;
         border-radius: 0;
         padding: 0 0 0 calc(var(--inline-spacing) * 2); /* @todo */
     }
 
-    .p-tieredmenu[${selector}] .p-menuitem-active > .p-menuitem-link > .p-submenu-icon {
+    .mantle-tieredmenu[${selector}] .mantle-menuitem-active > .mantle-menuitem-link > .mantle-submenu-icon {
         transform: rotate(-180deg);
     }
 
-    .p-tieredmenu[${selector}] .p-submenu-icon:before {
+    .mantle-tieredmenu[${selector}] .mantle-submenu-icon:before {
         content: "\\e930";
     }
 
-    ${!props.popup ? `.p-tieredmenu[${selector}] { width: 100%; }` : ''}
+    ${!props.popup ? `.mantle-tieredmenu[${selector}] { width: 100%; }` : ''}
 }
 `;
 
-                styleElementRef.current.innerHTML = innerHTML;
+                styleElementRef.current.innerHTML = mantleCssSelectors(innerHTML);
             }
         };
 

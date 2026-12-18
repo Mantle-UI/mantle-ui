@@ -3,7 +3,7 @@
 exports[`Panel default 1`] = `
 <div>
   <div
-    class="p-panel p-component"
+    class="p-panel p-component mantle-panel mantle-component"
     data-pc-name="panel"
     data-pc-section="root"
     id="pr_id_1"
@@ -11,13 +11,13 @@ exports[`Panel default 1`] = `
     <div
       aria-hidden="false"
       aria-labelledby="pr_id_1_header"
-      class="p-toggleable-content"
+      class="p-toggleable-content mantle-toggleable-content"
       data-pc-section="toggleablecontent"
       id="pr_id_1_content"
       role="region"
     >
       <div
-        class="p-panel-content"
+        class="p-panel-content mantle-panel-content"
         data-pc-section="content"
       />
     </div>
@@ -28,37 +28,37 @@ exports[`Panel default 1`] = `
 exports[`Panel header 1`] = `
 <div>
   <div
-    class="p-panel p-component"
+    class="p-panel p-component mantle-panel mantle-component"
     data-pc-name="panel"
     data-pc-section="root"
     id="Panel"
   >
     <div
-      class="p-panel-header"
+      class="p-panel-header mantle-panel-header"
       data-pc-section="header"
     >
       <span
-        class="p-panel-title"
+        class="p-panel-title mantle-panel-title"
         data-pc-section="title"
         id="Panel_header"
       >
         Simple Panel
       </span>
       <div
-        class="p-panel-icons"
+        class="p-panel-icons mantle-panel-icons"
         data-pc-section="icons"
       />
     </div>
     <div
       aria-hidden="false"
       aria-labelledby="Panel_header"
-      class="p-toggleable-content"
+      class="p-toggleable-content mantle-toggleable-content"
       data-pc-section="toggleablecontent"
       id="Panel_content"
       role="region"
     >
       <div
-        class="p-panel-content"
+        class="p-panel-content mantle-panel-content"
         data-pc-section="content"
       >
         Content
@@ -71,7 +71,7 @@ exports[`Panel header 1`] = `
 exports[`Panel headerTemplate 1`] = `
 <div>
   <div
-    class="p-panel p-component p-panel-toggleable"
+    class="p-panel p-component p-panel-toggleable mantle-panel mantle-component mantle-panel-toggleable"
     data-pc-name="panel"
     data-pc-section="root"
     id="pr_id_3"
@@ -94,13 +94,13 @@ exports[`Panel headerTemplate 1`] = `
     </div>
     <div
       aria-labelledby="pr_id_3_header"
-      class="p-toggleable-content"
+      class="p-toggleable-content mantle-toggleable-content"
       data-pc-section="toggleablecontent"
       id="pr_id_3_content"
       role="region"
     >
       <div
-        class="p-panel-content"
+        class="p-panel-content mantle-panel-content"
         data-pc-section="content"
       >
         Content
@@ -113,38 +113,38 @@ exports[`Panel headerTemplate 1`] = `
 exports[`Panel when Panel is toggleable it must expand and collapse: expandable-closed 1`] = `
 <div>
   <div
-    class="p-panel p-component p-panel-toggleable"
+    class="p-panel p-component p-panel-toggleable mantle-panel mantle-component mantle-panel-toggleable"
     data-pc-name="panel"
     data-pc-section="root"
     id="pr_id_9"
   >
     <div
-      class="p-panel-header"
+      class="p-panel-header mantle-panel-header"
       data-pc-section="header"
     >
       <span
-        class="p-panel-title"
+        class="p-panel-title mantle-panel-title"
         data-pc-section="title"
         id="pr_id_9_header"
       >
         Expand/Collapse
       </span>
       <div
-        class="p-panel-icons"
+        class="p-panel-icons mantle-panel-icons"
         data-pc-section="icons"
       >
         <button
           aria-controls="pr_id_9_content"
           aria-expanded="false"
           aria-label="Expand/Collapse"
-          class="p-panel-header-icon p-panel-toggler p-link"
+          class="p-panel-header-icon p-panel-toggler p-link mantle-panel-header-icon mantle-panel-toggler mantle-link"
           data-pc-section="toggler"
           id="pr_id_9_label"
           role="button"
           type="button"
         >
           <svg
-            class="p-icon"
+            class="p-icon mantle-icon"
             data-pc-section="togglericon"
             fill="none"
             height="14"
@@ -163,13 +163,13 @@ exports[`Panel when Panel is toggleable it must expand and collapse: expandable-
     <div
       aria-hidden="true"
       aria-labelledby="pr_id_9_header"
-      class="p-toggleable-content p-toggleable-content-exit p-toggleable-content-exit-active"
+      class="p-toggleable-content mantle-toggleable-content mantle-toggleable-content-exit mantle-toggleable-content-exit-active"
       data-pc-section="toggleablecontent"
       id="pr_id_9_content"
       role="region"
     >
       <div
-        class="p-panel-content"
+        class="p-panel-content mantle-panel-content"
         data-pc-section="content"
       >
         <p>
@@ -184,38 +184,38 @@ exports[`Panel when Panel is toggleable it must expand and collapse: expandable-
 exports[`Panel when Panel is toggleable it must expand and collapse: expandable-open 1`] = `
 <div>
   <div
-    class="p-panel p-component p-panel-toggleable"
+    class="p-panel p-component p-panel-toggleable mantle-panel mantle-component mantle-panel-toggleable"
     data-pc-name="panel"
     data-pc-section="root"
     id="pr_id_9"
   >
     <div
-      class="p-panel-header"
+      class="p-panel-header mantle-panel-header"
       data-pc-section="header"
     >
       <span
-        class="p-panel-title"
+        class="p-panel-title mantle-panel-title"
         data-pc-section="title"
         id="pr_id_9_header"
       >
         Expand/Collapse
       </span>
       <div
-        class="p-panel-icons"
+        class="p-panel-icons mantle-panel-icons"
         data-pc-section="icons"
       >
         <button
           aria-controls="pr_id_9_content"
           aria-expanded="true"
           aria-label="Expand/Collapse"
-          class="p-panel-header-icon p-panel-toggler p-link"
+          class="p-panel-header-icon p-panel-toggler p-link mantle-panel-header-icon mantle-panel-toggler mantle-link"
           data-pc-section="toggler"
           id="pr_id_9_label"
           role="button"
           type="button"
         >
           <svg
-            class="p-icon"
+            class="p-icon mantle-icon"
             data-pc-section="togglericon"
             fill="none"
             height="14"
@@ -233,13 +233,13 @@ exports[`Panel when Panel is toggleable it must expand and collapse: expandable-
     </div>
     <div
       aria-labelledby="pr_id_9_header"
-      class="p-toggleable-content"
+      class="p-toggleable-content mantle-toggleable-content"
       data-pc-section="toggleablecontent"
       id="pr_id_9_content"
       role="region"
     >
       <div
-        class="p-panel-content"
+        class="p-panel-content mantle-panel-content"
         data-pc-section="content"
       >
         <p>
@@ -254,38 +254,38 @@ exports[`Panel when Panel is toggleable it must expand and collapse: expandable-
 exports[`Panel when Panel is toggleable it must expand and collapse: expandable-open 2`] = `
 <div>
   <div
-    class="p-panel p-component p-panel-toggleable"
+    class="p-panel p-component p-panel-toggleable mantle-panel mantle-component mantle-panel-toggleable"
     data-pc-name="panel"
     data-pc-section="root"
     id="pr_id_9"
   >
     <div
-      class="p-panel-header"
+      class="p-panel-header mantle-panel-header"
       data-pc-section="header"
     >
       <span
-        class="p-panel-title"
+        class="p-panel-title mantle-panel-title"
         data-pc-section="title"
         id="pr_id_9_header"
       >
         Expand/Collapse
       </span>
       <div
-        class="p-panel-icons"
+        class="p-panel-icons mantle-panel-icons"
         data-pc-section="icons"
       >
         <button
           aria-controls="pr_id_9_content"
           aria-expanded="true"
           aria-label="Expand/Collapse"
-          class="p-panel-header-icon p-panel-toggler p-link"
+          class="p-panel-header-icon p-panel-toggler p-link mantle-panel-header-icon mantle-panel-toggler mantle-link"
           data-pc-section="toggler"
           id="pr_id_9_label"
           role="button"
           type="button"
         >
           <svg
-            class="p-icon"
+            class="p-icon mantle-icon"
             data-pc-section="togglericon"
             fill="none"
             height="14"
@@ -304,13 +304,13 @@ exports[`Panel when Panel is toggleable it must expand and collapse: expandable-
     <div
       aria-hidden="false"
       aria-labelledby="pr_id_9_header"
-      class="p-toggleable-content p-toggleable-content-enter p-toggleable-content-enter-active"
+      class="mantle-toggleable-content p-toggleable-content mantle-toggleable-content-enter mantle-toggleable-content-enter-active"
       data-pc-section="toggleablecontent"
       id="pr_id_9_content"
       role="region"
     >
       <div
-        class="p-panel-content"
+        class="p-panel-content mantle-panel-content"
         data-pc-section="content"
       >
         <p>
@@ -325,38 +325,38 @@ exports[`Panel when Panel is toggleable it must expand and collapse: expandable-
 exports[`Panel when Panel is toggleable it will toggle when clicked: toggleable-closed 1`] = `
 <div>
   <div
-    class="p-panel p-component p-panel-toggleable"
+    class="p-panel p-component p-panel-toggleable mantle-panel mantle-component mantle-panel-toggleable"
     data-pc-name="panel"
     data-pc-section="root"
     id="pr_id_6"
   >
     <div
-      class="p-panel-header"
+      class="p-panel-header mantle-panel-header"
       data-pc-section="header"
     >
       <span
-        class="p-panel-title"
+        class="p-panel-title mantle-panel-title"
         data-pc-section="title"
         id="pr_id_6_header"
       >
         Toggleable
       </span>
       <div
-        class="p-panel-icons"
+        class="p-panel-icons mantle-panel-icons"
         data-pc-section="icons"
       >
         <button
           aria-controls="pr_id_6_content"
           aria-expanded="true"
           aria-label="Toggleable"
-          class="p-panel-header-icon p-panel-toggler p-link"
+          class="p-panel-header-icon p-panel-toggler p-link mantle-panel-header-icon mantle-panel-toggler mantle-link"
           data-pc-section="toggler"
           id="pr_id_6_label"
           role="button"
           type="button"
         >
           <svg
-            class="p-icon"
+            class="p-icon mantle-icon"
             data-pc-section="togglericon"
             fill="none"
             height="14"
@@ -374,13 +374,13 @@ exports[`Panel when Panel is toggleable it will toggle when clicked: toggleable-
     </div>
     <div
       aria-labelledby="pr_id_6_header"
-      class="p-toggleable-content"
+      class="p-toggleable-content mantle-toggleable-content"
       data-pc-section="toggleablecontent"
       id="pr_id_6_content"
       role="region"
     >
       <div
-        class="p-panel-content"
+        class="p-panel-content mantle-panel-content"
         data-pc-section="content"
       >
         <p>
@@ -395,38 +395,38 @@ exports[`Panel when Panel is toggleable it will toggle when clicked: toggleable-
 exports[`Panel when Panel is toggleable it will toggle when clicked: toggleable-open 1`] = `
 <div>
   <div
-    class="p-panel p-component p-panel-toggleable"
+    class="p-panel p-component p-panel-toggleable mantle-panel mantle-component mantle-panel-toggleable"
     data-pc-name="panel"
     data-pc-section="root"
     id="pr_id_6"
   >
     <div
-      class="p-panel-header"
+      class="p-panel-header mantle-panel-header"
       data-pc-section="header"
     >
       <span
-        class="p-panel-title"
+        class="p-panel-title mantle-panel-title"
         data-pc-section="title"
         id="pr_id_6_header"
       >
         Toggleable
       </span>
       <div
-        class="p-panel-icons"
+        class="p-panel-icons mantle-panel-icons"
         data-pc-section="icons"
       >
         <button
           aria-controls="pr_id_6_content"
           aria-expanded="true"
           aria-label="Toggleable"
-          class="p-panel-header-icon p-panel-toggler p-link"
+          class="p-panel-header-icon p-panel-toggler p-link mantle-panel-header-icon mantle-panel-toggler mantle-link"
           data-pc-section="toggler"
           id="pr_id_6_label"
           role="button"
           type="button"
         >
           <svg
-            class="p-icon"
+            class="p-icon mantle-icon"
             data-pc-section="togglericon"
             fill="none"
             height="14"
@@ -444,13 +444,13 @@ exports[`Panel when Panel is toggleable it will toggle when clicked: toggleable-
     </div>
     <div
       aria-labelledby="pr_id_6_header"
-      class="p-toggleable-content"
+      class="p-toggleable-content mantle-toggleable-content"
       data-pc-section="toggleablecontent"
       id="pr_id_6_content"
       role="region"
     >
       <div
-        class="p-panel-content"
+        class="p-panel-content mantle-panel-content"
         data-pc-section="content"
       >
         <p>

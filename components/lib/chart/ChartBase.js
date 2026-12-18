@@ -31,7 +31,7 @@ export const ChartBase = ComponentBase.extend({
         },
         styles: `
         @layer primereact {
-            .p-chart {
+            .mantle-chart {
                 position: relative
             }
         }

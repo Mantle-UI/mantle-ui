@@ -12,7 +12,7 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-scrolltop {
+    .mantle-scrolltop {
         position: fixed;
         bottom: 20px;
         right: 20px;
@@ -21,23 +21,23 @@ const styles = `
         justify-content: center;
     }
     
-    .p-scrolltop-sticky {
+    .mantle-scrolltop-sticky {
         position: sticky;
     }
     
-    .p-scrolltop-sticky.p-link {
+    .mantle-scrolltop-sticky.mantle-link {
         margin-left: auto;
     }
     
-    .p-scrolltop-helper {
+    .mantle-scrolltop-helper {
         display: none;
     }
     
-    .p-scrolltop-enter-active {
+    .mantle-scrolltop-enter-active {
         animation: p-scrolltop-fade-in var(--p-scrolltop-motion-duration, var(--mantle-scrolltop-root-motion-duration, 150ms)) both;
     }
 
-    .p-scrolltop-exit-active {
+    .mantle-scrolltop-exit-active {
         animation: p-scrolltop-fade-out var(--p-scrolltop-motion-duration, var(--mantle-scrolltop-root-motion-duration, 150ms)) both;
     }
 
@@ -52,13 +52,13 @@ const styles = `
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .p-scrolltop-enter-active,
-        .p-scrolltop-exit-active {
+        .mantle-scrolltop-enter-active,
+        .mantle-scrolltop-exit-active {
             animation: none;
             transition: none;
         }
 
-        .p-scrolltop-exit-active {
+        .mantle-scrolltop-exit-active {
             opacity: 0;
         }
     }

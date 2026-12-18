@@ -15,12 +15,12 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-breadcrumb {
+    .mantle-breadcrumb {
         overflow-x: auto;
         display: flex;
     }
 
-    .p-breadcrumb ol {
+    .mantle-breadcrumb ol {
         margin: 0;
         padding: 0;
         list-style-type: none;
@@ -29,34 +29,34 @@ const styles = `
         flex-wrap: nowrap;
     }
 
-    .p-breadcrumb .p-menuitem-text {
+    .mantle-breadcrumb .mantle-menuitem-text {
         line-height: 1;
     }
 
-    .p-breadcrumb .p-menuitem-link {
+    .mantle-breadcrumb .mantle-menuitem-link {
         text-decoration: none;
         display: flex;
         align-items: center;
     }
 
-    .p-breadcrumb .p-menuitem-separator {
+    .mantle-breadcrumb .mantle-menuitem-separator {
         display: flex;
         align-items: center;
     }
 
-    .p-breadcrumb .p-breadcrumb-chevron-default:dir(rtl) {
+    .mantle-breadcrumb .mantle-breadcrumb-chevron-default:dir(rtl) {
         transform: scaleX(-1);
     }
 
     /* Keep a visible focus ring even when no theme is loaded. */
     @media (forced-colors: active) {
-        .p-breadcrumb .p-menuitem-link:focus-visible {
+        .mantle-breadcrumb .mantle-menuitem-link:focus-visible {
             outline: 2px solid Highlight;
             outline-offset: -2px;
         }
     }
 
-    .p-breadcrumb::-webkit-scrollbar {
+    .mantle-breadcrumb::-webkit-scrollbar {
         display: none;
     }
 }

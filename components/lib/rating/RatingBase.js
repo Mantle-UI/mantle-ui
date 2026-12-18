@@ -16,24 +16,24 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-rating {
+    .mantle-rating {
         display: flex;
         align-items: center;
     }
     
-    .p-rating-group {
+    .mantle-rating-group {
         display: flex;
         align-items: center;
         gap: inherit;
     }
 
-    .p-rating-item {
+    .mantle-rating-item {
         display: inline-flex;
         align-items: center;
         cursor: pointer;
     }
     
-    .p-rating.p-readonly .p-rating-item {
+    .mantle-rating.mantle-readonly .mantle-rating-item {
         cursor: default;
     }
 }

@@ -3,17 +3,17 @@
 exports[`Stepper default 1`] = `
 <div>
   <div
-    class="p-stepper p-component p-stepper-horizontal"
+    class="p-stepper p-component p-stepper-horizontal mantle-stepper mantle-component mantle-stepper-horizontal"
     data-pc-name="stepper"
     data-pc-section="root"
     role="tablist"
   >
     <ul
-      class="p-stepper-nav"
+      class="p-stepper-nav mantle-stepper-nav"
       data-pc-section="nav"
     />
     <div
-      class="p-stepper-panels"
+      class="p-stepper-panels mantle-stepper-panels"
       data-pc-section="panelcontainer"
     />
   </div>
@@ -23,18 +23,18 @@ exports[`Stepper default 1`] = `
 exports[`Stepper header position bottom 1`] = `
 <div>
   <div
-    class="p-stepper p-component p-stepper-horizontal"
+    class="p-stepper p-component p-stepper-horizontal mantle-stepper mantle-component mantle-stepper-horizontal"
     data-pc-name="stepper"
     data-pc-section="root"
     role="tablist"
   >
     <ul
-      class="p-stepper-nav"
+      class="p-stepper-nav mantle-stepper-nav"
       data-pc-section="nav"
     >
       <li
         aria-current="step"
-        class="p-stepper-header p-highlight p-stepper-header-bottom"
+        class="p-stepper-header p-highlight p-stepper-header-bottom mantle-stepper-header mantle-highlight mantle-stepper-header-bottom"
         data-p-active="true"
         data-p-disabled="false"
         data-p-highlight="true"
@@ -43,20 +43,20 @@ exports[`Stepper header position bottom 1`] = `
       >
         <button
           aria-controls="pr_id_6_0content"
-          class="p-stepper-action p-component"
+          class="p-stepper-action p-component mantle-stepper-action mantle-component"
           data-pc-section="action"
           id="pr_id_6_0_header_action"
           role="tab"
           type="button"
         >
           <span
-            class="p-stepper-number"
+            class="p-stepper-number mantle-stepper-number"
             data-pc-section="number"
           >
             1
           </span>
           <span
-            class="p-stepper-title"
+            class="p-stepper-title mantle-stepper-title"
             data-pc-section="title"
           >
             Header I
@@ -64,13 +64,13 @@ exports[`Stepper header position bottom 1`] = `
         </button>
         <span
           aria-hidden="true"
-          class="p-stepper-separator"
+          class="p-stepper-separator mantle-stepper-separator"
           data-pc-section="separator"
         />
       </li>
       <li
         aria-current="false"
-        class="p-stepper-header p-stepper-header-bottom"
+        class="p-stepper-header p-stepper-header-bottom mantle-stepper-header mantle-stepper-header-bottom"
         data-p-active="false"
         data-p-disabled="false"
         data-p-highlight="false"
@@ -79,20 +79,20 @@ exports[`Stepper header position bottom 1`] = `
       >
         <button
           aria-controls="pr_id_6_1content"
-          class="p-stepper-action p-component"
+          class="p-stepper-action p-component mantle-stepper-action mantle-component"
           data-pc-section="action"
           id="pr_id_6_1_header_action"
           role="tab"
           type="button"
         >
           <span
-            class="p-stepper-number"
+            class="p-stepper-number mantle-stepper-number"
             data-pc-section="number"
           >
             2
           </span>
           <span
-            class="p-stepper-title"
+            class="p-stepper-title mantle-stepper-title"
             data-pc-section="title"
           >
             Header II
@@ -101,12 +101,12 @@ exports[`Stepper header position bottom 1`] = `
       </li>
     </ul>
     <div
-      class="p-stepper-panels"
+      class="p-stepper-panels mantle-stepper-panels"
       data-pc-section="panelcontainer"
     >
       <div
         aria-labelledby="pr_id_6_0_header_action"
-        class="p-stepper-content"
+        class="p-stepper-content mantle-stepper-content"
         data-p-active="true"
         data-pc-name=""
         data-pc-section="content"
@@ -123,18 +123,18 @@ exports[`Stepper header position bottom 1`] = `
 exports[`Stepper header position left 1`] = `
 <div>
   <div
-    class="p-stepper p-component p-stepper-horizontal"
+    class="p-stepper p-component p-stepper-horizontal mantle-stepper mantle-component mantle-stepper-horizontal"
     data-pc-name="stepper"
     data-pc-section="root"
     role="tablist"
   >
     <ul
-      class="p-stepper-nav"
+      class="p-stepper-nav mantle-stepper-nav"
       data-pc-section="nav"
     >
       <li
         aria-current="step"
-        class="p-stepper-header p-highlight p-stepper-header-left"
+        class="p-stepper-header p-highlight p-stepper-header-left mantle-stepper-header mantle-highlight mantle-stepper-header-left"
         data-p-active="true"
         data-p-disabled="false"
         data-p-highlight="true"
@@ -143,20 +143,20 @@ exports[`Stepper header position left 1`] = `
       >
         <button
           aria-controls="pr_id_7_0content"
-          class="p-stepper-action p-component"
+          class="p-stepper-action p-component mantle-stepper-action mantle-component"
           data-pc-section="action"
           id="pr_id_7_0_header_action"
           role="tab"
           type="button"
         >
           <span
-            class="p-stepper-number"
+            class="p-stepper-number mantle-stepper-number"
             data-pc-section="number"
           >
             1
           </span>
           <span
-            class="p-stepper-title"
+            class="p-stepper-title mantle-stepper-title"
             data-pc-section="title"
           >
             Header I
@@ -164,13 +164,13 @@ exports[`Stepper header position left 1`] = `
         </button>
         <span
           aria-hidden="true"
-          class="p-stepper-separator"
+          class="p-stepper-separator mantle-stepper-separator"
           data-pc-section="separator"
         />
       </li>
       <li
         aria-current="false"
-        class="p-stepper-header p-stepper-header-left"
+        class="p-stepper-header p-stepper-header-left mantle-stepper-header mantle-stepper-header-left"
         data-p-active="false"
         data-p-disabled="false"
         data-p-highlight="false"
@@ -179,20 +179,20 @@ exports[`Stepper header position left 1`] = `
       >
         <button
           aria-controls="pr_id_7_1content"
-          class="p-stepper-action p-component"
+          class="p-stepper-action p-component mantle-stepper-action mantle-component"
           data-pc-section="action"
           id="pr_id_7_1_header_action"
           role="tab"
           type="button"
         >
           <span
-            class="p-stepper-number"
+            class="p-stepper-number mantle-stepper-number"
             data-pc-section="number"
           >
             2
           </span>
           <span
-            class="p-stepper-title"
+            class="p-stepper-title mantle-stepper-title"
             data-pc-section="title"
           >
             Header II
@@ -201,12 +201,12 @@ exports[`Stepper header position left 1`] = `
       </li>
     </ul>
     <div
-      class="p-stepper-panels"
+      class="p-stepper-panels mantle-stepper-panels"
       data-pc-section="panelcontainer"
     >
       <div
         aria-labelledby="pr_id_7_0_header_action"
-        class="p-stepper-content"
+        class="p-stepper-content mantle-stepper-content"
         data-p-active="true"
         data-pc-name=""
         data-pc-section="content"
@@ -223,18 +223,18 @@ exports[`Stepper header position left 1`] = `
 exports[`Stepper header position right 1`] = `
 <div>
   <div
-    class="p-stepper p-component p-stepper-horizontal"
+    class="p-stepper p-component p-stepper-horizontal mantle-stepper mantle-component mantle-stepper-horizontal"
     data-pc-name="stepper"
     data-pc-section="root"
     role="tablist"
   >
     <ul
-      class="p-stepper-nav"
+      class="p-stepper-nav mantle-stepper-nav"
       data-pc-section="nav"
     >
       <li
         aria-current="step"
-        class="p-stepper-header p-highlight p-stepper-header-right"
+        class="p-stepper-header p-highlight p-stepper-header-right mantle-stepper-header mantle-highlight mantle-stepper-header-right"
         data-p-active="true"
         data-p-disabled="false"
         data-p-highlight="true"
@@ -243,20 +243,20 @@ exports[`Stepper header position right 1`] = `
       >
         <button
           aria-controls="pr_id_5_0content"
-          class="p-stepper-action p-component"
+          class="p-stepper-action p-component mantle-stepper-action mantle-component"
           data-pc-section="action"
           id="pr_id_5_0_header_action"
           role="tab"
           type="button"
         >
           <span
-            class="p-stepper-number"
+            class="p-stepper-number mantle-stepper-number"
             data-pc-section="number"
           >
             1
           </span>
           <span
-            class="p-stepper-title"
+            class="p-stepper-title mantle-stepper-title"
             data-pc-section="title"
           >
             Header I
@@ -264,13 +264,13 @@ exports[`Stepper header position right 1`] = `
         </button>
         <span
           aria-hidden="true"
-          class="p-stepper-separator"
+          class="p-stepper-separator mantle-stepper-separator"
           data-pc-section="separator"
         />
       </li>
       <li
         aria-current="false"
-        class="p-stepper-header p-stepper-header-right"
+        class="p-stepper-header p-stepper-header-right mantle-stepper-header mantle-stepper-header-right"
         data-p-active="false"
         data-p-disabled="false"
         data-p-highlight="false"
@@ -279,20 +279,20 @@ exports[`Stepper header position right 1`] = `
       >
         <button
           aria-controls="pr_id_5_1content"
-          class="p-stepper-action p-component"
+          class="p-stepper-action p-component mantle-stepper-action mantle-component"
           data-pc-section="action"
           id="pr_id_5_1_header_action"
           role="tab"
           type="button"
         >
           <span
-            class="p-stepper-number"
+            class="p-stepper-number mantle-stepper-number"
             data-pc-section="number"
           >
             2
           </span>
           <span
-            class="p-stepper-title"
+            class="p-stepper-title mantle-stepper-title"
             data-pc-section="title"
           >
             Header II
@@ -301,12 +301,12 @@ exports[`Stepper header position right 1`] = `
       </li>
     </ul>
     <div
-      class="p-stepper-panels"
+      class="p-stepper-panels mantle-stepper-panels"
       data-pc-section="panelcontainer"
     >
       <div
         aria-labelledby="pr_id_5_0_header_action"
-        class="p-stepper-content"
+        class="p-stepper-content mantle-stepper-content"
         data-p-active="true"
         data-pc-name=""
         data-pc-section="content"
@@ -323,18 +323,18 @@ exports[`Stepper header position right 1`] = `
 exports[`Stepper header position top 1`] = `
 <div>
   <div
-    class="p-stepper p-component p-stepper-horizontal"
+    class="p-stepper p-component p-stepper-horizontal mantle-stepper mantle-component mantle-stepper-horizontal"
     data-pc-name="stepper"
     data-pc-section="root"
     role="tablist"
   >
     <ul
-      class="p-stepper-nav"
+      class="p-stepper-nav mantle-stepper-nav"
       data-pc-section="nav"
     >
       <li
         aria-current="step"
-        class="p-stepper-header p-highlight p-stepper-header-top"
+        class="p-stepper-header p-highlight p-stepper-header-top mantle-stepper-header mantle-highlight mantle-stepper-header-top"
         data-p-active="true"
         data-p-disabled="false"
         data-p-highlight="true"
@@ -343,20 +343,20 @@ exports[`Stepper header position top 1`] = `
       >
         <button
           aria-controls="pr_id_4_0content"
-          class="p-stepper-action p-component"
+          class="p-stepper-action p-component mantle-stepper-action mantle-component"
           data-pc-section="action"
           id="pr_id_4_0_header_action"
           role="tab"
           type="button"
         >
           <span
-            class="p-stepper-number"
+            class="p-stepper-number mantle-stepper-number"
             data-pc-section="number"
           >
             1
           </span>
           <span
-            class="p-stepper-title"
+            class="p-stepper-title mantle-stepper-title"
             data-pc-section="title"
           >
             Header I
@@ -364,13 +364,13 @@ exports[`Stepper header position top 1`] = `
         </button>
         <span
           aria-hidden="true"
-          class="p-stepper-separator"
+          class="p-stepper-separator mantle-stepper-separator"
           data-pc-section="separator"
         />
       </li>
       <li
         aria-current="false"
-        class="p-stepper-header p-stepper-header-top"
+        class="p-stepper-header p-stepper-header-top mantle-stepper-header mantle-stepper-header-top"
         data-p-active="false"
         data-p-disabled="false"
         data-p-highlight="false"
@@ -379,20 +379,20 @@ exports[`Stepper header position top 1`] = `
       >
         <button
           aria-controls="pr_id_4_1content"
-          class="p-stepper-action p-component"
+          class="p-stepper-action p-component mantle-stepper-action mantle-component"
           data-pc-section="action"
           id="pr_id_4_1_header_action"
           role="tab"
           type="button"
         >
           <span
-            class="p-stepper-number"
+            class="p-stepper-number mantle-stepper-number"
             data-pc-section="number"
           >
             2
           </span>
           <span
-            class="p-stepper-title"
+            class="p-stepper-title mantle-stepper-title"
             data-pc-section="title"
           >
             Header II
@@ -401,12 +401,12 @@ exports[`Stepper header position top 1`] = `
       </li>
     </ul>
     <div
-      class="p-stepper-panels"
+      class="p-stepper-panels mantle-stepper-panels"
       data-pc-section="panelcontainer"
     >
       <div
         aria-labelledby="pr_id_4_0_header_action"
-        class="p-stepper-content"
+        class="p-stepper-content mantle-stepper-content"
         data-p-active="true"
         data-pc-name=""
         data-pc-section="content"
@@ -423,18 +423,18 @@ exports[`Stepper header position top 1`] = `
 exports[`Stepper panels 1`] = `
 <div>
   <div
-    class="p-stepper p-component p-stepper-horizontal"
+    class="p-stepper p-component p-stepper-horizontal mantle-stepper mantle-component mantle-stepper-horizontal"
     data-pc-name="stepper"
     data-pc-section="root"
     role="tablist"
   >
     <ul
-      class="p-stepper-nav"
+      class="p-stepper-nav mantle-stepper-nav"
       data-pc-section="nav"
     >
       <li
         aria-current="step"
-        class="p-stepper-header p-highlight p-stepper-header-right"
+        class="p-stepper-header p-highlight p-stepper-header-right mantle-stepper-header mantle-highlight mantle-stepper-header-right"
         data-p-active="true"
         data-p-disabled="false"
         data-p-highlight="true"
@@ -443,20 +443,20 @@ exports[`Stepper panels 1`] = `
       >
         <button
           aria-controls="pr_id_2_0content"
-          class="p-stepper-action p-component"
+          class="p-stepper-action p-component mantle-stepper-action mantle-component"
           data-pc-section="action"
           id="pr_id_2_0_header_action"
           role="tab"
           type="button"
         >
           <span
-            class="p-stepper-number"
+            class="p-stepper-number mantle-stepper-number"
             data-pc-section="number"
           >
             1
           </span>
           <span
-            class="p-stepper-title"
+            class="p-stepper-title mantle-stepper-title"
             data-pc-section="title"
           >
             Header I
@@ -464,13 +464,13 @@ exports[`Stepper panels 1`] = `
         </button>
         <span
           aria-hidden="true"
-          class="p-stepper-separator"
+          class="p-stepper-separator mantle-stepper-separator"
           data-pc-section="separator"
         />
       </li>
       <li
         aria-current="false"
-        class="p-stepper-header p-stepper-header-right"
+        class="p-stepper-header p-stepper-header-right mantle-stepper-header mantle-stepper-header-right"
         data-p-active="false"
         data-p-disabled="false"
         data-p-highlight="false"
@@ -479,20 +479,20 @@ exports[`Stepper panels 1`] = `
       >
         <button
           aria-controls="pr_id_2_1content"
-          class="p-stepper-action p-component"
+          class="p-stepper-action p-component mantle-stepper-action mantle-component"
           data-pc-section="action"
           id="pr_id_2_1_header_action"
           role="tab"
           type="button"
         >
           <span
-            class="p-stepper-number"
+            class="p-stepper-number mantle-stepper-number"
             data-pc-section="number"
           >
             2
           </span>
           <span
-            class="p-stepper-title"
+            class="p-stepper-title mantle-stepper-title"
             data-pc-section="title"
           >
             Header II
@@ -500,13 +500,13 @@ exports[`Stepper panels 1`] = `
         </button>
         <span
           aria-hidden="true"
-          class="p-stepper-separator"
+          class="p-stepper-separator mantle-stepper-separator"
           data-pc-section="separator"
         />
       </li>
       <li
         aria-current="false"
-        class="p-stepper-header p-stepper-header-right"
+        class="p-stepper-header p-stepper-header-right mantle-stepper-header mantle-stepper-header-right"
         data-p-active="false"
         data-p-disabled="false"
         data-p-highlight="false"
@@ -515,20 +515,20 @@ exports[`Stepper panels 1`] = `
       >
         <button
           aria-controls="pr_id_2_2content"
-          class="p-stepper-action p-component"
+          class="p-stepper-action p-component mantle-stepper-action mantle-component"
           data-pc-section="action"
           id="pr_id_2_2_header_action"
           role="tab"
           type="button"
         >
           <span
-            class="p-stepper-number"
+            class="p-stepper-number mantle-stepper-number"
             data-pc-section="number"
           >
             3
           </span>
           <span
-            class="p-stepper-title"
+            class="p-stepper-title mantle-stepper-title"
             data-pc-section="title"
           >
             Header III
@@ -537,12 +537,12 @@ exports[`Stepper panels 1`] = `
       </li>
     </ul>
     <div
-      class="p-stepper-panels"
+      class="p-stepper-panels mantle-stepper-panels"
       data-pc-section="panelcontainer"
     >
       <div
         aria-labelledby="pr_id_2_0_header_action"
-        class="p-stepper-content"
+        class="p-stepper-content mantle-stepper-content"
         data-p-active="true"
         data-pc-name=""
         data-pc-section="content"
@@ -559,14 +559,14 @@ exports[`Stepper panels 1`] = `
 exports[`Stepper vertical 1`] = `
 <div>
   <div
-    class="p-stepper p-component p-stepper-vertical"
+    class="p-stepper p-component p-stepper-vertical mantle-stepper mantle-component mantle-stepper-vertical"
     data-pc-name="stepper"
     data-pc-section="root"
     role="tablist"
   >
     <div
       aria-current="step"
-      class="p-stepper-panel p-stepper-panel-active"
+      class="p-stepper-panel p-stepper-panel-active mantle-stepper-panel mantle-stepper-panel-active"
       data-p-active="true"
       data-p-disabled="false"
       data-p-highlight="true"
@@ -574,25 +574,25 @@ exports[`Stepper vertical 1`] = `
       data-pc-section="panel"
     >
       <div
-        class="p-stepper-header p-highlight"
+        class="p-stepper-header p-highlight mantle-stepper-header mantle-highlight"
         data-pc-section="header"
       >
         <button
           aria-controls="pr_id_3_0content"
-          class="p-stepper-action p-component"
+          class="p-stepper-action p-component mantle-stepper-action mantle-component"
           data-pc-section="action"
           id="pr_id_3_0_header_action"
           role="tab"
           type="button"
         >
           <span
-            class="p-stepper-number"
+            class="p-stepper-number mantle-stepper-number"
             data-pc-section="number"
           >
             1
           </span>
           <span
-            class="p-stepper-title"
+            class="p-stepper-title mantle-stepper-title"
             data-pc-section="title"
           >
             Header I
@@ -600,17 +600,17 @@ exports[`Stepper vertical 1`] = `
         </button>
       </div>
       <div
-        class="p-stepper-toggleable-content"
+        class="p-stepper-toggleable-content mantle-stepper-toggleable-content"
         data-pc-section="toggleablecontent"
       >
         <span
           aria-hidden="true"
-          class="p-stepper-separator"
+          class="p-stepper-separator mantle-stepper-separator"
           data-pc-section="separator"
         />
         <div
           aria-labelledby="pr_id_3_0_header_action"
-          class="p-stepper-content p-toggleable-content"
+          class="p-stepper-content p-toggleable-content mantle-stepper-content mantle-toggleable-content"
           data-p-active="true"
           data-pc-name=""
           data-pc-section="content"
@@ -623,7 +623,7 @@ exports[`Stepper vertical 1`] = `
     </div>
     <div
       aria-current="false"
-      class="p-stepper-panel"
+      class="p-stepper-panel mantle-stepper-panel"
       data-p-active="false"
       data-p-disabled="false"
       data-p-highlight="false"
@@ -631,25 +631,25 @@ exports[`Stepper vertical 1`] = `
       data-pc-section="panel"
     >
       <div
-        class="p-stepper-header"
+        class="p-stepper-header mantle-stepper-header"
         data-pc-section="header"
       >
         <button
           aria-controls="pr_id_3_1content"
-          class="p-stepper-action p-component"
+          class="p-stepper-action p-component mantle-stepper-action mantle-component"
           data-pc-section="action"
           id="pr_id_3_1_header_action"
           role="tab"
           type="button"
         >
           <span
-            class="p-stepper-number"
+            class="p-stepper-number mantle-stepper-number"
             data-pc-section="number"
           >
             2
           </span>
           <span
-            class="p-stepper-title"
+            class="p-stepper-title mantle-stepper-title"
             data-pc-section="title"
           >
             Header II
@@ -659,7 +659,7 @@ exports[`Stepper vertical 1`] = `
     </div>
     <div
       aria-current="false"
-      class="p-stepper-panel"
+      class="p-stepper-panel mantle-stepper-panel"
       data-p-active="false"
       data-p-disabled="false"
       data-p-highlight="false"
@@ -667,25 +667,25 @@ exports[`Stepper vertical 1`] = `
       data-pc-section="panel"
     >
       <div
-        class="p-stepper-header"
+        class="p-stepper-header mantle-stepper-header"
         data-pc-section="header"
       >
         <button
           aria-controls="pr_id_3_2content"
-          class="p-stepper-action p-component"
+          class="p-stepper-action p-component mantle-stepper-action mantle-component"
           data-pc-section="action"
           id="pr_id_3_2_header_action"
           role="tab"
           type="button"
         >
           <span
-            class="p-stepper-number"
+            class="p-stepper-number mantle-stepper-number"
             data-pc-section="number"
           >
             3
           </span>
           <span
-            class="p-stepper-title"
+            class="p-stepper-title mantle-stepper-title"
             data-pc-section="title"
           >
             Header III

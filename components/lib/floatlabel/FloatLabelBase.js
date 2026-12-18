@@ -6,12 +6,12 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-float-label {
+    :is(.mantle-float-label,.p-float-label) {
         display: block;
         position: relative;
     }
     
-    .p-float-label label {
+    :is(.mantle-float-label,.p-float-label) label {
         position: absolute;
         pointer-events: none;
         top: 50%;
@@ -21,32 +21,32 @@ const styles = `
         line-height: 1;
     }
     
-    .p-float-label:has(textarea) label {
+    :is(.mantle-float-label,.p-float-label):has(textarea) label {
         top: 1rem;
     }
     
-    .p-float-label:has(input:focus) label,
-    .p-float-label:has(input.p-filled) label,
-    .p-float-label:has(input:-webkit-autofill) label,
-    .p-float-label:has(textarea:focus) label,
-    .p-float-label:has(textarea.p-filled) label,
-    .p-float-label:has(.p-inputwrapper-focus) label,
-    .p-float-label:has(.p-inputwrapper-filled) label {
+    :is(.mantle-float-label,.p-float-label):has(input:focus) label,
+    :is(.mantle-float-label,.p-float-label):has(input.mantle-filled) label,
+    :is(.mantle-float-label,.p-float-label):has(input:-webkit-autofill) label,
+    :is(.mantle-float-label,.p-float-label):has(textarea:focus) label,
+    :is(.mantle-float-label,.p-float-label):has(textarea.mantle-filled) label,
+    :is(.mantle-float-label,.p-float-label):has(.mantle-inputwrapper-focus) label,
+    :is(.mantle-float-label,.p-float-label):has(.mantle-inputwrapper-filled) label {
         top: -.75rem;
         font-size: 12px;
     }
     
-    .p-float-label .p-placeholder,
-    .p-float-label input::placeholder,
-    .p-float-label .p-inputtext::placeholder {
+    :is(.mantle-float-label,.p-float-label) .mantle-placeholder,
+    :is(.mantle-float-label,.p-float-label) input::placeholder,
+    :is(.mantle-float-label,.p-float-label) .mantle-inputtext::placeholder {
         opacity: 0;
         transition-property: all;
         transition-timing-function: ease;
     }
     
-    .p-float-label .p-focus .p-placeholder,
-    .p-float-label input:focus::placeholder,
-    .p-float-label .p-inputtext:focus::placeholder {
+    :is(.mantle-float-label,.p-float-label) .mantle-focus .mantle-placeholder,
+    :is(.mantle-float-label,.p-float-label) input:focus::placeholder,
+    :is(.mantle-float-label,.p-float-label) .mantle-inputtext:focus::placeholder {
         opacity: 1;
         transition-property: all;
         transition-timing-function: ease;

@@ -29,6 +29,17 @@ export function Root({ children }) {
 - The standalone CDN bundle can use static CSS, or load its optional `themes/themes.min.js` after the main MantleUI script for runtime Aura. Individually importable fixed variants are available through package entry points.
 - `unstyled` continues to suppress Mantle's styled appearance; do not load a static theme if you want no default styling.
 
+## Component class names
+
+Mantle's own selectors now use the `mantle-*` namespace. Built-in class names
+also retain their `p-*` aliases in rendered HTML so that existing application
+CSS overrides still match. For example, a selected MultiSelect chip renders
+`mantle-multi-select-token` alongside `p-multiselect-token`. Use the new
+classes for new selectors. The `--mantle-*` design tokens and `data-pc-*`
+attributes are unchanged. The old names for markup helpers such as
+`p-float-label`, `p-input-filled` and `p-fluid` also still work when used
+directly in application markup.
+
 ## Optional: migrate PrimeReact imports
 
 If you're moving an app from PrimeReact, install the Mantle version you want to use, then preview the import changes from the app's root:

@@ -8,7 +8,7 @@ import { SpinnerIcon } from '../icons/spinner';
 import { TimesIcon } from '../icons/times';
 import { OverlayService } from '../overlayservice/OverlayService';
 import { Portal } from '../portal/Portal';
-import { DomHandler, IconUtils, ObjectUtils, UniqueComponentId, ZIndexUtils, classNames } from '../utils/Utils';
+import { DomHandler, IconUtils, ObjectUtils, UniqueComponentId, ZIndexUtils, classNames, mantleCssSelectors } from '../utils/Utils';
 import { CascadeSelectBase } from './CascadeSelectBase';
 import { CascadeSelectSub } from './CascadeSelectSub';
 
@@ -263,34 +263,34 @@ export const CascadeSelect = React.memo(
                 const selector = `${attributeSelectorState}_panel`;
                 const innerHTML = `
 @media screen and (max-width: ${props.breakpoint}) {
-    .p-cascadeselect-panel[${selector}] .p-cascadeselect-items-wrapper > ul {
+    .mantle-cascadeselect-panel[${selector}] .mantle-cascadeselect-items-wrapper > ul {
         max-height: ${props.scrollHeight};
         overflow: ${props.scrollHeight ? 'auto' : ''};
     }
 
-    .p-cascadeselect-panel[${selector}] .p-cascadeselect-sublist-wrapper {
+    .mantle-cascadeselect-panel[${selector}] .mantle-cascadeselect-sublist-wrapper {
         position:relative;
         left:0 !important;
     }
 
-    .p-cascadeselect-panel[${selector}] .p-cascadeselect-sublist {
+    .mantle-cascadeselect-panel[${selector}] .mantle-cascadeselect-sublist {
         overflow: hidden !important;
     }
 
-    .p-cascadeselect-panel[${selector}] .p-cascadeselect-item-active  .p-cascadeselect-sublist {
+    .mantle-cascadeselect-panel[${selector}] .mantle-cascadeselect-item-active  .mantle-cascadeselect-sublist {
         left: 0;
         box-shadow: none;
         border-radius: 0;
         padding: 0 0 0 calc(var(--inline-spacing) * 2); /* @todo */
     }
 
-    .p-cascadeselect-panel[${selector}] .p-cascadeselect-group-icon:before {
+    .mantle-cascadeselect-panel[${selector}] .mantle-cascadeselect-group-icon:before {
         content: "\\e930";
     }
 }
 `;
 
-                styleElementRef.current.innerHTML = innerHTML;
+                styleElementRef.current.innerHTML = mantleCssSelectors(innerHTML);
             }
         };
 

@@ -1,3 +1,5 @@
+import { withMantleClassNames } from './MantleClassNames';
+
 /**
  * Merges properties together taking an Array of props and merging into one single set of
  * properties. The options can contain a "classNameMergeFunction" which can be something
@@ -35,7 +37,7 @@ export function mergeProps(props, options = {}) {
                     newClassName = [merged.className, ps.className].join(' ').trim();
                 }
 
-                merged.className = newClassName || undefined;
+                merged.className = withMantleClassNames(newClassName) || undefined;
             } else if (isFunction(value)) {
                 const existingFn = merged[key];
 

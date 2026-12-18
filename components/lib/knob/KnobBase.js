@@ -42,17 +42,17 @@ export const KnobBase = ComponentBase.extend({
             }
         }
         @layer primereact {
-            .p-knob-range {
+            .mantle-knob-range {
                 fill: none;
                 transition: stroke .1s ease-in;
                 cursor: pointer;
             }
-            .p-knob-value {
+            .mantle-knob-value {
                 animation-name: dash-frame;
                 animation-fill-mode: forwards;
                 fill: none;
             }
-            .p-knob-text {
+            .mantle-knob-text {
                 font-size: 1.3rem;
                 text-align: center;
             }

@@ -25,42 +25,42 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-password {
+    .mantle-password {
         position: relative;
         display: inline-flex;
     }
     
-    .p-password-panel {
+    .mantle-password-panel {
         position: absolute;
         top: 0;
         left: 0;
     }
     
-    .p-password .p-password-panel {
+    .mantle-password .mantle-password-panel {
         min-width: 100%;
     }
     
-    .p-password-meter {
+    .mantle-password-meter {
         height: 10px;
     }
     
-    .p-password-strength {
+    .mantle-password-strength {
         height: 100%;
         width: 0%;
         transition: width 1s ease-in-out;
     }
     
-    .p-fluid .p-password {
+    :is(.mantle-fluid,.p-fluid) .mantle-password {
         display: flex;
     }
     
-    .p-password-input::-ms-reveal,
-    .p-password-input::-ms-clear {
+    .mantle-password-input::-ms-reveal,
+    .mantle-password-input::-ms-clear {
         display: none;
     }
 
-    .p-password .p-password-show-icon,
-    .p-password .p-password-hide-icon {
+    .mantle-password .mantle-password-show-icon,
+    .mantle-password .mantle-password-hide-icon {
         line-height: 1.5;
         cursor: pointer;
     }

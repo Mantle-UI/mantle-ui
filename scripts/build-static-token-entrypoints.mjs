@@ -205,7 +205,7 @@ function ownerLookup(properties) {
 function cssOwners(text, lookup) {
     const groups = new Set();
 
-    for (const [, name] of text.matchAll(/\bp-([a-z][a-z\d-]*)/g)) {
+    for (const [, name] of text.matchAll(/(?<![\w-])(?:mantle|p)-([a-z][a-z\d-]*)/g)) {
         const parts = name.split('-');
         let group;
 
@@ -241,7 +241,7 @@ function appearanceAnchor(selector, lookup) {
     let depth = 0;
     let quote;
 
-    for (const character of selector.replace(/\[data-pc-name=(?:"|')?([a-z][a-z\d-]*)(?:"|')?\]/g, '.p-$1')) {
+    for (const character of selector.replace(/\[data-pc-name=(?:"|')?([a-z][a-z\d-]*)(?:"|')?\]/g, '.mantle-$1')) {
         if (quote) {
             if (character === quote) {
                 quote = undefined;
@@ -288,7 +288,7 @@ function addAppearanceDependencies(graph, appearance, properties, lookup) {
         }
 
         for (const selector of rule.selectors) {
-            // In ".p-calendar .p-button" the Calendar activates this rule;
+            // In ".mantle-calendar .mantle-button" the Calendar activates this rule;
             // shipping a standalone Button must not pull in every composite.
             // If no positive owner is known, the dependency stays shared.
             addEdges(graph, appearanceAnchor(selector, lookup) ?? common, referenced);

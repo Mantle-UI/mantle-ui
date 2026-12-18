@@ -80,7 +80,7 @@ const words = (value) =>
         .nodes.filter(({ type }) => type !== 'space')
         .map((node) => valueParser.stringify(node));
 
-function parseStyles(css, media) {
+function parseStyles(css, media, mapSelector = (selector) => selector) {
     const styles = new Map();
 
     postcss.parse(css).walkRules((rule) => {
@@ -98,7 +98,7 @@ function parseStyles(css, media) {
         }
 
         for (const selector of rule.selectors) {
-            const key = selectors(selector);
+            const key = selectors(mapSelector(selector));
             const properties = styles.get(key) || new Map();
 
             for (const decl of rule.nodes) {
@@ -1332,6 +1332,14 @@ function readFlexPalette(theme, aliases) {
     return Object.fromEntries(aliases.map(([name]) => [name, theme.variable('--' + name)]));
 }
 
+/** Translate only the lookup keys used with the archived, pre-v11 theme CSS. */
+function legacyAppearanceSelector(selector) {
+    return selector
+        .replace(/:is\(\.mantle-(fluid|float-label|input-filled),\s*\.p-\1\)/g, '.p-$1')
+        .replace(/\.mantle-multi-select(?=-|[^\w-]|$)/g, '.p-multiselect')
+        .replace(/\.mantle-(?=[\w-])/g, '.p-');
+}
+
 function collectAppearanceMappings() {
     const load = (reference) => loadModule(path.join(modules, reference));
     const { createComponentStyles } = load('componentbase/appearance/ComponentStyles.js');
@@ -1340,7 +1348,7 @@ function collectAppearanceMappings() {
     const tokenKeys = new Set([...Object.keys(resolvePreset(Aura, 'light')), ...Object.keys(resolvePreset(Aura, 'dark'))]);
     const owned = Object.keys(Aura.components);
     const paths = new Map([...tokenKeys].filter((token) => owned.some((name) => token.startsWith(name + '.'))).map((token) => [kebab(token), token]));
-    const shared = parseStyles(createComponentStyles());
+    const shared = parseStyles(createComponentStyles(), undefined, legacyAppearanceSelector);
     const mapping = [];
 
     for (const [selector, props] of shared) {
@@ -3331,10 +3339,7 @@ const legacyTreeEmptyContrastPalettes = new Set(['luna-amber', 'luna-blue', 'lun
 function migrateLegacyTreeDragAndEmptyContrast(tokens, name, theme) {
     if (name === 'rhea') {
         const color = theme.get('.p-tree', 'color');
-        const hoverColor = theme.get(
-            '.p-tree .p-tree-container .p-treenode .p-treenode-content.p-treenode-selectable:not(.p-highlight):hover',
-            'color'
-        );
+        const hoverColor = theme.get('.p-tree .p-tree-container .p-treenode .p-treenode-content.p-treenode-selectable:not(.p-highlight):hover', 'color');
 
         assert.ok(color && hoverColor, 'Missing legacy Rhea Tree foreground');
         set(tokens, 'components.tree.node.color', color);

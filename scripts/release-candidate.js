@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const { spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
+const { planCandidateVersion } = require('./release-candidate-version');
 
 const REPOSITORY = 'Mantle-UI/mantle-ui';
 const DEFAULT_CANDIDATE_BRANCH = 'feature/v11-theming-recovery';
@@ -9,7 +10,7 @@ const PUBLISH_WORKFLOW = '.github/workflows/npm-publish.yml';
 const MANIFESTS = ['package.json', 'package-lock.json'];
 const PACKAGE_NAME = '@mantle-ui/react';
 const SHA = /^[0-9a-f]{40}$/;
-const VERSION = /^v(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)-rc\.(?:0|[1-9]\d*)$/;
+const CONFIRMATION = /^([0-9a-f]{40})\.[0-9a-f]{24}:(.+)$/;
 
 function run(command, args, options) {
     return spawnSync(command, args, { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, ...options });
@@ -30,11 +31,7 @@ function splitList(value = '') {
         .filter(Boolean);
 }
 
-function resolveCandidate(requestedSource, allowedRefs, confirmed, git) {
-    if (!SHA.test(requestedSource) && confirmed) {
-        throw new Error('Confirm publication with the exact commit SHA from a preview.');
-    }
-
+function resolveCandidate(requestedSource, allowedRefs, git) {
     const refs = SHA.test(requestedSource) ? allowedRefs : ['refs/heads/' + requestedSource];
 
     if (refs.some((ref) => !allowedRefs.includes(ref))) {
@@ -145,16 +142,16 @@ async function releaseCandidate(mode, { env = process.env, cwd = process.cwd(), 
         throw new Error('The actor is not in RELEASE_ALLOWED_ACTORS.');
     }
 
-    const tag = 'v' + (env.RC_VERSION || '').replace(/^v/, '');
-    const requestedSource = env.RC_SOURCE;
+    const request = env.RC_SOURCE?.trim();
+    const confirmation = request && CONFIRMATION.exec(request);
     const confirmed = env.CONFIRM_RC === 'true';
 
-    if (tag.length > 100 || !VERSION.test(tag)) {
-        throw new Error('Expected an RC version like 11.0.0-rc.1.');
+    if (!request) {
+        throw new Error('Specify an approved candidate branch or the confirmation code from its preview.');
     }
 
-    if (!requestedSource) {
-        throw new Error('Specify an approved candidate branch or its full commit SHA.');
+    if (confirmed && !confirmation) {
+        throw new Error('Confirm publication with the code printed by the preview.');
     }
 
     if (mode === 'publish' && !confirmed) {
@@ -175,10 +172,14 @@ async function releaseCandidate(mode, { env = process.env, cwd = process.cwd(), 
         requireSuccess(git(['check-ref-format', ref]), 'Invalid branch in RELEASE_RC_SOURCE_BRANCHES.');
     }
 
-    const [sourceSha, sourceRef] = resolveCandidate(requestedSource, allowedRefs, confirmed, git);
+    const pinnedRefs = confirmation ? allowedRefs.filter((ref) => ref === 'refs/heads/' + confirmation[2]) : allowedRefs;
+
+    if (!pinnedRefs.length) {
+        throw new Error('The preview branch is no longer in RELEASE_RC_SOURCE_BRANCHES.');
+    }
+
+    const [sourceSha, sourceRef] = resolveCandidate(confirmation?.[1] || request, pinnedRefs, git);
     const sourceBranch = sourceRef.slice('refs/heads/'.length);
-    const version = tag.slice(1);
-    const tagRef = 'refs/tags/' + tag;
     const controlSha = requireSuccess(git(['rev-parse', 'HEAD']), 'Cannot resolve the Release workflow commit.');
     const checkSourceTip = () => {
         const tip = requireSuccess(git(['ls-remote', '--exit-code', '--refs', 'origin', sourceRef]), 'Cannot resolve the remote candidate branch.');
@@ -208,6 +209,17 @@ async function releaseCandidate(mode, { env = process.env, cwd = process.cwd(), 
         }
     }
 
+    const planVersion = () => planCandidateVersion({ repository: REPOSITORY, branch: sourceBranch, sourceSha, cwd, gh, gitOutput: (args, message) => requireSuccess(git(args), message) });
+    const plan = planVersion();
+
+    if (confirmation && request !== plan.confirmation) {
+        throw new Error('The RC version or its inputs changed. Run a fresh preview before publishing.');
+    }
+
+    const { tag } = plan;
+    const version = tag.slice(1);
+    const tagRef = 'refs/tags/' + tag;
+
     await checkUnpublished(tag, tagRef, version, git, gh, getRegistryStatus);
 
     if (!env.RUNNER_TEMP) {
@@ -219,7 +231,13 @@ async function releaseCandidate(mode, { env = process.env, cwd = process.cwd(), 
     prepareVersion(git, exec, prepared, sourceSha, version);
 
     if (mode === 'preview') {
-        return 'Preview: ' + tag + ' from ' + sourceBranch + ' at ' + sourceSha + '. Only package.json and package-lock.json would change. No tag or release created.';
+        return [
+            'Preview: ' + tag + ' from ' + sourceBranch + ' at ' + sourceSha,
+            'PR #' + plan.number + '; linked issues: ' + (plan.issueNumbers.map((number) => '#' + number).join(', ') || 'none'),
+            'Stable baseline: ' + plan.baseline + '; version bump: ' + plan.bump,
+            'Confirmation code: ' + plan.confirmation,
+            'Only package.json and package-lock.json would change. No tag or release created.'
+        ].join('\n');
     }
 
     if (!/^[a-zA-Z0-9-]+$/.test(env.RELEASE_APP_SLUG || '')) {
@@ -258,9 +276,16 @@ async function releaseCandidate(mode, { env = process.env, cwd = process.cwd(), 
         throw new Error('Unexpected release commit parent.');
     }
 
-    requireSuccess(git([...identity, '-c', 'tag.gpgsign=false', 'tag', '-a', tag, '-m', tag], candidate), 'Cannot create the annotated RC tag.');
+    const tagSubject = tag + ' (Mantle RC PR #' + plan.number + ')';
+
+    requireSuccess(git([...identity, '-c', 'tag.gpgsign=false', 'tag', '-a', tag, '-m', tagSubject], candidate), 'Cannot create the annotated RC tag.');
     checkSourceTip();
     await checkUnpublished(tag, tagRef, version, git, gh, getRegistryStatus);
+
+    if (planVersion().confirmation !== plan.confirmation) {
+        throw new Error('The RC version or its inputs changed. Run a fresh preview before publishing.');
+    }
+
     requireSuccess(git([...noHooks, '-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential', 'push', 'origin', tagRef + ':' + tagRef], candidate), 'Cannot push the RC tag.');
     return gh(
         ['release', 'create', tag, '--repo', REPOSITORY, '--verify-tag', '--prerelease', '--latest=false', '--title', tag, '--notes', 'Release candidate based on commit ' + sourceSha + '.'],
@@ -270,7 +295,19 @@ async function releaseCandidate(mode, { env = process.env, cwd = process.cwd(), 
 
 if (require.main === module) {
     releaseCandidate(process.argv[2])
-        .then((result) => console.log(result))
+        .then((result) => {
+            console.log(result);
+
+            if (process.argv[2] === 'preview' && process.env.GITHUB_STEP_SUMMARY) {
+                fs.appendFileSync(
+                    process.env.GITHUB_STEP_SUMMARY,
+                    result
+                        .split('\n')
+                        .map((line) => '    ' + line)
+                        .join('\n') + '\n'
+                );
+            }
+        })
         .catch((error) => {
             console.error('::error::' + error.message);
             process.exitCode = 1;

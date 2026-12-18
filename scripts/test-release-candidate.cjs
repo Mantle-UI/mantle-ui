@@ -57,7 +57,8 @@ function fixture(t) {
     git(['commit', '-m', 'Candidate']);
     const source = git(['rev-parse', 'HEAD']);
 
-    git(['push', 'origin', 'main', branch]);
+    git(['tag', '-a', 'v10.15.2', '-m', 'Stable baseline', main]);
+    git(['push', 'origin', 'main', branch, 'refs/tags/v10.15.2']);
     git(['switch', 'main']);
 
     const env = {
@@ -65,13 +66,19 @@ function fixture(t) {
         GITHUB_REF: 'refs/heads/main',
         ACTOR: 'release-user',
         ALLOWED_RELEASE_ACTORS: 'other; release-user',
-        RC_VERSION: tag,
         RC_SOURCE: branch,
         RUNNER_TEMP: runner,
         RELEASE_APP_SLUG: 'release-test'
     };
     const calls = [];
-    const github = { releases: [[]], failCreate: false };
+    const repo = { full_name: 'Mantle-UI/mantle-ui' };
+    const github = {
+        releases: [[]],
+        failCreate: false,
+        prs: [{ number: 497, body: 'Closes #492', labels: [{ name: 'breaking-change' }], head: { repo, ref: branch, sha: source }, base: { repo, ref: 'main' } }],
+        linked: [{ number: 492, repository: { nameWithOwner: repo.full_name } }],
+        issues: { 492: { number: 492, labels: [{ name: 'bug' }] } }
+    };
     const exec = (command, args, options) => {
         if (command !== 'gh') {
             return run(command, args, options);
@@ -80,25 +87,62 @@ function fixture(t) {
         calls.push(args);
 
         if (args[0] === 'api') {
-            return { status: 0, stdout: args[1].startsWith('/users/') ? '42\n' : JSON.stringify(github.releases) };
+            if (args[1].startsWith('/users/')) {
+                return { status: 0, stdout: '42\n' };
+            }
+
+            if (args[1] === 'graphql') {
+                return {
+                    status: 0,
+                    stdout: JSON.stringify({ data: { repository: { pullRequest: { closingIssuesReferences: { nodes: github.linked, pageInfo: { hasNextPage: false } } } } } })
+                };
+            }
+
+            const route = args.at(-1);
+
+            if (route.includes('/pulls?')) {
+                return { status: 0, stdout: JSON.stringify([github.prs]) };
+            }
+
+            if (route.includes('/issues/')) {
+                return { status: 0, stdout: JSON.stringify(github.issues[route.split('/').at(-1)]) };
+            }
+
+            assert.match(route, /\/releases\?/);
+
+            return { status: 0, stdout: JSON.stringify(github.releases) };
         }
 
         assert.equal(git(['cat-file', '-t', tag], remote), 'tag', 'The remote tag must already exist before GitHub release creation');
 
         return github.failCreate ? { status: 1, stdout: '' } : { status: 0, stdout: 'Fixture prerelease URL\n' };
     };
-    const noTags = () => assert.equal(git(['tag', '--list'], remote), '');
+    const noTags = () => assert.equal(git(['tag', '--list', '*-rc.*'], remote), '');
     const invoke = (mode, overrides = {}, getRegistryStatus = async () => 404) => releaseCandidate(mode, { cwd, env: { ...env, ...overrides }, exec, getRegistryStatus });
 
-    return { git, remote, main, source, calls, github, workflow, cwd, noTags, invoke };
+    const previewCode = async () => {
+        const result = await invoke('preview');
+        const match = result.match(/Confirmation code: (\S+)/);
+
+        assert.ok(match, result);
+
+        return match[1];
+    };
+
+    return { git, remote, main, source, calls, github, workflow, cwd, noTags, invoke, previewCode };
 }
 
 test('preview resolves the approved branch and writes no tag, release, or branch changes', async (t) => {
     const f = fixture(t);
 
-    assert.match(await f.invoke('preview'), new RegExp(f.source));
+    const preview = await f.invoke('preview');
+
+    assert.match(preview, new RegExp(f.source));
+    assert.match(preview, /v11\.0\.0-rc\.1/);
+    assert.match(preview, /PR #497; linked issues: #492/);
+    assert.match(preview, /Stable baseline: v10\.15\.2; version bump: breaking-change/);
     f.noTags();
-    assert.equal(f.calls.length, 1);
+    assert.ok(f.calls.every((args) => args[0] === 'api'));
     assert.equal(f.git(['rev-parse', 'HEAD']), f.main);
     assert.equal(f.git(['status', '--porcelain']), '');
 });
@@ -106,7 +150,7 @@ test('preview resolves the approved branch and writes no tag, release, or branch
 test('publish creates only an annotated tag on a version-only commit, then a GitHub prerelease', async (t) => {
     const f = fixture(t);
 
-    assert.equal(await f.invoke('publish', { RC_SOURCE: f.source, CONFIRM_RC: 'true' }), 'Fixture prerelease URL');
+    assert.equal(await f.invoke('publish', { RC_SOURCE: await f.previewCode(), CONFIRM_RC: 'true' }), 'Fixture prerelease URL');
     assert.equal(f.git(['cat-file', '-t', tag], f.remote), 'tag');
     assert.equal(f.git(['rev-parse', tag + '^'], f.remote), f.source);
     assert.equal(f.git(['rev-parse', 'main'], f.remote), f.main);
@@ -122,14 +166,13 @@ test('publish creates only an annotated tag on a version-only commit, then a Git
     assert.deepEqual(f.calls.at(-1), ['release', 'create', tag, '--repo', 'Mantle-UI/mantle-ui', '--verify-tag', '--prerelease', '--latest=false', '--title', tag, '--notes', 'Release candidate based on commit ' + f.source + '.']);
 });
 
-test('refuses incorrect actors, invalid versions, unconfirmed publishing, or non-pinned publishing', async (t) => {
+test('refuses incorrect actors, unconfirmed publishing, or publishing without a preview code', async (t) => {
     const f = fixture(t);
 
     await assert.rejects(f.invoke('preview', { ACTOR: 'unknown' }), /RELEASE_ALLOWED_ACTORS/);
-    await assert.rejects(f.invoke('preview', { RC_VERSION: '11.0.0' }), /Expected an RC version/);
     await assert.rejects(f.invoke('publish', { RC_SOURCE: f.source }), /not confirmed/);
-    await assert.rejects(f.invoke('publish', { CONFIRM_RC: 'true' }), /exact commit SHA/);
-    await assert.rejects(f.invoke('publish', { RC_SOURCE: f.main, CONFIRM_RC: 'true' }), /current tip/);
+    await assert.rejects(f.invoke('publish', { CONFIRM_RC: 'true' }), /code printed by the preview/);
+    await assert.rejects(f.invoke('publish', { RC_SOURCE: f.main + '.' + 'a'.repeat(24) + ':' + branch, CONFIRM_RC: 'true' }), /current tip/);
     await assert.rejects(f.invoke('preview', { RC_SOURCE: 'main' }), /not in RELEASE_RC_SOURCE_BRANCHES/);
     assert.equal(f.calls.length, 0);
     f.noTags();
@@ -166,13 +209,13 @@ test('refuses an occupied GitHub release or npm version, and fails closed on reg
 
 test('if GitHub release creation fails after tag push, refuses to reuse or move the tag', async (t) => {
     const f = fixture(t);
-    const input = { RC_SOURCE: f.source, CONFIRM_RC: 'true' };
+    const input = { RC_SOURCE: await f.previewCode(), CONFIRM_RC: 'true' };
 
     f.github.failCreate = true;
     await assert.rejects(f.invoke('publish', input), /was pushed, but GitHub prerelease creation failed/);
     const originalTag = f.git(['rev-parse', tag], f.remote);
 
-    await assert.rejects(f.invoke('publish', input), /already exists/);
+    await assert.rejects(f.invoke('publish', input), /fresh preview/);
     assert.equal(f.git(['rev-parse', tag], f.remote), originalTag);
     assert.equal(f.calls.filter((args) => args[0] === 'release').length, 1);
 });
@@ -185,6 +228,63 @@ test('refuses publication if the source branch moves during preparation', async 
         return 404;
     };
 
-    await assert.rejects(f.invoke('publish', { RC_SOURCE: f.source, CONFIRM_RC: 'true' }, registry), /not the current tip/);
+    await assert.rejects(f.invoke('publish', { RC_SOURCE: await f.previewCode(), CONFIRM_RC: 'true' }, registry), /not the current tip/);
     f.noTags();
+});
+
+test('uses the highest linked issue label and refuses to guess from a documentation label', async (t) => {
+    const f = fixture(t);
+
+    f.github.prs[0].labels = [{ name: 'documentation' }];
+    f.github.issues[492].labels = [{ name: 'enhancement' }, { name: 'bug' }];
+    assert.match(await f.invoke('preview'), /v10\.16\.0-rc\.1/);
+    f.github.issues[492].labels = [{ name: 'bug' }];
+    assert.match(await f.invoke('preview'), /v10\.15\.3-rc\.1/);
+    f.github.issues[492].labels = [];
+    await assert.rejects(f.invoke('preview'), /Add a breaking-change, feature, or bug label/);
+    f.noTags();
+});
+
+test('refuses an ambiguous or out-of-date PR', async (t) => {
+    const f = fixture(t);
+
+    f.github.prs.push({ ...f.github.prs[0], number: 498 });
+    await assert.rejects(f.invoke('preview'), /exactly one open PR/);
+    f.github.prs.pop();
+    f.github.prs[0].head.sha = f.main;
+    await assert.rejects(f.invoke('preview'), /exactly one open PR/);
+    f.noTags();
+});
+
+test('changed labels invalidate the preview code', async (t) => {
+    const f = fixture(t);
+    const code = await f.previewCode();
+
+    f.github.prs[0].labels = [{ name: 'feature' }];
+    await assert.rejects(f.invoke('publish', { RC_SOURCE: code, CONFIRM_RC: 'true' }), /fresh preview/);
+    assert.match(await f.invoke('preview'), /v10\.16\.0-rc\.1/);
+    f.noTags();
+});
+
+test('preserves the PR release series and increments past the highest remote RC tag', async (t) => {
+    const f = fixture(t);
+
+    f.git(['tag', '-a', 'v11.0.0-rc.3', '-m', 'v11.0.0-rc.3 (Mantle RC PR #497)', f.source]);
+    f.git(['push', 'origin', 'refs/tags/v11.0.0-rc.3']);
+    f.github.prs[0].labels = [{ name: 'feature' }];
+    assert.match(await f.invoke('preview'), /v11\.0\.0-rc\.4/);
+});
+
+test('prefers the approved branch over another branch pointing at the same commit', async (t) => {
+    const f = fixture(t);
+    const other = 'feature/also-approved';
+
+    f.git(['push', 'origin', f.source + ':refs/heads/' + other]);
+    const options = { ALLOWED_RC_SOURCE_BRANCHES: other + ',' + branch };
+    const preview = await f.invoke('preview', options);
+    const code = preview.match(/Confirmation code: (\S+)/)[1];
+
+    assert.ok(code.endsWith(':' + branch));
+
+    assert.equal(await f.invoke('publish', { ...options, RC_SOURCE: code, CONFIRM_RC: 'true' }), 'Fixture prerelease URL');
 });

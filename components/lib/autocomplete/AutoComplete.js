@@ -523,12 +523,14 @@ export const AutoComplete = React.memo(
             onInputFocus(event);
             !isUnstyled() && DomHandler.addClass(multiContainerRef.current, 'p-focus');
             multiContainerRef.current.setAttribute('data-p-focus', true);
+            multiContainerRef.current.setAttribute('data-mantle-focus', true);
         };
 
         const onMultiInputBlur = (event) => {
             onInputBlur(event);
             !isUnstyled() && DomHandler.removeClass(multiContainerRef.current, 'p-focus');
             multiContainerRef.current.setAttribute('data-p-focus', false);
+            multiContainerRef.current.setAttribute('data-mantle-focus', false);
         };
 
         const isSelected = (val) => {

@@ -40,7 +40,7 @@ function Scene(){
         h(Field,{id:'inline-locked',inline:true,alpha:true,readOnly:true}),
         h(Field,{id:'inline-disabled',inline:true,alpha:true,disabled:true}),
         h(Field,{id:'bare',inline:true,unstyled:true,alpha:true}),
-        h(Field,{id:'css',inline:true,alpha:true,panelStyle:{'--p-colorpicker-alpha-color':'#31e671'}}),
+        h(Field,{id:'css',inline:true,alpha:true,panelStyle:{'--mantle-colorpicker-local-alpha-color':'#31e671'}}),
         h(Field,{id:'dt',inline:true,alpha:true,dt:{panel:{background:'#172954'},alpha:{color:'#bbf5ff',swatchSize:'31px'}}}));
 }
 createRoot(document.getElementById('app')).render(h(MantleProvider,{themeMode:'controlled',value:{theme,cssTransition:false,ripple:false}},h(Scene)));

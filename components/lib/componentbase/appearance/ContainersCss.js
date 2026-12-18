@@ -350,8 +350,7 @@ ${surfaceCss({ prefix, component: 'splitter', selector: '.mantle-splitter' })}
     background: var(--${prefix}-splitter-gutter-hover-background);
 }
 
-.mantle-splitter > .mantle-splitter-gutter.mantle-splitter-gutter-resizing,
-.mantle-splitter > .mantle-splitter-gutter[data-p-splitter-gutter-resizing="true"] {
+.mantle-splitter > .mantle-splitter-gutter.mantle-splitter-gutter-resizing {
     background: var(--${prefix}-splitter-gutter-active-background);
 }
 
@@ -364,8 +363,7 @@ ${surfaceCss({ prefix, component: 'splitter', selector: '.mantle-splitter' })}
     background: var(--${prefix}-splitter-handle-hover-background);
 }
 
-.mantle-splitter > .mantle-splitter-gutter.mantle-splitter-gutter-resizing > .mantle-splitter-gutter-handle,
-.mantle-splitter > .mantle-splitter-gutter[data-p-splitter-gutter-resizing="true"] > .mantle-splitter-gutter-handle {
+.mantle-splitter > .mantle-splitter-gutter.mantle-splitter-gutter-resizing > .mantle-splitter-gutter-handle {
     background: var(--${prefix}-splitter-handle-active-background);
 }
 

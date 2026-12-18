@@ -18,7 +18,7 @@ const styles = `
     
     .mantle-skeleton::after {
         content: "";
-        animation: p-skeleton-animation 1.2s infinite;
+        animation: mantle-skeleton-animation 1.2s infinite;
         height: 100%;
         left: 0;
         position: absolute;
@@ -37,7 +37,7 @@ const styles = `
     }
 }
 
-@keyframes p-skeleton-animation {
+@keyframes mantle-skeleton-animation {
     from {
         transform: translateX(-100%);
     }

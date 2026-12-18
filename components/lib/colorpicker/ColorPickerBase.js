@@ -140,7 +140,7 @@ const styles = `
         grid-template-columns: 24px 1fr auto;
         align-items: center;
         gap: 8px;
-        color: var(--p-colorpicker-alpha-color, #fff);
+        color: var(--mantle-colorpicker-local-alpha-color, #fff);
     }
     .mantle-colorpicker-alpha-label {
         grid-column: 1 / 3;
@@ -166,43 +166,43 @@ const styles = `
         cursor: pointer;
     }
     .mantle-colorpicker-alpha-slider::-webkit-slider-runnable-track {
-        height: var(--p-colorpicker-alpha-track-height, 0.75rem);
-        border-radius: var(--p-colorpicker-alpha-track-radius, 1rem);
-        background-image: linear-gradient(to right, rgba(var(--p-colorpicker-alpha-rgb, 255, 0, 0), 0), rgba(var(--p-colorpicker-alpha-rgb, 255, 0, 0), 1)), conic-gradient(var(--p-colorpicker-alpha-checker-dark, #ddd) 25%, var(--p-colorpicker-alpha-checker-light, #fff) 0 50%, var(--p-colorpicker-alpha-checker-dark, #ddd) 0 75%, var(--p-colorpicker-alpha-checker-light, #fff) 0);
-        background-size: 100% 100%, var(--p-colorpicker-alpha-checker-size, 8px) var(--p-colorpicker-alpha-checker-size, 8px);
-        box-shadow: var(--p-colorpicker-alpha-track-shadow, inset 0 0 0 1px rgb(0 0 0 / 0.35));
+        height: var(--mantle-colorpicker-local-alpha-track-height, 0.75rem);
+        border-radius: var(--mantle-colorpicker-local-alpha-track-radius, 1rem);
+        background-image: linear-gradient(to right, rgba(var(--mantle-colorpicker-alpha-rgb, 255, 0, 0), 0), rgba(var(--mantle-colorpicker-alpha-rgb, 255, 0, 0), 1)), conic-gradient(var(--mantle-colorpicker-local-alpha-checker-dark, #ddd) 25%, var(--mantle-colorpicker-local-alpha-checker-light, #fff) 0 50%, var(--mantle-colorpicker-local-alpha-checker-dark, #ddd) 0 75%, var(--mantle-colorpicker-local-alpha-checker-light, #fff) 0);
+        background-size: 100% 100%, var(--mantle-colorpicker-local-alpha-checker-size, 8px) var(--mantle-colorpicker-local-alpha-checker-size, 8px);
+        box-shadow: var(--mantle-colorpicker-local-alpha-track-shadow, inset 0 0 0 1px rgb(0 0 0 / 0.35));
     }
     .mantle-colorpicker-alpha-slider::-moz-range-track {
-        height: var(--p-colorpicker-alpha-track-height, 0.75rem);
-        border-radius: var(--p-colorpicker-alpha-track-radius, 1rem);
-        background-image: linear-gradient(to right, rgba(var(--p-colorpicker-alpha-rgb, 255, 0, 0), 0), rgba(var(--p-colorpicker-alpha-rgb, 255, 0, 0), 1)), conic-gradient(var(--p-colorpicker-alpha-checker-dark, #ddd) 25%, var(--p-colorpicker-alpha-checker-light, #fff) 0 50%, var(--p-colorpicker-alpha-checker-dark, #ddd) 0 75%, var(--p-colorpicker-alpha-checker-light, #fff) 0);
-        background-size: 100% 100%, var(--p-colorpicker-alpha-checker-size, 8px) var(--p-colorpicker-alpha-checker-size, 8px);
-        box-shadow: var(--p-colorpicker-alpha-track-shadow, inset 0 0 0 1px rgb(0 0 0 / 0.35));
+        height: var(--mantle-colorpicker-local-alpha-track-height, 0.75rem);
+        border-radius: var(--mantle-colorpicker-local-alpha-track-radius, 1rem);
+        background-image: linear-gradient(to right, rgba(var(--mantle-colorpicker-alpha-rgb, 255, 0, 0), 0), rgba(var(--mantle-colorpicker-alpha-rgb, 255, 0, 0), 1)), conic-gradient(var(--mantle-colorpicker-local-alpha-checker-dark, #ddd) 25%, var(--mantle-colorpicker-local-alpha-checker-light, #fff) 0 50%, var(--mantle-colorpicker-local-alpha-checker-dark, #ddd) 0 75%, var(--mantle-colorpicker-local-alpha-checker-light, #fff) 0);
+        background-size: 100% 100%, var(--mantle-colorpicker-local-alpha-checker-size, 8px) var(--mantle-colorpicker-local-alpha-checker-size, 8px);
+        box-shadow: var(--mantle-colorpicker-local-alpha-track-shadow, inset 0 0 0 1px rgb(0 0 0 / 0.35));
     }
     .mantle-colorpicker-alpha-slider::-webkit-slider-thumb {
         appearance: none;
         -webkit-appearance: none;
-        width: var(--p-colorpicker-alpha-thumb-size, 1rem);
-        height: var(--p-colorpicker-alpha-thumb-size, 1rem);
-        margin-top: calc((var(--p-colorpicker-alpha-track-height, 0.75rem) - var(--p-colorpicker-alpha-thumb-size, 1rem)) / 2);
-        border: 1px solid var(--p-colorpicker-alpha-thumb-border-color, #fff);
+        width: var(--mantle-colorpicker-local-alpha-thumb-size, 1rem);
+        height: var(--mantle-colorpicker-local-alpha-thumb-size, 1rem);
+        margin-top: calc((var(--mantle-colorpicker-local-alpha-track-height, 0.75rem) - var(--mantle-colorpicker-local-alpha-thumb-size, 1rem)) / 2);
+        border: 1px solid var(--mantle-colorpicker-local-alpha-thumb-border-color, #fff);
         border-radius: 50%;
-        background: var(--p-colorpicker-alpha-thumb-color, #323232);
-        box-shadow: var(--p-colorpicker-alpha-thumb-shadow, 0 0 0 1px #000);
+        background: var(--mantle-colorpicker-local-alpha-thumb-color, #323232);
+        box-shadow: var(--mantle-colorpicker-local-alpha-thumb-shadow, 0 0 0 1px #000);
     }
     .mantle-colorpicker-alpha-slider::-moz-range-thumb {
-        width: var(--p-colorpicker-alpha-thumb-size, 1rem);
-        height: var(--p-colorpicker-alpha-thumb-size, 1rem);
-        border: 1px solid var(--p-colorpicker-alpha-thumb-border-color, #fff);
+        width: var(--mantle-colorpicker-local-alpha-thumb-size, 1rem);
+        height: var(--mantle-colorpicker-local-alpha-thumb-size, 1rem);
+        border: 1px solid var(--mantle-colorpicker-local-alpha-thumb-border-color, #fff);
         border-radius: 50%;
-        background: var(--p-colorpicker-alpha-thumb-color, #323232);
-        box-shadow: var(--p-colorpicker-alpha-thumb-shadow, 0 0 0 1px #000);
+        background: var(--mantle-colorpicker-local-alpha-thumb-color, #323232);
+        box-shadow: var(--mantle-colorpicker-local-alpha-thumb-shadow, 0 0 0 1px #000);
     }
     .mantle-colorpicker-alpha-slider::-moz-range-progress {
         background: transparent;
     }
     .mantle-colorpicker-alpha-slider:focus-visible {
-        outline: 2px solid var(--p-colorpicker-alpha-color, #fff);
+        outline: 2px solid var(--mantle-colorpicker-local-alpha-color, #fff);
         outline-offset: 3px;
     }
     .mantle-colorpicker-alpha-slider:disabled {
@@ -211,10 +211,10 @@ const styles = `
     }
     .mantle-colorpicker-alpha-preview,
     .mantle-colorpicker-alpha-enabled .mantle-colorpicker-preview {
-        --p-colorpicker-alpha-background-image: linear-gradient(var(--p-colorpicker-preview-color), var(--p-colorpicker-preview-color)), conic-gradient(var(--p-colorpicker-alpha-checker-dark, #ddd) 25%, var(--p-colorpicker-alpha-checker-light, #fff) 0 50%, var(--p-colorpicker-alpha-checker-dark, #ddd) 0 75%, var(--p-colorpicker-alpha-checker-light, #fff) 0);
-        --p-colorpicker-alpha-background-size: 100% 100%, var(--p-colorpicker-alpha-checker-size, 8px) var(--p-colorpicker-alpha-checker-size, 8px);
-        background-image: var(--p-colorpicker-alpha-background-image);
-        background-size: var(--p-colorpicker-alpha-background-size);
+        --mantle-colorpicker-alpha-background-image: linear-gradient(var(--mantle-colorpicker-preview-color), var(--mantle-colorpicker-preview-color)), conic-gradient(var(--mantle-colorpicker-local-alpha-checker-dark, #ddd) 25%, var(--mantle-colorpicker-local-alpha-checker-light, #fff) 0 50%, var(--mantle-colorpicker-local-alpha-checker-dark, #ddd) 0 75%, var(--mantle-colorpicker-local-alpha-checker-light, #fff) 0);
+        --mantle-colorpicker-alpha-background-size: 100% 100%, var(--mantle-colorpicker-local-alpha-checker-size, 8px) var(--mantle-colorpicker-local-alpha-checker-size, 8px);
+        background-image: var(--mantle-colorpicker-alpha-background-image);
+        background-size: var(--mantle-colorpicker-alpha-background-size);
     }
 }
 `;

@@ -1336,6 +1336,9 @@ function readFlexPalette(theme, aliases) {
 function legacyAppearanceSelector(selector) {
     return selector
         .replace(/:is\(\.mantle-(fluid|float-label|input-filled),\s*\.p-\1\)/g, '.p-$1')
+        .replace(/\[class\*="mantle-megamenu-col-"\]/g, '[class*="p-megamenu-col-"]')
+        .replace(/\[data-mantle-(name|section)(?==)/g, '[data-pc-$1')
+        .replace(/\[data-mantle-(disabled|focused|focus)(?==)/g, '[data-p-$1')
         .replace(/\.mantle-multi-select(?=-|[^\w-]|$)/g, '.p-multiselect')
         .replace(/\.mantle-(?=[\w-])/g, '.p-');
 }

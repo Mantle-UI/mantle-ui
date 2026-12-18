@@ -196,7 +196,7 @@ export const SpecialFormsCss = ({ prefix = 'mantle' } = {}) => {
     const picker = `.mantle-colorpicker:has(.mantle-colorpicker-preview:disabled), .mantle-colorpicker-panel.mantle-disabled { opacity: ${variable('colorpicker-root-disabled-opacity')}; }
     .mantle-colorpicker .mantle-colorpicker-preview { width: ${variable('colorpicker-preview-width')}; height: ${variable('colorpicker-preview-height')}; padding: 0; border: ${variable('border-width')} ${variable('border-style')} ${variable('colorpicker-preview-border-color')}; border-radius: ${variable('colorpicker-preview-border-radius')}; }
     .mantle-colorpicker .mantle-colorpicker-preview:disabled { opacity: 1; }
-    .mantle-colorpicker.mantle-colorpicker-alpha-enabled .mantle-colorpicker-preview { background-image: var(--p-colorpicker-alpha-background-image); background-size: var(--p-colorpicker-alpha-background-size); }
+    .mantle-colorpicker.mantle-colorpicker-alpha-enabled .mantle-colorpicker-preview { background-image: var(--mantle-colorpicker-alpha-background-image); background-size: var(--mantle-colorpicker-alpha-background-size); }
     .mantle-colorpicker .mantle-colorpicker-preview:not(:disabled):hover { border-color: ${variable('colorpicker-preview-hover-border-color')}; }
     .mantle-colorpicker .mantle-colorpicker-preview:focus { border-color: ${variable('colorpicker-preview-focus-border-color')}; outline: ${variable('focus-ring-width')} ${variable('focus-ring-style')} ${variable('colorpicker-preview-focus-border-color')}; }
     .mantle-colorpicker .mantle-colorpicker-preview.mantle-inputtext:not(:disabled):focus { box-shadow: none; }
@@ -205,8 +205,8 @@ export const SpecialFormsCss = ({ prefix = 'mantle' } = {}) => {
     }
     .mantle-colorpicker-panel { background: ${variable('colorpicker-panel-background')}; color: ${variable('colorpicker-panel-color')}; border: ${variable('border-width')} ${variable('border-style')} ${variable('colorpicker-panel-border-color')}; border-radius: ${variable('colorpicker-panel-border-radius')}; padding: ${variable('colorpicker-panel-padding')}; box-shadow: ${variable('colorpicker-panel-shadow')}; width: max-content; height: auto; }
     .mantle-colorpicker-panel .mantle-colorpicker-content { display: flex; align-items: flex-start; gap: ${variable('colorpicker-content-gap')}; }
-    .mantle-colorpicker-alpha-enabled { --p-colorpicker-alpha-checker-dark: ${variable('colorpicker-alpha-checker-dark')}; --p-colorpicker-alpha-checker-light: ${variable('colorpicker-alpha-checker-light')}; --p-colorpicker-alpha-checker-size: ${variable('colorpicker-alpha-checker-size')}; --p-colorpicker-alpha-track-height: ${variable('colorpicker-alpha-track-height')}; --p-colorpicker-alpha-track-radius: ${variable('colorpicker-alpha-track-radius')}; --p-colorpicker-alpha-track-shadow: ${variable('colorpicker-alpha-track-shadow')}; --p-colorpicker-alpha-thumb-size: ${variable('colorpicker-alpha-thumb-size')}; --p-colorpicker-alpha-thumb-color: ${variable('colorpicker-alpha-thumb-color')}; --p-colorpicker-alpha-thumb-border-color: ${variable('colorpicker-alpha-thumb-border-color')}; --p-colorpicker-alpha-thumb-shadow: ${variable('colorpicker-alpha-thumb-shadow')}; }
-    .mantle-colorpicker-panel.mantle-colorpicker-alpha-enabled { height: auto; --p-colorpicker-alpha-color: ${variable('colorpicker-alpha-color')}; }
+    .mantle-colorpicker-alpha-enabled { --mantle-colorpicker-local-alpha-checker-dark: ${variable('colorpicker-alpha-checker-dark')}; --mantle-colorpicker-local-alpha-checker-light: ${variable('colorpicker-alpha-checker-light')}; --mantle-colorpicker-local-alpha-checker-size: ${variable('colorpicker-alpha-checker-size')}; --mantle-colorpicker-local-alpha-track-height: ${variable('colorpicker-alpha-track-height')}; --mantle-colorpicker-local-alpha-track-radius: ${variable('colorpicker-alpha-track-radius')}; --mantle-colorpicker-local-alpha-track-shadow: ${variable('colorpicker-alpha-track-shadow')}; --mantle-colorpicker-local-alpha-thumb-size: ${variable('colorpicker-alpha-thumb-size')}; --mantle-colorpicker-local-alpha-thumb-color: ${variable('colorpicker-alpha-thumb-color')}; --mantle-colorpicker-local-alpha-thumb-border-color: ${variable('colorpicker-alpha-thumb-border-color')}; --mantle-colorpicker-local-alpha-thumb-shadow: ${variable('colorpicker-alpha-thumb-shadow')}; }
+    .mantle-colorpicker-panel.mantle-colorpicker-alpha-enabled { height: auto; --mantle-colorpicker-local-alpha-color: ${variable('colorpicker-alpha-color')}; }
     .mantle-colorpicker-panel.mantle-colorpicker-alpha-enabled .mantle-colorpicker-content { display: grid; grid-template-columns: max-content max-content; }
     .mantle-colorpicker-panel.mantle-colorpicker-alpha-enabled .mantle-colorpicker-alpha { position: static; grid-column: 1 / -1; min-width: 0; gap: ${variable('colorpicker-alpha-gap')}; grid-template-columns: ${variable('colorpicker-alpha-swatch-size')} 1fr auto; }
     .mantle-colorpicker-panel .mantle-colorpicker-alpha-preview { width: ${variable('colorpicker-alpha-swatch-size')}; height: ${variable('colorpicker-alpha-swatch-size')}; }
@@ -225,30 +225,30 @@ export const SpecialFormsCss = ({ prefix = 'mantle' } = {}) => {
     ${uploadButton} { background: ${variable('fileupload-button-background')}; color: ${variable('fileupload-button-color')}; border-color: ${variable('fileupload-button-background')}; border-radius: ${variable('fileupload-button-border-radius')}; padding: ${variable('fileupload-button-padding')}; }
     ${uploadButton}:not(:disabled):not(.mantle-disabled):hover { background: ${variable('fileupload-button-hover-background')}; border-color: ${variable('fileupload-button-hover-background')}; }
     ${uploadButton}:focus-visible, ${uploadButton}.mantle-focus { outline: ${variable('focus-ring-width')} ${variable('focus-ring-style')} ${variable('fileupload-button-focus-color')}; outline-offset: ${variable('focus-ring-offset')}; }`;
-    const editor = `[data-pc-name="editor"] { border: ${variable('border-width')} ${variable('border-style')} ${variable('editor-root-border-color')}; border-radius: ${variable('editor-root-border-radius')}; overflow: hidden; }
-    [data-pc-name="editor"]:focus-within { border-color: ${variable('editor-root-focus-border-color')}; }
-    [data-pc-name="editor"].mantle-invalid.mantle-invalid { border-color: ${variable('editor-root-invalid-border-color')}; }
-    [data-pc-name="editor"].mantle-invalid:focus-within { outline: var(--${prefix}-focus-ring-width) solid ${variable('editor-root-invalid-border-color')}; outline-offset: var(--${prefix}-focus-ring-offset); }
-    [data-pc-name="editor"]:has(.ql-disabled) { opacity: ${variable('editor-root-disabled-opacity')}; }
-    [data-pc-name="editor"] .ql-toolbar { background: ${variable('editor-toolbar-background')}; color: ${variable('editor-toolbar-color')}; border: 0; border-bottom: ${variable('border-width')} ${variable('border-style')} ${variable('editor-toolbar-border-color')}; padding: ${variable('editor-toolbar-padding')}; }
-    [data-pc-name="editor"] .ql-container { background: ${variable('editor-content-background')}; color: ${variable('editor-content-color')}; border: 0; font-family: ${variable('editor-content-font-family')}; font-size: ${variable('editor-content-font-size')}; }
-    [data-pc-name="editor"] .ql-editor { padding: ${variable('editor-content-padding')}; }
-    [data-pc-name="editor"] .ql-editor.ql-blank::before { color: ${variable('editor-content-placeholder-color')}; }
-    [data-pc-name="editor"] .ql-toolbar button, [data-pc-name="editor"] .ql-picker { color: ${variable('editor-tool-color')}; }
-    [data-pc-name="editor"] .ql-toolbar .ql-stroke { stroke: ${variable('editor-tool-color')}; }
-    [data-pc-name="editor"] .ql-toolbar .ql-fill { fill: ${variable('editor-tool-color')}; }
-    [data-pc-name="editor"] .ql-toolbar button:hover { color: ${variable('editor-tool-hover-color')}; background: ${variable('editor-tool-hover-background')}; }
-    [data-pc-name="editor"] .ql-toolbar button:hover .ql-stroke { stroke: ${variable('editor-tool-hover-color')}; }
-    [data-pc-name="editor"] .ql-toolbar button:hover .ql-fill { fill: ${variable('editor-tool-hover-color')}; }
-    [data-pc-name="editor"] .ql-toolbar button.ql-active, [data-pc-name="editor"] .ql-picker-label.ql-active { color: ${variable('editor-tool-active-color')}; }
-    [data-pc-name="editor"] .ql-toolbar button.ql-active .ql-stroke { stroke: ${variable('editor-tool-active-color')}; }
-    [data-pc-name="editor"] .ql-toolbar button.ql-active .ql-fill { fill: ${variable('editor-tool-active-color')}; }
-    [data-pc-name="editor"]:has(> .ql-toolbar .ql-picker.ql-expanded) { overflow: visible; position: relative; z-index: 2; }
-    [data-pc-name="editor"] .ql-picker.ql-expanded .ql-picker-options { background: ${variable('editor-picker-background')}; color: ${variable('editor-picker-color')}; border: ${variable('border-width')} ${variable('border-style')} ${variable('editor-picker-border-color')}; border-radius: ${variable('editor-picker-border-radius')}; box-shadow: ${variable('editor-picker-shadow')}; }
-    [data-pc-name="editor"] .ql-picker.ql-expanded:not(.ql-color-picker) .ql-picker-item { color: ${variable('editor-picker-color')}; }
-    [data-pc-name="editor"] .ql-picker.ql-expanded:not(.ql-color-picker) .ql-picker-item.ql-selected { background: ${variable('editor-picker-selected-background')}; color: ${variable('editor-picker-selected-color')}; }
-    [data-pc-name="editor"] .ql-picker.ql-expanded:not(.ql-color-picker) .ql-picker-item:hover { background: ${variable('editor-picker-hover-background')}; color: ${variable('editor-picker-hover-color')}; }
-    [data-pc-name="editor"] .ql-tooltip { background: ${variable('editor-tooltip-background')}; color: ${variable('editor-tooltip-color')}; border: ${variable('border-width')} ${variable('border-style')} ${variable('editor-tooltip-border-color')}; border-radius: ${variable('editor-tooltip-border-radius')}; }`;
+    const editor = `[data-mantle-name="editor"] { border: ${variable('border-width')} ${variable('border-style')} ${variable('editor-root-border-color')}; border-radius: ${variable('editor-root-border-radius')}; overflow: hidden; }
+    [data-mantle-name="editor"]:focus-within { border-color: ${variable('editor-root-focus-border-color')}; }
+    [data-mantle-name="editor"].mantle-invalid.mantle-invalid { border-color: ${variable('editor-root-invalid-border-color')}; }
+    [data-mantle-name="editor"].mantle-invalid:focus-within { outline: var(--${prefix}-focus-ring-width) solid ${variable('editor-root-invalid-border-color')}; outline-offset: var(--${prefix}-focus-ring-offset); }
+    [data-mantle-name="editor"]:has(.ql-disabled) { opacity: ${variable('editor-root-disabled-opacity')}; }
+    [data-mantle-name="editor"] .ql-toolbar { background: ${variable('editor-toolbar-background')}; color: ${variable('editor-toolbar-color')}; border: 0; border-bottom: ${variable('border-width')} ${variable('border-style')} ${variable('editor-toolbar-border-color')}; padding: ${variable('editor-toolbar-padding')}; }
+    [data-mantle-name="editor"] .ql-container { background: ${variable('editor-content-background')}; color: ${variable('editor-content-color')}; border: 0; font-family: ${variable('editor-content-font-family')}; font-size: ${variable('editor-content-font-size')}; }
+    [data-mantle-name="editor"] .ql-editor { padding: ${variable('editor-content-padding')}; }
+    [data-mantle-name="editor"] .ql-editor.ql-blank::before { color: ${variable('editor-content-placeholder-color')}; }
+    [data-mantle-name="editor"] .ql-toolbar button, [data-mantle-name="editor"] .ql-picker { color: ${variable('editor-tool-color')}; }
+    [data-mantle-name="editor"] .ql-toolbar .ql-stroke { stroke: ${variable('editor-tool-color')}; }
+    [data-mantle-name="editor"] .ql-toolbar .ql-fill { fill: ${variable('editor-tool-color')}; }
+    [data-mantle-name="editor"] .ql-toolbar button:hover { color: ${variable('editor-tool-hover-color')}; background: ${variable('editor-tool-hover-background')}; }
+    [data-mantle-name="editor"] .ql-toolbar button:hover .ql-stroke { stroke: ${variable('editor-tool-hover-color')}; }
+    [data-mantle-name="editor"] .ql-toolbar button:hover .ql-fill { fill: ${variable('editor-tool-hover-color')}; }
+    [data-mantle-name="editor"] .ql-toolbar button.ql-active, [data-mantle-name="editor"] .ql-picker-label.ql-active { color: ${variable('editor-tool-active-color')}; }
+    [data-mantle-name="editor"] .ql-toolbar button.ql-active .ql-stroke { stroke: ${variable('editor-tool-active-color')}; }
+    [data-mantle-name="editor"] .ql-toolbar button.ql-active .ql-fill { fill: ${variable('editor-tool-active-color')}; }
+    [data-mantle-name="editor"]:has(> .ql-toolbar .ql-picker.ql-expanded) { overflow: visible; position: relative; z-index: 2; }
+    [data-mantle-name="editor"] .ql-picker.ql-expanded .ql-picker-options { background: ${variable('editor-picker-background')}; color: ${variable('editor-picker-color')}; border: ${variable('border-width')} ${variable('border-style')} ${variable('editor-picker-border-color')}; border-radius: ${variable('editor-picker-border-radius')}; box-shadow: ${variable('editor-picker-shadow')}; }
+    [data-mantle-name="editor"] .ql-picker.ql-expanded:not(.ql-color-picker) .ql-picker-item { color: ${variable('editor-picker-color')}; }
+    [data-mantle-name="editor"] .ql-picker.ql-expanded:not(.ql-color-picker) .ql-picker-item.ql-selected { background: ${variable('editor-picker-selected-background')}; color: ${variable('editor-picker-selected-color')}; }
+    [data-mantle-name="editor"] .ql-picker.ql-expanded:not(.ql-color-picker) .ql-picker-item:hover { background: ${variable('editor-picker-hover-background')}; color: ${variable('editor-picker-hover-color')}; }
+    [data-mantle-name="editor"] .ql-tooltip { background: ${variable('editor-tooltip-background')}; color: ${variable('editor-tooltip-color')}; border: ${variable('border-width')} ${variable('border-style')} ${variable('editor-tooltip-border-color')}; border-radius: ${variable('editor-tooltip-border-radius')}; }`;
 
     return [buttons, splitButtons, utilities, fields, periods, picker, upload, editor].join('\n');
 };

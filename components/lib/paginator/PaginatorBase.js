@@ -39,7 +39,7 @@ const styles = `
         margin-inline-start: auto;
     }
     
-    .mantle-paginator [data-p-paginator-directional-icon]:dir(rtl) {
+    .mantle-paginator [data-mantle-paginator-directional-icon]:dir(rtl) {
         transform: scaleX(-1);
     }
 

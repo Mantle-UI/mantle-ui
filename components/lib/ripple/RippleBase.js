@@ -17,7 +17,7 @@ const styles = `
     }
     
     .mantle-ink-active {
-        animation: ripple 0.4s linear;
+        animation: mantle-ripple 0.4s linear;
     }
     
     .mantle-ripple-disabled .mantle-ink {
@@ -25,7 +25,7 @@ const styles = `
     }
 }
 
-@keyframes ripple {
+@keyframes mantle-ripple {
     100% {
         opacity: 0;
         transform: scale(2.5);

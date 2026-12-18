@@ -329,7 +329,7 @@ export const NavigationCss = ({ prefix = 'mantle' } = {}) => {
         rule('.mantle-megamenu .mantle-megamenu-submenu-header', `    font-weight: ${variable('megamenu.submenuHeader.fontWeight')};`),
         rule('.mantle-megamenu .mantle-megamenu-submenu-header.mantle-disabled', `    opacity: ${variable('megamenu.item.disabledOpacity')};`),
         rule('.mantle-megamenu .mantle-megamenu-grid', `    gap: ${variable('megamenu.grid.gap')};`),
-        rule('.mantle-megamenu .mantle-megamenu-grid > div[class*="p-megamenu-col-"]', `    padding: ${variable('megamenu.column.padding')};`),
+        rule('.mantle-megamenu .mantle-megamenu-grid > div[class*="mantle-megamenu-col-"]', `    padding: ${variable('megamenu.column.padding')};`),
         menuCss({ name: 'menubar', variable }),
         surfaceCss({ selector: '.mantle-menubar .mantle-submenu-list', name: 'menubar.submenu', variable }),
         panelMenuCss(variable),

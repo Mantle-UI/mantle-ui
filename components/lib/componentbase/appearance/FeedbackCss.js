@@ -187,23 +187,23 @@ export const FeedbackCss = ({ prefix = 'mantle' } = {}) => {
             `    width: ${variable('progressspinner.root.size')};
     height: ${variable('progressspinner.root.size')};
     margin: ${variable('progressspinner.root.margin')};
-    --p-progress-spinner-cycle-red: ${variable('progressspinner.circle.cycleRed', '#d62d20')};
-    --p-progress-spinner-cycle-blue: ${variable('progressspinner.circle.cycleBlue', '#0057e7')};
-    --p-progress-spinner-cycle-green: ${variable('progressspinner.circle.cycleGreen', '#008744')};
-    --p-progress-spinner-cycle-amber: ${variable('progressspinner.circle.cycleAmber', '#ffa700')};
-    stroke: var(--p-progress-spinner-cycle-red);
+    --mantle-progress-spinner-cycle-red: ${variable('progressspinner.circle.cycleRed', '#d62d20')};
+    --mantle-progress-spinner-cycle-blue: ${variable('progressspinner.circle.cycleBlue', '#0057e7')};
+    --mantle-progress-spinner-cycle-green: ${variable('progressspinner.circle.cycleGreen', '#008744')};
+    --mantle-progress-spinner-cycle-amber: ${variable('progressspinner.circle.cycleAmber', '#ffa700')};
+    stroke: var(--mantle-progress-spinner-cycle-red);
     animation-name: ${variable('progressspinner.circle.animationName', 'none')};
     animation-duration: 6s;
     animation-timing-function: ease-in-out;
     animation-iteration-count: infinite;`
         ),
         // Animate the inherited stroke, leaving circle DT and inline stroke overrides in control.
-        rule('.mantle-progress-spinner .mantle-progress-spinner-circle', `    stroke: ${variable('progressspinner.circle.color', 'inherit')};\n    animation-name: p-progress-spinner-dash;`),
+        rule('.mantle-progress-spinner .mantle-progress-spinner-circle', `    stroke: ${variable('progressspinner.circle.color', 'inherit')};\n    animation-name: mantle-progress-spinner-dash;`),
         `@keyframes mantle-progress-spinner-legacy-palette {
-    0%, 100% { stroke: var(--p-progress-spinner-cycle-red); }
-    40% { stroke: var(--p-progress-spinner-cycle-blue); }
-    66% { stroke: var(--p-progress-spinner-cycle-green); }
-    80%, 90% { stroke: var(--p-progress-spinner-cycle-amber); }
+    0%, 100% { stroke: var(--mantle-progress-spinner-cycle-red); }
+    40% { stroke: var(--mantle-progress-spinner-cycle-blue); }
+    66% { stroke: var(--mantle-progress-spinner-cycle-green); }
+    80%, 90% { stroke: var(--mantle-progress-spinner-cycle-amber); }
 }`,
         rule('.mantle-skeleton', `    background: ${variable('skeleton.root.background')};\n    border-radius: ${variable('skeleton.root.borderRadius')};`),
         rule('.mantle-skeleton.mantle-skeleton-circle', `    border-radius: ${variable('skeleton.circle.borderRadius')};`),

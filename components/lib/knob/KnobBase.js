@@ -36,7 +36,7 @@ export const KnobBase = ComponentBase.extend({
                 })
         },
         styles: `
-        @keyframes dash-frame {
+        @keyframes mantle-knob-dash {
             100% {
                 stroke-dashoffset: 0;
             }
@@ -48,7 +48,7 @@ export const KnobBase = ComponentBase.extend({
                 cursor: pointer;
             }
             .mantle-knob-value {
-                animation-name: dash-frame;
+                animation-name: mantle-knob-dash;
                 animation-fill-mode: forwards;
                 fill: none;
             }

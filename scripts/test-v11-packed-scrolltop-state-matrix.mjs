@@ -164,7 +164,7 @@ async function verify(page, url, mode, scheme, theme) {
             return;
         }
         const observed = await page.evaluate(() => globalThis.scrollAudit.animation);
-        if (!observed.length || (reduced ? observed.some(({ name }) => name !== 'none') : !observed.some(({ name }) => name === 'p-scrolltop-fade-in'))) {
+        if (!observed.length || (reduced ? observed.some(({ name }) => name !== 'none') : !observed.some(({ name }) => name === 'mantle-scrolltop-fade-in'))) {
             findings.push({ kind: reduced ? 'reduced-motion' : 'enter-transition', target: which, observed });
         }
     };
@@ -257,7 +257,7 @@ async function verify(page, url, mode, scheme, theme) {
     }
     await page.waitForFunction(() => window.scrollY === 0);
     await unmounted('window', 0);
-    if (!oldPackage && !(await page.evaluate(() => globalThis.scrollAudit.animation.some(({ name }) => name === 'p-scrolltop-fade-out')))) {
+    if (!oldPackage && !(await page.evaluate(() => globalThis.scrollAudit.animation.some(({ name }) => name === 'mantle-scrolltop-fade-out')))) {
         findings.push({ kind: 'exit-transition', target: 'window' });
     }
     const calls = await page.evaluate(() => ({ last: globalThis.scrollAudit.calls.at(-1), motion: globalThis.scrollAudit.samples.some((position) => position > 0 && position < 350) }));

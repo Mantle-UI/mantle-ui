@@ -1,7 +1,7 @@
-const fittingLeft = '--p-megamenu-fitting-left';
-const fittingWidth = '--p-megamenu-fitting-width';
-const fittingOverflow = '--p-megamenu-fitting-overflow';
-const fittingGrid = '--p-megamenu-fitting-grid';
+const fittingLeft = '--mantle-megamenu-fitting-left';
+const fittingWidth = '--mantle-megamenu-fitting-width';
+const fittingOverflow = '--mantle-megamenu-fitting-overflow';
+const fittingGrid = '--mantle-megamenu-fitting-grid';
 const fittingProperties = [fittingLeft, fittingWidth, fittingOverflow, fittingGrid];
 
 const scaleOf = (element, rect) => rect.width / Math.max(1, element.offsetWidth) || 1;
@@ -43,7 +43,7 @@ export function bindMegaMenuPanelPlacement(panel) {
         return undefined;
     }
 
-    const grid = panel.querySelector(':scope > .p-megamenu-grid');
+    const grid = panel.querySelector(':scope > .mantle-megamenu-grid');
     const vertical = panel.closest('.p-megamenu')?.classList.contains('p-megamenu-vertical');
     let frame = null;
 

@@ -24,28 +24,28 @@ export const TRANSITIONS = {
 const Tailwind = {
     global: {
         css: `
-        *[data-pd-ripple="true"]{
+        :has(> .mantle-tailwind-ripple){
             overflow: hidden;
             position: relative;
         }
-        span[data-p-ink-active="true"]{
-            animation: ripple 0.4s linear;
+        span.mantle-tailwind-ripple.mantle-ink-active{
+            animation: mantle-tailwind-ripple 0.4s linear;
         }
-        @keyframes ripple {
+        @keyframes mantle-tailwind-ripple {
             100% {
                 opacity: 0;
                 transform: scale(2.5);
             }
         }
 
-        .progress-spinner-circle {
+        .mantle-tailwind-progress-spinner-circle {
             stroke-dasharray: 89, 200;
             stroke-dashoffset: 0;
-            animation: p-progress-spinner-dash 1.5s ease-in-out infinite, p-progress-spinner-color 6s ease-in-out infinite;
+            animation: mantle-tailwind-progress-spinner-dash 1.5s ease-in-out infinite, mantle-tailwind-progress-spinner-color 6s ease-in-out infinite;
             stroke-linecap: round;
         }
 
-        @keyframes p-progress-spinner-dash{
+        @keyframes mantle-tailwind-progress-spinner-dash{
             0% {
                 stroke-dasharray: 1, 200;
                 stroke-dashoffset: 0;
@@ -60,7 +60,7 @@ const Tailwind = {
                 stroke-dashoffset: -124px;
             }
         }
-        @keyframes p-progress-spinner-color {
+        @keyframes mantle-tailwind-progress-spinner-color {
             100%, 0% {
                 stroke: #ff5757;
             }
@@ -75,15 +75,15 @@ const Tailwind = {
             }
         }
 
-        .progressbar-value-animate::after {
+        .mantle-tailwind-progressbar-value-animate::after {
             will-change: left, right;
-            animation: p-progressbar-indeterminate-anim-short 2.1s cubic-bezier(0.165, 0.84, 0.44, 1) infinite;
+            animation: mantle-tailwind-progressbar-indeterminate-anim-short 2.1s cubic-bezier(0.165, 0.84, 0.44, 1) infinite;
         }
-        .progressbar-value-animate::before {
+        .mantle-tailwind-progressbar-value-animate::before {
             will-change: left, right;
-            animation: p-progressbar-indeterminate-anim 2.1s cubic-bezier(0.65, 0.815, 0.735, 0.395) infinite;
+            animation: mantle-tailwind-progressbar-indeterminate-anim 2.1s cubic-bezier(0.65, 0.815, 0.735, 0.395) infinite;
         }
-        @keyframes p-progressbar-indeterminate-anim {
+        @keyframes mantle-tailwind-progressbar-indeterminate-anim {
             0% {
                 left: -35%;
                 right: 100%;
@@ -96,6 +96,10 @@ const Tailwind = {
                 left: 100%;
                 right: -90%;
             }
+        }
+        @keyframes mantle-tailwind-progressbar-indeterminate-anim-short {
+            0% { left: -200%; right: 100%; }
+            60%, 100% { left: 107%; right: -8%; }
         }
 `
     },
@@ -906,10 +910,10 @@ const Tailwind = {
                 '[&>textarea~label]:top-4', // textarea
                 '[&>input:focus~label]:-top-3 [&>input:focus~label]:text-xs', // input focus
                 '[&>input:autofill~label]:-top-3 [&>input:autofill~label]:text-xs', // input autofill
-                '[&>input.p-filled~label]:-top-3 [&>input.p-filled~label]:text-xs', // input filled
+                '[&>input.mantle-filled~label]:-top-3 [&>input.mantle-filled~label]:text-xs', // input filled
                 '[&>textarea:focus~label]:-top-3 [&>textarea:focus~label]:text-xs', // textarea focus
-                '[&>textarea.p-filled~label]:-top-3 [&>textarea.p-filled~label]:text-xs', // textarea filled
-                '[&>div[data-pc-name="dropdown"][data-p-focus="false"]~label]:-top-3 [&>div[data-pc-name="dropdown"][data-p-focus="false"]~label]:text-xs', // dropdown focus
+                '[&>textarea.mantle-filled~label]:-top-3 [&>textarea.mantle-filled~label]:text-xs', // textarea filled
+                '[&>div[data-mantle-name="dropdown"][data-mantle-focus="false"]~label]:-top-3 [&>div[data-mantle-name="dropdown"][data-mantle-focus="false"]~label]:text-xs', // dropdown focus
                 '[&>input::placeholder]:opacity-0 [&>input::placeholder]:transition-all [&>input::placeholder]:ease-in-out', // placeholder
                 '[&>input::placeholder:focus]:opacity-100 [&>input::placeholder:focus]:transition-all [&>input::placeholder:focus]:ease-in-out' // placeholder focus
             )
@@ -1751,7 +1755,8 @@ const Tailwind = {
         value: ({ props }) => ({
             className: classNames('border-0 m-0 bg-blue-500', {
                 'transition-width duration-1000 ease-in-out absolute items-center border-0 flex h-full justify-center overflow-hidden w-0': props.mode !== 'indeterminate',
-                'progressbar-value-animate before:absolute before:top-0 before:left-0 before:bottom-0 before:bg-inherit after:absolute after:top-0 after:left-0 after:bottom-0 after:bg-inherit after:delay-1000': props.mode == 'indeterminate'
+                'mantle-tailwind-progressbar-value-animate before:absolute before:top-0 before:left-0 before:bottom-0 before:bg-inherit after:absolute after:top-0 after:left-0 after:bottom-0 after:bg-inherit after:delay-1000':
+                    props.mode == 'indeterminate'
             })
         }),
         label: {
@@ -1763,7 +1768,7 @@ const Tailwind = {
             className: classNames('relative mx-auto w-28 h-28 inline-block', 'before:block before:pt-full')
         },
         spinner: 'absolute top-0 bottom-0 left-0 right-0 m-auto w-full h-full transform origin-center animate-spin',
-        circle: 'text-red-500 progress-spinner-circle'
+        circle: 'text-red-500 mantle-tailwind-progress-spinner-circle'
     },
     skeleton: {
         root: ({ props }) => ({
@@ -1837,7 +1842,7 @@ const Tailwind = {
     },
     ripple: {
         root: {
-            className: 'block absolute bg-white/50 rounded-full pointer-events-none',
+            className: 'mantle-tailwind-ripple block absolute bg-white/50 rounded-full pointer-events-none',
             style: { transform: 'scale(0)' }
         }
     },

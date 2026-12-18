@@ -29,38 +29,38 @@ const styles = `
     }
     
     .mantle-image-mask.mantle-component-overlay-enter:not(.mantle-component-overlay-leave) {
-        animation: p-image-mask-fade-in var(--p-image-mask-motion-duration, var(--mantle-image-mask-transition-duration, 150ms)) both;
+        animation: mantle-image-mask-fade-in var(--mantle-image-mask-motion-duration, var(--mantle-image-mask-transition-duration, 150ms)) both;
     }
 
     .mantle-image-mask.mantle-component-overlay-leave {
-        animation: p-image-mask-fade-out var(--p-image-mask-motion-duration, var(--mantle-image-mask-transition-duration, 150ms)) both;
+        animation: mantle-image-mask-fade-out var(--mantle-image-mask-motion-duration, var(--mantle-image-mask-transition-duration, 150ms)) both;
     }
 
-    @keyframes p-image-mask-fade-in {
+    @keyframes mantle-image-mask-fade-in {
         from { background-color: transparent; }
-        to { background-color: var(--p-image-mask-background, var(--mantle-image-mask-background, var(--maskbg, rgba(0, 0, 0, 0.9)))); }
+        to { background-color: var(--mantle-image-mask-background, var(--maskbg, rgba(0, 0, 0, 0.9))); }
     }
 
-    @keyframes p-image-mask-fade-out {
-        from { background-color: var(--p-image-mask-background, var(--mantle-image-mask-background, var(--maskbg, rgba(0, 0, 0, 0.9)))); }
+    @keyframes mantle-image-mask-fade-out {
+        from { background-color: var(--mantle-image-mask-background, var(--maskbg, rgba(0, 0, 0, 0.9))); }
         to { background-color: transparent; }
     }
 
     .mantle-image-mask.mantle-component-overlay-enter:not(.mantle-component-overlay-leave) > .mantle-image-toolbar {
-        animation: p-image-toolbar-fade-in var(--p-image-mask-motion-duration, var(--mantle-image-mask-transition-duration, 150ms)) both;
+        animation: mantle-image-toolbar-fade-in var(--mantle-image-mask-motion-duration, var(--mantle-image-mask-transition-duration, 150ms)) both;
     }
 
     .mantle-image-mask.mantle-component-overlay-leave > .mantle-image-toolbar {
-        animation: p-image-toolbar-fade-out var(--p-image-mask-motion-duration, var(--mantle-image-mask-transition-duration, 150ms)) both;
+        animation: mantle-image-toolbar-fade-out var(--mantle-image-mask-motion-duration, var(--mantle-image-mask-transition-duration, 150ms)) both;
         pointer-events: none;
     }
 
-    @keyframes p-image-toolbar-fade-in {
+    @keyframes mantle-image-toolbar-fade-in {
         from { opacity: 0; }
         to { opacity: 1; }
     }
 
-    @keyframes p-image-toolbar-fade-out {
+    @keyframes mantle-image-toolbar-fade-out {
         from { opacity: 1; }
         to { opacity: 0; }
     }

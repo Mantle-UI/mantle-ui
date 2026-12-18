@@ -758,7 +758,7 @@ export const UITreeNode = React.memo((props) => {
             },
             getPTOptions('togglerIcon')
         );
-        const icon = expanded ? props.collapseIcon || <ChevronDownIcon {...togglerIconProps} /> : props.expandIcon || <ChevronRightIcon {...togglerIconProps} data-p-tree-expand-icon="true" />;
+        const icon = expanded ? props.collapseIcon || <ChevronDownIcon {...togglerIconProps} /> : props.expandIcon || <ChevronRightIcon {...togglerIconProps} data-p-tree-expand-icon="true" data-mantle-tree-expand-icon="true" />;
         const togglerIcon = IconUtils.getJSXIcon(icon, { ...togglerIconProps }, { props, expanded });
         const togglerProps = mergeProps(
             {

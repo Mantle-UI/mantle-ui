@@ -202,7 +202,7 @@ export const MediaCss = ({ prefix = 'mantle' } = {}) => {
             `    padding: ${variable('terminal.root.padding')};\n    font-family: ${variable('terminal.root.fontFamily')};\n    font-size: ${variable('terminal.root.fontSize')};\n    line-height: ${variable('terminal.root.lineHeight')};\n    transition: border-color ${variable('terminal.root.transitionDuration')};`
         ),
         rule('.mantle-terminal:focus-within', `    border-color: ${variable('terminal.root.focusBorderColor')};\n${focusCss('terminal.root', variable)}`),
-        rule('.mantle-terminal > [data-pc-section="welcomemessage"]', `    color: ${variable('terminal.welcomeMessage.color')};\n    margin: ${variable('terminal.welcomeMessage.margin')};`),
+        rule('.mantle-terminal > [data-mantle-section="welcomemessage"]', `    color: ${variable('terminal.welcomeMessage.color')};\n    margin: ${variable('terminal.welcomeMessage.margin')};`),
         rule('.mantle-terminal .mantle-terminal-content', `    color: ${variable('terminal.content.color')};\n    margin: ${variable('terminal.content.margin')};`),
         rule('.mantle-terminal .mantle-terminal-prompt', `    color: ${variable('terminal.prompt.color')};\n    font-weight: ${variable('terminal.prompt.fontWeight')};`),
         rule('.mantle-terminal .mantle-terminal-command', `    color: ${variable('terminal.command.color')};`),

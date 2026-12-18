@@ -268,7 +268,7 @@ async function spinnerPaint(page) {
         });
 
         assert.ok(!['none', 'transparent', 'rgba(0, 0, 0, 0)'].includes(paint.stroke), name + ' needs a painted stroke');
-        assert.match(paint.animation, /p-progress-spinner-dash/);
+        assert.match(paint.animation, /mantle-progress-spinner-dash/);
         paints.push(paint);
     }
 
@@ -463,7 +463,7 @@ async function verify(page, url, mode, scheme, theme) {
         const initial = visual['indeterminate-early'][index];
         const advanced = visual['indeterminate-late'][index];
         assert.notEqual(initial.dash + initial.offset, advanced.dash + advanced.offset);
-        if (!initial.animation.includes('p-progress-spinner-color')) {
+        if (!initial.animation.includes('mantle-progress-spinner-color')) {
             assert.equal(advanced.stroke, initial.stroke, 'Tokenized single-color stroke stays visible through the dash cycle');
         }
     }

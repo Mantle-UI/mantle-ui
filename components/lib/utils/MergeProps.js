@@ -1,5 +1,11 @@
 import { withMantleClassNames } from './MantleClassNames';
 
+const stylingStateAliases = {
+    'data-p-disabled': 'data-mantle-disabled',
+    'data-p-focus': 'data-mantle-focus',
+    'data-p-focused': 'data-mantle-focused'
+};
+
 /**
  * Merges properties together taking an Array of props and merging into one single set of
  * properties. The options can contain a "classNameMergeFunction" which can be something
@@ -38,6 +44,9 @@ export function mergeProps(props, options = {}) {
                 }
 
                 merged.className = withMantleClassNames(newClassName) || undefined;
+            } else if (Object.hasOwn(stylingStateAliases, key)) {
+                merged[key] = value;
+                merged[stylingStateAliases[key]] = value;
             } else if (isFunction(value)) {
                 const existingFn = merged[key];
 

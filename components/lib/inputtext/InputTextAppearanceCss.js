@@ -15,13 +15,13 @@ export const InputTextAppearanceCss = ({ prefix }) => `.mantle-inputtext {
     border-color: var(--${prefix}-inputtext-root-hover-border-color);
 }
 
-.mantle-inputtext.mantle-inputtext-sm[data-pc-name="inputtext"] {
+.mantle-inputtext.mantle-inputtext-sm[data-mantle-name="inputtext"] {
     --${prefix}-inputtext-size-font: var(--${prefix}-inputtext-small-font-size);
     --${prefix}-inputtext-size-padding-y: var(--${prefix}-inputtext-small-padding-y);
     --${prefix}-inputtext-size-padding-x: var(--${prefix}-inputtext-small-padding-x);
 }
 
-.mantle-inputtext.mantle-inputtext-lg[data-pc-name="inputtext"] {
+.mantle-inputtext.mantle-inputtext-lg[data-mantle-name="inputtext"] {
     --${prefix}-inputtext-size-font: var(--${prefix}-inputtext-large-font-size);
     --${prefix}-inputtext-size-padding-y: var(--${prefix}-inputtext-large-padding-y);
     --${prefix}-inputtext-size-padding-x: var(--${prefix}-inputtext-large-padding-x);

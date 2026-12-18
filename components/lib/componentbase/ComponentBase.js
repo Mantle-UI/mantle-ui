@@ -5,6 +5,8 @@ import { getThemeCompiler, Theme } from '../themebridge/themebridge';
 import { encodeThemeId, useThemeId } from '../themes/ThemeScope';
 import { ObjectUtils, classNames, mergeProps, withMantleClassNames } from '../utils/Utils';
 
+const stylingMetadataNames = new Set(['dropdown', 'editor', 'inputtext']);
+
 // Keep instance tokens available to the first client paint.
 const useLocalThemeStyleEffect = React.useInsertionEffect ?? React.useEffect;
 
@@ -228,8 +230,8 @@ const iconStyles = `
 }
 
 .mantle-icon-spin {
-    -webkit-animation: p-icon-spin 2s infinite linear;
-    animation: p-icon-spin 2s infinite linear;
+    -webkit-animation: mantle-icon-spin 2s infinite linear;
+    animation: mantle-icon-spin 2s infinite linear;
 }
 
 svg.mantle-icon {
@@ -241,7 +243,7 @@ svg.mantle-icon g,
     pointer-events: none;
 }
 
-@-webkit-keyframes p-icon-spin {
+@-webkit-keyframes mantle-icon-spin {
     0% {
         -webkit-transform: rotate(0deg);
         transform: rotate(0deg);
@@ -252,7 +254,7 @@ svg.mantle-icon g,
     }
 }
 
-@keyframes p-icon-spin {
+@keyframes mantle-icon-spin {
     0% {
         -webkit-transform: rotate(0deg);
         transform: rotate(0deg);
@@ -313,11 +315,11 @@ const commonStyle = `
         top: -9999px;
     }
 
-    @-webkit-keyframes p-fadein {
+    @-webkit-keyframes mantle-fadein {
       0%   { opacity: 0; }
       100% { opacity: 1; }
     }
-    @keyframes p-fadein {
+    @keyframes mantle-fadein {
       0%   { opacity: 0; }
       100% { opacity: 1; }
     }
@@ -499,9 +501,13 @@ export const ComponentBase = {
             const globalPT = searchInDefaultPT ? (isNestedParam ? _useGlobalPT(getPTClassValue, originalkey, params) : _useDefaultPT(getPTClassValue, originalkey, params)) : undefined;
             const self = isNestedParam ? undefined : _usePT(_getPT(obj, componentName), getPTClassValue, originalkey, params, componentName);
 
+            const datasetName = params.props && params.props.__parentMetadata ? ObjectUtils.toFlatCase(params.props.__TYPE) : componentName;
+            const styledSection = (componentName === 'datascroller' && ['item', 'emptymessage'].includes(fkey)) || (componentName === 'terminal' && fkey === 'welcomemessage');
             const datasetProps = !isTransition && {
-                ...(fkey === 'root' && { [`${datasetPrefix}name`]: params.props && params.props.__parentMetadata ? ObjectUtils.toFlatCase(params.props.__TYPE) : componentName }),
-                [`${datasetPrefix}section`]: fkey
+                ...(fkey === 'root' && { [datasetPrefix + 'name']: datasetName }),
+                [datasetPrefix + 'section']: fkey,
+                ...(fkey === 'root' && stylingMetadataNames.has(datasetName) && { 'data-mantle-name': datasetName }),
+                ...(styledSection && { 'data-mantle-section': fkey })
             };
 
             return mergeSections || (!mergeSections && self)

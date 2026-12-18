@@ -229,7 +229,7 @@ async function verify(page, url, mode, scheme, theme) {
         assert.equal(value.hidden, 'true', id);
         assert.equal(value.tabIndex, -1, id);
         const still = ['circle-still', 'rectangle-still', 'unstyled'].includes(id);
-        assert.equal(value.animation, still ? 'none' : 'p-skeleton-animation', id);
+        assert.equal(value.animation, still ? 'none' : 'mantle-skeleton-animation', id);
         if (!still) {
             assert.match(value.gradient, /linear-gradient/, id);
         }

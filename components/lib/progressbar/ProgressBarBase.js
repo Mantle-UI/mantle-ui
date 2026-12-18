@@ -36,7 +36,7 @@ const styles = `
       position: absolute;
       inset-block: 0;
       inset-inline-start: 0;
-      inline-size: var(--p-progressbar-value-size);
+      inline-size: var(--mantle-progressbar-value-size);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -51,7 +51,7 @@ const styles = `
   }
 
   .mantle-progressbar-determinate .mantle-progressbar-label-overlay-track {
-      inset-inline-start: var(--p-progressbar-value-size);
+      inset-inline-start: var(--mantle-progressbar-value-size);
       inset-inline-end: 0;
       inline-size: auto;
       padding-inline: .375rem;
@@ -85,8 +85,8 @@ const styles = `
         left: 0;
         bottom: 0;
         will-change: left, right;
-        -webkit-animation: p-progressbar-indeterminate-anim 2.1s cubic-bezier(0.65, 0.815, 0.735, 0.395) infinite;
-                animation: p-progressbar-indeterminate-anim 2.1s cubic-bezier(0.65, 0.815, 0.735, 0.395) infinite;
+        -webkit-animation: mantle-progressbar-indeterminate-anim 2.1s cubic-bezier(0.65, 0.815, 0.735, 0.395) infinite;
+                animation: mantle-progressbar-indeterminate-anim 2.1s cubic-bezier(0.65, 0.815, 0.735, 0.395) infinite;
   }
   
   .mantle-progressbar-indeterminate .mantle-progressbar-value::after {
@@ -97,14 +97,14 @@ const styles = `
       left: 0;
       bottom: 0;
       will-change: left, right;
-      -webkit-animation: p-progressbar-indeterminate-anim-short 2.1s cubic-bezier(0.165, 0.84, 0.44, 1) infinite;
-              animation: p-progressbar-indeterminate-anim-short 2.1s cubic-bezier(0.165, 0.84, 0.44, 1) infinite;
+      -webkit-animation: mantle-progressbar-indeterminate-anim-short 2.1s cubic-bezier(0.165, 0.84, 0.44, 1) infinite;
+              animation: mantle-progressbar-indeterminate-anim-short 2.1s cubic-bezier(0.165, 0.84, 0.44, 1) infinite;
       -webkit-animation-delay: 1.15s;
               animation-delay: 1.15s;
   }
 }
 
-@-webkit-keyframes p-progressbar-indeterminate-anim {
+@-webkit-keyframes mantle-progressbar-indeterminate-anim {
   0% {
     left: -35%;
     right: 100%; }
@@ -115,7 +115,7 @@ const styles = `
     left: 100%;
     right: -90%; }
 }
-@keyframes p-progressbar-indeterminate-anim {
+@keyframes mantle-progressbar-indeterminate-anim {
   0% {
     left: -35%;
     right: 100%; }
@@ -127,7 +127,7 @@ const styles = `
     right: -90%; }
 }
 
-@-webkit-keyframes p-progressbar-indeterminate-anim-short {
+@-webkit-keyframes mantle-progressbar-indeterminate-anim-short {
   0% {
     left: -200%;
     right: 100%; }
@@ -138,7 +138,7 @@ const styles = `
     left: 107%;
     right: -8%; }
 }
-@keyframes p-progressbar-indeterminate-anim-short {
+@keyframes mantle-progressbar-indeterminate-anim-short {
   0% {
     left: -200%;
     right: 100%; }

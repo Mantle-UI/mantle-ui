@@ -1071,31 +1071,31 @@ const styles = `
 }
 
 /* Quill overlays must not inherit the frame's rounded-corner clipping. */
-[data-pc-name="editor"]:has(> .ql-toolbar .ql-picker.ql-expanded),
-[data-pc-name="editor"]:has(> .ql-container .ql-tooltip:not(.ql-hidden)) {
+[data-mantle-name="editor"]:has(> .ql-toolbar .ql-picker.ql-expanded),
+[data-mantle-name="editor"]:has(> .ql-container .ql-tooltip:not(.ql-hidden)) {
   overflow: visible;
 }
-[data-pc-name="editor"] > .ql-toolbar {
+[data-mantle-name="editor"] > .ql-toolbar {
   position: relative;
   container-type: inline-size;
   z-index: 1;
 }
-[data-pc-name="editor"] .ql-container .ql-tooltip {
+[data-mantle-name="editor"] .ql-container .ql-tooltip {
   box-sizing: border-box;
   max-inline-size: 100%;
   white-space: normal;
   z-index: 2;
 }
-[data-pc-name="editor"] .ql-tooltip input[type="text"],
-[data-pc-name="editor"] .ql-tooltip a.ql-preview {
+[data-mantle-name="editor"] .ql-tooltip input[type="text"],
+[data-mantle-name="editor"] .ql-tooltip a.ql-preview {
   box-sizing: border-box;
   max-inline-size: 100%;
 }
 @container (max-width: 24rem) {
-  [data-pc-name="editor"] .ql-toolbar.ql-snow .ql-color-picker {
+  [data-mantle-name="editor"] .ql-toolbar.ql-snow .ql-color-picker {
     position: static;
   }
-  [data-pc-name="editor"] .ql-toolbar.ql-snow .ql-color-picker .ql-picker-options {
+  [data-mantle-name="editor"] .ql-toolbar.ql-snow .ql-color-picker .ql-picker-options {
     box-sizing: border-box;
     inset-inline-start: 0;
     max-inline-size: 100%;

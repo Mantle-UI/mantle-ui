@@ -34,19 +34,19 @@ const styles = `
     }
     
     .mantle-scrolltop-enter-active {
-        animation: p-scrolltop-fade-in var(--p-scrolltop-motion-duration, var(--mantle-scrolltop-root-motion-duration, 150ms)) both;
+        animation: mantle-scrolltop-fade-in var(--mantle-scrolltop-motion-duration, var(--mantle-scrolltop-root-motion-duration, 150ms)) both;
     }
 
     .mantle-scrolltop-exit-active {
-        animation: p-scrolltop-fade-out var(--p-scrolltop-motion-duration, var(--mantle-scrolltop-root-motion-duration, 150ms)) both;
+        animation: mantle-scrolltop-fade-out var(--mantle-scrolltop-motion-duration, var(--mantle-scrolltop-root-motion-duration, 150ms)) both;
     }
 
-    @keyframes p-scrolltop-fade-in {
+    @keyframes mantle-scrolltop-fade-in {
         from { opacity: 0; }
         to { opacity: 1; }
     }
 
-    @keyframes p-scrolltop-fade-out {
+    @keyframes mantle-scrolltop-fade-out {
         from { opacity: 1; }
         to { opacity: 0; }
     }

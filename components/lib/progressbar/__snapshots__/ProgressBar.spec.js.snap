@@ -57,7 +57,7 @@ exports[`ProgressBar mode determinate 1`] = `
     />
     <div
       class="p-progressbar-label-overlay p-progressbar-label-overlay-fill mantle-progressbar-label-overlay mantle-progressbar-label-overlay-fill"
-      style="--p-progressbar-value-size: 20%;"
+      style="--mantle-progressbar-value-size: 20%;"
     >
       <div
         class="p-progressbar-label mantle-progressbar-label"
@@ -112,7 +112,7 @@ exports[`ProgressBar value 1`] = `
     />
     <div
       class="p-progressbar-label-overlay p-progressbar-label-overlay-fill mantle-progressbar-label-overlay mantle-progressbar-label-overlay-fill"
-      style="--p-progressbar-value-size: 50%;"
+      style="--mantle-progressbar-value-size: 50%;"
     >
       <div
         class="p-progressbar-label mantle-progressbar-label"
@@ -143,7 +143,7 @@ exports[`ProgressBar value with unit 1`] = `
     />
     <div
       class="p-progressbar-label-overlay p-progressbar-label-overlay-fill mantle-progressbar-label-overlay mantle-progressbar-label-overlay-fill"
-      style="--p-progressbar-value-size: 50%;"
+      style="--mantle-progressbar-value-size: 50%;"
     >
       <div
         class="p-progressbar-label mantle-progressbar-label"

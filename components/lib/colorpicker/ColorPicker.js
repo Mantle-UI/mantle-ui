@@ -335,7 +335,7 @@ export const ColorPicker = React.memo(
         const updateInput = () => {
             if (inputRef.current) {
                 inputRef.current.style.backgroundColor = props.alpha ? 'transparent' : '#' + HSBtoHEX(hsbValue.current);
-                inputRef.current.style.setProperty('--p-colorpicker-preview-color', getPreviewColor());
+                inputRef.current.style.setProperty('--mantle-colorpicker-preview-color', getPreviewColor());
             }
         };
 
@@ -353,11 +353,11 @@ export const ColorPicker = React.memo(
 
                 alphaSliderRef.current.value = percent;
                 alphaSliderRef.current.setAttribute('aria-valuetext', `${percent}%`);
-                alphaSliderRef.current.style.setProperty('--p-colorpicker-alpha-rgb', `${r}, ${g}, ${b}`);
+                alphaSliderRef.current.style.setProperty('--mantle-colorpicker-alpha-rgb', `${r}, ${g}, ${b}`);
             }
 
             if (alphaValueRef.current) alphaValueRef.current.textContent = `${percent}%`;
-            if (alphaPreviewRef.current) alphaPreviewRef.current.style.setProperty('--p-colorpicker-preview-color', getPreviewColor());
+            if (alphaPreviewRef.current) alphaPreviewRef.current.style.setProperty('--mantle-colorpicker-preview-color', getPreviewColor());
         };
 
         const onAlphaChange = (event) => {

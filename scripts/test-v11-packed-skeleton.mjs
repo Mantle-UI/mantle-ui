@@ -38,7 +38,7 @@ async function verify(page, url, mode, scheme, theme) {
             stillAnimation: getComputedStyle(still, '::after').animationName
         };
     });
-    assert.equal(state.animation, 'p-skeleton-animation');
+    assert.equal(state.animation, 'mantle-skeleton-animation');
     assert.equal(state.stillAnimation, 'none');
     assert.equal(state.stillRadius, '50%');
     assert.equal(state.stillFill, state.fill);

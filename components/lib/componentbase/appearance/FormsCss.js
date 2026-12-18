@@ -148,12 +148,12 @@ ${selector} {
     padding: var(--${prefix}-${component}-option-padding-y) var(--${prefix}-${component}-option-padding-x);
 }
 
-${selector}:not(.mantle-disabled):not([data-p-disabled="true"]):hover {
+${selector}:not(.mantle-disabled):not([data-mantle-disabled="true"]):hover {
     background: var(--${prefix}-${component}-option-hover-background);
 }
 
-${selector}:not(.mantle-disabled):not([data-p-disabled="true"]).mantle-focus,
-${selector}:not(.mantle-disabled):not([data-p-disabled="true"]):focus-visible {
+${selector}:not(.mantle-disabled):not([data-mantle-disabled="true"]).mantle-focus,
+${selector}:not(.mantle-disabled):not([data-mantle-disabled="true"]):focus-visible {
     background: var(--${prefix}-${component}-option-focus-background);
 }
 
@@ -164,14 +164,14 @@ ${selectedSelector} {
 
 ${selectedSelector
     .split(',')
-    .flatMap((selected) => [`${selected.trim()}:not(.mantle-disabled):not([data-p-disabled="true"]):hover`, `${selected.trim()}:not(.mantle-disabled):not([data-p-disabled="true"]).mantle-focus`])
+    .flatMap((selected) => [`${selected.trim()}:not(.mantle-disabled):not([data-mantle-disabled="true"]):hover`, `${selected.trim()}:not(.mantle-disabled):not([data-mantle-disabled="true"]).mantle-focus`])
     .join(',\n')} {
     background: var(--${prefix}-${component}-option-selected-focus-background);
     color: var(--${prefix}-${component}-option-selected-color);
 }
 
 ${selector}.mantle-disabled,
-${selector}[data-p-disabled="true"] {
+${selector}[data-mantle-disabled="true"] {
     opacity: var(--${prefix}-${component}-option-disabled-opacity);
 }
 `;
@@ -191,7 +191,7 @@ ${enabledRoot} .p-${component}-token:hover {
 
 ${enabledRoot} .p-${component}-token:focus-within,
 ${enabledRoot} .p-${component}-token.mantle-focus,
-${enabledRoot} .p-${component}-token[data-p-focused="true"] {
+${enabledRoot} .p-${component}-token[data-mantle-focused="true"] {
     background: var(--${prefix}-${component}-token-focus-background);
     box-shadow: var(--${prefix}-${component}-token-focus-shadow);
 }
@@ -248,8 +248,8 @@ ${fieldCss({
     token: 'autocomplete-multiple-container',
     selector: autocompleteContainer,
     hoverSelector: `${autocompleteContainer}:not(.mantle-disabled):hover`,
-    focusSelector: `${autocompleteContainer}:not(.mantle-disabled).mantle-focus,\n${autocompleteContainer}:not(.mantle-disabled)[data-p-focus="true"],\n${autocompleteContainer}:not(.mantle-disabled):focus-within`,
-    invalidSelector: `.mantle-autocomplete.mantle-invalid .mantle-autocomplete-multiple-container,\n.mantle-autocomplete.mantle-invalid .mantle-autocomplete-multiple-container:hover,\n.mantle-autocomplete.mantle-invalid .mantle-autocomplete-multiple-container.mantle-focus,\n.mantle-autocomplete.mantle-invalid .mantle-autocomplete-multiple-container[data-p-focus="true"],\n.mantle-autocomplete.mantle-invalid .mantle-autocomplete-multiple-container:focus-within`,
+    focusSelector: `${autocompleteContainer}:not(.mantle-disabled).mantle-focus,\n${autocompleteContainer}:not(.mantle-disabled)[data-mantle-focus="true"],\n${autocompleteContainer}:not(.mantle-disabled):focus-within`,
+    invalidSelector: `.mantle-autocomplete.mantle-invalid .mantle-autocomplete-multiple-container,\n.mantle-autocomplete.mantle-invalid .mantle-autocomplete-multiple-container:hover,\n.mantle-autocomplete.mantle-invalid .mantle-autocomplete-multiple-container.mantle-focus,\n.mantle-autocomplete.mantle-invalid .mantle-autocomplete-multiple-container[data-mantle-focus="true"],\n.mantle-autocomplete.mantle-invalid .mantle-autocomplete-multiple-container:focus-within`,
     disabledSelector: `${autocompleteContainer}.mantle-disabled`,
     filledSelector: `${autocompleteContainer}.mantle-variant-filled,\n:is(.mantle-input-filled,.p-input-filled) ${autocompleteContainer}`,
     placeholderSelector: `${autocompleteContainer} .mantle-autocomplete-input-token input::placeholder`
@@ -260,8 +260,8 @@ ${fieldCss({
     invalidToken: 'chips-root',
     selector: chipsContainer,
     hoverSelector: `.mantle-chips:not(.mantle-disabled) .mantle-chips-multiple-container:hover`,
-    focusSelector: `.mantle-chips:not(.mantle-disabled).mantle-focus .mantle-chips-multiple-container,\n.mantle-chips:not(.mantle-disabled) .mantle-chips-multiple-container[data-p-focus="true"],\n.mantle-chips:not(.mantle-disabled) .mantle-chips-multiple-container:focus-within`,
-    invalidSelector: `.mantle-chips.mantle-invalid .mantle-chips-multiple-container,\n.mantle-chips.mantle-invalid .mantle-chips-multiple-container:hover,\n.mantle-chips.mantle-invalid.mantle-focus .mantle-chips-multiple-container,\n.mantle-chips.mantle-invalid .mantle-chips-multiple-container[data-p-focus="true"],\n.mantle-chips.mantle-invalid .mantle-chips-multiple-container:focus-within`,
+    focusSelector: `.mantle-chips:not(.mantle-disabled).mantle-focus .mantle-chips-multiple-container,\n.mantle-chips:not(.mantle-disabled) .mantle-chips-multiple-container[data-mantle-focus="true"],\n.mantle-chips:not(.mantle-disabled) .mantle-chips-multiple-container:focus-within`,
+    invalidSelector: `.mantle-chips.mantle-invalid .mantle-chips-multiple-container,\n.mantle-chips.mantle-invalid .mantle-chips-multiple-container:hover,\n.mantle-chips.mantle-invalid.mantle-focus .mantle-chips-multiple-container,\n.mantle-chips.mantle-invalid .mantle-chips-multiple-container[data-mantle-focus="true"],\n.mantle-chips.mantle-invalid .mantle-chips-multiple-container:focus-within`,
     disabledSelector: `.mantle-chips.mantle-disabled .mantle-chips-multiple-container`,
     filledSelector: `${chipsContainer}.mantle-variant-filled,\n:is(.mantle-input-filled,.p-input-filled) ${chipsContainer}`,
     placeholderSelector: `${chipsContainer} .mantle-chips-input-token input::placeholder`
@@ -301,7 +301,7 @@ ${fieldCss({
 .mantle-chips.mantle-invalid .mantle-chips-multiple-container,
 .mantle-chips.mantle-invalid .mantle-chips-multiple-container:hover,
 .mantle-chips.mantle-invalid.mantle-focus .mantle-chips-multiple-container,
-.mantle-chips.mantle-invalid .mantle-chips-multiple-container[data-p-focus="true"],
+.mantle-chips.mantle-invalid .mantle-chips-multiple-container[data-mantle-focus="true"],
 .mantle-chips.mantle-invalid .mantle-chips-multiple-container:focus-within {
     border-color: var(--${prefix}-chips-root-invalid-border-color);
 }

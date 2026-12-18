@@ -216,7 +216,7 @@ describe('ColorPicker alpha values', () => {
         if (property === 'value') {
             rerender(<ColorPicker inline alpha value="0000ff40" onChange={onChange} />);
             expect(screen.getByRole('slider', { name: 'Opacity' })).toHaveValue('25');
-            expect(container.querySelector('.p-colorpicker-alpha-preview').style.getPropertyValue('--p-colorpicker-preview-color')).toBe(`rgba(0, 0, 255, ${64 / 255})`);
+            expect(container.querySelector('.p-colorpicker-alpha-preview').style.getPropertyValue('--mantle-colorpicker-preview-color')).toBe(`rgba(0, 0, 255, ${64 / 255})`);
         } else {
             rerender(<ColorPicker inline alpha={false} value="ff0000" onChange={onChange} />);
             expect(screen.queryByRole('slider', { name: 'Opacity' })).not.toBeInTheDocument();
@@ -330,10 +330,10 @@ describe('ColorPicker alpha values', () => {
         const { container } = render(<ColorPicker inline alpha format={format} value={value} onChange={onChange} />);
         const preview = container.querySelector('.p-colorpicker-alpha-preview');
 
-        expect(preview.style.getPropertyValue('--p-colorpicker-preview-color')).toBe('rgba(0, 17, 119, 1)');
+        expect(preview.style.getPropertyValue('--mantle-colorpicker-preview-color')).toBe('rgba(0, 17, 119, 1)');
         fireEvent.change(screen.getByRole('slider', { name: 'Opacity' }), { target: { value: '50' } });
         expect(onChange.mock.lastCall[0].value).toEqual(expected);
-        expect(preview.style.getPropertyValue('--p-colorpicker-preview-color')).toBe('rgba(0, 17, 119, 0.5)');
+        expect(preview.style.getPropertyValue('--mantle-colorpicker-preview-color')).toBe('rgba(0, 17, 119, 0.5)');
     });
 });
 
@@ -348,17 +348,17 @@ describe('ColorPicker opacity interaction', () => {
         const slider = screen.getByRole('slider', { name: 'Opacity' });
 
         expect(preview).toBeVisible();
-        expect(preview.style.getPropertyValue('--p-colorpicker-preview-color')).toBe('rgba(255, 0, 0, 0.5)');
+        expect(preview.style.getPropertyValue('--mantle-colorpicker-preview-color')).toBe('rgba(255, 0, 0, 0.5)');
         fireEvent.change(slider, { target: { value: '0' } });
-        expect(preview.style.getPropertyValue('--p-colorpicker-preview-color')).toBe('rgba(255, 0, 0, 0)');
+        expect(preview.style.getPropertyValue('--mantle-colorpicker-preview-color')).toBe('rgba(255, 0, 0, 0)');
         fireEvent.change(slider, { target: { value: '100' } });
-        expect(preview.style.getPropertyValue('--p-colorpicker-preview-color')).toBe('rgba(255, 0, 0, 1)');
+        expect(preview.style.getPropertyValue('--mantle-colorpicker-preview-color')).toBe('rgba(255, 0, 0, 1)');
         const panel = inline ? container : preview.closest('.p-colorpicker-panel');
 
         selectGreen(panel);
-        expect(preview.style.getPropertyValue('--p-colorpicker-preview-color')).toBe('rgba(0, 255, 0, 1)');
+        expect(preview.style.getPropertyValue('--mantle-colorpicker-preview-color')).toBe('rgba(0, 255, 0, 1)');
 
-        if (!inline) expect(inputRef.current.style.getPropertyValue('--p-colorpicker-preview-color')).toBe('rgba(0, 255, 0, 1)');
+        if (!inline) expect(inputRef.current.style.getPropertyValue('--mantle-colorpicker-preview-color')).toBe('rgba(0, 255, 0, 1)');
     });
 
     it('provides a labelled native percent slider and supports a translated label', () => {

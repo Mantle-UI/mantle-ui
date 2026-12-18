@@ -321,19 +321,19 @@ const styles = `
     }
     
     .mantle-galleria-mask.mantle-component-overlay-enter:not(.mantle-component-overlay-leave) {
-        animation: p-galleria-mask-fade-in var(--p-galleria-mask-motion-duration, var(--mantle-galleria-mask-transition-duration, 150ms)) both;
+        animation: mantle-galleria-mask-fade-in var(--mantle-galleria-mask-motion-duration, var(--mantle-galleria-mask-transition-duration, 150ms)) both;
     }
 
     .mantle-galleria-mask.mantle-component-overlay-leave {
-        animation: p-galleria-mask-fade-out var(--p-galleria-mask-motion-duration, var(--mantle-galleria-mask-transition-duration, 150ms)) both;
+        animation: mantle-galleria-mask-fade-out var(--mantle-galleria-mask-motion-duration, var(--mantle-galleria-mask-transition-duration, 150ms)) both;
     }
 
-    @keyframes p-galleria-mask-fade-in {
+    @keyframes mantle-galleria-mask-fade-in {
         from { background-color: transparent; }
         to { background-color: var(--maskbg); }
     }
 
-    @keyframes p-galleria-mask-fade-out {
+    @keyframes mantle-galleria-mask-fade-out {
         from { background-color: var(--maskbg); }
         to { background-color: transparent; }
     }

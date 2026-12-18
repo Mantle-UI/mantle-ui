@@ -311,10 +311,10 @@ export const DataCss = ({ prefix = 'mantle' } = {}) => {
         contentCss('datascroller'),
         rule('.mantle-datascroller .mantle-datascroller-list', `display: flex; flex-direction: column; gap: ${variable('datascroller.list.gap')};`),
         rule(
-            '.mantle-datascroller .mantle-datascroller-list > [data-pc-section="item"]',
+            '.mantle-datascroller .mantle-datascroller-list > [data-mantle-section="item"]',
             `color: ${variable('datascroller.item.color')}; border-bottom: ${variable('border.width')} ${variable('border.style')} ${variable('datascroller.item.borderColor')}; padding: ${variable('datascroller.item.paddingY')} ${variable('datascroller.item.paddingX')};`
         ),
-        emptyCss('datascroller', '.mantle-datascroller .mantle-datascroller-list > [data-pc-section="emptymessage"]'),
+        emptyCss('datascroller', '.mantle-datascroller .mantle-datascroller-list > [data-mantle-section="emptymessage"]'),
         frameCss('tree'),
         rule('.mantle-tree', `padding: ${variable('tree.root.padding')};`),
         sectionCss('tree', 'header', ':where(.mantle-tree) .mantle-tree-header'),
@@ -358,10 +358,7 @@ export const DataCss = ({ prefix = 'mantle' } = {}) => {
         rule('.mantle-orderlist .mantle-orderlist-droppoint', `background: ${variable('orderlist.droppoint.background')}; height: ${variable('orderlist.droppoint.size')};`),
         // OrderList sets this data attribute during drag; its legacy Base CSS
         // watches a class that the runtime does not currently add.
-        rule(
-            ['.mantle-orderlist .mantle-orderlist-droppoint[data-p-orderlist-droppoint-highlight="true"]', '.mantle-orderlist .mantle-orderlist-droppoint.mantle-orderlist-droppoint-highlight'],
-            `background: ${variable('orderlist.droppoint.activeBackground')};`
-        ),
+        rule(['.mantle-orderlist .mantle-orderlist-droppoint.mantle-orderlist-droppoint-highlight'], `background: ${variable('orderlist.droppoint.activeBackground')};`),
         ...['source', 'target'].flatMap((side) => [
             rule(
                 `.mantle-picklist .mantle-picklist-list.mantle-picklist-${side}`,

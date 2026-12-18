@@ -115,7 +115,39 @@ export async function runPackedAuraBrowser({
                     page.setDefaultTimeout(4000);
                     try {
                         const url = 'http://127.0.0.1:' + server.address().port;
+                        const verifyNamespace = !v10Static && process.env.MANTLE_TEST_DOM_NAMESPACE === '1';
+                        if (verifyNamespace) {
+                            await page.addInitScript(() => {
+                                const seen = new Set();
+                                const missing = new Set();
+                                const inspect = (node) => {
+                                    if (!(node instanceof Element)) return;
+                                    for (const name of node.classList) {
+                                        if (!/^p-[a-z][\w-]*$/.test(name)) continue;
+                                        seen.add(name);
+                                        const expected = name.replace(/^p-multiselect(?=-|$)/, 'p-multi-select').replace(/^p-/, 'mantle-');
+                                        if (!node.classList.contains(expected)) missing.add(name + ' → ' + expected);
+                                    }
+                                };
+                                new MutationObserver((changes) => {
+                                    for (const change of changes) {
+                                        if (change.type === 'attributes') inspect(change.target);
+                                        for (const node of change.addedNodes) {
+                                            inspect(node);
+                                            node.querySelectorAll?.('[class]').forEach(inspect);
+                                        }
+                                    }
+                                }).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+                                globalThis.readMantleNamespaceAudit = () => ({ classes: [...seen].sort(), missing: [...missing].sort() });
+                            });
+                        }
                         const result = { ...(await verify(page, url, mode, scheme, theme)), theme, mode, scheme, engine, archiveSha256 };
+                        if (verifyNamespace) {
+                            const audit = await page.evaluate(() => globalThis.readMantleNamespaceAudit());
+                            assert.ok(audit.classes.length > 0, name + ' did not exercise Mantle markup');
+                            assert.deepEqual(audit.missing, [], name + ' rendered an old styling class without its Mantle counterpart');
+                            result.observedMantleClasses = audit.classes;
+                        }
                         if (!v10Static) {
                             await page.waitForFunction((expected) => Boolean(document.querySelector('style[data-mantle-theme]')) === expected, runtime);
                             const active = await page.evaluate((isRuntime) => {

@@ -337,7 +337,7 @@ export const MultiSelect = React.memo(
 
                     if (event.currentTarget !== inputRef.current && focusedOptionIndex === -1) {
                         const panelElement = overlayRef.current;
-                        const wrapperElement = panelElement && panelElement.querySelector('.p-multiselect-items-wrapper');
+                        const wrapperElement = panelElement && panelElement.querySelector('.mantle-multi-select-items-wrapper');
 
                         if (wrapperElement) {
                             const pageAmount = Math.max(1, wrapperElement.clientHeight - 40);
@@ -687,7 +687,7 @@ export const MultiSelect = React.memo(
                     return;
                 }
 
-                const wrapperElement = panelElement.querySelector('.p-multiselect-items-wrapper');
+                const wrapperElement = panelElement.querySelector('.mantle-multi-select-items-wrapper');
                 const itemElement = panelElement.querySelector(itemSelector);
 
                 if (wrapperElement && itemElement) {

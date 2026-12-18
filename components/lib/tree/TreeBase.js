@@ -68,7 +68,7 @@ const styles = `
         position: relative;
     }
 
-    .mantle-tree-toggler [data-p-tree-expand-icon]:dir(rtl) {
+    .mantle-tree-toggler [data-mantle-tree-expand-icon]:dir(rtl) {
         transform: scaleX(-1);
     }
 

@@ -105,7 +105,7 @@ export const ProgressBar = React.memo(
                 <div id={props.id} ref={elementRef} {...rootProps}>
                     <div {...valueProps}>{!hasStyledLabel && labelElement}</div>
                     {hasStyledLabel && (
-                        <div className={cx('labelOverlay', { labelPlacement })} style={{ '--p-progressbar-value-size': props.value + '%' }}>
+                        <div className={cx('labelOverlay', { labelPlacement })} style={{ '--mantle-progressbar-value-size': props.value + '%' }}>
                             {labelElement}
                         </div>
                     )}

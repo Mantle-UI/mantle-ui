@@ -93,16 +93,16 @@ const styles = `
     }
 
     .mantle-megamenu-panel {
-        --p-megamenu-fitting-left: initial;
-        --p-megamenu-fitting-width: initial;
-        --p-megamenu-fitting-overflow: initial;
-        --p-megamenu-fitting-grid: initial;
+        --mantle-megamenu-fitting-left: initial;
+        --mantle-megamenu-fitting-width: initial;
+        --mantle-megamenu-fitting-overflow: initial;
+        --mantle-megamenu-fitting-grid: initial;
         display: none;
         position: absolute;
-        left: var(--p-megamenu-fitting-left, auto);
+        left: var(--mantle-megamenu-fitting-left, auto);
         width: auto;
-        max-width: var(--p-megamenu-fitting-width, none);
-        overflow-x: var(--p-megamenu-fitting-overflow, visible);
+        max-width: var(--mantle-megamenu-fitting-width, none);
+        overflow-x: var(--mantle-megamenu-fitting-overflow, visible);
         z-index: 1;
     }
 
@@ -143,7 +143,7 @@ const styles = `
     }
 
     .mantle-megamenu-vertical .mantle-megamenu-root-list > .mantle-menuitem-active > .mantle-megamenu-panel {
-        left: var(--p-megamenu-fitting-left, 100%);
+        left: var(--mantle-megamenu-fitting-left, 100%);
         top: 0;
     }
 
@@ -153,7 +153,7 @@ const styles = `
 
     .mantle-megamenu-grid {
         display: flex;
-        min-width: var(--p-megamenu-fitting-grid, auto);
+        min-width: var(--mantle-megamenu-fitting-grid, auto);
     }
 
     .mantle-megamenu-col-2,

@@ -1047,7 +1047,7 @@ export const MegaMenu = React.memo(
                             display: none;
                         }
 
-                        .mantle-megamenu[${selector}] div[class*="p-megamenu-col-"] {
+                        .mantle-megamenu[${selector}] div[class*="mantle-megamenu-col-"] {
                             width: 100%;
                         }
 

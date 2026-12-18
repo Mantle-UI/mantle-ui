@@ -107,7 +107,7 @@ exports[`Fieldset when Fieldset is toggleable it must expand and collapse: expan
     </legend>
     <div
       aria-labelledby="pr_id_6_header"
-      class="p-toggleable-content mantle-toggleable-content mantle-toggleable-content-exit mantle-toggleable-content-exit-active"
+      class="p-toggleable-content mantle-toggleable-content p-toggleable-content-exit mantle-toggleable-content-exit p-toggleable-content-exit-active mantle-toggleable-content-exit-active"
       data-pc-section="toggleablecontent"
       id="pr_id_6_content"
       role="region"
@@ -233,7 +233,7 @@ exports[`Fieldset when Fieldset is toggleable it must expand and collapse: expan
     </legend>
     <div
       aria-labelledby="pr_id_6_header"
-      class="mantle-toggleable-content p-toggleable-content mantle-toggleable-content-enter mantle-toggleable-content-enter-active"
+      class="p-toggleable-content mantle-toggleable-content p-toggleable-content-enter mantle-toggleable-content-enter p-toggleable-content-enter-active mantle-toggleable-content-enter-active"
       data-pc-section="toggleablecontent"
       id="pr_id_6_content"
       role="region"

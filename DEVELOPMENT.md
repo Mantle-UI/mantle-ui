@@ -148,15 +148,22 @@ Use the existing **Release** workflow on `main`. Leave `release_kind` on
    separated by commas or newlines. The selected branch
    must contain the same `npm-publish.yml` workflow as `main`; bring that file
    over through the normal review process before picking the candidate SHA.
-2. Select `rc`. Set `rc_version` to an exact unused version such as `11.0.0-rc.1`.
-   Enter the allowed branch or its full commit SHA in `rc_source`. Leave `publish_rc` unchecked
-   for a preview. The usual actor allowlist and protected `release`
-   environment apply.
-3. Review the preview, including its resolved SHA. Run **Release** again with
-   the same version, that full SHA in `rc_source`, and `publish_rc` checked. The action creates a detached version-only commit
-   and an annotated tag without updating any branch. It publishes a GitHub
-   prerelease, never sets it as the latest GitHub release, and triggers
-   **Publish to npm** to update `next` rather than `latest`.
+2. Select `rc`, enter the allowed candidate branch in `rc_source`, and leave
+   `publish_rc` unchecked. Release finds the open PR for that exact branch
+   and commit against `main`. Its labels and those of linked issues determine
+   the bump from the latest reachable stable tag: `breaking-change` (major),
+   `feature` (minor), or `bug` (patch). Preview shows the generated version,
+   source, relevant PR and issues, and a confirmation code.
+3. Run **Release** again with the confirmation code in `rc_source` and
+   `publish_rc` checked. No version entry is needed. The code binds the
+   publication to the previewed commit and version; changes require a new
+   preview. An existing RC series for that PR keeps its target version and
+   increments the RC number. The usual actor allowlist and protected
+   `release` environment apply.
+4. The action creates a detached version-only commit and an annotated tag
+   without updating any branch. It publishes a GitHub prerelease without
+   setting it as latest, then triggers **Publish to npm** to update `next`
+   rather than `latest`.
 
 If the source branch has moved, preview the new SHA before publishing.
 Existing tags, GitHub releases, and npm versions are rejected. If GitHub

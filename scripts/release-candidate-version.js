@@ -1,0 +1,162 @@
+const { createHash } = require('node:crypto');
+const { findLastStableTag, incrementVersion, resolvePullRequestReleaseInfo } = require('./release');
+
+const VERSION_NUMBER = '((?:0|[1-9]\\d*)\\.(?:0|[1-9]\\d*)\\.(?:0|[1-9]\\d*))';
+const RC_TAG = new RegExp('^v' + VERSION_NUMBER + '-rc\\.(0|[1-9]\\d*)$');
+const STABLE_TAG = new RegExp('^v' + VERSION_NUMBER + '$');
+const BUMPS = [
+    ['breaking-change', ['breaking-change']],
+    ['feature', ['feature', 'enhancement', 'type: new feature']],
+    ['bug', ['bug']]
+];
+const CLOSING_ISSUES_QUERY = [
+    'query($owner: String!, $name: String!, $number: Int!) {',
+    '  repository(owner: $owner, name: $name) {',
+    '    pullRequest(number: $number) {',
+    '      closingIssuesReferences(first: 100) {',
+    '        pageInfo { hasNextPage }',
+    '        nodes { number repository { nameWithOwner } }',
+    '      }',
+    '    }',
+    '  }',
+    '}'
+].join('\n');
+
+function pages(gh, route) {
+    const result = JSON.parse(gh(['api', '--paginate', '--slurp', route], 'Cannot read GitHub release metadata: ' + route));
+
+    if (!Array.isArray(result) || !result.every(Array.isArray)) {
+        throw new Error('Unexpected paginated GitHub response.');
+    }
+
+    return result.flat();
+}
+
+function findCandidatePr(repository, branch, sha, gh) {
+    const [owner, name] = repository.split('/');
+    const route = 'repos/' + repository + '/pulls?state=open&base=main&per_page=100&head=' + encodeURIComponent(owner + ':' + branch);
+    const matches = pages(gh, route).filter((pr) => pr.head?.repo?.full_name === repository && pr.head.ref === branch && pr.head.sha === sha && pr.base?.repo?.full_name === repository && pr.base.ref === 'main');
+
+    if (matches.length !== 1 || !Number.isSafeInteger(matches[0].number) || matches[0].number <= 0) {
+        throw new Error('Expected exactly one open PR from the approved candidate commit to main.');
+    }
+
+    const pr = matches[0];
+    const response = JSON.parse(gh(['api', 'graphql', '-f', 'query=' + CLOSING_ISSUES_QUERY, '-f', 'owner=' + owner, '-f', 'name=' + name, '-F', 'number=' + pr.number], 'Cannot read the candidate PR linked issues.'));
+    const links = response.data?.repository?.pullRequest?.closingIssuesReferences;
+
+    if (response.errors?.length || !Array.isArray(links?.nodes) || links.pageInfo?.hasNextPage !== false) {
+        throw new Error('Could not verify all linked candidate issues.');
+    }
+
+    const bodyIssues = resolvePullRequestReleaseInfo(pr, new Map(), []).bodyLinkedIssueNumbers;
+    const linkedIssues = links.nodes.filter((issue) => issue.repository?.nameWithOwner === repository).map((issue) => issue.number);
+    const issueNumbers = [...new Set([...bodyIssues, ...linkedIssues])].sort((a, b) => a - b);
+    const labels = new Set((pr.labels || []).map((label) => label.name.toLowerCase()));
+
+    for (const number of issueNumbers) {
+        if (!Number.isSafeInteger(number) || number <= 0) {
+            throw new Error('Invalid issue number in candidate metadata.');
+        }
+
+        const issue = JSON.parse(gh(['api', 'repos/' + repository + '/issues/' + number], 'Cannot read candidate issue #' + number));
+
+        if (issue.number !== number || !Array.isArray(issue.labels)) {
+            throw new Error('Unexpected issue metadata for #' + number);
+        }
+
+        if (!issue.pull_request) {
+            for (const label of issue.labels) {
+                labels.add(label.name.toLowerCase());
+            }
+        }
+    }
+
+    const bump = BUMPS.find(([, aliases]) => aliases.some((label) => labels.has(label)))?.[0];
+
+    if (!bump) {
+        throw new Error('Add a breaking-change, feature, or bug label to PR #' + pr.number + ' or a linked issue.');
+    }
+
+    return { number: pr.number, issueNumbers, bump };
+}
+
+function remoteTags(gitOutput) {
+    const rows = gitOutput(['ls-remote', '--tags', '--refs', 'origin'], 'Cannot read remote tags.');
+    const tags = new Map();
+
+    for (const line of rows.split(/\r?\n/).filter(Boolean)) {
+        const [sha, ref] = line.split('\t');
+
+        if (/^[0-9a-f]{40}$/.test(sha) && ref?.startsWith('refs/tags/')) {
+            tags.set(ref.slice('refs/tags/'.length), sha);
+        }
+    }
+
+    return tags;
+}
+
+function previousSeries(gitOutput, tags, prNumber) {
+    const annotations = gitOutput(['for-each-ref', '--format=%(refname)%09%(objectname)%09%(objecttype)%09%(subject)', 'refs/tags'], 'Cannot inspect previous RC series.');
+    const series = new Set();
+
+    for (const line of annotations.split(/\r?\n/)) {
+        const [ref, sha, objectType, subject] = line.split('\t');
+        const tag = ref.slice('refs/tags/'.length);
+        const match = RC_TAG.exec(tag);
+
+        if (match && tags.get(tag) === sha && objectType === 'tag' && subject === tag + ' (Mantle RC PR #' + prNumber + ')') {
+            series.add(match[1]);
+        }
+    }
+
+    if (series.size > 1) {
+        throw new Error('PR #' + prNumber + ' already has more than one RC series.');
+    }
+
+    return [...series][0];
+}
+
+function isNewer(candidate, stable) {
+    const left = candidate.split('.').map(BigInt);
+    const right = stable.split('.').map(BigInt);
+    const firstDifference = left.findIndex((part, index) => part !== right[index]);
+
+    return firstDifference !== -1 && left[firstDifference] > right[firstDifference];
+}
+
+function planCandidateVersion({ repository, branch, sourceSha, cwd, gh, gitOutput }) {
+    const pr = findCandidatePr(repository, branch, sourceSha, gh);
+    const baseline = findLastStableTag(cwd);
+    const tags = remoteTags(gitOutput);
+    const target = previousSeries(gitOutput, tags, pr.number) || incrementVersion(baseline.slice(1), pr.bump);
+
+    if (!STABLE_TAG.test('v' + target) || !isNewer(target, baseline.slice(1)) || tags.has('v' + target)) {
+        throw new Error('The RC target is no longer newer than the stable release. Use a new candidate PR.');
+    }
+
+    let last = 0n;
+
+    for (const tag of tags.keys()) {
+        const match = RC_TAG.exec(tag);
+
+        if (match?.[1] === target && BigInt(match[2]) > last) {
+            last = BigInt(match[2]);
+        }
+    }
+
+    const tag = 'v' + target + '-rc.' + (last + 1n);
+
+    if (tag.length > 100) {
+        throw new Error('Generated RC version is too long.');
+    }
+
+    const fingerprint = createHash('sha256')
+        .update(JSON.stringify([repository, branch, sourceSha, pr.number, pr.issueNumbers, pr.bump, baseline, target, tag]))
+        .digest('hex')
+        .slice(0, 24);
+
+    return { ...pr, baseline, tag, confirmation: sourceSha + '.' + fingerprint + ':' + branch };
+}
+
+module.exports = { planCandidateVersion };

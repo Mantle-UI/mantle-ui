@@ -11,11 +11,8 @@ on:
         options:
           - stable
           - rc
-      rc_version:
-        description: 'RC only: exact new version, for example 11.0.0-rc.1'
-        type: string
       rc_source:
-        description: 'RC only: approved candidate branch for preview or full commit SHA to publish'
+        description: 'RC only: approved candidate branch for preview or the generated confirmation code to publish'
         type: string
       publish_rc:
         description: 'RC only: create a public prerelease; unchecked validates and previews only'
@@ -130,15 +127,16 @@ jobs:
     runs-on: ubuntu-latest
     environment: release
     concurrency:
-      group: mantle-rc-${{ inputs.rc_version }}
+      group: mantle-rc
       cancel-in-progress: false
     permissions:
       contents: read
+      pull-requests: read
+      issues: read
     env:
       ACTOR: ${{ github.actor }}
       ALLOWED_RELEASE_ACTORS: ${{ vars.RELEASE_ALLOWED_ACTORS }}
       ALLOWED_RC_SOURCE_BRANCHES: ${{ vars.RELEASE_RC_SOURCE_BRANCHES }}
-      RC_VERSION: ${{ inputs.rc_version }}
       RC_SOURCE: ${{ inputs.rc_source }}
       CONFIRM_RC: ${{ inputs.publish_rc }}
 
@@ -146,6 +144,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Use Node.js 22
@@ -170,6 +169,8 @@ jobs:
           client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
           permission-contents: write
+          permission-pull-requests: read
+          permission-issues: read
 
       - name: Create tag and publish GitHub prerelease
         if: inputs.publish_rc

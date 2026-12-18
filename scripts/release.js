@@ -9,6 +9,7 @@ const BUMP_PRIORITY = {
 };
 const FEATURE_LABELS = new Set(['enhancement', 'feature', 'type: new feature']);
 const IGNORED_RELEASE_LABELS = new Set(['status: needs triage']);
+const STABLE_RELEASE_TAG = /^v(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/;
 const CLOSING_KEYWORDS_PATTERN = /\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+#(\d+)\b/gi;
 
 const RELEASE_SECTIONS = [
@@ -32,6 +33,18 @@ function run(command, args, options = {}) {
     }
 
     return result.stdout.trim();
+}
+
+function findLastStableTag(cwd = process.cwd()) {
+    const stableTags = run('git', ['tag', '--merged', 'HEAD', '--list', 'v[0-9]*'], { cwd })
+        .split(/\r?\n/)
+        .filter((tag) => STABLE_RELEASE_TAG.test(tag));
+
+    if (!stableTags.length) {
+        throw new Error('No reachable stable release tag was found.');
+    }
+
+    return run('git', ['describe', '--tags', '--abbrev=0', ...stableTags.flatMap((tag) => ['--match', tag])], { cwd });
 }
 
 function readJson(filePath) {
@@ -272,12 +285,12 @@ function main() {
     const changelogPath = path.resolve('CHANGELOG.md');
     const releaseNotesPath = path.resolve('RELEASE_NOTES.md');
     const currentVersion = readJson(packageJsonPath).version;
-    const lastTag = run('git', ['describe', '--tags', '--abbrev=0']);
+    const lastTag = findLastStableTag();
     const lastTagDate = run('git', ['log', '-1', '--format=%cI', lastTag]);
     const lastTaggedVersion = lastTag.replace(/^v/, '');
 
     if (currentVersion !== lastTaggedVersion) {
-        throw new Error(`package.json version (${currentVersion}) does not match the latest tag (${lastTag}).`);
+        throw new Error(`package.json version (${currentVersion}) does not match the latest stable tag (${lastTag}).`);
     }
 
     const mergedPullRequests = fetchMergedPullRequests(lastTagDate);
@@ -322,7 +335,7 @@ function main() {
     console.log(`Detected bump: ${detectedBump}`);
 }
 
-module.exports = { buildReleaseNotes, detectBump, incrementVersion, resolvePullRequestReleaseInfo };
+module.exports = { buildReleaseNotes, detectBump, findLastStableTag, incrementVersion, resolvePullRequestReleaseInfo };
 
 if (require.main === module) {
     try {

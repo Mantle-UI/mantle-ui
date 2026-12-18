@@ -33,17 +33,18 @@ export function mantleTransitionClassNames(value) {
     const phases = ['appear', 'enter', 'exit'];
     const suffixes = { '': '', Active: '-active', Done: '-done' };
 
-    if (typeof value === 'string') {
-        if (!/^p-[\w-]+$/.test(value)) {
-            return value;
-        }
-
-        return Object.fromEntries(phases.flatMap((phase) => Object.entries(suffixes).map(([key, suffix]) => [phase + key, withMantleClassNames(value + '-' + phase + suffix)])));
+    if (typeof value !== 'string') {
+        return value;
     }
 
-    if (value && typeof value === 'object') {
-        return Object.fromEntries(Object.entries(value).map(([phase, names]) => [phase, withMantleClassNames(names)]));
+    const names = value.trim().split(/\s+/);
+    const [legacyPrefix, canonicalPrefix] = names;
+
+    // cx() already adds an alias to component-authored transition prefixes. React
+    // Transition Group must receive per-phase names, not a string with both prefixes.
+    if (!/^p-[\w-]+$/.test(legacyPrefix) || names.length > 2 || (canonicalPrefix && canonicalPrefix !== mantleClassName(legacyPrefix))) {
+        return value;
     }
 
-    return value;
+    return Object.fromEntries(phases.flatMap((phase) => Object.entries(suffixes).map(([key, suffix]) => [phase + key, withMantleClassNames(legacyPrefix + '-' + phase + suffix)])));
 }

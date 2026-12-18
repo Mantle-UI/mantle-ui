@@ -67,7 +67,9 @@ export const CSSTransition = React.forwardRef((inProps, ref) => {
     const mutableProps = { classNames: props.classNames, timeout: props.timeout, unmountOnExit: props.unmountOnExit };
     const mergedProps = { ...mutableProps, ...(props.options || {}), ...immutableProps };
 
-    mergedProps.classNames = mantleTransitionClassNames(mergedProps.classNames);
+    if (!Object.hasOwn(props.options ?? {}, 'classNames')) {
+        mergedProps.classNames = mantleTransitionClassNames(mergedProps.classNames);
+    }
 
     return <ReactCSSTransition {...mergedProps}>{props.children}</ReactCSSTransition>;
 });

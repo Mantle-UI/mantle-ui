@@ -22,6 +22,7 @@ const classes = {
         title: 'p-stepper-title',
         separator: 'p-stepper-separator',
         toggleableContent: 'p-stepper-toggleable-content',
+        transition: 'p-toggleable-content',
         content: ({ props }) =>
             classNames('p-stepper-content', {
                 'p-toggleable-content': props.orientation === 'vertical'

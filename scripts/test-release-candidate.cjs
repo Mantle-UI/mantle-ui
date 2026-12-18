@@ -424,3 +424,33 @@ test('later RCs use the highest previous tag in the same version series, even on
     assert.doesNotMatch(notes, /10\.15\.3-rc\.19|Candidate highlights/);
     assert.equal(f.git(['show', next + ':CHANGELOG.md'], f.remote), 'Stable changelog');
 });
+
+test('only calls a new candidate version-only when both releases package the same source commit', async (t) => {
+    const f = fixture(t);
+
+    await f.invoke('publish', { RC_PLAN: await f.planToken() });
+    await f.invoke('publish', { RC_PLAN: await f.planToken() });
+
+    const versionOnly = f.github.notes.at(-1);
+
+    assert.match(versionOnly, /Changes since v11\.0\.0-rc\.1/);
+    assert.match(versionOnly, /No library source changes/);
+    assert.match(versionOnly, /Only the release version was updated/);
+    assert.match(versionOnly, /Full comparison/);
+    assert.doesNotMatch(versionOnly, /2 files changed/);
+
+    f.git(['switch', branch]);
+    fs.writeFileSync(path.join(f.cwd, 'package.json'), JSON.stringify({ ...packageJson, description: 'Real package metadata change' }, null, 4) + '\n');
+    f.git(['commit', '-am', 'Update package metadata']);
+    f.github.prs[0].head.sha = f.git(['rev-parse', 'HEAD']);
+    f.git(['push', 'origin', branch]);
+    f.git(['switch', 'main']);
+    await f.invoke('publish', { RC_PLAN: await f.planToken() });
+
+    const realChange = f.github.notes.at(-1);
+
+    assert.match(realChange, /Changes since v11\.0\.0-rc\.2/);
+    assert.match(realChange, /2 files changed/);
+    assert.match(realChange, /Modified: package\.json/);
+    assert.doesNotMatch(realChange, /No library source changes|Only the release version/);
+});

@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const { spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
+const { isDeepStrictEqual } = require('node:util');
 const { buildCandidateNotes, findMigrationGuide } = require('./release-candidate-notes');
 const { planCandidateVersion, selectCandidate } = require('./release-candidate-version');
 
@@ -111,11 +112,39 @@ function prepareVersion(git, exec, prepared, sourceSha, version) {
     }
 }
 
+function isVersionOnlyComparison(git, { plan, sourceSha, previousCommit, diff }) {
+    if (diff !== 'M\0package-lock.json\0M\0package.json\0') {
+        return false;
+    }
+
+    const read = (args, message) => requireSuccess(git(args), message);
+    const objectType = read(['cat-file', '-t', plan.previous.object], 'Cannot inspect the previous RC tag.');
+    const parent = read(['show', '-s', '--format=%P', previousCommit], 'Cannot inspect the previous RC commit parent.');
+
+    if (objectType !== 'tag' || parent !== sourceSha) {
+        return false;
+    }
+
+    const [manifest, lock] = MANIFESTS.map((file) => JSON.parse(read(['show', sourceSha + ':' + file], 'Cannot read the candidate manifest.')));
+    const previousVersion = plan.previous.tag.slice(1);
+
+    manifest.version = previousVersion;
+    lock.version = previousVersion;
+    lock.packages[''].version = previousVersion;
+
+    return [manifest, lock].every((expected, index) => {
+        const previous = JSON.parse(read(['show', previousCommit + ':' + MANIFESTS[index]], 'Cannot read the previous RC manifest.'));
+
+        return isDeepStrictEqual(previous, expected);
+    });
+}
+
 function prepareCandidateNotes(git, { plan, sourceSha, sourceBranch, candidate, prepared }) {
     let previousCommit;
     let releaseCommit;
     let diff;
     let migrationGuide;
+    let versionOnly = false;
 
     if (plan.previous) {
         const { tag, object } = plan.previous;
@@ -130,6 +159,7 @@ function prepareCandidateNotes(git, { plan, sourceSha, sourceBranch, candidate, 
         previousCommit = requireSuccess(git(['rev-parse', object + '^{commit}']), 'The previous RC tag does not point to a commit.');
         releaseCommit = requireSuccess(git(['rev-parse', 'HEAD'], candidate), 'Cannot resolve the new RC commit.');
         diff = requireSuccess(git(['diff', '--name-status', '-z', '--no-renames', '--no-ext-diff', '--no-textconv', previousCommit, releaseCommit, '--']), 'Cannot compare the two candidate releases.');
+        versionOnly = isVersionOnlyComparison(git, { plan, sourceSha, previousCommit, diff });
     } else {
         const guide = findMigrationGuide({ repository: REPOSITORY, branch: sourceBranch, sourceSha, body: plan.body });
 
@@ -140,7 +170,7 @@ function prepareCandidateNotes(git, { plan, sourceSha, sourceBranch, candidate, 
 
     const notes = path.join(prepared, 'RELEASE_NOTES.md');
 
-    fs.writeFileSync(notes, buildCandidateNotes({ repository: REPOSITORY, plan, sourceSha, previousCommit, releaseCommit, diff, migrationGuide }));
+    fs.writeFileSync(notes, buildCandidateNotes({ repository: REPOSITORY, plan, sourceSha, previousCommit, releaseCommit, diff, migrationGuide, versionOnly }));
 
     return notes;
 }

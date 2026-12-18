@@ -85,7 +85,7 @@ function changeSummary(entries) {
     return [changes.length + (changes.length === 1 ? ' file changed (' : ' files changed (') + counts.join(', ') + ').', '', ...files];
 }
 
-function buildCandidateNotes({ repository, plan, sourceSha, previousCommit, releaseCommit, diff, migrationGuide }) {
+function buildCandidateNotes({ repository, plan, sourceSha, previousCommit, releaseCommit, diff, migrationGuide, versionOnly }) {
     const repoUrl = 'https://github.com/' + repository;
     const prLink = '[#' + plan.number + '](' + repoUrl + '/pull/' + plan.number + ')';
     const sourceLink = '[' + sourceSha.slice(0, 12) + '](' + repoUrl + '/commit/' + sourceSha + ')';
@@ -94,7 +94,14 @@ function buildCandidateNotes({ repository, plan, sourceSha, previousCommit, rele
     if (plan.previous) {
         const comparison = repoUrl + '/compare/' + previousCommit + '..' + releaseCommit;
 
-        lines.push('', '## Changes since ' + plan.previous.tag, '', ...changeSummary(diff), '', '[Full comparison: ' + plan.previous.tag + ' → ' + plan.tag + '](' + comparison + ')');
+        lines.push(
+            '',
+            '## Changes since ' + plan.previous.tag,
+            '',
+            ...(versionOnly ? ['No library source changes. Only the release version was updated in the package manifest and lockfile.'] : changeSummary(diff)),
+            '',
+            '[Full comparison: ' + plan.previous.tag + ' → ' + plan.tag + '](' + comparison + ')'
+        );
     } else {
         const summary = pullRequestSummary(plan.body);
 

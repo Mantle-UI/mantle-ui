@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const { spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
+const { buildCandidateNotes, findMigrationGuide } = require('./release-candidate-notes');
 const { planCandidateVersion, selectCandidate } = require('./release-candidate-version');
 
 const REPOSITORY = 'Mantle-UI/mantle-ui';
@@ -110,6 +111,40 @@ function prepareVersion(git, exec, prepared, sourceSha, version) {
     }
 }
 
+function prepareCandidateNotes(git, { plan, sourceSha, sourceBranch, candidate, prepared }) {
+    let previousCommit;
+    let releaseCommit;
+    let diff;
+    let migrationGuide;
+
+    if (plan.previous) {
+        const { tag, object } = plan.previous;
+
+        requireSuccess(git(['fetch', '--no-tags', 'origin', 'refs/tags/' + tag]), 'Cannot fetch the previous RC tag: ' + tag);
+        const fetched = requireSuccess(git(['rev-parse', 'FETCH_HEAD']), 'Cannot resolve the previous RC tag.');
+
+        if (fetched !== object) {
+            throw new Error('The previous RC tag changed while it was fetched.');
+        }
+
+        previousCommit = requireSuccess(git(['rev-parse', object + '^{commit}']), 'The previous RC tag does not point to a commit.');
+        releaseCommit = requireSuccess(git(['rev-parse', 'HEAD'], candidate), 'Cannot resolve the new RC commit.');
+        diff = requireSuccess(git(['diff', '--name-status', '-z', '--no-renames', '--no-ext-diff', '--no-textconv', previousCommit, releaseCommit, '--']), 'Cannot compare the two candidate releases.');
+    } else {
+        const guide = findMigrationGuide({ repository: REPOSITORY, branch: sourceBranch, sourceSha, body: plan.body });
+
+        if (guide && requireSuccess(git(['ls-tree', '--format=%(objectmode)', sourceSha, '--', guide]), 'Cannot inspect the candidate migration guide.') === '100644') {
+            migrationGuide = guide;
+        }
+    }
+
+    const notes = path.join(prepared, 'RELEASE_NOTES.md');
+
+    fs.writeFileSync(notes, buildCandidateNotes({ repository: REPOSITORY, plan, sourceSha, previousCommit, releaseCommit, diff, migrationGuide }));
+
+    return notes;
+}
+
 async function releaseCandidate(mode, { env = process.env, cwd = process.cwd(), exec = run, getRegistryStatus = registryStatus } = {}) {
     if (mode !== 'plan' && mode !== 'publish') {
         throw new Error('Invalid release candidate action.');
@@ -198,7 +233,8 @@ async function releaseCandidate(mode, { env = process.env, cwd = process.cwd(), 
             message: [
                 'Planned ' + tag + ' from ' + sourceBranch + ' at ' + sourceSha,
                 'PR #' + plan.number + '; linked issues: ' + (plan.issueNumbers.map((number) => '#' + number).join(', ') || 'none'),
-                'Stable baseline: ' + plan.baseline + '; version bump: ' + plan.bump
+                'Stable baseline: ' + plan.baseline + '; version bump: ' + plan.bump,
+                'Release notes: ' + (plan.previous ? 'compare with ' + plan.previous.tag : 'summarize the source PR and linked issues')
             ].join('\n')
         };
     }
@@ -242,6 +278,8 @@ async function releaseCandidate(mode, { env = process.env, cwd = process.cwd(), 
     const tagSubject = tag + ' (Mantle RC PR #' + plan.number + ')';
 
     requireSuccess(git([...identity, '-c', 'tag.gpgsign=false', 'tag', '-a', tag, '-m', tagSubject], candidate), 'Cannot create the annotated RC tag.');
+    const notes = prepareCandidateNotes(git, { plan, sourceSha, sourceBranch, candidate, prepared });
+
     checkSourceTip();
     await checkUnpublished(tag, tagRef, version, git, gh, getRegistryStatus);
 
@@ -252,7 +290,7 @@ async function releaseCandidate(mode, { env = process.env, cwd = process.cwd(), 
     requireSuccess(git([...noHooks, '-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential', 'push', 'origin', tagRef + ':' + tagRef], candidate), 'Cannot push the RC tag.');
     return {
         message: gh(
-            ['release', 'create', tag, '--repo', REPOSITORY, '--verify-tag', '--prerelease', '--latest=false', '--title', tag, '--notes', 'Release candidate based on commit ' + sourceSha + '.'],
+            ['release', 'create', tag, '--repo', REPOSITORY, '--verify-tag', '--prerelease', '--latest=false', '--title', tag, '--notes-file', notes],
             'Tag ' + tag + ' was pushed, but GitHub prerelease creation failed. Verify the existing tag before retrying that step.'
         )
     };

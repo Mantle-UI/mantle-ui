@@ -112,6 +112,8 @@ function findCandidatePr(repository, branch, sha, prNumber, gh) {
     const issueNumbers = [...new Set([...bodyIssues, ...linkedIssues])].sort((a, b) => a - b);
     const labels = new Set((pr.labels || []).map((label) => label.name.toLowerCase()));
 
+    const issues = [];
+
     for (const number of issueNumbers) {
         if (!Number.isSafeInteger(number) || number <= 0) {
             throw new Error('Invalid issue number in candidate metadata.');
@@ -124,6 +126,8 @@ function findCandidatePr(repository, branch, sha, prNumber, gh) {
         }
 
         if (!issue.pull_request) {
+            issues.push({ number, title: typeof issue.title === 'string' ? issue.title : '' });
+
             for (const label of issue.labels) {
                 labels.add(label.name.toLowerCase());
             }
@@ -136,7 +140,14 @@ function findCandidatePr(repository, branch, sha, prNumber, gh) {
         throw new Error('Add a breaking-change, feature, or bug label to PR #' + pr.number + ' or a linked issue.');
     }
 
-    return { number: pr.number, issueNumbers, bump };
+    return {
+        number: pr.number,
+        issueNumbers,
+        issues,
+        bump,
+        title: typeof pr.title === 'string' ? pr.title : '',
+        body: typeof pr.body === 'string' ? pr.body : ''
+    };
 }
 
 function remoteTags(gitOutput) {
@@ -194,12 +205,14 @@ function planCandidateVersion({ repository, branch, sourceSha, prNumber, cwd, gh
     }
 
     let last = 0n;
+    let previous = null;
 
-    for (const tag of tags.keys()) {
+    for (const [tag, object] of tags) {
         const match = RC_TAG.exec(tag);
 
         if (match?.[1] === target && BigInt(match[2]) > last) {
             last = BigInt(match[2]);
+            previous = { tag, object };
         }
     }
 
@@ -210,11 +223,11 @@ function planCandidateVersion({ repository, branch, sourceSha, prNumber, cwd, gh
     }
 
     const fingerprint = createHash('sha256')
-        .update(JSON.stringify([repository, branch, sourceSha, pr.number, pr.issueNumbers, pr.bump, baseline, target, tag]))
+        .update(JSON.stringify([repository, branch, sourceSha, pr.number, pr.issueNumbers, pr.bump, baseline, target, tag, previous, ...(previous ? [] : [pr.title, pr.body, pr.issues])]))
         .digest('hex')
         .slice(0, 24);
 
-    return { ...pr, baseline, tag, confirmation: sourceSha + '.' + fingerprint + ':' + branch };
+    return { ...pr, baseline, tag, previous, confirmation: sourceSha + '.' + fingerprint + ':' + branch };
 }
 
 module.exports = { planCandidateVersion, selectCandidate };

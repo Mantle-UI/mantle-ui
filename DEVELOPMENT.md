@@ -138,40 +138,32 @@ Linked issues are resolved from:
 
 `bug` and `feature` labels do not affect version bumps.
 
-### Publish a prerelease
+### Create a release candidate
 
-The **Publish to npm** workflow accepts stable tags such as `v10.15.2`
-and prerelease tags such as `v11.0.0-rc.1`, `v11.0.0-beta.1`, or
-`v11.0.0-alpha.1`. Stable versions publish to `latest`; all supported
-prereleases publish to `next`. This does not change the stable **Release**
-workflow on `main`.
+Use the existing **Release** workflow on `main`. Leave `release_kind` on
+`stable` for the regular stable release. For a release candidate:
 
-1. On the intended prerelease source, create a release-only commit with
-   the exact prerelease version in both `package.json` and
-   `package-lock.json`. Keep that version commit off `main` so it does not
-   become the baseline for the stable release workflow. For example:
+1. The default candidate branch is `feature/v11-theming-recovery`. To authorize
+   other branches, set `RELEASE_RC_SOURCE_BRANCHES` to their exact names
+   separated by commas or newlines. The selected branch
+   must contain the same `npm-publish.yml` workflow as `main`; bring that file
+   over through the normal review process before picking the candidate SHA.
+2. Select `rc`. Set `rc_version` to an exact unused version such as `11.0.0-rc.1`.
+   Enter the allowed branch or its full commit SHA in `rc_source`. Leave `publish_rc` unchecked
+   for a preview. The usual actor allowlist and protected `release`
+   environment apply.
+3. Review the preview, including its resolved SHA. Run **Release** again with
+   the same version, that full SHA in `rc_source`, and `publish_rc` checked. The action creates a detached version-only commit
+   and an annotated tag without updating any branch. It publishes a GitHub
+   prerelease, never sets it as the latest GitHub release, and triggers
+   **Publish to npm** to update `next` rather than `latest`.
 
-   ```bash
-   npm version 11.0.0-rc.1 --no-git-tag-version
-   git add package.json package-lock.json
-   git commit -m "chore(release): v11.0.0-rc.1"
-   git tag -a v11.0.0-rc.1 -m "v11.0.0-rc.1"
-   git push origin refs/tags/v11.0.0-rc.1
-   ```
-
-2. In GitHub Actions, run **Publish to npm** from `main` and enter the
-   existing tag in `release_tag`. Alternatively, publish a GitHub Release
-   for that tag with **Set as a pre-release** selected. Use one method
-   per version; publishing a GitHub Release starts the workflow automatically.
-3. After the run succeeds, check the public tags with
-   `npm dist-tag ls @mantle-ui/react`. Preview users can install
-   `npm install @mantle-ui/react@next` or pin the exact prerelease version.
-   An ordinary installation still uses `latest`.
-
-Wait until the updated publish workflow is available before creating a
-public prerelease. The GitHub Release path uses the workflow at the tagged
-commit, so that commit must include the updated workflow. If it does
-not, use the manual workflow on `main` instead.
+If the source branch has moved, preview the new SHA before publishing.
+Existing tags, GitHub releases, and npm versions are rejected. If GitHub
+release creation fails after the tag was pushed, inspect the existing
+tag rather than deleting or moving it. After success, check
+`npm dist-tag ls @mantle-ui/react`. Preview users can install
+`npm install @mantle-ui/react@next` or pin the exact RC version.
 
 ## Developing the Library Against Another App
 

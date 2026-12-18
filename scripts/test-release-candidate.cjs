@@ -74,11 +74,23 @@ function fixture(t) {
     const repo = { full_name: 'Mantle-UI/mantle-ui' };
     const github = {
         releases: [[]],
+        notes: [],
         failCreate: false,
         labelPresent: true,
-        prs: [{ number: 497, state: 'open', draft: true, body: 'Closes #492', labels: [{ name: 'breaking-change' }], head: { repo, ref: branch, sha: source }, base: { repo, ref: 'main' } }],
+        prs: [
+            {
+                number: 497,
+                state: 'open',
+                draft: true,
+                title: 'Tokenized v11 themes',
+                body: 'Token-based CSS and runtime presets.\n\n- Update the cascade order.\n\nCloses #492',
+                labels: [{ name: 'breaking-change' }],
+                head: { repo, ref: branch, sha: source },
+                base: { repo, ref: 'main' }
+            }
+        ],
         linked: [{ number: 492, repository: { nameWithOwner: repo.full_name } }],
-        issues: { 492: { number: 492, labels: [{ name: 'bug' }] } }
+        issues: { 492: { number: 492, title: 'Theming scope', labels: [{ name: 'bug' }] } }
     };
     const exec = (command, args, options) => {
         if (command !== 'gh') {
@@ -122,7 +134,10 @@ function fixture(t) {
             return { status: 0, stdout: JSON.stringify(github.releases) };
         }
 
-        assert.equal(git(['cat-file', '-t', tag], remote), 'tag', 'The remote tag must already exist before GitHub release creation');
+        const releaseTag = args[2];
+
+        assert.equal(git(['cat-file', '-t', releaseTag], remote), 'tag', 'The remote tag must already exist before GitHub release creation');
+        github.notes.push(fs.readFileSync(args[args.indexOf('--notes-file') + 1], 'utf8'));
 
         return github.failCreate ? { status: 1, stdout: '' } : { status: 0, stdout: 'Fixture prerelease URL\n' };
     };
@@ -173,7 +188,17 @@ test('publish creates only an annotated tag on a version-only commit, then a Git
     assert.deepEqual(manifest, { ...packageJson, version: tag.slice(1) });
     assert.equal(lock.version, manifest.version);
     assert.equal(lock.packages[''].version, manifest.version);
-    assert.deepEqual(f.calls.at(-1), ['release', 'create', tag, '--repo', 'Mantle-UI/mantle-ui', '--verify-tag', '--prerelease', '--latest=false', '--title', tag, '--notes', 'Release candidate based on commit ' + f.source + '.']);
+    assert.deepEqual(f.calls.at(-1).slice(0, -1), ['release', 'create', tag, '--repo', 'Mantle-UI/mantle-ui', '--verify-tag', '--prerelease', '--latest=false', '--title', tag, '--notes-file']);
+    const [notes] = f.github.notes;
+
+    assert.match(notes, /Candidate highlights/);
+    assert.match(notes, /Breaking changes/);
+    assert.match(notes, /Tokenized v11 themes/);
+    assert.match(notes, /Update the cascade order/);
+    assert.match(notes, /## All fixes in this RC/);
+    assert.match(notes, /### Bug Fixes/);
+    assert.match(notes, /\[#492 Theming scope\]\(https:\/\/github\.com\/Mantle-UI\/mantle-ui\/issues\/492\)/);
+    assert.doesNotMatch(notes, /Full comparison|Closes #492/);
 });
 
 test('rejects unauthorized actors, invalid PR numbers, and publication without an internal plan', async (t) => {
@@ -331,4 +356,117 @@ test('can publish from a marked PR on another branch without a branch allowlist'
 
     assert.equal(await f.invoke('publish', { RC_PLAN: plan }), 'Fixture prerelease URL');
     assert.equal(f.git(['rev-parse', other], f.remote), f.source);
+});
+
+test('a first candidate uses the selected PR, not unrelated stable changes', async (t) => {
+    const f = fixture(t);
+
+    fs.writeFileSync(path.join(f.cwd, 'stable-only.txt'), 'Unrelated stable change\n');
+    f.git(['add', '.']);
+    f.git(['commit', '-m', 'Stable-only change']);
+    f.git(['tag', '-a', 'v10.15.3', '-m', 'New stable release']);
+    f.git(['push', 'origin', 'main', 'refs/tags/v10.15.3']);
+    f.github.prs[0].body += '\n\n<!-- Private template instructions -->\n![bad](https://example.test/hidden) <img src="bad">';
+
+    f.git(['switch', branch]);
+    const guide = path.join('components', 'doc', 'theming', 'v11-migration.md');
+
+    f.github.prs[0].body += '\nSee the [migration guide](https://github.com/Mantle-UI/mantle-ui/blob/' + branch + '/components/doc/theming/v11-migration.md).';
+
+    fs.mkdirSync(path.join(f.cwd, path.dirname(guide)), { recursive: true });
+    fs.writeFileSync(path.join(f.cwd, guide), 'Pinned migration instructions\n');
+    f.git(['add', guide]);
+    f.git(['commit', '-m', 'Migration guide']);
+    f.github.prs[0].head.sha = f.git(['rev-parse', 'HEAD']);
+    f.git(['push', 'origin', branch]);
+    f.git(['switch', 'main']);
+
+    assert.match(await f.invoke('plan'), /summarize the source PR and linked issues/);
+    await f.invoke('publish', { RC_PLAN: await f.planToken() });
+    const [notes] = f.github.notes;
+
+    assert.ok(notes.includes('/blob/' + f.github.prs[0].head.sha + '/components/doc/theming/v11-migration.md'));
+    assert.doesNotMatch(notes, /stable.only|Private template|example\.test|<img|New since/);
+    assert.equal(f.git(['show', tag + ':CHANGELOG.md'], f.remote), 'Stable changelog');
+});
+
+test('later RCs use the highest previous tag in the same version series, even on divergent branches', async (t) => {
+    const f = fixture(t);
+
+    await f.invoke('publish', { RC_PLAN: await f.planToken() });
+    f.git(['tag', '-a', 'v11.0.0-rc.3', '-m', 'v11.0.0-rc.3 (Mantle RC PR #497)', tag]);
+    f.git(['tag', '-a', 'v11.0.0-rc.10', '-m', 'v11.0.0-rc.10 (Mantle RC PR #497)', tag]);
+    f.git(['tag', '-a', 'v10.15.3-rc.19', '-m', 'Unrelated series', f.main]);
+    f.git(['push', 'origin', 'refs/tags/v11.0.0-rc.3', 'refs/tags/v11.0.0-rc.10', 'refs/tags/v10.15.3-rc.19']);
+    f.git(['switch', '-c', 'candidate-v11-other', f.main]);
+    fs.writeFileSync(path.join(f.cwd, 'replacement.txt'), 'Divergent v11 candidate\n');
+    f.git(['add', '.']);
+    f.git(['commit', '-m', 'Divergent replacement']);
+    f.github.prs[0].head.ref = 'candidate-v11-other';
+    f.github.prs[0].head.sha = f.git(['rev-parse', 'HEAD']);
+    f.git(['push', 'origin', 'candidate-v11-other']);
+    f.git(['switch', 'main']);
+
+    const previousCommit = f.git(['rev-parse', 'v11.0.0-rc.10^{commit}'], f.remote);
+    const preview = await f.invoke('plan');
+
+    assert.match(preview, /v11\.0\.0-rc\.11/);
+    assert.match(preview, /compare with v11\.0\.0-rc\.10/);
+    await f.invoke('publish', { RC_PLAN: await f.planToken() });
+
+    const next = 'v11.0.0-rc.11';
+    const newCommit = f.git(['rev-parse', next + '^{commit}'], f.remote);
+    const notes = f.github.notes.at(-1);
+
+    assert.ok(notes.includes('/compare/' + previousCommit + '..' + newCommit + ')'));
+    assert.match(notes, /New since v11\.0\.0-rc\.10/);
+    assert.match(notes, /4 files changed \(1 added, 2 modified, 1 removed\)/);
+    assert.match(notes, /Removed: feature\.txt/);
+    assert.match(notes, /Added: replacement\.txt/);
+    assert.doesNotMatch(notes, /10\.15\.3-rc\.19|Candidate highlights/);
+    assert.equal(f.git(['show', next + ':CHANGELOG.md'], f.remote), 'Stable changelog');
+});
+
+test('only calls a new candidate version-only when both releases package the same source commit', async (t) => {
+    const f = fixture(t);
+
+    await f.invoke('publish', { RC_PLAN: await f.planToken() });
+    f.github.prs[0].body += '\n\nFixes #72. Fixes #91. Fixes #111. Closes #112. See #777.\n\n<!-- Fixes #778 -->\n> Fixes #779\n`Fixes #780`\n```md\nFixes #781\n```';
+    f.github.linked.push({ number: 72, repository: { nameWithOwner: 'Mantle-UI/mantle-ui' } }, { number: 782, repository: { nameWithOwner: 'example/other' } });
+    f.github.issues[72] = { number: 72, title: 'Tooltip accessibility', labels: [] };
+    f.github.issues[91] = { number: 91, title: 'New feature wins over bug label', labels: [{ name: 'bug' }, { name: 'enhancement' }] };
+    f.github.issues[111] = { number: 111, title: 'Not an issue', labels: [{ name: 'bug' }], pull_request: {} };
+    f.github.issues[112] = { number: 112, title: 'Generic closing link', labels: [] };
+    await f.invoke('publish', { RC_PLAN: await f.planToken() });
+
+    const versionOnly = f.github.notes.at(-1);
+
+    assert.match(versionOnly, /New since v11\.0\.0-rc\.1/);
+    assert.match(versionOnly, /No library source changes/);
+    assert.match(versionOnly, /Only the release version was updated/);
+    assert.match(versionOnly, /Full comparison/);
+    assert.doesNotMatch(versionOnly, /2 files changed/);
+    const [delta, fixes] = versionOnly.split('## All fixes in this RC');
+
+    assert.doesNotMatch(delta, /Tooltip accessibility|Theming scope|New feature wins/);
+    assert.match(fixes, /### Features[\s\S]*\[#91 New feature wins over bug label\][\s\S]*### Bug Fixes[\s\S]*\[#72 Tooltip accessibility\][\s\S]*\[#492 Theming scope\][\s\S]*### Other[\s\S]*\[#112 Generic closing link\]/);
+    assert.equal(fixes.match(/\/issues\/72\b/g).length, 1);
+    assert.doesNotMatch(fixes, /\/issues\/(?:111|777|778|779|780|781|782)\b/);
+    assert.match(fixes, /list covers the whole candidate, not just changes/);
+
+    f.git(['switch', branch]);
+    fs.writeFileSync(path.join(f.cwd, 'package.json'), JSON.stringify({ ...packageJson, description: 'Real package metadata change' }, null, 4) + '\n');
+    f.git(['commit', '-am', 'Update package metadata']);
+    f.github.prs[0].head.sha = f.git(['rev-parse', 'HEAD']);
+    f.git(['push', 'origin', branch]);
+    f.git(['switch', 'main']);
+    await f.invoke('publish', { RC_PLAN: await f.planToken() });
+
+    const realChange = f.github.notes.at(-1);
+
+    assert.match(realChange, /New since v11\.0\.0-rc\.2/);
+    assert.match(realChange, /2 files changed/);
+    assert.match(realChange, /Modified: package\.json/);
+    assert.match(realChange, /## All fixes in this RC[\s\S]*Tooltip accessibility/);
+    assert.doesNotMatch(realChange, /No library source changes|Only the release version/);
 });

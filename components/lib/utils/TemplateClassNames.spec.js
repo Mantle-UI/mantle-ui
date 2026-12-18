@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { BreadCrumb } from '../breadcrumb/BreadCrumb';
+import { Calendar } from '../calendar/Calendar';
 import { TabPanel, TabView } from '../tabview/TabView';
 import { Tree } from '../tree/Tree';
 
@@ -57,6 +58,30 @@ describe('Component-authored template class names', () => {
         expectClasses(filter.parentElement, 'p-tree-filter-container', 'mantle-tree-filter-container');
     });
 
+    it('passes aliases to custom inline Calendar month and year navigators', () => {
+        render(
+            <Calendar
+                inline
+                value={new Date(2026, 8, 15)}
+                monthNavigator
+                yearNavigator
+                yearRange="2025:2027"
+                monthNavigatorTemplate={({ className }) => (
+                    <button key="custom-month" className={className}>
+                        Custom month
+                    </button>
+                )}
+                yearNavigatorTemplate={({ className }) => (
+                    <button key="custom-year" className={className}>
+                        Custom year
+                    </button>
+                )}
+            />
+        );
+
+        expectClasses(screen.getByRole('button', { name: 'Custom month' }), 'p-datepicker-month', 'mantle-datepicker-month');
+        expectClasses(screen.getByRole('button', { name: 'Custom year' }), 'p-datepicker-year', 'mantle-datepicker-year');
+    });
     it('gives custom Breadcrumb links and labels their default namespaces', () => {
         const model = [
             {

@@ -3586,7 +3586,7 @@ export const Calendar = React.memo(
                 if (props.monthNavigatorTemplate) {
                     const defaultContentOptions = {
                         onChange: onMonthDropdownChange,
-                        className: 'p-datepicker-month',
+                        className: classNames('p-datepicker-month'),
                         value: viewMonth,
                         names: displayedMonthNames,
                         options: displayedMonthOptions,
@@ -3677,7 +3677,7 @@ export const Calendar = React.memo(
                     const options = displayedYearNames.map((name, i) => ({ label: name, value: name, index: i }));
                     const defaultContentOptions = {
                         onChange: onYearDropdownChange,
-                        className: 'p-datepicker-year',
+                        className: classNames('p-datepicker-year'),
                         value: viewYear,
                         names: displayedYearNames,
                         options,

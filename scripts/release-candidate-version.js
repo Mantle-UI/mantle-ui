@@ -107,14 +107,20 @@ function findCandidatePr(repository, branch, sha, prNumber, gh) {
         throw new Error('Could not verify all linked candidate issues.');
     }
 
-    const bodyIssues = resolvePullRequestReleaseInfo(pr, new Map(), []).bodyLinkedIssueNumbers;
+    const candidateBody = (typeof pr.body === 'string' ? pr.body : '')
+        .replace(/<!--[\s\S]*?(?:-->|$)/g, '')
+        .replace(/^\s{0,3}(```+|~~~+)[^\n]*\n[\s\S]*?(?:\n\s{0,3}\1[^\n]*(?:\n|$)|$)/gm, '\n')
+        .replace(/^ {0,3}>[^\n]*/gm, '')
+        .replace(/(`+)[^`\n]*\1/g, '');
+    const bodyIssues = resolvePullRequestReleaseInfo({ ...pr, body: candidateBody }, new Map(), []).bodyLinkedIssueNumbers;
+    const explicitFixes = new Set([...candidateBody.matchAll(/\bfix(?:e[sd])?\s+#(\d+)\b/gi)].map(([, number]) => Number(number)));
     const linkedIssues = links.nodes.filter((issue) => issue.repository?.nameWithOwner === repository).map((issue) => issue.number);
-    const issueNumbers = [...new Set([...bodyIssues, ...linkedIssues])].sort((a, b) => a - b);
+    const referencedNumbers = [...new Set([...bodyIssues, ...linkedIssues])].sort((a, b) => a - b);
     const labels = new Set((pr.labels || []).map((label) => label.name.toLowerCase()));
 
     const issues = [];
 
-    for (const number of issueNumbers) {
+    for (const number of referencedNumbers) {
         if (!Number.isSafeInteger(number) || number <= 0) {
             throw new Error('Invalid issue number in candidate metadata.');
         }
@@ -126,10 +132,12 @@ function findCandidatePr(repository, branch, sha, prNumber, gh) {
         }
 
         if (!issue.pull_request) {
-            issues.push({ number, title: typeof issue.title === 'string' ? issue.title : '' });
+            const issueLabels = issue.labels.map(({ name }) => name.toLowerCase());
 
-            for (const label of issue.labels) {
-                labels.add(label.name.toLowerCase());
+            issues.push({ number, title: typeof issue.title === 'string' ? issue.title : '', labels: issueLabels.sort(), fixedByKeyword: explicitFixes.has(number) });
+
+            for (const label of issueLabels) {
+                labels.add(label);
             }
         }
     }
@@ -142,7 +150,7 @@ function findCandidatePr(repository, branch, sha, prNumber, gh) {
 
     return {
         number: pr.number,
-        issueNumbers,
+        issueNumbers: issues.map(({ number }) => number),
         issues,
         bump,
         title: typeof pr.title === 'string' ? pr.title : '',
@@ -223,7 +231,7 @@ function planCandidateVersion({ repository, branch, sourceSha, prNumber, cwd, gh
     }
 
     const fingerprint = createHash('sha256')
-        .update(JSON.stringify([repository, branch, sourceSha, pr.number, pr.issueNumbers, pr.bump, baseline, target, tag, previous, ...(previous ? [] : [pr.title, pr.body, pr.issues])]))
+        .update(JSON.stringify([repository, branch, sourceSha, pr.number, pr.issueNumbers, pr.bump, baseline, target, tag, previous, pr.issues, ...(previous ? [] : [pr.title, pr.body])]))
         .digest('hex')
         .slice(0, 24);
 

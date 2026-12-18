@@ -335,7 +335,7 @@ function main() {
     console.log(`Detected bump: ${detectedBump}`);
 }
 
-module.exports = { buildReleaseNotes, detectBump, findLastStableTag, incrementVersion, resolvePullRequestReleaseInfo };
+module.exports = { RELEASE_SECTIONS, buildReleaseNotes, detectBump, findLastStableTag, incrementVersion, resolvePullRequestReleaseInfo };
 
 if (require.main === module) {
     try {

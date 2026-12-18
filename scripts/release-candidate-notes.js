@@ -1,3 +1,5 @@
+const { RELEASE_SECTIONS } = require('./release');
+
 function oneLine(value = '') {
     return value
         .replace(/[\u0000-\u001f\u007f]/g, ' ')
@@ -85,6 +87,41 @@ function changeSummary(entries) {
     return [changes.length + (changes.length === 1 ? ' file changed (' : ' files changed (') + counts.join(', ') + ').', '', ...files];
 }
 
+function cumulativeIssueNotes(issues, repoUrl) {
+    const lines = ['', '## All fixes in this RC', ''];
+
+    if (!issues.length) {
+        return [...lines, 'The source PR has no verified closing links to issues.'];
+    }
+
+    lines.push('Issues marked for closure by the source PR. This list covers the whole candidate, not just changes since the previous RC.');
+    const grouped = new Map(RELEASE_SECTIONS.map((section) => [section, []]));
+    const bugSection = RELEASE_SECTIONS.find(({ matches }) => matches(['bug']));
+    const otherSection = RELEASE_SECTIONS.at(-1);
+
+    for (const issue of issues) {
+        const section = RELEASE_SECTIONS.find(({ matches }) => matches(issue.labels));
+
+        grouped.get(section === otherSection && issue.fixedByKeyword ? bugSection : section).push(issue);
+    }
+
+    for (const [{ title }, entries] of grouped) {
+        if (!entries.length) {
+            continue;
+        }
+
+        lines.push('', '### ' + title, '');
+
+        for (const issue of entries) {
+            const label = '#' + issue.number + (issue.title ? ' ' + markdownText(issue.title) : '');
+
+            lines.push('- [' + label + '](' + repoUrl + '/issues/' + issue.number + ')');
+        }
+    }
+
+    return lines;
+}
+
 function buildCandidateNotes({ repository, plan, sourceSha, previousCommit, releaseCommit, diff, migrationGuide, versionOnly }) {
     const repoUrl = 'https://github.com/' + repository;
     const prLink = '[#' + plan.number + '](' + repoUrl + '/pull/' + plan.number + ')';
@@ -96,7 +133,7 @@ function buildCandidateNotes({ repository, plan, sourceSha, previousCommit, rele
 
         lines.push(
             '',
-            '## Changes since ' + plan.previous.tag,
+            '## New since ' + plan.previous.tag,
             '',
             ...(versionOnly ? ['No library source changes. Only the release version was updated in the package manifest and lockfile.'] : changeSummary(diff)),
             '',
@@ -120,15 +157,9 @@ function buildCandidateNotes({ repository, plan, sourceSha, previousCommit, rele
         if (migrationGuide) {
             lines.push('', '[Migration guide for this candidate](' + repoUrl + '/blob/' + sourceSha + '/' + migrationGuide + ')');
         }
-
-        if (plan.issues.length) {
-            lines.push('', '## Linked issues', '');
-
-            for (const { number, title } of plan.issues) {
-                lines.push('- [#' + number + '](' + repoUrl + '/issues/' + number + ')' + (title ? ' ' + markdownText(title) : ''));
-            }
-        }
     }
+
+    lines.push(...cumulativeIssueNotes(plan.issues, repoUrl));
 
     return lines.join('\n') + '\n';
 }

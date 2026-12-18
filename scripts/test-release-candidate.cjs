@@ -195,7 +195,9 @@ test('publish creates only an annotated tag on a version-only commit, then a Git
     assert.match(notes, /Breaking changes/);
     assert.match(notes, /Tokenized v11 themes/);
     assert.match(notes, /Update the cascade order/);
-    assert.match(notes, /issues\/492\) Theming scope/);
+    assert.match(notes, /## All fixes in this RC/);
+    assert.match(notes, /### Bug Fixes/);
+    assert.match(notes, /\[#492 Theming scope\]\(https:\/\/github\.com\/Mantle-UI\/mantle-ui\/issues\/492\)/);
     assert.doesNotMatch(notes, /Full comparison|Closes #492/);
 });
 
@@ -384,7 +386,7 @@ test('a first candidate uses the selected PR, not unrelated stable changes', asy
     const [notes] = f.github.notes;
 
     assert.ok(notes.includes('/blob/' + f.github.prs[0].head.sha + '/components/doc/theming/v11-migration.md'));
-    assert.doesNotMatch(notes, /stable.only|Private template|example\.test|<img|Changes since/);
+    assert.doesNotMatch(notes, /stable.only|Private template|example\.test|<img|New since/);
     assert.equal(f.git(['show', tag + ':CHANGELOG.md'], f.remote), 'Stable changelog');
 });
 
@@ -417,7 +419,7 @@ test('later RCs use the highest previous tag in the same version series, even on
     const notes = f.github.notes.at(-1);
 
     assert.ok(notes.includes('/compare/' + previousCommit + '..' + newCommit + ')'));
-    assert.match(notes, /Changes since v11\.0\.0-rc\.10/);
+    assert.match(notes, /New since v11\.0\.0-rc\.10/);
     assert.match(notes, /4 files changed \(1 added, 2 modified, 1 removed\)/);
     assert.match(notes, /Removed: feature\.txt/);
     assert.match(notes, /Added: replacement\.txt/);
@@ -429,15 +431,28 @@ test('only calls a new candidate version-only when both releases package the sam
     const f = fixture(t);
 
     await f.invoke('publish', { RC_PLAN: await f.planToken() });
+    f.github.prs[0].body += '\n\nFixes #72. Fixes #91. Fixes #111. Closes #112. See #777.\n\n<!-- Fixes #778 -->\n> Fixes #779\n`Fixes #780`\n```md\nFixes #781\n```';
+    f.github.linked.push({ number: 72, repository: { nameWithOwner: 'Mantle-UI/mantle-ui' } }, { number: 782, repository: { nameWithOwner: 'example/other' } });
+    f.github.issues[72] = { number: 72, title: 'Tooltip accessibility', labels: [] };
+    f.github.issues[91] = { number: 91, title: 'New feature wins over bug label', labels: [{ name: 'bug' }, { name: 'enhancement' }] };
+    f.github.issues[111] = { number: 111, title: 'Not an issue', labels: [{ name: 'bug' }], pull_request: {} };
+    f.github.issues[112] = { number: 112, title: 'Generic closing link', labels: [] };
     await f.invoke('publish', { RC_PLAN: await f.planToken() });
 
     const versionOnly = f.github.notes.at(-1);
 
-    assert.match(versionOnly, /Changes since v11\.0\.0-rc\.1/);
+    assert.match(versionOnly, /New since v11\.0\.0-rc\.1/);
     assert.match(versionOnly, /No library source changes/);
     assert.match(versionOnly, /Only the release version was updated/);
     assert.match(versionOnly, /Full comparison/);
     assert.doesNotMatch(versionOnly, /2 files changed/);
+    const [delta, fixes] = versionOnly.split('## All fixes in this RC');
+
+    assert.doesNotMatch(delta, /Tooltip accessibility|Theming scope|New feature wins/);
+    assert.match(fixes, /### Features[\s\S]*\[#91 New feature wins over bug label\][\s\S]*### Bug Fixes[\s\S]*\[#72 Tooltip accessibility\][\s\S]*\[#492 Theming scope\][\s\S]*### Other[\s\S]*\[#112 Generic closing link\]/);
+    assert.equal(fixes.match(/\/issues\/72\b/g).length, 1);
+    assert.doesNotMatch(fixes, /\/issues\/(?:111|777|778|779|780|781|782)\b/);
+    assert.match(fixes, /list covers the whole candidate, not just changes/);
 
     f.git(['switch', branch]);
     fs.writeFileSync(path.join(f.cwd, 'package.json'), JSON.stringify({ ...packageJson, description: 'Real package metadata change' }, null, 4) + '\n');
@@ -449,8 +464,9 @@ test('only calls a new candidate version-only when both releases package the sam
 
     const realChange = f.github.notes.at(-1);
 
-    assert.match(realChange, /Changes since v11\.0\.0-rc\.2/);
+    assert.match(realChange, /New since v11\.0\.0-rc\.2/);
     assert.match(realChange, /2 files changed/);
     assert.match(realChange, /Modified: package\.json/);
+    assert.match(realChange, /## All fixes in this RC[\s\S]*Tooltip accessibility/);
     assert.doesNotMatch(realChange, /No library source changes|Only the release version/);
 });

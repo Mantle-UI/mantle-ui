@@ -174,7 +174,7 @@ export const MenubarSub = React.memo(
             );
             const label = item.label && <span {...labelProps}>{item.label}</span>;
             const items = getItemProp(processedItem, 'items');
-            const submenuIconClassName = 'p-submenu-icon';
+            const submenuIconClassName = classNames('p-submenu-icon');
             const submenuIconProps = mergeProps(
                 {
                     className: cx('submenuIcon')
@@ -213,7 +213,7 @@ export const MenubarSub = React.memo(
             if (item.template) {
                 const defaultContentOptions = {
                     className: linkClassName,
-                    labelClassName: 'p-menuitem-text',
+                    labelClassName: classNames('p-menuitem-text'),
                     iconClassName,
                     submenuIconClassName,
                     element: content,

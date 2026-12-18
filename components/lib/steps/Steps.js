@@ -241,9 +241,9 @@ export const Steps = React.memo(
             if (item.template) {
                 const defaultContentOptions = {
                     onClick: (event) => itemClick(event, item, index),
-                    className: 'p-menuitem-link',
-                    labelClassName: 'p-steps-title',
-                    numberClassName: 'p-steps-number',
+                    className: classNames('p-menuitem-link'),
+                    labelClassName: classNames('p-steps-title'),
+                    numberClassName: classNames('p-steps-number'),
                     iconClassName,
                     'aria-current': active,
                     element: content,

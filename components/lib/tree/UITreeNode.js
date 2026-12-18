@@ -692,7 +692,7 @@ export const UITreeNode = React.memo((props) => {
         if (props.nodeTemplate) {
             const defaultContentOptions = {
                 onTogglerClick: onTogglerClick,
-                className: 'p-treenode-label',
+                className: classNames('p-treenode-label'),
                 element: content,
                 props,
                 expanded
@@ -780,8 +780,8 @@ export const UITreeNode = React.memo((props) => {
         if (props.togglerTemplate) {
             const defaultContentOptions = {
                 onClick: onTogglerClick,
-                containerClassName: 'p-tree-toggler p-link',
-                iconClassName: 'p-tree-toggler-icon',
+                containerClassName: classNames('p-tree-toggler p-link'),
+                iconClassName: classNames('p-tree-toggler-icon'),
                 element: content,
                 props,
                 expanded

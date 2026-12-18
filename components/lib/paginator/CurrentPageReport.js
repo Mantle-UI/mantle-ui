@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { MantleContext } from '../api/Api';
 import { useMergeProps } from '../hooks/Hooks';
-import { ObjectUtils } from '../utils/Utils';
+import { ObjectUtils, classNames } from '../utils/Utils';
 import { CurrentPageReportBase } from './PaginatorBase';
 
 export const CurrentPageReport = React.memo((inProps) => {
@@ -41,7 +41,7 @@ export const CurrentPageReport = React.memo((inProps) => {
             ...report,
             ...{
                 ariaLive: 'polite',
-                className: 'p-paginator-current',
+                className: classNames('p-paginator-current'),
                 element,
                 props
             }

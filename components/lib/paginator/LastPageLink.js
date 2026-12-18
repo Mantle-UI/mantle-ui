@@ -22,7 +22,7 @@ export const LastPageLink = React.memo((inProps) => {
     };
 
     const className = classNames('p-paginator-last p-paginator-element p-link', { 'p-disabled': props.disabled });
-    const iconClassName = 'p-paginator-icon';
+    const iconClassName = classNames('p-paginator-icon');
     const lastPageIconProps = mergeProps(
         {
             className: cx('lastPageIcon')

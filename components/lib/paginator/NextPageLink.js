@@ -23,7 +23,7 @@ export const NextPageLink = React.memo((inProps) => {
 
     const className = classNames('p-paginator-next p-paginator-element p-link', { 'p-disabled': props.disabled });
 
-    const iconClassName = 'p-paginator-icon';
+    const iconClassName = classNames('p-paginator-icon');
     const nextPageIconProps = mergeProps(
         {
             className: cx('nextPageIcon')

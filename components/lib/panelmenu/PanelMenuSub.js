@@ -186,7 +186,7 @@ export const PanelMenuSub = React.memo(
                 getPTOptions(processedItem, 'label', index)
             );
             const label = item.label && <span {...labelProps}>{item.label}</span>;
-            const submenuIconClassName = 'p-panelmenu-icon';
+            const submenuIconClassName = classNames('p-panelmenu-icon');
             const submenuIconProps = mergeProps(
                 {
                     className: cx('submenuicon')
@@ -220,7 +220,7 @@ export const PanelMenuSub = React.memo(
             if (item.template) {
                 const defaultContentOptions = {
                     className: linkClassName,
-                    labelClassName: 'p-menuitem-text',
+                    labelClassName: classNames('p-menuitem-text'),
                     iconClassName,
                     submenuIconClassName,
                     element: content,

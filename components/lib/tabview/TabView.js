@@ -446,8 +446,8 @@ export const TabView = React.forwardRef((inProps, ref) => {
 
         if (headerTemplate) {
             const defaultContentOptions = {
-                className: 'p-tabview-nav-link',
-                titleClassName: 'p-tabview-title',
+                className: classNames('p-tabview-nav-link'),
+                titleClassName: classNames('p-tabview-title'),
                 onClick: (e) => onTabHeaderClick(e, tab, index),
                 onKeyDown: (e) => onKeyDown(e, tab, index),
                 leftIconElement,

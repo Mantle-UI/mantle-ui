@@ -3,7 +3,7 @@ import { MantleContext } from '../api/Api';
 import { ariaLabel } from '../api/Locale';
 import { useMergeProps } from '../hooks/Hooks';
 import { InputNumber } from '../inputnumber/InputNumber';
-import { ObjectUtils } from '../utils/Utils';
+import { ObjectUtils, classNames } from '../utils/Utils';
 import { JumpToPageInputBase } from './PaginatorBase';
 
 export const JumpToPageInput = React.memo((inProps) => {
@@ -51,7 +51,7 @@ export const JumpToPageInput = React.memo((inProps) => {
             value,
             onChange: onChange,
             disabled: props.disabled,
-            className: 'p-paginator-page-input',
+            className: classNames('p-paginator-page-input'),
             'aria-label': ariaLabelValue,
             element,
             props

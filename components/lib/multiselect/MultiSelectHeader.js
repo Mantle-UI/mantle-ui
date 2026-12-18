@@ -7,7 +7,7 @@ import { SearchIcon } from '../icons/search';
 import { TimesIcon } from '../icons/times';
 import { InputText } from '../inputtext/InputText';
 import { Ripple } from '../ripple/Ripple';
-import { IconUtils, ObjectUtils } from '../utils/Utils';
+import { IconUtils, ObjectUtils, classNames } from '../utils/Utils';
 
 export const MultiSelectHeader = React.memo((props) => {
     const mergeProps = useMergeProps();
@@ -195,14 +195,14 @@ export const MultiSelectHeader = React.memo((props) => {
 
     if (props.template) {
         const defaultOptions = {
-            className: 'p-multiselect-header',
+            className: classNames('p-multiselect-header'),
             checkboxElement,
             checked: props.selectAll,
             onChange: onToggleAll,
             filterElement,
             closeElement,
-            closeElementClassName: 'p-multiselect-close p-link',
-            closeIconClassName: 'p-multiselect-close-icon',
+            closeElementClassName: classNames('p-multiselect-close p-link'),
+            closeIconClassName: classNames('p-multiselect-close-icon'),
             onCloseClick: props.onClose,
             element,
             itemCheckboxIcon,

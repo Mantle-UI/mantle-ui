@@ -202,10 +202,10 @@ export const SlideMenuSub = React.memo((props) => {
         if (item.template) {
             const defaultContentOptions = {
                 onClick: (event) => onItemClick(event, item, index),
-                className: 'p-menuitem-link',
-                labelClassName: 'p-menuitem-text',
+                className: classNames('p-menuitem-link'),
+                labelClassName: classNames('p-menuitem-text'),
                 iconClassName,
-                submenuIconClassName: 'p-submenu-icon',
+                submenuIconClassName: classNames('p-submenu-icon'),
                 element: content,
                 props,
                 active

@@ -222,7 +222,7 @@ export const DropdownPanel = React.memo(
                         filterOptions: filterOptions,
                         filterInputKeyDown: props.onFilterInputKeyDown,
                         filterInputChange: onFilterInputChange,
-                        filterIconClassName: 'p-dropdown-filter-icon',
+                        filterIconClassName: classNames('p-dropdown-filter-icon'),
                         clearIcon: clearIcon,
                         props
                     };

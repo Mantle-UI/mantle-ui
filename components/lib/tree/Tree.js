@@ -585,12 +585,12 @@ export const Tree = React.memo(
 
                 if (props.filterTemplate) {
                     const defaultContentOptions = {
-                        className: 'p-tree-filter-container',
+                        className: classNames('p-tree-filter-container'),
                         element: content,
                         filterOptions: filterOptions,
                         filterInputKeyDown: onFilterInputKeyDown,
                         filterInputChange: onFilterInputChange,
-                        filterIconClassName: 'p-dropdown-filter-icon',
+                        filterIconClassName: classNames('p-dropdown-filter-icon'),
                         props
                     };
 
@@ -610,10 +610,10 @@ export const Tree = React.memo(
 
                 if (props.header) {
                     const defaultContentOptions = {
-                        filterContainerClassName: 'p-tree-filter-container',
-                        filterIconClassName: 'p-tree-filter-icon',
+                        filterContainerClassName: classNames('p-tree-filter-container'),
+                        filterIconClassName: classNames('p-tree-filter-icon'),
                         filterInput: {
-                            className: 'p-tree-filter p-inputtext p-component',
+                            className: classNames('p-tree-filter p-inputtext p-component'),
                             onKeyDown: onFilterInputKeyDown,
                             onChange: onFilterInputChange
                         },

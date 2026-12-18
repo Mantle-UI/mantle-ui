@@ -22,7 +22,7 @@ export const FirstPageLink = React.memo((inProps) => {
     };
 
     const className = classNames('p-paginator-first p-paginator-element p-link', { 'p-disabled': props.disabled });
-    const iconClassName = 'p-paginator-icon';
+    const iconClassName = classNames('p-paginator-icon');
     const firstPageIconProps = mergeProps(
         {
             className: cx('firstPageIcon')

@@ -406,7 +406,7 @@ export const ConfirmPopup = React.memo(
                 const defaultContentOptions = {
                     accept,
                     reject,
-                    className: 'p-confirm-popup-footer',
+                    className: classNames('p-confirm-popup-footer'),
                     acceptClassName,
                     rejectClassName,
                     acceptLabel,

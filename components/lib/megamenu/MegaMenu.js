@@ -892,7 +892,7 @@ export const MegaMenu = React.memo(
             if (item.template) {
                 const defaultContentOptions = {
                     className: linkClassName,
-                    labelClassName: 'p-menuitem-text',
+                    labelClassName: classNames('p-menuitem-text'),
                     iconClassName,
                     element: content,
                     props

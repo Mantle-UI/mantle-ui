@@ -94,8 +94,8 @@ export const BreadCrumb = React.memo(
                 if (template) {
                     const defaultContentOptions = {
                         onClick: (event) => itemClick(event, home),
-                        className: 'p-menuitem-link',
-                        labelClassName: 'p-menuitem-text',
+                        className: classNames('p-menuitem-link'),
+                        labelClassName: classNames('p-menuitem-text'),
                         element: content,
                         props
                     };
@@ -182,8 +182,8 @@ export const BreadCrumb = React.memo(
             if (item.template) {
                 const defaultContentOptions = {
                     onClick: (event) => itemClick(event, item),
-                    className: 'p-menuitem-link',
-                    labelClassName: 'p-menuitem-text',
+                    className: classNames('p-menuitem-link'),
+                    labelClassName: classNames('p-menuitem-text'),
                     element: content,
                     props
                 };

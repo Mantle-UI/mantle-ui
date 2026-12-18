@@ -178,7 +178,7 @@ export const TieredMenuSub = React.memo(
                 getPTOptions(processedItem, 'label')
             );
             const label = item.label && <span {...labelProps}>{item.label}</span>;
-            const submenuIconClassName = 'p-submenu-icon';
+            const submenuIconClassName = classNames('p-submenu-icon');
             const submenuIconProps = mergeProps(
                 {
                     className: cx('submenuIcon')
@@ -210,7 +210,7 @@ export const TieredMenuSub = React.memo(
             if (item.template) {
                 const defaultContentOptions = {
                     className: linkClassName,
-                    labelClassName: 'p-menuitem-text',
+                    labelClassName: classNames('p-menuitem-text'),
                     iconClassName,
                     submenuIconClassName,
                     element: content,

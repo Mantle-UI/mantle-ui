@@ -4,7 +4,7 @@ import { useMergeProps, useUpdateEffect } from '../hooks/Hooks';
 import { AngleRightIcon } from '../icons/angleright';
 import { positionCascadingSubmenu } from '../menu/CascadingSubmenu';
 import { Ripple } from '../ripple/Ripple';
-import { IconUtils, ObjectUtils } from '../utils/Utils';
+import { IconUtils, ObjectUtils, classNames } from '../utils/Utils';
 
 export const ContextMenuSub = React.memo(
     React.forwardRef((props, ref) => {
@@ -223,9 +223,9 @@ export const ContextMenuSub = React.memo(
 
             if (item.template) {
                 const defaultContentOptions = {
-                    className: 'p-menuitem-link',
-                    labelClassName: 'p-menuitem-text',
-                    iconClassName: 'p-menuitem-icon',
+                    className: classNames('p-menuitem-link'),
+                    labelClassName: classNames('p-menuitem-text'),
+                    iconClassName: classNames('p-menuitem-icon'),
                     submenuIconClassName: cx('submenuIcon'),
                     element: content,
                     props,

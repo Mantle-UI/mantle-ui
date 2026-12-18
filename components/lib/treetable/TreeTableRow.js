@@ -505,8 +505,8 @@ export const TreeTableRow = React.memo((props) => {
         if (props.togglerTemplate) {
             const defaultContentOptions = {
                 onClick: onTogglerClick,
-                containerClassName: 'p-treetable-toggler p-link',
-                iconClassName: 'p-treetable-toggler-icon',
+                containerClassName: classNames('p-treetable-toggler p-link'),
+                iconClassName: classNames('p-treetable-toggler-icon'),
                 element: content,
                 props,
                 expanded,

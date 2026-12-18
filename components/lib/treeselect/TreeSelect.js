@@ -738,12 +738,12 @@ export const TreeSelect = React.memo(
 
                 if (props.filterTemplate) {
                     const defaultContentOptions = {
-                        className: 'p-treeselect-filter-container',
+                        className: classNames('p-treeselect-filter-container'),
                         element: filterContent,
                         filterOptions: filterOptions,
                         filterInputKeyDown: (event) => onHeaderElementKeyDown(event, () => {}),
                         filterInputChange: onFilterInputChange,
-                        filterIconClassName: 'p-dropdown-filter-icon',
+                        filterIconClassName: classNames('p-dropdown-filter-icon'),
                         props
                     };
 
@@ -799,11 +799,11 @@ export const TreeSelect = React.memo(
 
             if (props.panelHeaderTemplate) {
                 const defaultOptions = {
-                    className: 'p-treeselect-header',
+                    className: classNames('p-treeselect-header'),
                     filterElement,
                     closeElement,
-                    closeElementClassName: 'p-treeselect-close p-link',
-                    closeIconClassName: 'p-treeselect-close-icon',
+                    closeElementClassName: classNames('p-treeselect-close p-link'),
+                    closeIconClassName: classNames('p-treeselect-close-icon'),
                     onCloseClick: hide,
                     element: content,
                     props

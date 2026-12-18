@@ -77,17 +77,17 @@ exports[`Panel headerTemplate 1`] = `
     id="pr_id_3"
   >
     <div
-      class="p-panel-header justify-content-start"
+      class="p-panel-header mantle-panel-header justify-content-start"
     >
       <button
-        class="p-panel-header-icon p-panel-toggler p-link"
+        class="p-panel-header-icon p-panel-toggler p-link mantle-panel-header-icon mantle-panel-toggler mantle-link"
       >
         <span
           class="pi pi-chevron-up"
         />
       </button>
       <span
-        class="p-panel-title pl-1"
+        class="p-panel-title mantle-panel-title pl-1"
       >
         Header
       </span>
@@ -163,7 +163,7 @@ exports[`Panel when Panel is toggleable it must expand and collapse: expandable-
     <div
       aria-hidden="true"
       aria-labelledby="pr_id_9_header"
-      class="p-toggleable-content mantle-toggleable-content mantle-toggleable-content-exit mantle-toggleable-content-exit-active"
+      class="p-toggleable-content mantle-toggleable-content p-toggleable-content-exit mantle-toggleable-content-exit p-toggleable-content-exit-active mantle-toggleable-content-exit-active"
       data-pc-section="toggleablecontent"
       id="pr_id_9_content"
       role="region"
@@ -304,7 +304,7 @@ exports[`Panel when Panel is toggleable it must expand and collapse: expandable-
     <div
       aria-hidden="false"
       aria-labelledby="pr_id_9_header"
-      class="mantle-toggleable-content p-toggleable-content mantle-toggleable-content-enter mantle-toggleable-content-enter-active"
+      class="p-toggleable-content mantle-toggleable-content p-toggleable-content-enter mantle-toggleable-content-enter p-toggleable-content-enter-active mantle-toggleable-content-enter-active"
       data-pc-section="toggleablecontent"
       id="pr_id_9_content"
       role="region"

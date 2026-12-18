@@ -274,7 +274,7 @@ export const PanelMenu = React.memo(
 
             const icon = IconUtils.getJSXIcon(item.icon, { ...headerIconProps }, { props });
 
-            const submenuIconClassName = 'p-panelmenu-icon';
+            const submenuIconClassName = classNames('p-panelmenu-icon');
             const headerSubmenuIconProps = mergeProps(
                 {
                     className: cx('headerSubmenuIcon')
@@ -312,8 +312,8 @@ export const PanelMenu = React.memo(
             if (item.template) {
                 const defaultContentOptions = {
                     onClick: (event) => onItemClick(event, item),
-                    className: 'p-panelmenu-header-link',
-                    labelClassName: 'p-menuitem-text',
+                    className: classNames('p-panelmenu-header-link'),
+                    labelClassName: classNames('p-menuitem-text'),
                     submenuIconClassName,
                     iconClassName,
                     element: content,

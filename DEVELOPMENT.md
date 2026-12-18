@@ -109,7 +109,7 @@ These scripts perform:
 
 ## Release Workflow
 
-Releases are created manually from GitHub Actions with the `Release` workflow on `main`.
+Stable releases are created manually from GitHub Actions with the `Release` workflow on `main`.
 
 The workflow does not publish to npm directly. It prepares the release and creates the GitHub Release, and `.github/workflows/npm-publish.yml` publishes to npm afterwards.
 
@@ -123,7 +123,7 @@ The workflow authenticates as a dedicated GitHub App for checkout, pushes, tags,
 - set repository variable `RELEASE_APP_CLIENT_ID`
 - set repository secret `RELEASE_APP_PRIVATE_KEY`
 
-Release bump detection is based on merged pull requests since the latest tag:
+Release bump detection is based on merged pull requests since the latest reachable stable tag. Prerelease tags are ignored:
 
 - `breaking-change` label on the PR or any linked issue => major
 - linked issue type `feature` => minor
@@ -137,6 +137,33 @@ Linked issues are resolved from:
 - GitHub-linked issue relationships on the pull request
 
 `bug` and `feature` labels do not affect version bumps.
+
+### Create a release candidate
+
+Use the existing **Release** workflow on `main`. Leave `release_kind` on
+`stable` for the regular stable release. For a release candidate:
+
+1. The default candidate branch is `feature/v11-theming-recovery`. To authorize
+   other branches, set `RELEASE_RC_SOURCE_BRANCHES` to their exact names
+   separated by commas or newlines. The selected branch
+   must contain the same `npm-publish.yml` workflow as `main`; bring that file
+   over through the normal review process before picking the candidate SHA.
+2. Select `rc`. Set `rc_version` to an exact unused version such as `11.0.0-rc.1`.
+   Enter the allowed branch or its full commit SHA in `rc_source`. Leave `publish_rc` unchecked
+   for a preview. The usual actor allowlist and protected `release`
+   environment apply.
+3. Review the preview, including its resolved SHA. Run **Release** again with
+   the same version, that full SHA in `rc_source`, and `publish_rc` checked. The action creates a detached version-only commit
+   and an annotated tag without updating any branch. It publishes a GitHub
+   prerelease, never sets it as the latest GitHub release, and triggers
+   **Publish to npm** to update `next` rather than `latest`.
+
+If the source branch has moved, preview the new SHA before publishing.
+Existing tags, GitHub releases, and npm versions are rejected. If GitHub
+release creation fails after the tag was pushed, inspect the existing
+tag rather than deleting or moving it. After success, check
+`npm dist-tag ls @mantle-ui/react`. Preview users can install
+`npm install @mantle-ui/react@next` or pin the exact RC version.
 
 ## Developing the Library Against Another App
 

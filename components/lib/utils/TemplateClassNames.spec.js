@@ -1,3 +1,4 @@
+import '@testing-library/jest-dom';
 import { withMantleClassNames } from './MantleClassNames';
 import * as React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
@@ -8,7 +9,7 @@ import { Tree } from '../tree/Tree';
 
 function expectClasses(element, ...classes) {
     for (const name of classes) {
-        expect(element.classList.contains(name)).toBe(true);
+        expect(element).toHaveClass(name);
     }
 }
 
@@ -37,7 +38,7 @@ describe('Component-authored template class names', () => {
 
         fireEvent.click(header);
 
-        expect(screen.getByText('Details content')).toBeTruthy();
+        expect(screen.getByText('Details content')).toBeInTheDocument();
     });
 
     it('gives custom Tree headers both filter container and nested input class names', () => {

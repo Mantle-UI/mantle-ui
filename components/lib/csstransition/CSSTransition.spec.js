@@ -1,3 +1,4 @@
+import '@testing-library/jest-dom';
 import * as React from 'react';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { Dropdown } from '../dropdown/Dropdown';
@@ -25,26 +26,26 @@ describe('CSS transition class namespace', () => {
 
         const panel = dropdownRef.current.getOverlay();
 
-        expect(panel.classList.contains('p-connected-overlay')).toBe(false);
+        expect(panel).not.toHaveClass('p-connected-overlay');
 
         for (const prefix of ['p', 'mantle']) {
-            expect(panel.classList.contains(prefix + '-connected-overlay-enter')).toBe(true);
-            expect(panel.classList.contains(prefix + '-connected-overlay-enter-active')).toBe(true);
+            expect(panel).toHaveClass(prefix + '-connected-overlay-enter');
+            expect(panel).toHaveClass(prefix + '-connected-overlay-enter-active');
         }
 
         act(() => jest.advanceTimersByTime(150));
 
         for (const prefix of ['p', 'mantle']) {
-            expect(panel.classList.contains(prefix + '-connected-overlay-enter')).toBe(false);
-            expect(panel.classList.contains(prefix + '-connected-overlay-enter-done')).toBe(true);
+            expect(panel).not.toHaveClass(prefix + '-connected-overlay-enter');
+            expect(panel).toHaveClass(prefix + '-connected-overlay-enter-done');
         }
 
         act(() => dropdownRef.current.hide());
 
         for (const prefix of ['p', 'mantle']) {
-            expect(panel.classList.contains(prefix + '-connected-overlay-enter-done')).toBe(false);
-            expect(panel.classList.contains(prefix + '-connected-overlay-exit')).toBe(true);
-            expect(panel.classList.contains(prefix + '-connected-overlay-exit-active')).toBe(true);
+            expect(panel).not.toHaveClass(prefix + '-connected-overlay-enter-done');
+            expect(panel).toHaveClass(prefix + '-connected-overlay-exit');
+            expect(panel).toHaveClass(prefix + '-connected-overlay-exit-active');
         }
 
         act(() => jest.advanceTimersByTime(150));
@@ -65,9 +66,9 @@ describe('CSS transition class namespace', () => {
         const entering = container.querySelector('.mantle-stepper-panel-active .mantle-stepper-toggleable-content');
 
         for (const prefix of ['p', 'mantle']) {
-            expect(entering.classList.contains(prefix + '-toggleable-content-enter')).toBe(true);
-            expect(entering.classList.contains(prefix + '-toggleable-content-enter-active')).toBe(true);
-            expect(entering.classList.contains(prefix + '-stepper-content')).toBe(false);
+            expect(entering).toHaveClass(prefix + '-toggleable-content-enter');
+            expect(entering).toHaveClass(prefix + '-toggleable-content-enter-active');
+            expect(entering).not.toHaveClass(prefix + '-stepper-content');
         }
     });
 
@@ -89,10 +90,10 @@ describe('CSS transition class namespace', () => {
 
         rerender(createElement(true));
 
-        expect(nodeRef.current.classList.contains('p-4')).toBe(true);
-        expect(nodeRef.current.classList.contains('app-start')).toBe(true);
-        expect(nodeRef.current.classList.contains('app-active')).toBe(true);
-        expect(nodeRef.current.classList.contains('mantle-4')).toBe(false);
-        expect(nodeRef.current.classList.contains('mantle-connected-overlay-enter')).toBe(false);
+        expect(nodeRef.current).toHaveClass('p-4');
+        expect(nodeRef.current).toHaveClass('app-start');
+        expect(nodeRef.current).toHaveClass('app-active');
+        expect(nodeRef.current).not.toHaveClass('mantle-4');
+        expect(nodeRef.current).not.toHaveClass('mantle-connected-overlay-enter');
     });
 });

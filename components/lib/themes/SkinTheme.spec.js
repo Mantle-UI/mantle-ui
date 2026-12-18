@@ -214,6 +214,7 @@ describe('Aura component skins', () => {
             // These names carry component-local state shared with injected native styles, not preset tokens.
             const localProperties = ['--mantle-colorpicker-alpha-background-image', '--mantle-colorpicker-alpha-background-size'];
             const fixedLookups = [...css.matchAll(/var\((--mantle-[\w-]+)/g)].map((match) => match[1]);
+
             expect([...new Set(fixedLookups.filter((property) => !property.startsWith('--mantle-chart-theme-')))].sort()).toEqual(localProperties);
         });
     });

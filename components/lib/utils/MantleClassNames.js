@@ -1,5 +1,5 @@
 export const mantleClassName = (name) => {
-    if (!/^p-[\w-]+$/.test(name)) {
+    if (!/^p-[a-zA-Z_][\w-]*$/.test(name)) {
         return name;
     }
 

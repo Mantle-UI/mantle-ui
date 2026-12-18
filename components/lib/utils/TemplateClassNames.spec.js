@@ -1,3 +1,4 @@
+import { withMantleClassNames } from './MantleClassNames';
 import * as React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { BreadCrumb } from '../breadcrumb/BreadCrumb';
@@ -101,4 +102,8 @@ describe('Component-authored template class names', () => {
         expectClasses(link, 'p-menuitem-link', 'mantle-menuitem-link');
         expectClasses(link.firstElementChild, 'p-menuitem-text', 'mantle-menuitem-text');
     });
+});
+
+test('leaves numeric padding utilities alone while mapping Mantle component classes', () => {
+    expect(withMantleClassNames('p-4 p-button')).toBe('p-4 p-button mantle-button');
 });

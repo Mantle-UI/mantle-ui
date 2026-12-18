@@ -3,21 +3,13 @@ name: Release
 on:
   workflow_dispatch:
     inputs:
-      release_kind:
-        description: Release channel
-        required: true
-        default: stable
-        type: choice
-        options:
-          - stable
-          - rc
-      rc_source:
-        description: 'RC only: approved candidate branch for preview or the generated confirmation code to publish'
-        type: string
-      publish_rc:
-        description: 'RC only: create a public prerelease; unchecked validates and previews only'
-        default: false
+      rc:
+        description: Publish a release candidate
         type: boolean
+        default: false
+      rc_source:
+        description: Candidate branch (only when publishing an RC)
+        type: string
 
 permissions:
   contents: read
@@ -26,7 +18,7 @@ permissions:
 
 jobs:
   release:
-    if: github.repository == 'Mantle-UI/mantle-ui' && github.ref == 'refs/heads/main' && inputs.release_kind == 'stable'
+    if: github.repository == 'Mantle-UI/mantle-ui' && github.ref == 'refs/heads/main' && !inputs.rc
     runs-on: ubuntu-latest
     environment: release
 
@@ -35,7 +27,13 @@ jobs:
         env:
           ACTOR: ${{ github.actor }}
           ALLOWED_RELEASE_ACTORS: ${{ vars.RELEASE_ALLOWED_ACTORS }}
+          RC_SOURCE: ${{ inputs.rc_source }}
         run: |
+          if [ -n "$RC_SOURCE" ]; then
+            echo "::error::Select Publish a release candidate to use a candidate branch. Stable releases require an empty branch field."
+            exit 1
+          fi
+
           if [ -z "$ALLOWED_RELEASE_ACTORS" ]; then
             echo "::error::Repository variable RELEASE_ALLOWED_ACTORS is not configured."
             exit 1
@@ -123,7 +121,7 @@ jobs:
         run: gh release create "v$VERSION" --title "v$VERSION" --notes-file RELEASE_NOTES.md
 
   release_candidate:
-    if: github.repository == 'Mantle-UI/mantle-ui' && github.ref == 'refs/heads/main' && inputs.release_kind == 'rc'
+    if: github.repository == 'Mantle-UI/mantle-ui' && github.ref == 'refs/heads/main' && inputs.rc
     runs-on: ubuntu-latest
     environment: release
     concurrency:
@@ -138,7 +136,6 @@ jobs:
       ALLOWED_RELEASE_ACTORS: ${{ vars.RELEASE_ALLOWED_ACTORS }}
       ALLOWED_RC_SOURCE_BRANCHES: ${{ vars.RELEASE_RC_SOURCE_BRANCHES }}
       RC_SOURCE: ${{ inputs.rc_source }}
-      CONFIRM_RC: ${{ inputs.publish_rc }}
 
     steps:
       - uses: actions/checkout@v7
@@ -156,13 +153,13 @@ jobs:
       - name: Use npm 12.2.3
         run: npm install -g npm@12.2.3
 
-      - name: Validate release candidate and preview
+      - name: Resolve and validate release candidate
+        id: rc-plan
         env:
           GH_TOKEN: ${{ github.token }}
-        run: node ./scripts/release-candidate.js preview
+        run: node ./scripts/release-candidate.js plan
 
       - name: Create GitHub App token
-        if: inputs.publish_rc
         id: app-token
         uses: actions/create-github-app-token@v3
         with:
@@ -173,8 +170,8 @@ jobs:
           permission-issues: read
 
       - name: Create tag and publish GitHub prerelease
-        if: inputs.publish_rc
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           RELEASE_APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
+          RC_PLAN: ${{ steps.rc-plan.outputs.rc_plan }}
         run: node ./scripts/release-candidate.js publish

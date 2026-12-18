@@ -140,36 +140,30 @@ Linked issues are resolved from:
 
 ### Create a release candidate
 
-Use the existing **Release** workflow on `main`. Leave `release_kind` on
-`stable` for the regular stable release. For a release candidate:
+Use **Actions → Release → Run workflow** on `main`.
 
-1. The default candidate branch is `feature/v11-theming-recovery`. To authorize
-   other branches, set `RELEASE_RC_SOURCE_BRANCHES` to their exact names
-   separated by commas or newlines. The selected branch
-   must contain the same `npm-publish.yml` workflow as `main`; bring that file
-   over through the normal review process before picking the candidate SHA.
-2. Select `rc`, enter the allowed candidate branch in `rc_source`, and leave
-   `publish_rc` unchecked. Release finds the open PR for that exact branch
-   and commit against `main`. Its labels and those of linked issues determine
-   the bump from the latest reachable stable tag: `breaking-change` (major),
-   `feature` (minor), or `bug` (patch). Preview shows the generated version,
-   source, relevant PR and issues, and a confirmation code.
-3. Run **Release** again with the confirmation code in `rc_source` and
-   `publish_rc` checked. No version entry is needed. The code binds the
-   publication to the previewed commit and version; changes require a new
-   preview. An existing RC series for that PR keeps its target version and
-   increments the RC number. The usual actor allowlist and protected
-   `release` environment apply.
-4. The action creates a detached version-only commit and an annotated tag
-   without updating any branch. It publishes a GitHub prerelease without
-   setting it as latest, then triggers **Publish to npm** to update `next`
-   rather than `latest`.
+- For a stable release, leave **Publish a release candidate** unchecked and
+  leave the candidate branch empty. A branch without the checkbox is rejected
+  rather than starting a stable release.
+- For an RC, check **Publish a release candidate** and enter the candidate
+  branch. This publishes in a single run. There is no version field, separate
+  preview run, or confirmation code to copy. The usual actor allowlist and
+  protected `release` environment still apply.
 
-If the source branch has moved, preview the new SHA before publishing.
-Existing tags, GitHub releases, and npm versions are rejected. If GitHub
-release creation fails after the tag was pushed, inspect the existing
-tag rather than deleting or moving it. After success, check
-`npm dist-tag ls @mantle-ui/react`. Preview users can install
+The default allowed branch is `feature/v11-theming-recovery`. To authorize
+others, set `RELEASE_RC_SOURCE_BRANCHES` to their exact names separated by
+commas or newlines. The branch must have one open PR into `main` and the same
+`npm-publish.yml` workflow as `main`.
+
+The action derives the RC version from the PR, its linked issues and existing
+tags. It checks that the candidate and version do not change between validation
+and publication. It tags a detached version-only commit without updating
+either branch. GitHub marks it as a prerelease, never as latest. **Publish to
+npm** puts it under `next` rather than `latest`.
+
+If a run fails after the tag was pushed, inspect the existing tag and recover
+the failed stage rather than starting a new RC or moving the tag. After
+success, check `npm dist-tag ls @mantle-ui/react`. Testers can install
 `npm install @mantle-ui/react@next` or pin the exact RC version.
 
 ## Developing the Library Against Another App

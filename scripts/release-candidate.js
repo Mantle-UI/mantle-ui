@@ -10,7 +10,6 @@ const PUBLISH_WORKFLOW = '.github/workflows/npm-publish.yml';
 const MANIFESTS = ['package.json', 'package-lock.json'];
 const PACKAGE_NAME = '@mantle-ui/react';
 const SHA = /^[0-9a-f]{40}$/;
-const CONFIRMATION = /^([0-9a-f]{40})\.[0-9a-f]{24}:(.+)$/;
 
 function run(command, args, options) {
     return spawnSync(command, args, { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, ...options });
@@ -31,32 +30,15 @@ function splitList(value = '') {
         .filter(Boolean);
 }
 
-function resolveCandidate(requestedSource, allowedRefs, git) {
-    const refs = SHA.test(requestedSource) ? allowedRefs : ['refs/heads/' + requestedSource];
+function readCandidateTip(sourceRef, git) {
+    const tip = requireSuccess(git(['ls-remote', '--exit-code', '--refs', 'origin', sourceRef]), 'Cannot resolve the approved candidate branch.');
+    const [sha, ref, ...remaining] = tip.split('\t');
 
-    if (refs.some((ref) => !allowedRefs.includes(ref))) {
-        throw new Error('The branch is not in RELEASE_RC_SOURCE_BRANCHES.');
+    if (!SHA.test(sha) || ref !== sourceRef || remaining.length) {
+        throw new Error('Unexpected remote candidate branch response.');
     }
 
-    const tips = requireSuccess(git(['ls-remote', '--exit-code', '--refs', 'origin', ...refs]), 'Cannot resolve the approved candidate branches.');
-    const candidates = tips.split(/\r?\n/).map((line) => line.split('\t'));
-    const matches = candidates.filter(([sha, ref]) => SHA.test(sha) && refs.includes(ref));
-
-    if (SHA.test(requestedSource)) {
-        const match = matches.find(([sha]) => sha === requestedSource);
-
-        if (!match) {
-            throw new Error('The SHA is not the current tip of an approved candidate branch.');
-        }
-
-        return match;
-    }
-
-    if (candidates.length !== 1 || matches.length !== 1) {
-        throw new Error('Unexpected remote branch response.');
-    }
-
-    return matches[0];
+    return sha;
 }
 
 async function registryStatus(version) {
@@ -130,7 +112,7 @@ function prepareVersion(git, exec, prepared, sourceSha, version) {
 }
 
 async function releaseCandidate(mode, { env = process.env, cwd = process.cwd(), exec = run, getRegistryStatus = registryStatus } = {}) {
-    if (mode !== 'preview' && mode !== 'publish') {
+    if (mode !== 'plan' && mode !== 'publish') {
         throw new Error('Invalid release candidate action.');
     }
 
@@ -142,20 +124,14 @@ async function releaseCandidate(mode, { env = process.env, cwd = process.cwd(), 
         throw new Error('The actor is not in RELEASE_ALLOWED_ACTORS.');
     }
 
-    const request = env.RC_SOURCE?.trim();
-    const confirmation = request && CONFIRMATION.exec(request);
-    const confirmed = env.CONFIRM_RC === 'true';
+    const sourceBranch = env.RC_SOURCE?.trim();
 
-    if (!request) {
-        throw new Error('Specify an approved candidate branch or the confirmation code from its preview.');
+    if (!sourceBranch) {
+        throw new Error('Specify an approved candidate branch for the RC.');
     }
 
-    if (confirmed && !confirmation) {
-        throw new Error('Confirm publication with the code printed by the preview.');
-    }
-
-    if (mode === 'publish' && !confirmed) {
-        throw new Error('RC publication was not confirmed.');
+    if (mode === 'publish' && !env.RC_PLAN) {
+        throw new Error('The RC plan from this Release run is required.');
     }
 
     const git = (args, dir = cwd) => exec('git', args, { cwd: dir });
@@ -172,19 +148,16 @@ async function releaseCandidate(mode, { env = process.env, cwd = process.cwd(), 
         requireSuccess(git(['check-ref-format', ref]), 'Invalid branch in RELEASE_RC_SOURCE_BRANCHES.');
     }
 
-    const pinnedRefs = confirmation ? allowedRefs.filter((ref) => ref === 'refs/heads/' + confirmation[2]) : allowedRefs;
+    const sourceRef = 'refs/heads/' + sourceBranch;
 
-    if (!pinnedRefs.length) {
-        throw new Error('The preview branch is no longer in RELEASE_RC_SOURCE_BRANCHES.');
+    if (!allowedRefs.includes(sourceRef)) {
+        throw new Error('The branch is not in RELEASE_RC_SOURCE_BRANCHES.');
     }
 
-    const [sourceSha, sourceRef] = resolveCandidate(confirmation?.[1] || request, pinnedRefs, git);
-    const sourceBranch = sourceRef.slice('refs/heads/'.length);
+    const sourceSha = readCandidateTip(sourceRef, git);
     const controlSha = requireSuccess(git(['rev-parse', 'HEAD']), 'Cannot resolve the Release workflow commit.');
     const checkSourceTip = () => {
-        const tip = requireSuccess(git(['ls-remote', '--exit-code', '--refs', 'origin', sourceRef]), 'Cannot resolve the remote candidate branch.');
-
-        if (tip !== sourceSha + '\t' + sourceRef) {
+        if (readCandidateTip(sourceRef, git) !== sourceSha) {
             throw new Error('The candidate SHA is not the current tip of the approved branch.');
         }
     };
@@ -212,8 +185,8 @@ async function releaseCandidate(mode, { env = process.env, cwd = process.cwd(), 
     const planVersion = () => planCandidateVersion({ repository: REPOSITORY, branch: sourceBranch, sourceSha, cwd, gh, gitOutput: (args, message) => requireSuccess(git(args), message) });
     const plan = planVersion();
 
-    if (confirmation && request !== plan.confirmation) {
-        throw new Error('The RC version or its inputs changed. Run a fresh preview before publishing.');
+    if (mode === 'publish' && env.RC_PLAN !== plan.confirmation) {
+        throw new Error('The RC plan changed after validation. No tag was pushed.');
     }
 
     const { tag } = plan;
@@ -230,14 +203,15 @@ async function releaseCandidate(mode, { env = process.env, cwd = process.cwd(), 
 
     prepareVersion(git, exec, prepared, sourceSha, version);
 
-    if (mode === 'preview') {
-        return [
-            'Preview: ' + tag + ' from ' + sourceBranch + ' at ' + sourceSha,
-            'PR #' + plan.number + '; linked issues: ' + (plan.issueNumbers.map((number) => '#' + number).join(', ') || 'none'),
-            'Stable baseline: ' + plan.baseline + '; version bump: ' + plan.bump,
-            'Confirmation code: ' + plan.confirmation,
-            'Only package.json and package-lock.json would change. No tag or release created.'
-        ].join('\n');
+    if (mode === 'plan') {
+        return {
+            confirmation: plan.confirmation,
+            message: [
+                'Planned ' + tag + ' from ' + sourceBranch + ' at ' + sourceSha,
+                'PR #' + plan.number + '; linked issues: ' + (plan.issueNumbers.map((number) => '#' + number).join(', ') || 'none'),
+                'Stable baseline: ' + plan.baseline + '; version bump: ' + plan.bump
+            ].join('\n')
+        };
     }
 
     if (!/^[a-zA-Z0-9-]+$/.test(env.RELEASE_APP_SLUG || '')) {
@@ -283,25 +257,31 @@ async function releaseCandidate(mode, { env = process.env, cwd = process.cwd(), 
     await checkUnpublished(tag, tagRef, version, git, gh, getRegistryStatus);
 
     if (planVersion().confirmation !== plan.confirmation) {
-        throw new Error('The RC version or its inputs changed. Run a fresh preview before publishing.');
+        throw new Error('The RC plan changed before publication. No tag was pushed.');
     }
 
     requireSuccess(git([...noHooks, '-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential', 'push', 'origin', tagRef + ':' + tagRef], candidate), 'Cannot push the RC tag.');
-    return gh(
-        ['release', 'create', tag, '--repo', REPOSITORY, '--verify-tag', '--prerelease', '--latest=false', '--title', tag, '--notes', 'Release candidate based on commit ' + sourceSha + '.'],
-        'Tag ' + tag + ' was pushed, but GitHub prerelease creation failed. Verify the existing tag before retrying that step.'
-    );
+    return {
+        message: gh(
+            ['release', 'create', tag, '--repo', REPOSITORY, '--verify-tag', '--prerelease', '--latest=false', '--title', tag, '--notes', 'Release candidate based on commit ' + sourceSha + '.'],
+            'Tag ' + tag + ' was pushed, but GitHub prerelease creation failed. Verify the existing tag before retrying that step.'
+        )
+    };
 }
 
 if (require.main === module) {
     releaseCandidate(process.argv[2])
-        .then((result) => {
-            console.log(result);
+        .then(({ message, confirmation }) => {
+            console.log(message);
 
-            if (process.argv[2] === 'preview' && process.env.GITHUB_STEP_SUMMARY) {
+            if (confirmation && process.env.GITHUB_OUTPUT) {
+                fs.appendFileSync(process.env.GITHUB_OUTPUT, 'rc_plan=' + confirmation + '\n');
+            }
+
+            if (confirmation && process.env.GITHUB_STEP_SUMMARY) {
                 fs.appendFileSync(
                     process.env.GITHUB_STEP_SUMMARY,
-                    result
+                    message
                         .split('\n')
                         .map((line) => '    ' + line)
                         .join('\n') + '\n'

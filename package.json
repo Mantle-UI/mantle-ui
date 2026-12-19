@@ -1,7 +1,7 @@
 {
     "name": "@mantle-ui/react",
     "private": false,
-    "version": "10.15.2",
+    "version": "11.0.0-rc.3",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/Mantle-UI/mantle-ui.git"

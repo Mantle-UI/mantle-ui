@@ -24,6 +24,7 @@ try {
     fs.symlinkSync(packageDir, path.join(scope, 'react'), 'junction');
     global.window = dom.window;
     global.document = dom.window.document;
+    Object.defineProperty(global, 'navigator', { configurable: true, value: dom.window.navigator });
     global.getComputedStyle = dom.window.getComputedStyle.bind(dom.window);
     global.IS_REACT_ACT_ENVIRONMENT = true;
 

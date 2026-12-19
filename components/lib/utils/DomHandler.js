@@ -1,3 +1,7 @@
+import { mantleClassName, withMantleClassNames } from './MantleClassNames';
+
+const bodyScrollLocks = new WeakMap();
+
 export default class DomHandler {
     /**
      * All data- properties like data-test-id
@@ -162,58 +166,54 @@ export default class DomHandler {
 
     static addMultipleClasses(element, className) {
         if (element && className) {
+            const names = withMantleClassNames(className).trim().split(/\s+/).filter(Boolean);
+
             if (element.classList) {
-                let styles = className.split(' ');
-
-                for (let i = 0; i < styles.length; i++) {
-                    element.classList.add(styles[i]);
-                }
+                element.classList.add(...names);
             } else {
-                let styles = className.split(' ');
-
-                for (let i = 0; i < styles.length; i++) {
-                    element.className = element.className + (' ' + styles[i]);
-                }
+                element.className += ' ' + names.join(' ');
             }
         }
     }
 
     static removeMultipleClasses(element, className) {
         if (element && className) {
+            const names = withMantleClassNames(className).trim().split(/\s+/).filter(Boolean);
+
             if (element.classList) {
-                let styles = className.split(' ');
-
-                for (let i = 0; i < styles.length; i++) {
-                    element.classList.remove(styles[i]);
-                }
+                element.classList.remove(...names);
             } else {
-                let styles = className.split(' ');
+                const remove = new Set(names);
 
-                for (let i = 0; i < styles.length; i++) {
-                    element.className = element.className.replace(new RegExp('(^|\\b)' + styles[i].split(' ').join('|') + '(\\b|$)', 'gi'), ' ');
-                }
+                element.className = element.className
+                    .split(/\s+/)
+                    .filter((name) => !remove.has(name))
+                    .join(' ');
             }
         }
     }
 
     static addClass(element, className) {
-        if (element && className) {
-            if (element.classList) {
-                element.classList.add(className);
-            } else {
-                element.className = element.className + (' ' + className);
-            }
-        }
+        this.addMultipleClasses(element, className);
     }
 
     static removeClass(element, className) {
-        if (element && className) {
-            if (element.classList) {
-                element.classList.remove(className);
-            } else {
-                element.className = element.className.replace(new RegExp('(^|\\b)' + className.split(' ').join('|') + '(\\b|$)', 'gi'), ' ');
-            }
+        this.removeMultipleClasses(element, className);
+    }
+
+    static toggleClass(element, className, force) {
+        if (!element?.classList || !className) {
+            return false;
         }
+
+        const active = typeof force === 'boolean' ? element.classList.toggle(className, force) : element.classList.toggle(className);
+        const alias = mantleClassName(className);
+
+        if (alias !== className) {
+            element.classList.toggle(alias, active);
+        }
+
+        return active;
     }
 
     static hasClass(element, className) {
@@ -867,7 +867,7 @@ export default class DomHandler {
 
         let scrollDiv = document.createElement('div');
 
-        scrollDiv.className = 'p-scrollbar-measure';
+        scrollDiv.className = withMantleClassNames('p-scrollbar-measure');
         document.body.appendChild(scrollDiv);
 
         let scrollbarWidth = scrollDiv.offsetWidth - scrollDiv.clientWidth;
@@ -914,10 +914,62 @@ export default class DomHandler {
         };
     }
 
+    static acquireBodyScrollLock(ownerDocument = document) {
+        const { body, defaultView, documentElement } = ownerDocument;
+        const className = 'p-overflow-hidden';
+        let lock = bodyScrollLocks.get(ownerDocument);
+
+        if (!lock) {
+            lock = {
+                count: 0,
+                legacy: this.hasClass(body, className),
+                ownsScrollbarWidth: !body.style.getPropertyValue('--scrollbar-width')
+            };
+            bodyScrollLocks.set(ownerDocument, lock);
+
+            if (lock.ownsScrollbarWidth) {
+                const width = (defaultView?.innerWidth ?? documentElement.offsetWidth) - documentElement.offsetWidth;
+
+                body.style.setProperty('--scrollbar-width', width + 'px');
+            }
+
+            this.addClass(body, className);
+        }
+
+        lock.count++;
+        let released = false;
+
+        return () => {
+            if (released) {
+                return;
+            }
+
+            released = true;
+
+            if (--lock.count === 0) {
+                bodyScrollLocks.delete(ownerDocument);
+
+                if (!lock.legacy) {
+                    if (lock.ownsScrollbarWidth) {
+                        body.style.removeProperty('--scrollbar-width');
+                    }
+
+                    this.removeClass(body, className);
+                }
+            }
+        };
+    }
+
     static blockBodyScroll(className = 'p-overflow-hidden') {
         /* PR Ref: https://github.com/primefaces/primereact/pull/4976
          * @todo This method is called several times after this PR. Refactors will be made to prevent this in future releases.
          */
+        const lock = bodyScrollLocks.get(document);
+
+        if (className === 'p-overflow-hidden' && lock) {
+            lock.legacy = true;
+        }
+
         const hasScrollbarWidth = !!document.body.style.getPropertyValue('--scrollbar-width');
 
         !hasScrollbarWidth && document.body.style.setProperty('--scrollbar-width', this.calculateBodyScrollbarWidth() + 'px');
@@ -925,6 +977,14 @@ export default class DomHandler {
     }
 
     static unblockBodyScroll(className = 'p-overflow-hidden') {
+        const lock = bodyScrollLocks.get(document);
+
+        if (className === 'p-overflow-hidden' && lock) {
+            lock.legacy = false;
+
+            return;
+        }
+
         document.body.style.removeProperty('--scrollbar-width');
         this.removeClass(document.body, className);
     }
@@ -1022,7 +1082,13 @@ export default class DomHandler {
             ghostDiv.style.overflowWrap = style.overflowWrap;
             ghostDiv.style.whiteSpace = style.whiteSpace;
             ghostDiv.style.lineHeight = style.lineHeight;
-            ghostDiv.innerHTML = prevText.replace(/\r\n|\r|\n/g, '<br />');
+            prevText.split(/\r\n|\r|\n/).forEach((line, index) => {
+                if (index > 0) {
+                    ghostDiv.appendChild(document.createElement('br'));
+                }
+
+                ghostDiv.appendChild(document.createTextNode(line));
+            });
 
             let ghostSpan = document.createElement('span');
 

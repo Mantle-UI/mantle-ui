@@ -4,46 +4,46 @@ import { classNames } from '../utils/Utils';
 
 const styles = `
 @layer primereact {
-    .p-toast {
+    .mantle-toast {
         width: calc(100% - var(--toast-indent, 0px));
         max-width: 25rem;
     }
     
-    .p-toast-message-icon {
+    .mantle-toast-message-icon {
         flex-shrink: 0;
     }
     
-    .p-toast-message-content {
+    .mantle-toast-message-content {
         display: flex;
         align-items: flex-start;
     }
     
-    .p-toast-message-text {
+    .mantle-toast-message-text {
         flex: 1 1 auto;
     }
     
-    .p-toast-summary {
+    .mantle-toast-summary {
         overflow-wrap: anywhere;
     }
     
-    .p-toast-detail {
+    .mantle-toast-detail {
         overflow-wrap: anywhere;
     }
     
-    .p-toast-top-center {
+    .mantle-toast-top-center {
         transform: translateX(-50%);
     }
     
-    .p-toast-bottom-center {
+    .mantle-toast-bottom-center {
         transform: translateX(-50%);
     }
     
-    .p-toast-center {
+    .mantle-toast-center {
         min-width: 20vw;
         transform: translate(-50%, -50%);
     }
     
-    .p-toast-icon-close {
+    .mantle-toast-icon-close {
         display: flex;
         align-items: center;
         justify-content: center;
@@ -51,32 +51,32 @@ const styles = `
         position: relative;
     }
     
-    .p-toast-icon-close.p-link {
+    .mantle-toast-icon-close.mantle-link {
         cursor: pointer;
     }
     
     /* Animations */
-    .p-toast-message-enter {
+    .mantle-toast-message-enter {
         opacity: 0;
         transform: translateY(50%);
     }
     
-    .p-toast-message-enter-active {
+    .mantle-toast-message-enter-active {
         opacity: 1;
         transform: translateY(0);
         transition: transform 0.3s, opacity 0.3s;
     }
     
-    .p-toast-message-enter-done {
+    .mantle-toast-message-enter-done {
         transform: none;
     }
     
-    .p-toast-message-exit {
+    .mantle-toast-message-exit {
         opacity: 1;
         max-height: 1000px;
     }
     
-    .p-toast .p-toast-message.p-toast-message-exit-active {
+    .mantle-toast .mantle-toast-message.mantle-toast-message-exit-active {
         opacity: 0;
         max-height: 0;
         margin-bottom: 0;

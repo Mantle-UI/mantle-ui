@@ -21,11 +21,11 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-tabmenu {
+    .mantle-tabmenu {
         overflow-x: auto;
     }
 
-    .p-tabmenu-nav {
+    .mantle-tabmenu-nav {
         display: flex;
         margin: 0;
         padding: 0;
@@ -33,7 +33,7 @@ const styles = `
         flex-wrap: nowrap;
     }
 
-    .p-tabmenu-nav a {
+    .mantle-tabmenu-nav a {
         cursor: pointer;
         user-select: none;
         display: flex;
@@ -44,20 +44,20 @@ const styles = `
         overflow: hidden;
     }
 
-    .p-tabmenu-nav a:focus {
+    .mantle-tabmenu-nav a:focus {
         z-index: 1;
     }
 
-    .p-tabmenu-nav .p-menuitem-text {
+    .mantle-tabmenu-nav .mantle-menuitem-text {
         line-height: 1;
     }
 
-    .p-tabmenu-ink-bar {
+    .mantle-tabmenu-ink-bar {
         display: none;
         z-index: 1;
     }
 
-    .p-tabmenu::-webkit-scrollbar {
+    .mantle-tabmenu::-webkit-scrollbar {
         display: none;
     }
 }

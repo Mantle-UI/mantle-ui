@@ -6,7 +6,7 @@ export function SwitchThemesDoc(props) {
         basic: `
 import { MantleContext } from '@mantle-ui/react/api';
 
-//Use in a component
+// Use in a component
 const { changeTheme } = useContext(MantleContext);
 
 changeTheme(currentTheme: string, newTheme: string, linkElementId: string, callback: Function)
@@ -15,14 +15,14 @@ changeTheme(currentTheme: string, newTheme: string, linkElementId: string, callb
 
     const code2 = {
         basic: `
-<link id="theme-link" rel="stylesheet" href="/themes/lara-light-blue/theme.css">
+<link id="theme-link" rel="stylesheet" href="/mantle/themes/lara-light-blue.css">
         `
     };
 
     const code3 = {
         basic: `
 <Head>
-    <link id="theme-link" rel="stylesheet" href="/themes/lara-light-blue/theme.css">
+    <link id="theme-link" rel="stylesheet" href="/mantle/themes/lara-light-blue.css">
 </Head>
         `
     };
@@ -30,13 +30,12 @@ changeTheme(currentTheme: string, newTheme: string, linkElementId: string, callb
     return (
         <>
             <DocSectionText {...props}>
-                <p className="notification">
-                    Solution below works however there is room for improvement. The upcoming styling api will greatly improve dynamic theme switching ability, eliminates the prerequisites with the introduction of CSS variables and dynamic imports.
+                <p>
+                    For static CSS, host the generated <code>themes</code> folder and any referenced <code>resources</code> together, preserving their relative paths. For example, copy them under <code>public/mantle</code>.
                 </p>
                 <p>
-                    Themes can be dynamically changed using the <i>changeTheme</i> function in <i>MantleContext</i>. For this feature to work, there are two prerequisites. To begin with, the themes should be publicly available under the <i>public</i>{' '}
-                    folder in your project by copying them from MantleUI <i>resources/themes</i> folder. Second part is making the theme.css accessible via a link element so that the id of the link can be provided as the 3rd parameter to the{' '}
-                    <i>changeTheme</i> function.
+                    Link the initial stylesheet in your page head. Use <code>changeTheme</code> to replace that link after the new sheet loads, without importing the runtime engine. If the application needs to change token values without requesting a
+                    new CSS file, opt into runtime theming instead.
                 </p>
             </DocSectionText>
             <DocSectionCode code={code1} hideToggleCode import hideStackBlitz />

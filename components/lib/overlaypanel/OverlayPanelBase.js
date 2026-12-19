@@ -16,7 +16,7 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-overlaypanel {
+    .mantle-overlaypanel {
         position: absolute;
         margin-top: 10px;
         /* Github #3122: Prevent animation flickering  */
@@ -24,45 +24,47 @@ const styles = `
         left: -9999px;
     }
     
-    .p-overlaypanel-flipped {
+    .mantle-overlaypanel-flipped {
         margin-top: -10px;
         margin-bottom: 10px;
     }
     
-    .p-overlaypanel-close {
+    .mantle-overlaypanel-close {
         display: flex;
         justify-content: center;
         align-items: center;
         overflow: hidden;
-        position: relative;
+        position: absolute;
+        inset-block-start: calc(-0.5 * var(--mantle-overlaypanel-close-button-size, 2rem));
+        inset-inline-end: calc(-0.5 * var(--mantle-overlaypanel-close-button-size, 2rem));
     }
     
     /* Animation */
-    .p-overlaypanel-enter {
+    .mantle-overlaypanel-enter {
         opacity: 0;
         transform: scaleY(0.8);
     }
     
-    .p-overlaypanel-enter-active {
+    .mantle-overlaypanel-enter-active {
         opacity: 1;
         transform: scaleY(1);
         transition: transform .12s cubic-bezier(0, 0, 0.2, 1), opacity .12s cubic-bezier(0, 0, 0.2, 1);
     }
     
-    .p-overlaypanel-enter-done {
+    .mantle-overlaypanel-enter-done {
         transform: none;
     }
     
-    .p-overlaypanel-exit {
+    .mantle-overlaypanel-exit {
         opacity: 1;
     }
     
-    .p-overlaypanel-exit-active {
+    .mantle-overlaypanel-exit-active {
         opacity: 0;
         transition: opacity .1s linear;
     }
     
-    .p-overlaypanel:after, .p-overlaypanel:before {
+    .mantle-overlaypanel:after, .mantle-overlaypanel:before {
         bottom: 100%;
         left: calc(var(--overlayArrowLeft, 0) + 1.25rem);
         content: " ";
@@ -72,26 +74,26 @@ const styles = `
         pointer-events: none;
     }
     
-    .p-overlaypanel:after {
+    .mantle-overlaypanel:after {
         border-width: 8px;
         margin-left: -8px;
     }
     
-    .p-overlaypanel:before {
+    .mantle-overlaypanel:before {
         border-width: 10px;
         margin-left: -10px;
     }
     
-    .p-overlaypanel-flipped:after, .p-overlaypanel-flipped:before {
+    .mantle-overlaypanel-flipped:after, .mantle-overlaypanel-flipped:before {
         bottom: auto;
         top: 100%;
     }
     
-    .p-overlaypanel.p-overlaypanel-flipped:after {
+    .mantle-overlaypanel.mantle-overlaypanel-flipped:after {
         border-bottom-color: transparent;
     }
     
-    .p-overlaypanel.p-overlaypanel-flipped:before {
+    .mantle-overlaypanel.mantle-overlaypanel-flipped:before {
         border-bottom-color: transparent
     }
 }

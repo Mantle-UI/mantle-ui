@@ -417,6 +417,48 @@ describe('Chart instance token defaults (jsdom configuration and cleanup)', () =
         expect(Object.keys(custom.current.getChart().config.options.scales)).toEqual(['horizontal', 'vertical']);
     });
 
+    it('keeps canvas fallback content semantic and does not forward the custom label prop to the wrapper', async () => {
+        const ref = React.createRef();
+
+        const view = render(
+            <Chart ref={ref} type="bar" data={defaultData} ariaLabel="Data chart">
+                <table aria-label="Values">
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </Chart>
+        );
+
+        await waitFor(() => expect(ref.current.getChart()).toBeTruthy());
+        expect(ref.current.getCanvas().querySelector('table')).toHaveAttribute('aria-label', 'Values');
+        expect(ref.current.getCanvas()).not.toHaveAttribute('role');
+        expect(ref.current.getCanvas()).toHaveAttribute('aria-label', 'Data chart');
+        expect(ref.current.getElement()).not.toHaveAttribute('ariaLabel');
+
+        view.rerender(<Chart ref={ref} type="bar" data={defaultData} ariaLabel="Data chart" />);
+        expect(ref.current.getCanvas()).toHaveAttribute('role', 'img');
+    });
+
+    it('paints polar tick labels above their datasets and preserves caller-defined layering', async () => {
+        const defaultRef = React.createRef();
+        const customRef = React.createRef();
+
+        render(
+            <>
+                <Scene id="polar" type="polarArea" chartRef={defaultRef} />
+                <Scene id="custom-polar" type="polarArea" chartRef={customRef} options={{ animation: false, scales: { radius: { axis: 'r', ticks: { z: 0 } } } }} />
+            </>
+        );
+
+        await waitFor(() => expect(defaultRef.current.getChart()).toBeTruthy());
+        await waitFor(() => expect(customRef.current.getChart()).toBeTruthy());
+        expect(defaultRef.current.getChart().config.options.scales.r.ticks.z).toBe(1);
+        expect(customRef.current.getChart().config.options.scales.radius.ticks.z).toBe(0);
+    });
+
     it('updates plugins, ARIA/style props and unstyled state while canceling stale imports and preserving refs', async () => {
         const ref = React.createRef();
         const firstPlugins = [{ id: 'first' }];

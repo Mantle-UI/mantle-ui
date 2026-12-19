@@ -73,13 +73,13 @@ describe('Aura token foundation', () => {
         expect(css).toContain(':root {');
         expect(css).toContain('.app-dark {');
         expect(css).toContain('var(--p-button-root-background)');
-        expect(css).toContain('.p-selectbutton.p-button-group.p-component > .p-button.p-highlight');
+        expect(css).toContain('.mantle-selectbutton.mantle-button-group.mantle-component > .mantle-button.mantle-highlight');
         expect(css).toContain('var(--p-select-button-button-selected-background)');
         expect(css).toContain('var(--p-toggle-button-root-selected-background)');
-        expect(css).toContain('.p-button.p-button-link');
+        expect(css).toContain('.mantle-button.mantle-button-link');
         expect(css).toContain('--p-button-danger-background');
-        expect(css).toContain('.p-checkbox .p-checkbox-box');
-        expect(css).toContain('.p-inputswitch .p-inputswitch-slider');
+        expect(css).toContain('.mantle-checkbox .mantle-checkbox-box');
+        expect(css).toContain('.mantle-inputswitch .mantle-inputswitch-slider');
         expect(css).toContain('var(--p-checkbox-root-checked-background)');
         expect(css).toContain('var(--p-inputswitch-root-checked-background)');
         expect(css).toContain('var(--p-inputtext-root-filled-background)');
@@ -88,8 +88,8 @@ describe('Aura token foundation', () => {
         expect(css).toContain('var(--p-autocomplete-panel-background)');
         expect(css).toContain('var(--p-autocomplete-multiple-container-focus-border-color)');
         expect(css).toContain('var(--p-button-root-icon-only-padding)');
-        expect(css).toContain('.p-autocomplete.p-autocomplete-dd .p-autocomplete-dropdown.p-button');
-        expect(css).toContain('.p-splitbutton > .p-button.p-button:first-child');
+        expect(css).toContain('.mantle-autocomplete.mantle-autocomplete-dd .mantle-autocomplete-dropdown.mantle-button');
+        expect(css).toContain('.mantle-splitbutton > .mantle-splitbutton-defaultbutton.mantle-button.mantle-button');
         expect(css).toContain('--surface-card: var(--p-surface-card);');
     });
 

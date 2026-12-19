@@ -39,6 +39,7 @@ export const Editor = React.memo(
                         toolbar: props.showHeader ? toolbarRef.current : false,
                         ...props.modules
                     },
+                    bounds: isUnstyled() ? undefined : elementRef.current,
                     placeholder: props.placeholder,
                     readOnly: props.readOnly,
                     theme: props.theme,

@@ -2,7 +2,7 @@ import * as React from 'react';
 import { useMergeProps } from '../hooks/Hooks';
 import { SearchIcon } from '../icons/search';
 import { InputText } from '../inputtext/InputText';
-import { IconUtils, ObjectUtils } from '../utils/Utils';
+import { IconUtils, ObjectUtils, classNames } from '../utils/Utils';
 
 export const ListBoxHeader = React.memo((props) => {
     const mergeProps = useMergeProps();
@@ -76,11 +76,11 @@ export const ListBoxHeader = React.memo((props) => {
 
         if (props.filterTemplate) {
             const defaultContentOptions = {
-                className: 'p-listbox-filter-container',
+                className: classNames('p-listbox-filter-container'),
                 element: content,
                 filterOptions: filterOptions,
                 filterInputChange: onFilter,
-                filterIconClassName: 'p-dropdown-filter-icon',
+                filterIconClassName: classNames('p-dropdown-filter-icon'),
                 props
             };
 

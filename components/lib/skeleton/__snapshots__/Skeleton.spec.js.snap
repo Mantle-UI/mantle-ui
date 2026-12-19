@@ -4,7 +4,7 @@ exports[`Skeleton animation none 1`] = `
 <div>
   <div
     aria-hidden="true"
-    class="p-skeleton p-component p-skeleton-none"
+    class="p-skeleton p-component p-skeleton-none mantle-skeleton mantle-component mantle-skeleton-none"
     data-pc-name="skeleton"
     data-pc-section="root"
     style="width: 100%; height: 1rem; position: relative;"
@@ -16,7 +16,7 @@ exports[`Skeleton animation wave 1`] = `
 <div>
   <div
     aria-hidden="true"
-    class="p-skeleton p-component"
+    class="p-skeleton p-component mantle-skeleton mantle-component"
     data-pc-name="skeleton"
     data-pc-section="root"
     style="width: 100%; height: 1rem; position: relative;"
@@ -28,7 +28,7 @@ exports[`Skeleton border radius 1`] = `
 <div>
   <div
     aria-hidden="true"
-    class="p-skeleton p-component"
+    class="p-skeleton p-component mantle-skeleton mantle-component"
     data-pc-name="skeleton"
     data-pc-section="root"
     style="width: 100%; height: 1rem; border-radius: 16px; position: relative;"
@@ -40,7 +40,7 @@ exports[`Skeleton border radius 2`] = `
 <div>
   <div
     aria-hidden="true"
-    class="p-skeleton p-component"
+    class="p-skeleton p-component mantle-skeleton mantle-component"
     data-pc-name="skeleton"
     data-pc-section="root"
     style="width: 100%; height: 1rem; border-radius: 16px; position: relative;"
@@ -52,7 +52,7 @@ exports[`Skeleton default 1`] = `
 <div>
   <div
     aria-hidden="true"
-    class="p-skeleton p-component"
+    class="p-skeleton p-component mantle-skeleton mantle-component"
     data-pc-name="skeleton"
     data-pc-section="root"
     style="width: 100%; height: 1rem; position: relative;"
@@ -64,7 +64,7 @@ exports[`Skeleton shape circle 1`] = `
 <div>
   <div
     aria-hidden="true"
-    class="p-skeleton p-component p-skeleton-circle"
+    class="p-skeleton p-component p-skeleton-circle mantle-skeleton mantle-component mantle-skeleton-circle"
     data-pc-name="skeleton"
     data-pc-section="root"
     style="width: 100%; height: 1rem; position: relative;"
@@ -76,7 +76,7 @@ exports[`Skeleton shape rectangle 1`] = `
 <div>
   <div
     aria-hidden="true"
-    class="p-skeleton p-component"
+    class="p-skeleton p-component mantle-skeleton mantle-component"
     data-pc-name="skeleton"
     data-pc-section="root"
     style="width: 100%; height: 1rem; position: relative;"
@@ -88,7 +88,7 @@ exports[`Skeleton size in pixels 1`] = `
 <div>
   <div
     aria-hidden="true"
-    class="p-skeleton p-component"
+    class="p-skeleton p-component mantle-skeleton mantle-component"
     data-pc-name="skeleton"
     data-pc-section="root"
     style="width: 50px; height: 50px; position: relative;"
@@ -100,7 +100,7 @@ exports[`Skeleton size width and height 1`] = `
 <div>
   <div
     aria-hidden="true"
-    class="p-skeleton p-component"
+    class="p-skeleton p-component mantle-skeleton mantle-component"
     data-pc-name="skeleton"
     data-pc-section="root"
     style="width: 100%; height: 2rem; position: relative;"

@@ -3,7 +3,7 @@
 exports[`AvatarGroup default 1`] = `
 <div>
   <div
-    class="p-avatar-group p-component"
+    class="p-avatar-group p-component mantle-avatar-group mantle-component"
     data-pc-name="avatargroup"
     data-pc-section="root"
   />
@@ -13,34 +13,34 @@ exports[`AvatarGroup default 1`] = `
 exports[`AvatarGroup group 1`] = `
 <div>
   <div
-    class="p-avatar-group p-component"
+    class="p-avatar-group p-component mantle-avatar-group mantle-component"
     data-pc-name="avatargroup"
     data-pc-section="root"
   >
     <div
-      class="p-avatar p-component"
+      class="p-avatar p-component mantle-avatar mantle-component"
       data-pc-name="avatar"
       data-pc-section="root"
     >
       <span
-        class="p-avatar-text"
+        class="p-avatar-text mantle-avatar-text"
         data-pc-section="label"
       >
         P
       </span>
     </div>
     <div
-      class="p-avatar p-component"
+      class="p-avatar p-component mantle-avatar mantle-component"
       data-pc-name="avatar"
       data-pc-section="root"
     >
       <span
-        class="p-avatar-icon pi pi-search"
+        class="p-avatar-icon mantle-avatar-icon pi pi-search"
         data-pc-section="icon"
       />
     </div>
     <div
-      class="p-avatar p-component p-avatar-image"
+      class="p-avatar p-component p-avatar-image mantle-avatar mantle-component mantle-avatar-image"
       data-pc-name="avatar"
       data-pc-section="root"
     >
@@ -51,12 +51,12 @@ exports[`AvatarGroup group 1`] = `
       />
     </div>
     <div
-      class="p-avatar p-component"
+      class="p-avatar p-component mantle-avatar mantle-component"
       data-pc-name="avatar"
       data-pc-section="root"
     >
       <span
-        class="p-avatar-text"
+        class="p-avatar-text mantle-avatar-text"
         data-pc-section="label"
       >
         +2

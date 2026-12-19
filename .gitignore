@@ -44,3 +44,6 @@ yarn-error.log*
 # next version
 /apps
 /packages
+
+# Generated v11 styles for the docs preview
+/public/v11-themes/

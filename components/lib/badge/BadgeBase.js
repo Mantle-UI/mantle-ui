@@ -14,27 +14,32 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-badge {
+    .mantle-badge {
         display: inline-block;
         border-radius: 10px;
         text-align: center;
         padding: 0 .5rem;
     }
     
-    .p-overlay-badge {
+    .mantle-overlay-badge {
         position: relative;
     }
     
-    .p-overlay-badge .p-badge {
+    .mantle-overlay-badge .mantle-badge {
         position: absolute;
         top: 0;
-        right: 0;
+        inset-inline-end: 0;
         transform: translate(50%,-50%);
         transform-origin: 100% 0;
         margin: 0;
     }
+
+    .mantle-overlay-badge .mantle-badge:dir(rtl) {
+        transform: translate(-50%,-50%);
+        transform-origin: 0 0;
+    }
     
-    .p-badge-dot {
+    .mantle-badge-dot {
         width: .5rem;
         min-width: .5rem;
         height: .5rem;
@@ -42,7 +47,7 @@ const styles = `
         padding: 0;
     }
     
-    .p-badge-no-gutter {
+    .mantle-badge-no-gutter {
         padding: 0;
         border-radius: 50%;
     }

@@ -23,14 +23,14 @@ export const NextPageLink = React.memo((inProps) => {
 
     const className = classNames('p-paginator-next p-paginator-element p-link', { 'p-disabled': props.disabled });
 
-    const iconClassName = 'p-paginator-icon';
+    const iconClassName = classNames('p-paginator-icon');
     const nextPageIconProps = mergeProps(
         {
             className: cx('nextPageIcon')
         },
         getPTOptions('nextPageIcon')
     );
-    const icon = props.nextPageLinkIcon || <AngleRightIcon {...nextPageIconProps} />;
+    const icon = props.nextPageLinkIcon || <AngleRightIcon {...nextPageIconProps} data-p-paginator-directional-icon="true" data-mantle-paginator-directional-icon="true" />;
     const nextPageLinkIcon = IconUtils.getJSXIcon(icon, { ...nextPageIconProps }, { props });
 
     const nextPageButtonProps = mergeProps(

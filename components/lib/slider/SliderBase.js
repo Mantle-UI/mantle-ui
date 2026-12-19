@@ -19,11 +19,11 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-slider {
+    .mantle-slider {
         position: relative;
     }
     
-    .p-slider .p-slider-handle {
+    .mantle-slider .mantle-slider-handle {
         position: absolute;
         cursor: grab;
         touch-action: none;
@@ -31,34 +31,34 @@ const styles = `
         z-index: 1;
     }
     
-    .p-slider .p-slider-handle.p-slider-handle-active {
+    .mantle-slider .mantle-slider-handle.mantle-slider-handle-active {
         z-index: 2;
     }
     
-    .p-slider-range {
+    .mantle-slider-range {
         position: absolute;
         display: block;
     }
     
-    .p-slider-horizontal .p-slider-range {
+    .mantle-slider-horizontal .mantle-slider-range {
         top: 0;
         left: 0;
         height: 100%;
     }
     
-    .p-slider-horizontal .p-slider-handle {
+    .mantle-slider-horizontal .mantle-slider-handle {
         top: 50%;
     }
     
-    .p-slider-vertical {
+    .mantle-slider-vertical {
         height: 100px;
     }
     
-    .p-slider-vertical .p-slider-handle {
+    .mantle-slider-vertical .mantle-slider-handle {
         left: 50%;
     }
     
-    .p-slider-vertical .p-slider-range {
+    .mantle-slider-vertical .mantle-slider-range {
         bottom: 0;
         left: 0;
         width: 100%;

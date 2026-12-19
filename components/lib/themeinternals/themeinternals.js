@@ -1,27 +1,7 @@
-// Bundled component packages register ordered CSS records as they are imported.
-const packagedSharedAppearance = [];
-const packagedAppearance = new Map(packagedSharedAppearance);
-
-// Source/CDN builds do not opt out. The package build gives consumer bundles a
-// replaceable guard without adding a global flag to the public runtime API.
-export const assertRuntimeAppearance = () => {};
-
-export const registerPackagedAppearance = (fragments) => {
-    fragments.forEach(([index, css]) => packagedAppearance.set(index, css));
-};
-
-export const createPackagedAppearance = ({ prefix = 'mantle', selector = ':root' } = {}) =>
-    [...packagedAppearance]
-        .sort(([left], [right]) => left - right)
-        .map(([, css]) => css)
-        .join('')
-        .replace(/[§¶]/g, (placeholder) => (placeholder === '¶' ? selector : prefix));
+import { Theme } from '../themebridge/themebridge';
 
 const tokenReferencePattern = /\{([^}]+)\}/g;
 
-let activePreset;
-let activeOptions = {};
-const subscribers = new Set();
 const presetStyles = new WeakMap();
 const cssSources = Symbol.for('mantle-css-sources');
 
@@ -154,7 +134,7 @@ const splitSelectors = (text) => {
 
 // Scope consuming rules once, including selector functions and nested at-rules.
 // Declaration strings and global definitions such as keyframes stay intact.
-const scopeCss = (css = '', selector = ':root', owner = selector, local = false, isolateGlobal = false) => {
+const scopeCss = (css = '', selector = ':root', owner = selector, local = false, isolateGlobal = false, legacyFloatLabel) => {
     if (!css || (selector === ':root' && !isolateGlobal)) {
         return css;
     }
@@ -205,16 +185,19 @@ const scopeCss = (css = '', selector = ':root', owner = selector, local = false,
             const rule = prelude.replace(/\/\*[\s\S]*?\*\//g, '').trim();
 
             if (rule.startsWith('@')) {
-                output += `${prelude}{${/^@(media|supports|layer|container|scope)\b/.test(rule) ? scopeCss(body, selector, owner, local, isolateGlobal) : body}}`;
+                output += `${prelude}{${/^@(media|supports|layer|container|scope)\b/.test(rule) ? scopeCss(body, selector, owner, local, isolateGlobal, legacyFloatLabel) : body}}`;
             } else {
                 const comments = prelude.match(/\/\*[\s\S]*?\*\//g)?.join('\n') || '';
                 const selectors = splitSelectors(rule)
-                    .map((part) =>
-                        part
-                            .trim()
-                            .replaceAll(':root', selector === ':root' ? selector : region)
-                            .replace(/((?:::[\w-]+(?:\([^)]*\))?|:(?:before|after|first-line|first-letter)))?$/, `${scope}$1`)
-                    )
+                    .flatMap((part) => {
+                        const original = part.trim();
+                        const scoped = original.replaceAll(':root', selector === ':root' ? selector : region).replace(/((?:::[\w-]+(?:\([^)]*\))?|:(?:before|after|first-line|first-letter)))?$/, `${scope}$1`);
+
+                        // The legacy FloatLabel wrapper is plain markup, so no component scope marker is present on it.
+                        const floatLabelRule = legacyFloatLabel && /^\.p-float-label(?=[:\s>])/.test(original) && />\s*label$/.test(original);
+
+                        return floatLabelRule ? [scoped, original.replace(/^\.p-float-label/, legacyFloatLabel)] : [scoped];
+                    })
                     .join(',\n');
 
                 output += `${comments}\n${selectors} {${body}}`;
@@ -249,13 +232,6 @@ const getDarkSelector = (darkModeSelector) => {
     }
 
     return darkModeSelector || 'system';
-};
-
-export const notifyThemeSubscribers = () => subscribers.forEach((listener) => listener({ preset: activePreset, options: activeOptions }));
-
-export const setActiveTheme = (preset, options) => {
-    activePreset = preset;
-    activeOptions = options;
 };
 
 /** Associates a built-in appearance with a preset without changing its public shape. */
@@ -301,15 +277,28 @@ export const createThemeCss = (preset, { colorScheme = 'light', prefix = 'mantle
  */
 export const createPresetCssWithStyles = (
     preset,
-    { prefix = 'mantle', darkModeSelector = 'system', selector = ':root', cssLayer = false, variablesOnly = false, colorSchemeAttribute = false, componentRoots = false, schemeOwnerSelector = selector } = {},
+    { prefix = 'mantle', darkModeSelector = 'system', selector = ':root', cssLayer = false, variablesOnly = false, colorSchemeAttribute = false, componentRoots = false, schemeOwnerSelector = selector, compactDarkVariables = false } = {},
     createComponentStyles
 ) => {
     const globalRoots = ':where([data-mantle-theme-root], [data-mantle-color-scheme]):where(:not([data-mantle-theme-scope]))';
     const imperativeRoots = !!componentRoots && (componentRoots === true || selector === ':root');
     const regionRoots = selector === ':root' ? globalRoots : `${globalRoots}:where(:is(${selector}), :is(${selector}) *)`;
+    const providerScoped = !imperativeRoots && colorSchemeAttribute && Array.isArray(componentRoots) && selector.startsWith('[data-mantle-theme-scope=');
+    const legacyFloatLabelName = providerScoped ? Object.keys(preset.components || {}).find((name) => name.toLowerCase() === 'floatlabel') : undefined;
+
+    // A raw label wrapper has no scope marker of its own. Borrow the scope only
+    // from a direct styled field (possibly a compound control), not a sibling Button.
+    // Two different owners in the same markup are ambiguous: leave it unchanged.
+    const field = ':is(input,textarea,select,[role=combobox],[role=spinbutton],[contenteditable]:not([contenteditable=false]))';
+    const directField = (scope) => `> ${scope}${field}, > ${scope} ${field}`;
+    const otherOwner = `[data-mantle-theme-scope]:not(${selector})`;
+    const rawFloatLabelSelector = (root) => `.p-float-label:where(:not([data-mantle-theme-scope]):has(${directField(`:is(${root})`)}):not(:has(${directField(otherOwner)})))`;
+
+    const lightTokens = compactDarkVariables && !componentRoots && !colorSchemeAttribute && selector === ':root' ? resolvePreset(preset, 'light') : undefined;
 
     const createVariables = (rootSelector, scheme) => {
-        const tokens = resolvePreset(preset, scheme);
+        const resolved = scheme === 'light' && lightTokens ? lightTokens : resolvePreset(preset, scheme);
+        const tokens = scheme === 'dark' && lightTokens ? Object.fromEntries(Object.entries(resolved).filter(([key, value]) => value !== lightTokens[key])) : resolved;
 
         if (!componentRoots) {
             return createCssRule(rootSelector, tokens, prefix);
@@ -338,15 +327,17 @@ export const createPresetCssWithStyles = (
         const commonTokens = resolvePreset({ ...preset, components: {} }, scheme);
         const names = Array.isArray(componentRoots) ? componentRoots : Object.keys(preset.components || {}).map((name) => name.toLowerCase());
         const components = Object.keys(preset.components || {})
-            .filter((name) => names.includes(name.toLowerCase()))
+            .filter((name) => names.includes(name.toLowerCase()) || name === legacyFloatLabelName)
             .map((name) => {
                 const ownTokens = Object.fromEntries(Object.entries(tokens).filter(([path]) => path.startsWith(`${name}.`)));
 
                 const value = /^[a-zA-Z_][\w-]*$/.test(name) ? name.toLowerCase() : JSON.stringify(name.toLowerCase());
 
                 const aliases = name === 'dataview' ? ', [data-pc-name=dataviewlayoutoptions]' : '';
+                const componentSelector = `${rootSelector}:where([data-pc-name=${value}]${aliases})`;
+                const rawWrapper = name === legacyFloatLabelName ? rawFloatLabelSelector(rootSelector) : '';
 
-                return createCssRule(`${rootSelector}:where([data-pc-name=${value}]${aliases})`, ownTokens, prefix);
+                return createCssRule([componentSelector, rawWrapper].filter(Boolean).join(',\n'), ownTokens, prefix);
             });
 
         return [createCssRule(rootSelector, commonTokens, prefix), createCssRule(boundary, tokens, prefix), ...components].join('\n\n');
@@ -358,9 +349,13 @@ export const createPresetCssWithStyles = (
     const darkCss = darkSelector ? (darkSelector === 'system' ? `@media (prefers-color-scheme: dark) {\n${createVariables(selector, 'dark')}\n}` : createVariables(scopedDarkSelector, 'dark')) : '';
     const componentCss = variablesOnly
         ? ''
-        : [createComponentStyles?.({ prefix, selector }), resolveCss(preset.css, { prefix, selector }), ...Object.values(preset.components || {}).map((tokens) => resolveCss(tokens.css, { prefix, selector }))]
+        : [
+              scopeCss(createComponentStyles?.({ prefix, selector }), selector, selector, false, imperativeRoots, legacyFloatLabelName ? rawFloatLabelSelector(selector) : undefined),
+              ...[resolveCss(preset.css, { prefix, selector }), ...Object.values(preset.components || {}).map((tokens) => resolveCss(tokens.css, { prefix, selector }))]
+                  .filter(Boolean)
+                  .map((css) => scopeCss(css, selector, selector, false, imperativeRoots))
+          ]
               .filter(Boolean)
-              .map((css) => scopeCss(css, selector, selector, false, imperativeRoots))
               .join('\n');
     // Portals carry their originating color scheme on their actual DOM root.
     // Descendant component roots must resolve the same tokens, even when the
@@ -404,27 +399,13 @@ export const createComponentThemeCss = (preset, name, tokens, { prefix = 'mantle
     return getLayerCss([variables, scopeCss(css, selector, ownerSelector, true)].filter(Boolean).join('\n'), cssLayer);
 };
 
-export const Theme = {
-    get options() {
-        return activeOptions;
-    },
-    get preset() {
-        return activePreset;
-    },
-    subscribe(listener) {
-        subscribers.add(listener);
-
-        return () => subscribers.delete(listener);
-    }
-};
-
 /**
  * Returns Prime-style metadata for a design token in the active preset.
  */
 export const $dt = (path, fallback) => {
-    const tokens = activePreset ? resolvePreset(activePreset) : {};
+    const tokens = Theme.preset ? resolvePreset(Theme.preset) : {};
     const value = tokens[path] ?? fallback;
-    const prefix = activeOptions.prefix || 'mantle';
+    const prefix = Theme.options.prefix || 'mantle';
 
     return {
         name: path,

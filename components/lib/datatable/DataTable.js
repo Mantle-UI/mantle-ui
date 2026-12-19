@@ -8,9 +8,10 @@ import { ArrowDownIcon } from '../icons/arrowdown';
 import { ArrowUpIcon } from '../icons/arrowup';
 import { SpinnerIcon } from '../icons/spinner';
 import { Paginator } from '../paginator/Paginator';
-import { DomHandler, IconUtils, ObjectUtils, UniqueComponentId, classNames } from '../utils/Utils';
+import { DomHandler, IconUtils, ObjectUtils, UniqueComponentId, classNames, mantleCssSelectors } from '../utils/Utils';
 import { VirtualScroller } from '../virtualscroller/VirtualScroller';
 import { DataTableBase } from './DataTableBase';
+import { useFrozenColumnLayout } from './FrozenColumn';
 import { TableBody } from './TableBody';
 import { TableFooter } from './TableFooter';
 import { TableHeader } from './TableHeader';
@@ -32,6 +33,7 @@ export const DataTable = React.forwardRef((inProps, ref) => {
     const [d_rowsState, setD_rowsState] = React.useState(props.rows);
     const [d_filtersState, setD_filtersState] = React.useState({});
     const [isStateRestored, setIsStateRestored] = React.useState(false);
+    const [frozenColumnLayout, setFrozenColumnLayout] = React.useState('');
     const metaData = {
         props,
         state: {
@@ -45,6 +47,7 @@ export const DataTable = React.forwardRef((inProps, ref) => {
             groupRowsSortMeta: groupRowsSortMetaState,
             editingMeta: editingMetaState,
             frozenEditingMeta: frozenEditingMetaState,
+            frozenColumnLayout,
             d_rows: d_rowsState,
             d_filters: d_filtersState
         },
@@ -61,6 +64,7 @@ export const DataTable = React.forwardRef((inProps, ref) => {
     const wrapperRef = React.useRef(null);
     const bodyRef = React.useRef(null);
     const frozenBodyRef = React.useRef(null);
+
     const virtualScrollerRef = React.useRef(null);
     const reorderIndicatorUpRef = React.useRef(null);
     const reorderIndicatorDownRef = React.useRef(null);
@@ -416,7 +420,7 @@ export const DataTable = React.forwardRef((inProps, ref) => {
             `;
         });
 
-        styleElement.current.innerHTML = innerHTML;
+        styleElement.current.innerHTML = mantleCssSelectors(innerHTML);
     };
 
     const restoreColumnWidths = () => {
@@ -665,7 +669,7 @@ export const DataTable = React.forwardRef((inProps, ref) => {
             `;
         });
 
-        styleElement.current.innerHTML = innerHTML;
+        styleElement.current.innerHTML = mantleCssSelectors(innerHTML);
     };
 
     const bindColumnResizeEvents = () => {
@@ -702,10 +706,11 @@ export const DataTable = React.forwardRef((inProps, ref) => {
         } else {
             const { originalEvent, checked } = e;
             const data = props.selectionPageOnly ? dataToRender(processedData) : processedData;
-            let selection = props.selectionPageOnly && props.selection ? props.selection.filter((s) => !data.some((d) => isEquals(s, d))) : [];
+            const visibleData = ObjectUtils.isNotEmpty(props.frozenValue) ? [...props.frozenValue, ...data] : data;
+            let selection = props.selectionPageOnly && props.selection ? props.selection.filter((s) => !visibleData.some((d) => isEquals(s, d))) : [];
 
             if (checked) {
-                selection = ObjectUtils.isNotEmpty(props.frozenValue) ? [...selection, ...props.frozenValue, ...data] : [...selection, ...data];
+                selection = [...selection, ...visibleData];
                 selection = getSelectableData(selection);
 
                 props.onAllRowsSelect && props.onAllRowsSelect({ originalEvent, data: selection, type: 'all' });
@@ -862,7 +867,7 @@ export const DataTable = React.forwardRef((inProps, ref) => {
 }
         `;
 
-        beforeResizeStyleElement.current.innerHTML = innerHTML;
+        beforeResizeStyleElement.current.innerHTML = mantleCssSelectors(innerHTML);
     };
 
     const createStyleElement = () => {
@@ -878,35 +883,35 @@ export const DataTable = React.forwardRef((inProps, ref) => {
             let gridLinesSelector = `.p-datatable[${attributeSelector.current}].p-datatable-gridlines > ${tableSelector}`;
             let innerHTML = `
 @media screen and (max-width: ${props.breakpoint}) {
-    ${selector} > .p-datatable-thead > tr > th,
-    ${selector} > .p-datatable-tfoot > tr > td {
+    ${selector} > .mantle-datatable-thead > tr > th,
+    ${selector} > .mantle-datatable-tfoot > tr > td {
         display: none;
     }
 
-    ${selector} > .p-datatable-tbody > tr > td {
+    ${selector} > .mantle-datatable-tbody > tr > td {
         display: flex;
         width: 100%;
         align-items: center;
         justify-content: space-between;
     }
 
-    ${selector} > .p-datatable-tbody > tr > td:not(:last-child) {
+    ${selector} > .mantle-datatable-tbody > tr > td:not(:last-child) {
         border: 0 none;
     }
 
-    ${gridLinesSelector} > .p-datatable-tbody > tr > td:last-child {
+    ${gridLinesSelector} > .mantle-datatable-tbody > tr > td:last-child {
         border-top: 0;
         border-right: 0;
         border-left: 0;
     }
 
-    ${selector} > .p-datatable-tbody > tr > td > .p-column-title {
+    ${selector} > .mantle-datatable-tbody > tr > td > .mantle-column-title {
         display: block;
     }
 }
 `;
 
-            responsiveStyleElement.current.innerHTML = innerHTML;
+            responsiveStyleElement.current.innerHTML = mantleCssSelectors(innerHTML);
         }
     };
 
@@ -1503,6 +1508,10 @@ export const DataTable = React.forwardRef((inProps, ref) => {
 
         return data;
     };
+
+    const observeFrozenColumns = props.scrollable && (Boolean(props.headerColumnGroup || props.footerColumnGroup) || getColumns().some((column) => getColumnProp(column, 'frozen') && !getColumnProp(column, 'hidden')));
+
+    useFrozenColumnLayout(tableRef, observeFrozenColumns, setFrozenColumnLayout);
 
     useMountEffect(() => {
         if (elementRef.current) {

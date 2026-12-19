@@ -9,6 +9,8 @@ import { DomHandler, IconUtils, ObjectUtils, UniqueComponentId, classNames } fro
 import { PanelMenuBase } from './PanelMenuBase';
 import { PanelMenuList } from './PanelMenuList';
 
+const getInitiallyExpanded = (model) => (model || []).filter((item) => item.items?.length && ObjectUtils.getItemValue(item.expanded) && ObjectUtils.getItemValue(item.visible) !== false && !ObjectUtils.getItemValue(item.disabled));
+
 export const PanelMenu = React.memo(
     React.forwardRef((inProps, ref) => {
         const mergeProps = useMergeProps();
@@ -16,8 +18,8 @@ export const PanelMenu = React.memo(
         const props = PanelMenuBase.getProps(inProps, context);
 
         const [idState, setIdState] = React.useState(props.id);
-        const [activeItemState, setActiveItemState] = React.useState(null);
-        const [activeItemsState, setActiveItemsState] = React.useState([]);
+        const [activeItemState, setActiveItemState] = React.useState(() => getInitiallyExpanded(props.model).at(-1) || null);
+        const [activeItemsState, setActiveItemsState] = React.useState(() => getInitiallyExpanded(props.model));
         const [animationDisabled, setAnimationDisabled] = React.useState(false);
         const elementRef = React.useRef(null);
 
@@ -191,23 +193,16 @@ export const PanelMenu = React.memo(
                 setActiveItemState(_activeItemState);
 
                 if (props.multiple) {
-                    let activeItems = activeItemsState;
-
-                    if (
-                        activeItemsState.some((subItem) => {
-                            return ObjectUtils.equals(item, subItem);
-                        })
-                    ) {
-                        activeItems = activeItemsState.filter((subItem) => !ObjectUtils.equals(item, subItem));
-                    } else {
-                        activeItems.push(item);
-                    }
-
-                    setActiveItemsState(activeItems);
+                    setActiveItemsState((items) => (isExpanded ? [...items, item] : items.filter((subItem) => !ObjectUtils.equals(item, subItem))));
                 }
 
                 changeExpandedKeys({ item, expanded: isExpanded });
-                isExpanded && event ? props.onOpen && props.onOpen({ originalEvent: event, item }) : props.onClose && props.onClose({ originalEvent: event, item });
+
+                if (event) {
+                    const handler = isExpanded ? props.onOpen : props.onClose;
+
+                    handler?.({ originalEvent: event, item });
+                }
             }
         };
 
@@ -250,15 +245,11 @@ export const PanelMenu = React.memo(
         });
 
         React.useEffect(() => {
-            setAnimationDisabled(true);
+            const expandedItems = getInitiallyExpanded(props.model);
 
-            props.model &&
-                props.model.forEach((item) => {
-                    if (item.expanded) {
-                        changeActiveItem(null, item);
-                    }
-                });
-            // eslint-disable-next-line react-hooks/exhaustive-deps
+            setAnimationDisabled(true);
+            setActiveItemState(expandedItems.at(-1) || null);
+            setActiveItemsState(expandedItems);
         }, [props.model]);
 
         const onEnter = () => {
@@ -283,7 +274,7 @@ export const PanelMenu = React.memo(
 
             const icon = IconUtils.getJSXIcon(item.icon, { ...headerIconProps }, { props });
 
-            const submenuIconClassName = 'p-panelmenu-icon';
+            const submenuIconClassName = classNames('p-panelmenu-icon');
             const headerSubmenuIconProps = mergeProps(
                 {
                     className: cx('headerSubmenuIcon')
@@ -321,8 +312,8 @@ export const PanelMenu = React.memo(
             if (item.template) {
                 const defaultContentOptions = {
                     onClick: (event) => onItemClick(event, item),
-                    className: 'p-panelmenu-header-link',
-                    labelClassName: 'p-menuitem-text',
+                    className: classNames('p-panelmenu-header-link'),
+                    labelClassName: classNames('p-menuitem-text'),
                     submenuIconClassName,
                     iconClassName,
                     element: content,
@@ -348,9 +339,9 @@ export const PanelMenu = React.memo(
                     id: generateHeaderId(item?.id, index),
                     className: cx('header', { active, item }),
                     'aria-label': item.label,
-                    'aria-expanded': active,
+                    'aria-expanded': item.items?.length ? !!active : undefined,
                     'aria-disabled': item.disabled,
-                    'aria-controls': generateContentId(item?.id, index),
+                    'aria-controls': active && item.items?.length ? generateContentId(item?.id, index) : undefined,
                     tabIndex: item.disabled ? null : '0',
                     onClick: (event) => onItemClick(event, item),
                     onKeyDown: (event) => onHeaderKeyDown(event, item),

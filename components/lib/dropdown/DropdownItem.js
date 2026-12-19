@@ -31,7 +31,7 @@ export const DropdownItem = React.memo((props) => {
     const content = props.template ? ObjectUtils.getJSXElement(props.template, props.option) : props.label;
     const itemProps = mergeProps(
         {
-            id: `dropdownItem_${index}`,
+            id: props.id,
             role: 'option',
             className: classNames(option.className, cx('item', { selected, disabled, label, index, focusedOptionIndex, highlightOnSelect })),
             style: props.style,
@@ -43,6 +43,7 @@ export const DropdownItem = React.memo((props) => {
             'aria-posinset': index + 1,
             'aria-label': label,
             'aria-selected': selected,
+            'aria-disabled': disabled || undefined,
             'data-p-highlight': selected,
             'data-p-focused': focusedOptionIndex === index,
             'data-p-disabled': disabled

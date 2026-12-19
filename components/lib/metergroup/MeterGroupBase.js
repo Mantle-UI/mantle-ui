@@ -25,48 +25,48 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-metergroup {
+    .mantle-metergroup {
         position: relative;
         overflow: hidden;
     }
 
-    .p-metergroup-vertical.p-metergroup {
+    .mantle-metergroup-vertical.mantle-metergroup {
         display: flex;
     }
 
-    .p-metergroup-vertical .p-metergroup-meter-container {
+    .mantle-metergroup-vertical .mantle-metergroup-meter-container {
         flex-direction: column;
     }
 
-    .p-metergroup-meter-container {
+    .mantle-metergroup-meter-container {
         display: flex;
     }
 
-    .p-metergroup-label-list {
+    .mantle-metergroup-label-list {
         display: flex;
         margin: 0;
         padding: 0;
         list-style-type: none;
     }
 
-    .p-metergroup-vertical .p-metergroup-label-list {
+    .mantle-metergroup-vertical .mantle-metergroup-label-list {
         align-items: start;
     }
 
-    .p-metergroup-label-list-vertical {
+    .mantle-metergroup-label-list-vertical {
         flex-direction: column;
     }
 
-    .p-metergroup-label-list-horizontal {
+    .mantle-metergroup-label-list-horizontal {
         flex-direction: row;
     }
 
-    .p-metergroup-label-list-item {
+    .mantle-metergroup-label-list-item {
         display: inline-flex;
         align-items: center;
     }
 
-    .p-metergroup-label-type {
+    .mantle-metergroup-label-type {
         display: inline-block;
     }
 }

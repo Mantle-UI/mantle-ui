@@ -277,14 +277,14 @@ export const OrderListSubList = React.memo(
 
                 if (props.filterTemplate) {
                     const defaultContentOptions = {
-                        className: 'p-orderlist-filter',
+                        className: classNames('p-orderlist-filter'),
                         inputProps: {
-                            inputClassName: 'p-orderlist-filter-input p-inputtext p-component',
+                            inputClassName: classNames('p-orderlist-filter-input p-inputtext p-component'),
                             onChange: props.onFilter,
                             onKeyDown: onFilterInputKeyDown
                         },
                         filterOptions: filterOptions,
-                        iconClassName: 'p-orderlist-filter-icon',
+                        iconClassName: classNames('p-orderlist-filter-icon'),
                         element: content,
                         props
                     };

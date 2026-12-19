@@ -5,6 +5,9 @@ import Link from 'next/link';
 export function AccessibilityDoc() {
     const code = {
         basic: `
+<label htmlFor="remember-choice">Remember Me</label>
+<TriStateCheckbox inputId="remember-choice" />
+
 <span id="chkbox1">Remember Me</span>
 <TriStateCheckbox aria-labelledby="chkbox1" />
 
@@ -16,7 +19,7 @@ export function AccessibilityDoc() {
         <DocSectionText id="accessibility" label="Accessibility">
             <h3>Screen Reader</h3>
             <p>
-                TriStateCheckbox component uses an element with <i>checkbox</i> role. Value to describe the component can either be provided with <i>aria-labelledby</i> or <i>aria-label</i> props. Component adds an element with
+                TriStateCheckbox uses one native checkbox for keyboard focus and screen readers. Give it a name with a <i>label</i> linked to <i>inputId</i>, or use <i>aria-labelledby</i> or <i>aria-label</i>. The component adds an element with
                 <i>aria-live</i> attribute that is only visible to screen readers to read the value displayed. Values to read are defined with the <i>trueLabel</i>, <i>falseLabel</i> and <i>nullLabel</i> keys of the <i>aria</i>
                 property from the <Link href="/locale">locale</Link> API. This is an example of a custom accessibility implementation as there is no one to one mapping between the component design and the WCAG specification.
             </p>

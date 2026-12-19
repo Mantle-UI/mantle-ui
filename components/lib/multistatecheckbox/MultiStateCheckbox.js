@@ -15,6 +15,7 @@ export const MultiStateCheckbox = React.memo(
 
         const [focusedState, setFocusedState] = React.useState(false);
         const elementRef = React.useRef(null);
+        const inputRef = React.useRef(null);
         const equalityKey = props.optionValue ? null : props.dataKey;
 
         const { ptm, cx, sx, isUnstyled } = MultiStateCheckboxBase.setMetaData({
@@ -27,8 +28,15 @@ export const MultiStateCheckbox = React.memo(
         useHandleStyle(MultiStateCheckboxBase.css.styles, isUnstyled, { name: 'multistatecheckbox' });
 
         const onClick = (event) => {
-            if (!props.disabled && !props.readOnly) {
+            // The native input has its own change handler; its bubbled click must not advance twice.
+            if (event.target !== inputRef.current && !props.disabled && !props.readOnly) {
                 toggle(event);
+            }
+        };
+
+        const onChange = (event) => {
+            if (!props.disabled && !props.readOnly) {
+                toggle(event.originalEvent);
             }
         };
 
@@ -85,9 +93,12 @@ export const MultiStateCheckbox = React.memo(
         };
 
         const onKeyDown = (e) => {
-            if (e.keyCode === 32) {
-                toggle(e);
+            if (e.key === ' ' || e.keyCode === 32) {
                 e.preventDefault();
+
+                if (!props.disabled && !props.readOnly) {
+                    toggle(e);
+                }
             }
         };
 
@@ -173,15 +184,17 @@ export const MultiStateCheckbox = React.memo(
             {
                 id: inputId + '_checkbox',
                 inputId: props.inputId || inputId + '_multistatecheckbox',
+                inputRef,
                 className: cx('checkbox'),
                 style: sx('checkbox', { selectedOption }),
                 tabIndex: props.tabIndex,
                 onFocus: onFocus,
                 onBlur: onBlur,
                 onKeyDown: onKeyDown,
-                onChange: onClick,
+                onChange,
                 checked: !!selectedOption,
-                disabled: props?.disabled,
+                disabled: props.disabled,
+                readOnly: props.readOnly,
                 icon,
                 ...ariaProps
             },

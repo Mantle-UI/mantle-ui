@@ -4,15 +4,15 @@ import { classNames } from '../utils/Utils';
 
 const styles = `
 @layer primereact {
-   .p-confirm-popup {
+   .mantle-confirm-popup {
         margin-top: 10px;       
     }
 
-    .p-confirm-popup-flipped {
+    .mantle-confirm-popup-flipped {
         margin-top: -10px;
     }
     
-    .p-confirm-popup:after, .p-confirm-popup:before {
+    .mantle-confirm-popup:after, .mantle-confirm-popup:before {
         bottom: 100%;
         left: calc(var(--overlayArrowLeft, 0) + 1.25rem);
         content: " ";
@@ -22,30 +22,30 @@ const styles = `
         pointer-events: none;
     }
     
-    .p-confirm-popup:after {
+    .mantle-confirm-popup:after {
         border-width: 8px;
         margin-left: -8px;
     }
     
-    .p-confirm-popup:before {
+    .mantle-confirm-popup:before {
         border-width: 10px;
         margin-left: -10px;
     }
     
-    .p-confirm-popup-flipped:after, .p-confirm-popup-flipped:before {
+    .mantle-confirm-popup-flipped:after, .mantle-confirm-popup-flipped:before {
         bottom: auto;
         top: 100%;
     }
     
-    .p-confirm-popup.p-confirm-popup-flipped:after {
+    .mantle-confirm-popup.mantle-confirm-popup-flipped:after {
         border-bottom-color: transparent;
     }
     
-    .p-confirm-popup.p-confirm-popup-flipped:before {
+    .mantle-confirm-popup.mantle-confirm-popup-flipped:before {
         border-bottom-color: transparent
     }
     
-    .p-confirm-popup .p-confirm-popup-content {
+    .mantle-confirm-popup .mantle-confirm-popup-content {
         display: flex;
         align-items: center;
     }

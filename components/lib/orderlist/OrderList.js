@@ -2,7 +2,7 @@ import * as React from 'react';
 import MantleUI, { FilterService, MantleContext } from '../api/Api';
 import { useHandleStyle } from '../componentbase/ComponentBase';
 import { useMergeProps, useMountEffect, useUpdateEffect } from '../hooks/Hooks';
-import { DomHandler, ObjectUtils, UniqueComponentId, classNames } from '../utils/Utils';
+import { DomHandler, ObjectUtils, UniqueComponentId, classNames, mantleCssSelectors } from '../utils/Utils';
 import { OrderListBase } from './OrderListBase';
 import { OrderListControls } from './OrderListControls';
 import { OrderListSubList } from './OrderListSubList';
@@ -49,6 +49,7 @@ export const OrderList = React.memo(
         };
 
         const visibleList = getVisibleList();
+        const visibleSelection = selectionState.length ? (visibleList ?? []).filter((item) => ObjectUtils.findIndexInList(item, selectionState, props.dataKey) !== -1) : [];
 
         const getListElement = () => {
             return listElementRef.current && listElementRef.current.getElement();
@@ -56,7 +57,7 @@ export const OrderList = React.memo(
 
         const onItemClick = (event) => {
             const { originalEvent, value, index } = event;
-            const selectedIndex = ObjectUtils.findIndexInList(value, selectionState);
+            const selectedIndex = ObjectUtils.findIndexInList(value, selectionState, props.dataKey);
             const listElement = getListElement();
             const selectedId = DomHandler.find(listElement, '[data-pc-section="item"]')[index].getAttribute('id');
 
@@ -73,7 +74,7 @@ export const OrderList = React.memo(
                     const merged = [...selectionState, value];
                     const list = props.value || [];
 
-                    newSelection = merged.sort((a, b) => list.indexOf(a) - list.indexOf(b));
+                    newSelection = merged.sort((a, b) => ObjectUtils.findIndexInList(a, list, props.dataKey) - ObjectUtils.findIndexInList(b, list, props.dataKey));
                 } else {
                     newSelection = [value];
                 }
@@ -95,7 +96,7 @@ export const OrderList = React.memo(
 
         const findCurrentFocusedIndex = (listElement) => {
             if (focusedOptionIndex === -1) {
-                const itemList = listElement && listElement.children ? [...listElement.children] : [];
+                const itemList = DomHandler.find(listElement, '[data-pc-section="item"]');
                 let selectedOptionIndex = findFirstSelectedOptionIndex(listElement, itemList);
 
                 if (props.autoOptionFocus && selectedOptionIndex === -1) {
@@ -388,11 +389,27 @@ export const OrderList = React.memo(
             return prevItem ? (!DomHandler.getAttribute(prevItem, 'data-pc-section') === 'item' ? findPrevItem(prevItem) : prevItem) : null;
         };
 
+        const mergeReorderedValues = (value) => {
+            if (!hasFilter) {
+                return value;
+            }
+
+            // Filtering preserves item identity. Only replace visible slots in the complete list.
+            const visibleItems = new Set(visibleList);
+            let visibleIndex = 0;
+
+            return props.value.map((item) => (visibleItems.has(item) ? value[visibleIndex++] : item));
+        };
+
+        const onDragReorder = (event) => {
+            props.onChange?.({ ...event, value: mergeReorderedValues(event.value) });
+        };
+
         const onReorder = (event) => {
             if (props.onChange) {
                 props.onChange({
                     event: event.originalEvent,
-                    value: event.value
+                    value: mergeReorderedValues(event.value)
                 });
             }
 
@@ -406,27 +423,27 @@ export const OrderList = React.memo(
 
                 let innerHTML = `
 @media screen and (max-width: ${props.breakpoint}) {
-    .p-orderlist[${attributeSelectorState}] {
+    .mantle-orderlist[${attributeSelectorState}] {
         flex-direction: column;
     }
 
-    .p-orderlist[${attributeSelectorState}] .p-orderlist-controls {
+    .mantle-orderlist[${attributeSelectorState}] .mantle-orderlist-controls {
         padding: var(--content-padding);
         flex-direction: row;
     }
 
-    .p-orderlist[${attributeSelectorState}] .p-orderlist-controls .p-button {
+    .mantle-orderlist[${attributeSelectorState}] .mantle-orderlist-controls .mantle-button {
         margin-right: var(--inline-spacing);
         margin-bottom: 0;
     }
 
-    .p-orderlist[${attributeSelectorState}] .p-orderlist-controls .p-button:last-child {
+    .mantle-orderlist[${attributeSelectorState}] .mantle-orderlist-controls .mantle-button:last-child {
         margin-right: 0;
     }
 }
 `;
 
-                styleElementRef.current.innerHTML = innerHTML;
+                styleElementRef.current.innerHTML = mantleCssSelectors(innerHTML);
             }
         };
 
@@ -484,7 +501,7 @@ export const OrderList = React.memo(
                 <OrderListControls
                     hostName="OrderList"
                     value={visibleList}
-                    selection={selectionState}
+                    selection={visibleSelection}
                     onReorder={onReorder}
                     dataKey={props.dataKey}
                     moveUpIcon={props.moveUpIcon}
@@ -516,7 +533,7 @@ export const OrderList = React.memo(
                     isUnstyled={isUnstyled}
                     itemTemplate={props.itemTemplate}
                     listStyle={props.listStyle}
-                    onChange={props.onChange}
+                    onChange={onDragReorder}
                     onFilter={onFilter}
                     onFilterInputChange={onFilterInputChange}
                     onItemClick={onItemClick}

@@ -3,7 +3,7 @@
 exports[`Avatar badge 1`] = `
 <div>
   <div
-    class="p-avatar p-component p-avatar-image p-avatar-xl"
+    class="p-avatar p-component p-avatar-image p-avatar-xl mantle-avatar mantle-component mantle-avatar-image mantle-avatar-xl"
     data-pc-name="avatar"
     data-pc-section="root"
   >
@@ -13,7 +13,7 @@ exports[`Avatar badge 1`] = `
       src="user.png"
     />
     <span
-      class="p-badge p-component p-badge-no-gutter p-badge-danger"
+      class="p-badge p-component p-badge-no-gutter p-badge-danger mantle-badge mantle-component mantle-badge-no-gutter mantle-badge-danger"
       data-pc-name="badge"
       data-pc-section="root"
     >
@@ -26,7 +26,7 @@ exports[`Avatar badge 1`] = `
 exports[`Avatar default 1`] = `
 <div>
   <div
-    class="p-avatar p-component"
+    class="p-avatar p-component mantle-avatar mantle-component"
     data-pc-name="avatar"
     data-pc-section="root"
   />
@@ -36,12 +36,12 @@ exports[`Avatar default 1`] = `
 exports[`Avatar icon 1`] = `
 <div>
   <div
-    class="p-avatar p-component"
+    class="p-avatar p-component mantle-avatar mantle-component"
     data-pc-name="avatar"
     data-pc-section="root"
   >
     <span
-      class="p-avatar-icon pi pi-search"
+      class="p-avatar-icon mantle-avatar-icon pi pi-search"
       data-pc-section="icon"
     />
   </div>
@@ -51,7 +51,7 @@ exports[`Avatar icon 1`] = `
 exports[`Avatar image 1`] = `
 <div>
   <div
-    class="p-avatar p-component p-avatar-image"
+    class="p-avatar p-component p-avatar-image mantle-avatar mantle-component mantle-avatar-image"
     data-pc-name="avatar"
     data-pc-section="root"
   >
@@ -67,12 +67,12 @@ exports[`Avatar image 1`] = `
 exports[`Avatar label 1`] = `
 <div>
   <div
-    class="p-avatar p-component"
+    class="p-avatar p-component mantle-avatar mantle-component"
     data-pc-name="avatar"
     data-pc-section="root"
   >
     <span
-      class="p-avatar-text"
+      class="p-avatar-text mantle-avatar-text"
       data-pc-section="label"
     >
       P
@@ -84,7 +84,7 @@ exports[`Avatar label 1`] = `
 exports[`Avatar shape cirle 1`] = `
 <div>
   <div
-    class="p-avatar p-component"
+    class="p-avatar p-component mantle-avatar mantle-component"
     data-pc-name="avatar"
     data-pc-section="root"
   />
@@ -94,7 +94,7 @@ exports[`Avatar shape cirle 1`] = `
 exports[`Avatar shape square 1`] = `
 <div>
   <div
-    class="p-avatar p-component"
+    class="p-avatar p-component mantle-avatar mantle-component"
     data-pc-name="avatar"
     data-pc-section="root"
   />
@@ -104,7 +104,7 @@ exports[`Avatar shape square 1`] = `
 exports[`Avatar size large 1`] = `
 <div>
   <div
-    class="p-avatar p-component p-avatar-lg"
+    class="p-avatar p-component p-avatar-lg mantle-avatar mantle-component mantle-avatar-lg"
     data-pc-name="avatar"
     data-pc-section="root"
   />
@@ -114,7 +114,7 @@ exports[`Avatar size large 1`] = `
 exports[`Avatar size xlarge 1`] = `
 <div>
   <div
-    class="p-avatar p-component p-avatar-xl"
+    class="p-avatar p-component p-avatar-xl mantle-avatar mantle-component mantle-avatar-xl"
     data-pc-name="avatar"
     data-pc-section="root"
   />
@@ -124,7 +124,7 @@ exports[`Avatar size xlarge 1`] = `
 exports[`Avatar templating 1`] = `
 <div>
   <div
-    class="p-avatar p-component"
+    class="p-avatar p-component mantle-avatar mantle-component"
     data-pc-name="avatar"
     data-pc-section="root"
   >

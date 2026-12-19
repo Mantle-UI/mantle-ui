@@ -20,7 +20,7 @@ const rendererParts = [
 const kebab = (value) => value.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
 
 /** Stable internal aliases let a renderer follow any configured token prefix. */
-export const ChartCss = ({ prefix = 'mantle' } = {}) => `.p-chart {
+export const ChartCss = ({ prefix = 'mantle' } = {}) => `.mantle-chart {
     background: var(--${prefix}-chart-root-background);
     color: var(--${prefix}-chart-root-color);
     border-radius: var(--${prefix}-chart-root-border-radius);

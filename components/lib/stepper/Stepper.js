@@ -264,7 +264,7 @@ export const Stepper = React.memo(
                 });
 
                 const transitionProps = mergeProps({
-                    classNames: cx('stepper.content'),
+                    classNames: cx('stepper.transition'),
                     ...getStepPT(step, 'transition', index),
                     timeout: { enter: 1000, exit: 450 },
                     in: isStepActive(index),

@@ -1,3 +1,5 @@
+import { withMantleClassNames } from './MantleClassNames';
+
 export function classNames(...args) {
     if (args) {
         let classes = [];
@@ -20,7 +22,7 @@ export function classNames(...args) {
             }
         }
 
-        return classes.join(' ').trim();
+        return withMantleClassNames(classes.join(' ').trim());
     }
 
     return undefined;

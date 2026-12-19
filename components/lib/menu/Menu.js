@@ -160,10 +160,13 @@ export const Menu = React.memo(
                     break;
 
                 case 'Escape':
-                    if (props.popup) {
+                    if (isCloseOnEscape) {
+                        event.preventDefault();
                         DomHandler.focus(targetRef.current);
                         hide(event);
                     }
+
+                    break;
 
                 case 'Tab':
                     props.popup && visibleState && hide(event);
@@ -408,7 +411,7 @@ export const Menu = React.memo(
                     onMouseMove: (event) => onItemMouseMove(event, key),
                     className: linkClassName,
                     tabIndex: '-1',
-                    labelClassName: 'p-menuitem-text',
+                    labelClassName: classNames('p-menuitem-text'),
                     iconClassName,
                     element: content,
                     props

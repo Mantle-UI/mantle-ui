@@ -40,17 +40,17 @@ export const PanelBase = ComponentBase.extend({
         },
         styles: `
         @layer primereact {
-            .p-panel-header {
+            .mantle-panel-header {
               display: flex;
               justify-content: space-between;
               align-items: center;
             }
             
-            .p-panel-title {
+            .mantle-panel-title {
               line-height: 1;
             }
             
-            .p-panel-header-icon {
+            .mantle-panel-header-icon {
               display: inline-flex;
               justify-content: center;
               align-items: center;

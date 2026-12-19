@@ -22,14 +22,14 @@ export const PrevPageLink = React.memo((inProps) => {
     };
 
     const className = classNames('p-paginator-prev p-paginator-element p-link', { 'p-disabled': props.disabled });
-    const iconClassName = 'p-paginator-icon';
+    const iconClassName = classNames('p-paginator-icon');
     const prevPageIconProps = mergeProps(
         {
             className: cx('prevPageIcon')
         },
         getPTOptions('prevPageIcon')
     );
-    const icon = props.prevPageLinkIcon || <AngleLeftIcon {...prevPageIconProps} />;
+    const icon = props.prevPageLinkIcon || <AngleLeftIcon {...prevPageIconProps} data-p-paginator-directional-icon="true" data-mantle-paginator-directional-icon="true" />;
     const prevPageLinkIcon = IconUtils.getJSXIcon(icon, { ...prevPageIconProps }, { props });
 
     const prevPageButtonProps = mergeProps(

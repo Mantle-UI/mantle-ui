@@ -6,8 +6,9 @@ import { AngleDownIcon } from '../icons/angledown';
 import { AngleRightIcon } from '../icons/angleright';
 import { BarsIcon } from '../icons/bars';
 import { Ripple } from '../ripple/Ripple';
-import { DomHandler, IconUtils, ObjectUtils, UniqueComponentId, ZIndexUtils, classNames } from '../utils/Utils';
+import { DomHandler, IconUtils, ObjectUtils, UniqueComponentId, ZIndexUtils, classNames, mantleCssSelectors } from '../utils/Utils';
 import { MegaMenuBase } from './MegaMenuBase';
+import { bindMegaMenuPanelPlacement } from './MegaMenuPlacement';
 
 export const MegaMenu = React.memo(
     React.forwardRef((inProps, ref) => {
@@ -278,6 +279,18 @@ export const MegaMenu = React.memo(
                 setFocusTrigger(false);
             }
         }, [focusTrigger]);
+
+        const unstyled = isUnstyled();
+
+        React.useLayoutEffect(() => {
+            if (!activeItemState || isMobileMode || unstyled) {
+                return undefined;
+            }
+
+            const currentPanel = DomHandler.findSingle(elementRef.current, '.p-menuitem-active > .p-megamenu-panel');
+
+            return currentPanel ? bindMegaMenuPanelPlacement(currentPanel) : undefined;
+        }, [activeItemState, isMobileMode, unstyled, vertical]);
 
         useUpdateEffect(() => {
             const currentPanel = DomHandler.findSingle(elementRef.current, '.p-menuitem-active > .p-megamenu-panel');
@@ -879,7 +892,7 @@ export const MegaMenu = React.memo(
             if (item.template) {
                 const defaultContentOptions = {
                     className: linkClassName,
-                    labelClassName: 'p-menuitem-text',
+                    labelClassName: classNames('p-menuitem-text'),
                     iconClassName,
                     element: content,
                     props
@@ -1008,7 +1021,7 @@ export const MegaMenu = React.memo(
 
                 const innerHTML = `
                     @media screen and (max-width: ${props.breakpoint}) {
-                        .p-megamenu[${selector}] > .p-megamenu-root-list .p-menuitem-active .p-megamenu-panel {
+                        .mantle-megamenu[${selector}] > .mantle-megamenu-root-list .mantle-menuitem-active .mantle-megamenu-panel {
                             position: relative;
                             left: 0;
                             box-shadow: none;
@@ -1016,29 +1029,29 @@ export const MegaMenu = React.memo(
                             background: inherit;
                         }
 
-                        .p-megamenu[${selector}] {
+                        .mantle-megamenu[${selector}] {
                             width: 100%;
                             position: relative;
                             padding: 0.5rem;
                         }
 
-                        .p-megamenu[${selector}] .p-megamenu-grid {
+                        .mantle-megamenu[${selector}] .mantle-megamenu-grid {
                             flex-wrap: wrap;
                         }
 
-                        .p-megamenu[${selector}] .p-megamenu-button {
+                        .mantle-megamenu[${selector}] .mantle-megamenu-button {
                             display: flex;
                         }
 
-                        .p-megamenu[${selector}] .p-megamenu-root-list {
+                        .mantle-megamenu[${selector}] .mantle-megamenu-root-list {
                             display: none;
                         }
 
-                        .p-megamenu[${selector}] div[class*="p-megamenu-col-"] {
+                        .mantle-megamenu[${selector}] div[class*="mantle-megamenu-col-"] {
                             width: 100%;
                         }
 
-                        .p-megamenu[${selector}].p-megamenu-mobile-active .p-megamenu-root-list {
+                        .mantle-megamenu[${selector}].mantle-megamenu-mobile-active .mantle-megamenu-root-list {
                             left: 0;
                             top: 100%;
                             z-index: 1;
@@ -1049,18 +1062,18 @@ export const MegaMenu = React.memo(
                             flex-direction: column;
                         }
 
-                        .p-megamenu[${selector}] .p-menuitem  > .p-menuitem-content >  .p-menuitem-link > .p-submenu-icon {
+                        .mantle-megamenu[${selector}] .mantle-menuitem  > .mantle-menuitem-content >  .mantle-menuitem-link > .mantle-submenu-icon {
                             margin-left: auto;
                         }
 
-                        .p-megamenu[${selector}] .p-submenu-list .p-menuitem-content .p-menuitem-link {
+                        .mantle-megamenu[${selector}] .mantle-submenu-list .mantle-menuitem-content .mantle-menuitem-link {
                             padding-left: 2.25rem;
                         }
 
                         ${
                             horizontal
                                 ? `
-                                    .p-megamenu[${selector}] .p-menuitem-active  > .p-menuitem-content >  .p-menuitem-link > .p-submenu-icon {
+                                    .mantle-megamenu[${selector}] .mantle-menuitem-active  > .mantle-menuitem-content >  .mantle-menuitem-link > .mantle-submenu-icon {
                                         transform: rotate(-180deg);
                                     }
                             `
@@ -1070,11 +1083,11 @@ export const MegaMenu = React.memo(
                         ${
                             vertical
                                 ? `
-                                    .p-megamenu[${selector}] .p-menuitem  > .p-menuitem-content >  .p-menuitem-link > .p-submenu-icon {
+                                    .mantle-megamenu[${selector}] .mantle-menuitem  > .mantle-menuitem-content >  .mantle-menuitem-link > .mantle-submenu-icon {
                                         transform: rotate(90deg);
                                     }
 
-                                    .p-megamenu[${selector}] .p-menuitem-active  > .p-menuitem-content >  .p-menuitem-link > .p-submenu-icon {
+                                    .mantle-megamenu[${selector}] .mantle-menuitem-active  > .mantle-menuitem-content >  .mantle-menuitem-link > .mantle-submenu-icon {
                                         transform: rotate(-90deg);
                                     }
                             `
@@ -1083,7 +1096,7 @@ export const MegaMenu = React.memo(
                     }
                 `;
 
-                styleElementRef.current.innerHTML = innerHTML;
+                styleElementRef.current.innerHTML = mantleCssSelectors(innerHTML);
             }
         };
 
@@ -1141,7 +1154,7 @@ export const MegaMenu = React.memo(
                 {
                     id: key,
                     className: classNames(category.className, cx('menuitem', { category, activeItemState, focused: isFocused, disabled: isDisabled })),
-                    'aria-label': getItemLabel(category),
+                    'aria-label': getItemLabel(processedItem),
                     'aria-level': '1',
                     'aria-setsize': getAriaSetSize(),
                     'aria-posinset': getAriaPosInset(index),

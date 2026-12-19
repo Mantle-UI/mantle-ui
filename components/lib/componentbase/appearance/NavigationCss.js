@@ -1,8 +1,8 @@
-const cssVariable = (prefix, path) =>
+const cssVariable = (prefix, path, fallback) =>
     `var(--${prefix}-${path
         .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
         .replaceAll('.', '-')
-        .toLowerCase()})`;
+        .toLowerCase()}${fallback === undefined ? '' : ', ' + fallback})`;
 
 const rule = (selectors, declarations) => `${Array.isArray(selectors) ? selectors.join(',\n') : selectors} {\n${declarations}\n}\n`;
 
@@ -27,11 +27,11 @@ const iconCss = ({ selector, name, variable }) => rule(selector, `    color: ${v
 
 const linkPaths = ({ root, itemClass, actionClass, contentClass }) => {
     const item = `${root} ${itemClass}`;
-    const enabledItem = `${item}:not(.p-disabled):not([aria-disabled="true"])`;
+    const enabledItem = `${item}:not(.mantle-disabled):not([aria-disabled="true"])`;
     const content = contentClass ? `${item} > ${contentClass}` : '';
-    const enabledContent = contentClass ? `${enabledItem} > ${contentClass}:not(.p-disabled)` : '';
+    const enabledContent = contentClass ? `${enabledItem} > ${contentClass}:not(.mantle-disabled)` : '';
     const action = `${content || item} > ${actionClass}`;
-    const enabledAction = `${enabledContent || enabledItem} > ${actionClass}:not(.p-disabled):not([aria-disabled="true"])`;
+    const enabledAction = `${enabledContent || enabledItem} > ${actionClass}:not(.mantle-disabled):not([aria-disabled="true"])`;
 
     return { item, enabledItem, content, enabledContent, action, enabledAction, actionClass, contentClass };
 };
@@ -45,16 +45,16 @@ const stateTargets = ({ paths, state, activeItem, activeAction, itemFocus }) => 
         selectors.push(`${enabledContent}:hover`);
     }
 
-    const itemStates = state === 'focus' && itemFocus ? ['.p-focus', ':focus-visible'] : state === 'active' && activeItem ? [activeItem] : [];
+    const itemStates = state === 'focus' && itemFocus ? ['.mantle-focus', ':focus-visible'] : state === 'active' && activeItem ? [activeItem] : [];
 
     itemStates.forEach((suffix) => {
-        const content = contentClass ? `${enabledItem}${suffix} > ${contentClass}:not(.p-disabled)` : '';
+        const content = contentClass ? `${enabledItem}${suffix} > ${contentClass}:not(.mantle-disabled)` : '';
 
         if (content) {
             selectors.push(content);
         }
 
-        selectors.push(`${content || `${enabledItem}${suffix}`} > ${actionClass}:not(.p-disabled):not([aria-disabled="true"])`);
+        selectors.push(`${content || `${enabledItem}${suffix}`} > ${actionClass}:not(.mantle-disabled):not([aria-disabled="true"])`);
     });
 
     if (state === 'active' && activeAction) {
@@ -68,15 +68,15 @@ const linkCss = ({
     root,
     name,
     variable,
-    itemClass = '.p-menuitem',
-    actionClass = '.p-menuitem-link',
-    contentClass = '.p-menuitem-content',
-    labelClass = '.p-menuitem-text',
-    iconClass = '.p-menuitem-icon',
+    itemClass = '.mantle-menuitem',
+    actionClass = '.mantle-menuitem-link',
+    contentClass = '.mantle-menuitem-content',
+    labelClass = '.mantle-menuitem-text',
+    iconClass = '.mantle-menuitem-icon',
     iconName,
     labelName,
     submenuIcon = false,
-    activeItem = '.p-menuitem-active',
+    activeItem = '.mantle-menuitem-active',
     activeAction = '',
     itemFocus = true
 }) => {
@@ -104,7 +104,7 @@ const linkCss = ({
             ),
             submenuIcon
                 ? rule(
-                      selectors.map((selector) => `${selector} .p-submenu-icon`),
+                      selectors.map((selector) => `${selector} .mantle-submenu-icon`),
                       `    color: ${variable(`${labelName ? `${name}.headerSubmenuIcon` : `${name}.submenuIcon`}.${state}Color`)};`
                   )
                 : ''
@@ -122,14 +122,14 @@ const linkCss = ({
         ),
         labelClass ? rule(`${target} ${labelClass}`, `    color: ${variable(`${label}.color`)};`) : '',
         iconCss({ selector: `${target} ${iconClass}`, name: icon, variable }),
-        submenuIcon ? iconCss({ selector: `${target} .p-submenu-icon`, name: labelName ? `${name}.headerSubmenuIcon` : `${name}.submenuIcon`, variable }) : '',
+        submenuIcon ? iconCss({ selector: `${target} .mantle-submenu-icon`, name: labelName ? `${name}.headerSubmenuIcon` : `${name}.submenuIcon`, variable }) : '',
         ...states,
-        rule([`${paths.item}.p-disabled > ${contentClass || actionClass}`, `${paths.item}[aria-disabled="true"] > ${contentClass || actionClass}`], `    opacity: ${variable(`${itemToken}.disabledOpacity`)};`)
+        rule([`${paths.item}.mantle-disabled > ${contentClass || actionClass}`, `${paths.item}[aria-disabled="true"] > ${contentClass || actionClass}`], `    opacity: ${variable(`${itemToken}.disabledOpacity`)};`)
     ].join('\n');
 };
 
 const controlCss = ({ root, name, selector, variable }) => {
-    const enabled = `${root} ${selector}:not(:disabled):not(.p-disabled):not([aria-disabled="true"])`;
+    const enabled = `${root} ${selector}:not(:disabled):not(.mantle-disabled):not([aria-disabled="true"])`;
 
     return [
         rule(
@@ -139,13 +139,13 @@ const controlCss = ({ root, name, selector, variable }) => {
         rule(`${enabled}:hover`, `    background: ${variable(`${name}.button.hoverBackground`)};\n    color: ${variable(`${name}.button.hoverColor`)};`),
         rule(`${enabled}:focus-visible`, `    background: ${variable(`${name}.button.focusBackground`)};\n    color: ${variable(`${name}.button.focusColor`)};\n${focusCss(`${name}.button`, variable)}`),
         rule([`${enabled}:active`, `${enabled}[aria-expanded="true"]`], `    background: ${variable(`${name}.button.activeBackground`)};\n    color: ${variable(`${name}.button.activeColor`)};`),
-        rule([`${root} ${selector}:disabled`, `${root} ${selector}.p-disabled`, `${root} ${selector}[aria-disabled="true"]`], `    opacity: ${variable(`${name}.button.disabledOpacity`)};`),
-        iconCss({ selector: `${root} ${selector} > .p-icon`, name: `${name}.buttonIcon`, variable })
+        rule([`${root} ${selector}:disabled`, `${root} ${selector}.mantle-disabled`, `${root} ${selector}[aria-disabled="true"]`], `    opacity: ${variable(`${name}.button.disabledOpacity`)};`),
+        iconCss({ selector: `${root} ${selector} > .mantle-icon`, name: `${name}.buttonIcon`, variable })
     ].join('\n');
 };
 
 const separatorCss = ({ root, name, variable }) =>
-    rule(`${root} .p-menuitem-separator`, `    border: 0;\n    border-top: ${variable('border.width')} ${variable('border.style')} ${variable(`${name}.separator.borderColor`)};\n    margin: ${variable(`${name}.separator.margin`)};`);
+    rule(`${root} .mantle-menuitem-separator`, `    border: 0;\n    border-top: ${variable('border.width')} ${variable('border.style')} ${variable(`${name}.separator.borderColor`)};\n    margin: ${variable(`${name}.separator.margin`)};`);
 
 const menuCss = ({ name, variable }) => {
     const root = `.p-${name}`;
@@ -163,14 +163,14 @@ const menuCss = ({ name, variable }) => {
 };
 
 const breadcrumbCss = (variable) => {
-    const root = '.p-breadcrumb';
-    const paths = linkPaths({ root, itemClass: '.p-menuitem', actionClass: '.p-menuitem-link' });
+    const root = '.mantle-breadcrumb';
+    const paths = linkPaths({ root, itemClass: '.mantle-menuitem', actionClass: '.mantle-menuitem-link' });
     const homeStates = ['hover', 'focus', 'active'].map((state) => {
-        const homePaths = linkPaths({ root, itemClass: '.p-breadcrumb-home', actionClass: '.p-menuitem-link' });
+        const homePaths = linkPaths({ root, itemClass: '.mantle-breadcrumb-home', actionClass: '.mantle-menuitem-link' });
         const selectors = stateTargets({ paths: homePaths, state, activeAction: '[aria-current="page"]', itemFocus: false });
 
         return rule(
-            selectors.map((selector) => `${selector} .p-menuitem-icon`),
+            selectors.map((selector) => `${selector} .mantle-menuitem-icon`),
             `    color: ${variable(`breadcrumb.home.${state}IconColor`)};`
         );
     });
@@ -178,134 +178,160 @@ const breadcrumbCss = (variable) => {
     return [
         surfaceCss({ selector: root, name: 'breadcrumb.root', variable }),
         linkCss({ root, name: 'breadcrumb', variable, contentClass: '', activeItem: '', activeAction: '[aria-current="page"]', itemFocus: false }),
-        rule(`${root} .p-breadcrumb-home .p-menuitem-icon`, `    color: ${variable('breadcrumb.home.iconColor')};`),
+        `@media (forced-colors: active) {\n${rule(`${paths.enabledAction}:focus-visible`, '    outline: 2px solid Highlight;\n    outline-offset: -2px;')}}\n`,
+        rule(`${root} .mantle-breadcrumb-home .mantle-menuitem-icon`, `    color: ${variable('breadcrumb.home.iconColor')};`),
         ...homeStates,
-        rule(`${root} .p-menuitem-separator`, `    color: ${variable('breadcrumb.separator.color')};\n    margin: ${variable('breadcrumb.separator.margin')};`),
-        iconCss({ selector: `${root} .p-breadcrumb-chevron`, name: 'breadcrumb.separatorIcon', variable }),
+        rule(`${root} .mantle-menuitem-separator`, `    color: ${variable('breadcrumb.separator.color')};\n    margin: ${variable('breadcrumb.separator.margin')};`),
+        iconCss({ selector: `${root} .mantle-breadcrumb-chevron`, name: 'breadcrumb.separatorIcon', variable }),
         rule(`${paths.enabledAction}[aria-current="page"]`, `    color: ${variable('breadcrumb.item.activeColor')};`)
     ].join('\n');
 };
 
 const dockCss = (variable) => {
-    const paths = linkPaths({ root: '.p-dock', itemClass: '.p-dock-item', actionClass: '.p-dock-action', contentClass: '.p-menuitem-content' });
+    const paths = linkPaths({ root: '.mantle-dock', itemClass: '.mantle-dock-item', actionClass: '.mantle-dock-action', contentClass: '.mantle-menuitem-content' });
 
     return [
-        rule('.p-dock', `    color: ${variable('dock.root.color')};`),
-        surfaceCss({ selector: '.p-dock .p-dock-list-container', name: 'dock.container', variable }),
-        contentCss({ selector: '.p-dock .p-dock-header', name: 'dock.header', variable }),
-        contentCss({ selector: '.p-dock .p-dock-footer', name: 'dock.footer', variable }),
-        rule('.p-dock .p-dock-list', `    gap: ${variable('dock.menu.gap')};`),
-        linkCss({ root: '.p-dock', name: 'dock', variable, itemClass: '.p-dock-item', actionClass: '.p-dock-action', iconClass: '.p-dock-action-icon', labelClass: '', activeItem: '', iconName: 'dock.icon', labelName: '' }),
+        rule('.mantle-dock', `    color: ${variable('dock.root.color')};`),
+        surfaceCss({ selector: '.mantle-dock .mantle-dock-list-container', name: 'dock.container', variable }),
+        contentCss({ selector: '.mantle-dock .mantle-dock-header', name: 'dock.header', variable }),
+        contentCss({ selector: '.mantle-dock .mantle-dock-footer', name: 'dock.footer', variable }),
+        rule('.mantle-dock .mantle-dock-list', `    gap: ${variable('dock.menu.gap')};`),
+        linkCss({ root: '.mantle-dock', name: 'dock', variable, itemClass: '.mantle-dock-item', actionClass: '.mantle-dock-action', iconClass: '.mantle-dock-action-icon', labelClass: '', activeItem: '', iconName: 'dock.icon', labelName: '' }),
         rule(paths.action, `    width: ${variable('dock.item.size')};\n    height: ${variable('dock.item.size')};`),
-        rule('.p-dock .p-dock-list:focus-visible', focusCss('dock.item', variable)),
+        rule('.mantle-dock .mantle-dock-list:focus-visible', focusCss('dock.item', variable)),
         rule(
-            '.p-dock .p-dock-item-current:not(.p-focus):not([aria-disabled="true"]) > .p-menuitem-content > .p-dock-action:not(.p-disabled)',
+            '.mantle-dock .mantle-dock-item-current:not(.mantle-focus):not([aria-disabled="true"]) > .mantle-menuitem-content > .mantle-dock-action:not(.mantle-disabled)',
             `    background: ${variable('dock.item.hoverBackground')};\n    color: ${variable('dock.item.hoverColor')};`
         ),
-        rule('.p-dock .p-dock-item-current:not(.p-focus):not([aria-disabled="true"]) > .p-menuitem-content > .p-dock-action:not(.p-disabled) .p-dock-action-icon', `    color: ${variable('dock.icon.hoverColor')};`)
+        rule('.mantle-dock .mantle-dock-item-current:not(.mantle-focus):not([aria-disabled="true"]) > .mantle-menuitem-content > .mantle-dock-action:not(.mantle-disabled) .mantle-dock-action-icon', `    color: ${variable('dock.icon.hoverColor')};`)
     ].join('\n');
 };
 
 const panelMenuCss = (variable) => {
-    const header = '.p-panelmenu .p-panelmenu-header';
-    const paths = linkPaths({ root: '.p-panelmenu', itemClass: '.p-menuitem', actionClass: '.p-menuitem-link', contentClass: '.p-menuitem-content' });
+    const header = '.mantle-panelmenu .mantle-panelmenu-header';
+    const paths = linkPaths({ root: '.mantle-panelmenu', itemClass: '.mantle-menuitem', actionClass: '.mantle-menuitem-link', contentClass: '.mantle-menuitem-content' });
 
     return [
-        rule('.p-panelmenu', `    color: ${variable('panelmenu.root.color')};`),
-        rule('.p-panelmenu .p-panelmenu-panel', `    margin: ${variable('panelmenu.panel.margin')};`),
-        rule(`${header} > .p-panelmenu-header-content`, `    border: ${variable('border.width')} ${variable('border.style')} ${variable('panelmenu.header.borderColor')};\n    font-weight: ${variable('panelmenu.header.fontWeight')};`),
+        rule('.mantle-panelmenu', `    color: ${variable('panelmenu.root.color')};`),
+        rule('.mantle-panelmenu .mantle-panelmenu-panel', `    margin: ${variable('panelmenu.panel.margin')};`),
+        rule(`${header} > .mantle-panelmenu-header-content`, `    border: ${variable('border.width')} ${variable('border.style')} ${variable('panelmenu.header.borderColor')};\n    font-weight: ${variable('panelmenu.header.fontWeight')};`),
         linkCss({
-            root: '.p-panelmenu',
+            root: '.mantle-panelmenu',
             name: 'panelmenu',
             variable,
-            itemClass: '.p-panelmenu-header',
-            actionClass: '.p-panelmenu-header-link',
-            contentClass: '.p-panelmenu-header-content',
+            itemClass: '.mantle-panelmenu-header',
+            actionClass: '.mantle-panelmenu-header-link',
+            contentClass: '.mantle-panelmenu-header-content',
             iconName: 'panelmenu.headerIcon',
             labelName: 'panelmenu.headerLabel',
             submenuIcon: true,
             activeItem: '[aria-expanded="true"]'
         }),
         rule(`${header}:focus-visible`, '    outline: 0;'),
-        rule(`${header}[aria-expanded="true"] > .p-panelmenu-header-content`, `    border-radius: ${variable('panelmenu.header.borderRadius')} ${variable('panelmenu.header.borderRadius')} 0 0;`),
-        contentCss({ selector: '.p-panelmenu .p-panelmenu-content', name: 'panelmenu.content', variable }),
+        rule(`${header}[aria-expanded="true"] > .mantle-panelmenu-header-content`, `    border-radius: ${variable('panelmenu.header.borderRadius')} ${variable('panelmenu.header.borderRadius')} 0 0;`),
+        contentCss({ selector: '.mantle-panelmenu .mantle-panelmenu-content', name: 'panelmenu.content', variable }),
         rule(
-            '.p-panelmenu .p-panelmenu-content',
+            '.mantle-panelmenu .mantle-panelmenu-content',
             `    border: ${variable('border.width')} ${variable('border.style')} ${variable('panelmenu.content.borderColor')};\n    border-top: 0;\n    border-radius: 0 0 ${variable('panelmenu.content.borderRadius')} ${variable('panelmenu.content.borderRadius')};`
         ),
-        linkCss({ root: '.p-panelmenu', name: 'panelmenu', variable, submenuIcon: true, activeItem: '[aria-expanded="true"]' }),
-        rule('.p-panelmenu .p-panelmenu-content .p-panelmenu-root-list:focus-visible', focusCss('panelmenu.item', variable)),
-        rule('.p-panelmenu .p-submenu-list:not(.p-panelmenu-root-list)', `    padding-inline-start: ${variable('panelmenu.submenu.indent')};`),
-        rule(`${paths.enabledItem}[aria-expanded="true"] > .p-menuitem-content > .p-menuitem-link`, `    color: ${variable('panelmenu.item.activeColor')};`),
-        separatorCss({ root: '.p-panelmenu', name: 'panelmenu', variable })
+        linkCss({ root: '.mantle-panelmenu', name: 'panelmenu', variable, submenuIcon: true, activeItem: '[aria-expanded="true"]' }),
+        rule('.mantle-panelmenu .mantle-panelmenu-content .mantle-panelmenu-root-list:focus-visible', focusCss('panelmenu.item', variable)),
+        rule('.mantle-panelmenu .mantle-submenu-list:not(.mantle-panelmenu-root-list)', `    padding-inline-start: ${variable('panelmenu.submenu.indent')};`),
+        rule(`${paths.enabledItem}[aria-expanded="true"] > .mantle-menuitem-content > .mantle-menuitem-link`, `    color: ${variable('panelmenu.item.activeColor')};`),
+        separatorCss({ root: '.mantle-panelmenu', name: 'panelmenu', variable })
     ].join('\n');
 };
 
 const stepsCss = (variable) => {
-    const paths = linkPaths({ root: '.p-steps', itemClass: '.p-steps-item', actionClass: '.p-menuitem-link' });
-    const current = `${paths.enabledItem}.p-steps-current > .p-menuitem-link`;
+    const paths = linkPaths({ root: '.mantle-steps', itemClass: '.mantle-steps-item', actionClass: '.mantle-menuitem-link' });
+    const current = `${paths.enabledItem}.mantle-steps-current > .mantle-menuitem-link`;
 
     return [
-        contentCss({ selector: '.p-steps', name: 'steps.root', variable }),
-        linkCss({ root: '.p-steps', name: 'steps', variable, itemClass: '.p-steps-item', contentClass: '', labelClass: '.p-steps-title', activeItem: '.p-steps-current', itemFocus: false }),
-        rule('.p-steps > ol:focus-visible', focusCss('steps.item', variable)),
+        contentCss({ selector: '.mantle-steps', name: 'steps.root', variable }),
+        linkCss({ root: '.mantle-steps', name: 'steps', variable, itemClass: '.mantle-steps-item', contentClass: '', labelClass: '.mantle-steps-title', activeItem: '.mantle-steps-current', itemFocus: false }),
+        rule('.mantle-steps > ol:focus-visible', focusCss('steps.item', variable)),
         rule(
-            '.p-steps .p-steps-item:before',
+            '.mantle-steps .mantle-steps-item:before',
             `    content: '';\n    position: absolute;\n    top: ${variable('steps.connector.offset')};\n    left: 0;\n    width: 100%;\n    border-top: ${variable('steps.connector.width')} solid ${variable('steps.connector.color')};`
         ),
         rule(paths.action, '    position: relative;'),
         rule(
-            '.p-steps .p-steps-number',
+            '.mantle-steps .mantle-steps-number',
             `    background: ${variable('steps.number.background')};\n    color: ${variable('steps.number.color')};\n    border: ${variable('border.width')} ${variable('border.style')} ${variable('steps.number.borderColor')};\n    border-radius: ${variable('steps.number.borderRadius')};\n    width: ${variable('steps.number.size')};\n    height: ${variable('steps.number.size')};\n    font-size: ${variable('steps.number.fontSize')};`
         ),
         rule(
-            `${paths.enabledAction.replace('.p-steps-item', '.p-steps-item:not(.p-steps-current)')}:hover .p-steps-number`,
+            `${paths.enabledAction.replace('.mantle-steps-item', '.mantle-steps-item:not(.mantle-steps-current)')}:hover .mantle-steps-number`,
             `    background: ${variable('steps.number.hoverBackground')};\n    color: ${variable('steps.number.hoverColor')};\n    border-color: ${variable('steps.number.hoverBorderColor')};`
         ),
-        rule(`${current} .p-steps-number`, `    background: ${variable('steps.number.activeBackground')};\n    color: ${variable('steps.number.activeColor')};\n    border-color: ${variable('steps.number.activeBorderColor')};`),
-        rule('.p-steps .p-steps-title', `    font-weight: ${variable('steps.label.fontWeight')};\n    margin-top: ${variable('steps.label.marginTop')};`),
-        rule(`${current} .p-steps-title`, `    color: ${variable('steps.label.activeColor')};\n    font-weight: ${variable('steps.label.activeFontWeight')};`)
+        rule(`${current} .mantle-steps-number`, `    background: ${variable('steps.number.activeBackground')};\n    color: ${variable('steps.number.activeColor')};\n    border-color: ${variable('steps.number.activeBorderColor')};`),
+        rule('.mantle-steps .mantle-steps-title', `    font-weight: ${variable('steps.label.fontWeight')};\n    margin-top: ${variable('steps.label.marginTop')};`),
+        rule(`${current} .mantle-steps-title`, `    color: ${variable('steps.label.activeColor')};\n    font-weight: ${variable('steps.label.activeFontWeight')};`)
     ].join('\n');
 };
 
 const tabMenuCss = (variable) => {
-    const paths = linkPaths({ root: '.p-tabmenu', itemClass: '.p-tabmenuitem', actionClass: '.p-menuitem-link' });
+    const paths = linkPaths({ root: '.mantle-tabmenu', itemClass: '.mantle-tabmenuitem', actionClass: '.mantle-menuitem-link' });
 
     return [
-        rule('.p-tabmenu', `    background: ${variable('tabmenu.root.background')};\n    color: ${variable('tabmenu.root.color')};`),
-        rule('.p-tabmenu .p-tabmenu-nav', `    position: relative;\n    border-bottom: ${variable('tabmenu.root.borderWidth')} solid ${variable('tabmenu.root.borderColor')};`),
-        linkCss({ root: '.p-tabmenu', name: 'tabmenu', variable, itemClass: '.p-tabmenuitem', contentClass: '', activeItem: '.p-highlight', itemFocus: false }),
+        rule('.mantle-tabmenu', `    background: ${variable('tabmenu.root.background')};\n    color: ${variable('tabmenu.root.color')};`),
+        rule('.mantle-tabmenu .mantle-tabmenu-nav', `    position: relative;\n    border-bottom: ${variable('tabmenu.root.borderWidth')} solid ${variable('tabmenu.root.borderColor')};`),
+        linkCss({ root: '.mantle-tabmenu', name: 'tabmenu', variable, itemClass: '.mantle-tabmenuitem', contentClass: '', activeItem: '.mantle-highlight', itemFocus: false }),
         rule(
             paths.action,
             `    border-bottom: ${variable('tabmenu.root.borderWidth')} solid ${variable('tabmenu.item.borderColor')};\n    margin-bottom: calc(-1 * ${variable('tabmenu.root.borderWidth')});\n    font-weight: ${variable('tabmenu.item.fontWeight')};\n    border-radius: ${variable('tabmenu.item.borderRadius')} ${variable('tabmenu.item.borderRadius')} 0 0;`
         ),
-        rule(`${paths.enabledAction.replace('.p-tabmenuitem', '.p-tabmenuitem:not(.p-highlight)')}:hover`, `    border-bottom-color: ${variable('tabmenu.item.hoverBorderColor')};`),
-        rule(`${paths.enabledItem}.p-highlight > .p-menuitem-link`, `    border-bottom-color: ${variable('tabmenu.item.activeBorderColor')};`),
+        rule(`${paths.enabledAction.replace('.mantle-tabmenuitem', '.mantle-tabmenuitem:not(.mantle-highlight)')}:hover`, `    border-bottom-color: ${variable('tabmenu.item.hoverBorderColor')};`),
+        rule(`${paths.enabledItem}.mantle-highlight > .mantle-menuitem-link`, `    border-bottom-color: ${variable('tabmenu.item.activeBorderColor')};`),
+        rule(
+            `${paths.enabledAction.replace('.mantle-tabmenuitem', '.mantle-tabmenuitem:not(.mantle-highlight)')}:active`,
+            `    color: ${variable('tabmenu.item.pressedColor', variable('tabmenu.item.activeColor'))};\n    background: ${variable('tabmenu.item.pressedBackground', variable('tabmenu.item.activeBackground'))};`
+        ),
         // Width and left are measured and written inline by TabMenu.
         rule(
-            '.p-tabmenu .p-tabmenu-ink-bar',
+            '.mantle-tabmenu .mantle-tabmenu-ink-bar',
             `    display: block;\n    position: absolute;\n    bottom: 0;\n    pointer-events: none;\n    background: ${variable('tabmenu.inkbar.background')};\n    height: ${variable('tabmenu.inkbar.height')};\n    border-radius: ${variable('tabmenu.inkbar.borderRadius')};\n    transition: left ${variable('tabmenu.inkbar.transitionDuration')}, width ${variable('tabmenu.inkbar.transitionDuration')};`
         )
     ].join('\n');
 };
 
+const megaMenuPaletteStatesCss = (variable) => {
+    const baseRoot = '.mantle-megamenu > .mantle-megamenu-root-list > .mantle-menuitem';
+    const baseLeaf = '.mantle-megamenu .mantle-megamenu-submenu > .mantle-menuitem';
+    const enabled = (base) => `${base}:not(.mantle-disabled):not([aria-disabled="true"]) > .mantle-menuitem-content:not(.mantle-disabled)`;
+    const action = '.mantle-menuitem-link:not(.mantle-disabled):not([aria-disabled="true"])';
+
+    const pressed = (base, kind) => {
+        const content = enabled(base);
+        const ink = variable('megamenu.item.' + kind + 'PressedColor', variable('megamenu.item.activeColor'));
+        const fill = variable('megamenu.item.' + kind + 'PressedBackground', variable('megamenu.item.activeBackground'));
+
+        return [rule(`${content}:has(> ${action}:active)`, `    background: ${fill};`), rule(`${content} > ${action}:active`, `    color: ${ink};`)].join('\n');
+    };
+
+    const hovered = enabled(baseRoot + ':not(.mantle-menuitem-active)');
+
+    return [rule(`${hovered}:has(> ${action}:hover:not(:active))`, `    background: ${variable('megamenu.item.rootHoverBackground', variable('megamenu.item.hoverBackground'))};`), pressed(baseRoot, 'root'), pressed(baseLeaf, 'leaf')].join('\n');
+};
+
 /** Flat rules are scoped by the Mantle theme engine. */
 export const NavigationCss = ({ prefix = 'mantle' } = {}) => {
-    const variable = (path) => cssVariable(prefix, path);
+    const variable = (path, fallback) => cssVariable(prefix, path, fallback);
 
     return [
         breadcrumbCss(variable),
         dockCss(variable),
         menuCss({ name: 'megamenu', variable }),
-        surfaceCss({ selector: '.p-megamenu .p-megamenu-panel', name: 'megamenu.panel', variable }),
-        rule('.p-megamenu .p-megamenu-submenu', `    padding: ${variable('megamenu.submenu.padding')};`),
-        contentCss({ selector: '.p-megamenu .p-megamenu-submenu-header', name: 'megamenu.submenuHeader', variable }),
-        rule('.p-megamenu .p-megamenu-submenu-header', `    font-weight: ${variable('megamenu.submenuHeader.fontWeight')};`),
-        rule('.p-megamenu .p-megamenu-submenu-header.p-disabled', `    opacity: ${variable('megamenu.item.disabledOpacity')};`),
-        rule('.p-megamenu .p-megamenu-grid', `    gap: ${variable('megamenu.grid.gap')};`),
-        rule('.p-megamenu .p-megamenu-grid > div[class*="p-megamenu-col-"]', `    padding: ${variable('megamenu.column.padding')};`),
+        megaMenuPaletteStatesCss(variable),
+        surfaceCss({ selector: '.mantle-megamenu .mantle-megamenu-panel', name: 'megamenu.panel', variable }),
+        rule('.mantle-megamenu .mantle-megamenu-submenu', `    padding: ${variable('megamenu.submenu.padding')};`),
+        rule('.mantle-megamenu:where(:not(.mantle-megamenu-mobile-active)) .mantle-megamenu-submenu', `    width: ${variable('megamenu.submenu.width')};`),
+        contentCss({ selector: '.mantle-megamenu .mantle-megamenu-submenu-header', name: 'megamenu.submenuHeader', variable }),
+        rule('.mantle-megamenu .mantle-megamenu-submenu-header', `    font-weight: ${variable('megamenu.submenuHeader.fontWeight')};`),
+        rule('.mantle-megamenu .mantle-megamenu-submenu-header.mantle-disabled', `    opacity: ${variable('megamenu.item.disabledOpacity')};`),
+        rule('.mantle-megamenu .mantle-megamenu-grid', `    gap: ${variable('megamenu.grid.gap')};`),
+        rule('.mantle-megamenu .mantle-megamenu-grid > div[class*="mantle-megamenu-col-"]', `    padding: ${variable('megamenu.column.padding')};`),
         menuCss({ name: 'menubar', variable }),
-        surfaceCss({ selector: '.p-menubar .p-submenu-list', name: 'menubar.submenu', variable }),
+        surfaceCss({ selector: '.mantle-menubar .mantle-submenu-list', name: 'menubar.submenu', variable }),
         panelMenuCss(variable),
         stepsCss(variable),
         tabMenuCss(variable)

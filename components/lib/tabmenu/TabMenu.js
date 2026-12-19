@@ -267,8 +267,8 @@ export const TabMenu = React.memo(
             if (template) {
                 const defaultContentOptions = {
                     onClick: (event) => itemClick(event, item, index),
-                    className: 'p-menuitem-link',
-                    labelClassName: 'p-menuitem-text',
+                    className: classNames('p-menuitem-link'),
+                    labelClassName: classNames('p-menuitem-text'),
                     iconClassName,
                     element: content,
                     props,

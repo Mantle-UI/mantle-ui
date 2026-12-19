@@ -1,5 +1,4 @@
 import * as React from 'react';
-import { useEffect, useState } from 'react';
 import { MantleContext, ariaLabel } from '../api/Api';
 import { useHandleStyle } from '../componentbase/ComponentBase';
 import { useMergeProps, useMountEffect } from '../hooks/Hooks';
@@ -15,7 +14,8 @@ export const TriStateCheckbox = React.memo(
         const context = React.useContext(MantleContext);
         const props = TriStateCheckboxBase.getProps(inProps, context);
 
-        const [checkBoxValue, setCheckBoxValue] = useState(null);
+        // Keep the native field and the next keyboard action on the same controlled value.
+        const checkBoxValue = typeof props.value === 'boolean' ? props.value : null;
         const elementRef = React.useRef(null);
 
         const { ptm, cx, isUnstyled } = TriStateCheckboxBase.setMetaData({
@@ -23,14 +23,6 @@ export const TriStateCheckbox = React.memo(
         });
 
         useHandleStyle(TriStateCheckboxBase.css.styles, isUnstyled, { name: 'tristatecheckbox' });
-
-        useEffect(() => {
-            if ([true, false, null].includes(props.value)) {
-                setCheckBoxValue(props.value);
-            } else {
-                setCheckBoxValue(null);
-            }
-        }, [props.value]);
 
         const onChange = (event) => {
             if (props.disabled || props.readOnly) {
@@ -66,14 +58,6 @@ export const TriStateCheckbox = React.memo(
             }
         };
 
-        const onFocus = (event) => {
-            props?.onFocus?.(event);
-        };
-
-        const onBlur = (event) => {
-            props?.onBlur?.(event);
-        };
-
         const onKeyDown = (e) => {
             if (e.code === 'Enter' || e.code === 'NumpadEnter' || e.code === 'Space') {
                 onChange(e);
@@ -81,15 +65,17 @@ export const TriStateCheckbox = React.memo(
             }
         };
 
+        const focus = () => DomHandler.focus(elementRef.current?.querySelector('input'));
+
         React.useImperativeHandle(ref, () => ({
             props,
-            focus: () => DomHandler.focusFirstElement(elementRef.current),
+            focus,
             getElement: () => elementRef.current
         }));
 
         useMountEffect(() => {
             if (props.autoFocus) {
-                DomHandler.focusFirstElement(elementRef.current);
+                focus();
             }
         });
 
@@ -126,13 +112,7 @@ export const TriStateCheckbox = React.memo(
             {
                 id: props.id + '_box',
                 className: cx('box'),
-                tabIndex: props.disabled ? '-1' : props.tabIndex,
-                onFocus: onFocus,
-                onBlur: onBlur,
-                onKeyDown: onKeyDown,
-                role: 'checkbox',
-                'aria-checked': ariaChecked,
-                ...ariaProps
+                'aria-hidden': true
             },
             ptm('box')
         );
@@ -152,7 +132,7 @@ export const TriStateCheckbox = React.memo(
                 style: props.style,
                 'data-p-disabled': props.disabled
             },
-            TriStateCheckboxBase.getOtherProps(props)
+            ObjectUtils.getDiffProps(otherProps, ariaProps)
         );
 
         const inputProps = mergeProps(
@@ -160,12 +140,17 @@ export const TriStateCheckbox = React.memo(
                 id: props.inputId,
                 className: cx('input'),
                 type: 'checkbox',
+                role: 'checkbox',
+                'aria-checked': ariaChecked,
                 'aria-invalid': props.invalid,
+                tabIndex: props.tabIndex,
+                onKeyDown: onKeyDown,
                 disabled: props.disabled,
                 readOnly: props.readOnly,
                 value: checkBoxValue ?? '',
                 checked: checkBoxValue === true,
-                onChange: onChange
+                onChange: onChange,
+                ...ariaProps
             },
             ptm('input')
         );

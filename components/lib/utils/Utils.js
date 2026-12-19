@@ -9,3 +9,5 @@ import UniqueComponentId from './UniqueComponentId';
 import { ZIndexUtils } from './ZIndexUtils';
 
 export { DomHandler, EventBus, IconUtils, ObjectUtils, UniqueComponentId, ZIndexUtils, classNames, mask, mergeProps };
+
+export { mantleCssSelectors, mantleTransitionClassNames, withMantleClassNames } from './MantleClassNames';

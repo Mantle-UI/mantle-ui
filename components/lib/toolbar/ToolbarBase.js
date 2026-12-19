@@ -22,22 +22,22 @@ export const ToolbarBase = ComponentBase.extend({
         },
         styles: `
         @layer primereact {
-            .p-toolbar {
+            .mantle-toolbar {
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
                 flex-wrap: wrap;
             }
             
-            .p-toolbar-group-start,
-            .p-toolbar-group-center,
-            .p-toolbar-group-end {
+            .mantle-toolbar-group-start,
+            .mantle-toolbar-group-center,
+            .mantle-toolbar-group-end {
                 display: flex;
                 align-items: center;
             }
             
-            .p-toolbar-group-left,
-            .p-toolbar-group-right {
+            .mantle-toolbar-group-left,
+            .mantle-toolbar-group-right {
                 display: flex;
                 align-items: center;
             }

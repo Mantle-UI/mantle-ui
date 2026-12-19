@@ -46,21 +46,33 @@ describe('MobileNav', () => {
     test('expands a branch and closes after selecting a leaf', async () => {
         const onHide = jest.fn();
 
-        render(<MobileNav visible model={model} onHide={onHide} />);
-        await new Promise((resolve) => setTimeout(resolve, 0));
-        const submenu = document.querySelector('.p-mobilenav-submenu-wrapper');
-        const getComputedStyle = window.getComputedStyle;
+        render(
+            <>
+                <style>{'.p-mobilenav-submenu-wrapper.hidden { display: none; }'}</style>
+                <MobileNav visible model={model} onHide={onHide} />
+            </>
+        );
 
-        window.getComputedStyle = (element) => (element === submenu && submenu.classList.contains('hidden') ? { display: 'none' } : getComputedStyle(element));
-        fireEvent.click(screen.getByRole('button', { name: 'Components' }));
+        await waitFor(() => expect(document.querySelector('.p-mobilenav')).toHaveClass('p-mobilenav-active'));
+
+        const branch = screen.getByRole('button', { name: 'Components' });
+        const submenu = document.querySelector('.p-mobilenav-submenu-wrapper');
+
+        expect(submenu).toHaveClass('hidden');
+        fireEvent.click(branch);
         expect(submenu).not.toHaveClass('hidden');
-        window.getComputedStyle = getComputedStyle;
-        expect(screen.getByRole('button', { name: 'Components' }).closest('.p-mobilenav-item')).toHaveClass('p-mobilenav-item-expanded');
-        expect(screen.getByRole('button', { name: 'Components' })).toHaveAttribute('aria-expanded', 'true');
-        fireEvent.click(screen.getByRole('button', { name: 'Components' }));
-        expect(screen.getByRole('button', { name: 'Components' }).closest('.p-mobilenav-item')).not.toHaveClass('p-mobilenav-item-expanded');
-        expect(screen.getByRole('button', { name: 'Components' })).toHaveAttribute('aria-expanded', 'false');
-        fireEvent.click(screen.getByRole('link', { name: 'Button', hidden: true }));
+        expect(branch.closest('.p-mobilenav-item')).toHaveClass('p-mobilenav-item-expanded');
+        expect(branch).toHaveAttribute('aria-expanded', 'true');
+        expect(screen.getByRole('link', { name: 'Button' })).toBeVisible();
+
+        fireEvent.click(branch);
+        expect(submenu).toHaveClass('hidden');
+        expect(branch.closest('.p-mobilenav-item')).not.toHaveClass('p-mobilenav-item-expanded');
+        expect(branch).toHaveAttribute('aria-expanded', 'false');
+        expect(screen.queryByRole('link', { name: 'Button' })).not.toBeInTheDocument();
+
+        fireEvent.click(branch);
+        fireEvent.click(screen.getByRole('link', { name: 'Button' }));
 
         expect(onHide).toHaveBeenCalledTimes(1);
     });

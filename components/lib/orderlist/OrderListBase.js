@@ -18,21 +18,21 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-orderlist {
+    .mantle-orderlist {
         display: flex;
     }
 
-    .p-orderlist-controls {
+    .mantle-orderlist-controls {
         display: flex;
         flex-direction: column;
         justify-content: center;
     }
 
-    .p-orderlist-list-container {
+    .mantle-orderlist-list-container {
         flex: 1 1 auto;
     }
 
-    .p-orderlist-list {
+    .mantle-orderlist-list {
         list-style-type: none;
         margin: 0;
         padding: 0;
@@ -41,44 +41,44 @@ const styles = `
         max-height: 24rem;
     }
 
-    .p-orderlist-item {
+    .mantle-orderlist-item {
         cursor: pointer;
         overflow: hidden;
         position: relative;
     }
 
-    .p-orderlist-item .p-ink {
+    .mantle-orderlist-item .mantle-ink {
         pointer-events: none;
     }
 
-    .p-orderlist-filter {
+    .mantle-orderlist-filter {
         position: relative;
     }
 
-    .p-orderlist-filter-icon {
+    .mantle-orderlist-filter-icon {
         position: absolute;
         top: 50%;
         margin-top: -.5rem;
     }
 
-    .p-orderlist-filter-input {
+    .mantle-orderlist-filter-input {
         width: 100%;
     }
 
-    .p-orderlist.p-state-disabled .p-orderlist-item,
-    .p-orderlist.p-state-disabled .p-button {
+    .mantle-orderlist.mantle-state-disabled .mantle-orderlist-item,
+    .mantle-orderlist.mantle-state-disabled .mantle-button {
         cursor: default;
     }
 
-    .p-orderlist.p-state-disabled .p-orderlist-list {
+    .mantle-orderlist.mantle-state-disabled .mantle-orderlist-list {
         overflow: hidden;
     }
 
-    .p-orderlist .p-orderlist-droppoint {
+    .mantle-orderlist .mantle-orderlist-droppoint {
         height: 0.5rem;
     }
 
-    .p-orderlist .p-orderlist-droppoint.p-orderlist-droppoint-highlight {
+    .mantle-orderlist .mantle-orderlist-droppoint.mantle-orderlist-droppoint-highlight {
         background: var(--primary-color);
     }
 }

@@ -19,42 +19,42 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-mention {
+    .mantle-mention {
         display: inline-flex;
         position: relative;
     }
     
-    .p-autocomplete-loader {
+    .mantle-autocomplete-loader {
         position: absolute;
         top: 50%;
         margin-top: -.5rem;
     }
     
-    .p-mention .p-mention-panel {
+    .mantle-mention .mantle-mention-panel {
         min-width: 100%;
     }
     
-    .p-mention-panel {
+    .mantle-mention-panel {
         position: absolute;
         top: 0;
         left: 0;
         overflow: auto;
     }
     
-    .p-mention-items {
+    .mantle-mention-items {
         margin: 0;
         padding: 0;
         list-style-type: none;
     }
     
-    .p-mention-item {
+    .mantle-mention-item {
         cursor: pointer;
         white-space: nowrap;
         position: relative;
         overflow: hidden;
     }
     
-    .p-fluid .p-mention {
+    :is(.mantle-fluid,.p-fluid) .mantle-mention {
         display: flex;
     }
 }

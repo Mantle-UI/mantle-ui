@@ -106,7 +106,9 @@ const LIBRARY_DISPLAY_NAME = 'Mantle UI';
 
                     const component_props_ref = component.extendedTypes && component.extendedTypes[0].typeArguments && component.extendedTypes[0].typeArguments[0];
                     const component_props_id = component_props_ref && component_props_ref.reflection && component_props_ref.reflection.id;
-                    const component_properties = module_properties_group && module_properties_group.children.find((c) => (component_props_id ? c.id === component_props_id : true));
+                    const component_properties =
+                        module_properties_group &&
+                        (component_props_id ? module_properties_group.children.find((c) => c.id === component_props_id) : (module_properties_group.children.find((c) => c.name === component.name + 'Props') ?? module_properties_group.children[0]));
 
                     const props = {
                         description: '',

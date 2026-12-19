@@ -5,8 +5,8 @@ export function AccessibilityDoc() {
         <DocSectionText id="accessibility" label="Accessibility">
             <h3>Screen Reader</h3>
             <p>
-                Dock component uses the <i>menu</i> role with the <i>aria-orientation</i> and the value to describe the menu can either be provided with <i>aria-labelledby</i> or <i>aria-label</i> props. Each list item has a <i>presentation</i> role
-                whereas anchor elements have a <i>menuitem</i> role with <i>aria-label</i> referring to the label of the item and <i>aria-disabled</i> defined if the item is disabled.
+                Dock component uses the <i>menu</i> role with the <i>aria-orientation</i> and the value to describe the menu can either be provided with <i>aria-labelledby</i> or <i>aria-label</i> props. Each item has a <i>menuitem</i> role with{' '}
+                <i>aria-label</i> referring to its label and <i>aria-disabled</i> defined if the item is disabled. Keyboard focus stays with the menu, which exposes the active item via <i>aria-activedescendant</i>.
             </p>
 
             <h3>Keyboard Support</h3>

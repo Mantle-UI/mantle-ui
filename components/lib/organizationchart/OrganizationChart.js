@@ -15,7 +15,7 @@ export const OrganizationChart = React.memo(
             props
         });
 
-        useHandleStyle(OrganizationChartBase.css.styles, isUnstyled, { name: 'orgchart' });
+        useHandleStyle(OrganizationChartBase.css.styles, isUnstyled, { name: 'organizationchart' });
         const elementRef = React.useRef(null);
         const root = props.value && props.value.length ? props.value[0] : null;
 
@@ -92,18 +92,20 @@ export const OrganizationChart = React.memo(
 
         return (
             <div {...rootProps}>
-                <OrganizationChartNode
-                    hostName="OrganizationChart"
-                    node={root}
-                    nodeTemplate={props.nodeTemplate}
-                    selectionMode={props.selectionMode}
-                    onNodeClick={onNodeClick}
-                    isSelected={isSelected}
-                    togglerIcon={props.togglerIcon}
-                    ptm={ptm}
-                    cx={cx}
-                    sx={sx}
-                />
+                {root && (
+                    <OrganizationChartNode
+                        hostName="OrganizationChart"
+                        node={root}
+                        nodeTemplate={props.nodeTemplate}
+                        selectionMode={props.selectionMode}
+                        onNodeClick={onNodeClick}
+                        isSelected={isSelected}
+                        togglerIcon={props.togglerIcon}
+                        ptm={ptm}
+                        cx={cx}
+                        sx={sx}
+                    />
+                )}
             </div>
         );
     })

@@ -24,7 +24,7 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-accordion-header-link {
+    .mantle-accordion-header-link {
         cursor: pointer;
         display: flex;
         align-items: center;
@@ -33,11 +33,11 @@ const styles = `
         text-decoration: none;
     }
     
-    .p-accordion-header-link:focus {
+    .mantle-accordion-header-link:focus {
         z-index: 1;
     }
     
-    .p-accordion-header-text {
+    .mantle-accordion-header-text {
         line-height: 1;
         width: 100%;
     }
@@ -79,6 +79,7 @@ export const AccordionTabBase = ComponentBase.extend({
         headerTemplate: null,
         style: null,
         tabIndex: 0,
+        unstyled: false,
         children: undefined
     },
     getCProp: (tab, name) => ObjectUtils.getComponentProp(tab, name, AccordionTabBase.defaultProps),

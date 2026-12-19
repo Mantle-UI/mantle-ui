@@ -28,7 +28,7 @@
             display: block;
             padding: 0 2rem 1rem 2rem;
             text-align: center;
-            color: var(--surface-700);
+            color: var(--text-color-secondary);
             font-size: 1rem;
             letter-spacing: 1px;
             cursor: pointer;
@@ -110,7 +110,7 @@
 
     p {
         font-size: 1.125rem;
-        color: var(--surface-900);
+        color: var(--text-color);
         margin: 0;
     }
 }
@@ -144,7 +144,7 @@
 .doc-section-description {
     > p {
         font-size: 1.125rem;
-        color: var(--surface-900);
+        color: var(--text-color);
 
         i {
             border-radius: 6px;
@@ -218,7 +218,7 @@
 
             .px-link {
                 padding: 0.25rem 1rem 0.25rem 1rem;
-                color: var(--surface-800);
+                color: var(--text-color);
                 font-weight: 400;
                 white-space: nowrap;
                 min-width: 0;
@@ -229,7 +229,7 @@
 
             &:hover {
                 .px-link {
-                    color: var(--surface-900);
+                    color: var(--text-color);
                 }
             }
         }

@@ -14,12 +14,12 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-inputswitch {
+    .mantle-inputswitch {
         display: inline-block;
         position: relative;
     }
 
-    .p-inputswitch-input {
+    .mantle-inputswitch-input {
         appearance: none;
         position: absolute;
         inset: 0;
@@ -32,17 +32,17 @@ const styles = `
         cursor: pointer;
     }
 
-    .p-inputswitch-input:disabled {
+    .mantle-inputswitch-input:disabled {
         cursor: default;
     }
 
-    .p-inputswitch-slider {
+    .mantle-inputswitch-slider {
         position: absolute;
         inset: 0;
         pointer-events: none;
     }
 
-    .p-inputswitch-slider::before {
+    .mantle-inputswitch-slider::before {
         position: absolute;
         top: 50%;
         content: "";

@@ -3,14 +3,14 @@
 exports[`Card advanced 1`] = `
 <div>
   <div
-    class="p-card p-component"
+    class="p-card p-component mantle-card mantle-component"
     data-pc-name="card"
     data-pc-section="root"
     id="card"
     style="width: 25rem; margin-bottom: 2em;"
   >
     <div
-      class="p-card-header"
+      class="p-card-header mantle-card-header"
       data-pc-section="header"
     >
       <img
@@ -19,23 +19,23 @@ exports[`Card advanced 1`] = `
       />
     </div>
     <div
-      class="p-card-body"
+      class="p-card-body mantle-card-body"
       data-pc-section="body"
     >
       <div
-        class="p-card-title"
+        class="p-card-title mantle-card-title"
         data-pc-section="title"
       >
         Advanced Card
       </div>
       <div
-        class="p-card-subtitle"
+        class="p-card-subtitle mantle-card-subtitle"
         data-pc-section="subtitle"
       >
         Subtitle
       </div>
       <div
-        class="p-card-content"
+        class="p-card-content mantle-card-content"
         data-pc-section="content"
       >
         <p>
@@ -43,22 +43,22 @@ exports[`Card advanced 1`] = `
         </p>
       </div>
       <div
-        class="p-card-footer"
+        class="p-card-footer mantle-card-footer"
         data-pc-section="footer"
       >
         <span>
           <button
             aria-label="Save"
-            class="p-button p-component"
+            class="p-button p-component mantle-button mantle-component"
             data-pc-name="button"
             data-pc-section="root"
           >
             <span
-              class="p-button-icon p-c p-button-icon-left pi pi-check"
+              class="p-button-icon p-c p-button-icon-left mantle-button-icon mantle-c mantle-button-icon-left pi pi-check"
               data-pc-section="icon"
             />
             <span
-              class="p-button-label p-c"
+              class="p-button-label p-c mantle-button-label mantle-c"
               data-pc-section="label"
             >
               Save
@@ -66,16 +66,16 @@ exports[`Card advanced 1`] = `
           </button>
           <button
             aria-label="Cancel"
-            class="p-button-secondary ml-2 p-button p-component"
+            class="p-button-secondary ml-2 p-button p-component mantle-button mantle-component mantle-button-secondary"
             data-pc-name="button"
             data-pc-section="root"
           >
             <span
-              class="p-button-icon p-c p-button-icon-left pi pi-times"
+              class="p-button-icon p-c p-button-icon-left mantle-button-icon mantle-c mantle-button-icon-left pi pi-times"
               data-pc-section="icon"
             />
             <span
-              class="p-button-label p-c"
+              class="p-button-label p-c mantle-button-label mantle-c"
               data-pc-section="label"
             >
               Cancel
@@ -91,12 +91,12 @@ exports[`Card advanced 1`] = `
 exports[`Card default 1`] = `
 <div>
   <div
-    class="p-card p-component"
+    class="p-card p-component mantle-card mantle-component"
     data-pc-name="card"
     data-pc-section="root"
   >
     <div
-      class="p-card-body"
+      class="p-card-body mantle-card-body"
       data-pc-section="body"
     />
   </div>
@@ -106,28 +106,28 @@ exports[`Card default 1`] = `
 exports[`Card subtitle 1`] = `
 <div>
   <div
-    class="p-card p-component"
+    class="p-card p-component mantle-card mantle-component"
     data-pc-name="card"
     data-pc-section="root"
   >
     <div
-      class="p-card-body"
+      class="p-card-body mantle-card-body"
       data-pc-section="body"
     >
       <div
-        class="p-card-title"
+        class="p-card-title mantle-card-title"
         data-pc-section="title"
       >
         subtitle
       </div>
       <div
-        class="p-card-subtitle"
+        class="p-card-subtitle mantle-card-subtitle"
         data-pc-section="subtitle"
       >
         subtitle
       </div>
       <div
-        class="p-card-content"
+        class="p-card-content mantle-card-content"
         data-pc-section="content"
       >
         Content
@@ -140,22 +140,22 @@ exports[`Card subtitle 1`] = `
 exports[`Card title 1`] = `
 <div>
   <div
-    class="p-card p-component"
+    class="p-card p-component mantle-card mantle-component"
     data-pc-name="card"
     data-pc-section="root"
   >
     <div
-      class="p-card-body"
+      class="p-card-body mantle-card-body"
       data-pc-section="body"
     >
       <div
-        class="p-card-title"
+        class="p-card-title mantle-card-title"
         data-pc-section="title"
       >
         Simple Card
       </div>
       <div
-        class="p-card-content"
+        class="p-card-content mantle-card-content"
         data-pc-section="content"
       >
         Content

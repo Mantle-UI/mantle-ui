@@ -10,7 +10,7 @@ import { MultiSelectItem } from './MultiSelectItem';
 
 export const MultiSelectPanel = React.memo(
     React.forwardRef((props, ref) => {
-        const virtualScrollerRef = React.useRef(null);
+        const virtualScrollerRef = props.virtualScrollerRef;
         const filterInputRef = React.useRef(null);
         const mergeProps = useMergeProps();
         const context = React.useContext(MantleContext);
@@ -29,7 +29,7 @@ export const MultiSelectPanel = React.memo(
                     const selectedIndex = props.getSelectedOptionIndex();
 
                     if (selectedIndex !== -1) {
-                        setTimeout(() => virtualScrollerRef.current.scrollToIndex(selectedIndex), 0);
+                        setTimeout(() => virtualScrollerRef.current?.scrollToIndex(selectedIndex), 0);
                     }
                 }
             });
@@ -44,7 +44,7 @@ export const MultiSelectPanel = React.memo(
         };
 
         const onFilterInputChange = (event) => {
-            if (virtualScrollerRef.current) {
+            if (virtualScrollerRef.current && !props.virtualScrollerOptions?.lazy) {
                 virtualScrollerRef.current.scrollToIndex(0);
             }
 
@@ -60,6 +60,8 @@ export const MultiSelectPanel = React.memo(
                 <MultiSelectHeader
                     hostName={props.hostName}
                     id={props.id}
+                    listId={props.listId}
+                    activeOptionId={props.activeOptionId}
                     filter={props.filter}
                     filterRef={filterInputRef}
                     filterValue={props.filterValue}
@@ -93,7 +95,7 @@ export const MultiSelectPanel = React.memo(
             if (props.panelFooterTemplate) {
                 const content = ObjectUtils.getJSXElement(props.panelFooterTemplate, props, props.onOverlayHide);
 
-                return <div className="p-multiselect-footer">{content}</div>;
+                return <div className="p-multiselect-footer mantle-multi-select-footer">{content}</div>;
             }
 
             return null;
@@ -170,6 +172,7 @@ export const MultiSelectPanel = React.memo(
                 <MultiSelectItem
                     hostName={props.hostName}
                     key={optionKey}
+                    id={props.listId ? `${props.listId}-option-${index}` : undefined}
                     focusedOptionIndex={props.focusedOptionIndex}
                     label={optionLabel}
                     option={option}
@@ -206,7 +209,7 @@ export const MultiSelectPanel = React.memo(
                         className: classNames('p-multiselect-items-wrapper', props.virtualScrollerOptions.className),
                         items: props.visibleOptions,
                         autoSize: true,
-                        onLazyLoad: (event) => props.virtualScrollerOptions.onLazyLoad({ ...event, ...{ filter: props.filterValue } }),
+                        onLazyLoad: (event) => props.virtualScrollerOptions.onLazyLoad?.({ ...event, filter: props.committedFilter }),
                         itemTemplate: (item, options) => item && createItem(item, options.index, options),
                         contentTemplate: (options) => {
                             const content = isEmptyFilter() ? createEmptyFilter() : options.children;
@@ -230,7 +233,7 @@ export const MultiSelectPanel = React.memo(
                     }
                 };
 
-                return <VirtualScroller ref={virtualScrollerRef} {...virtualScrollerProps} pt={ptm('virtualScroller')} __parentMetadata={{ parent: props.metaData }} />;
+                return <VirtualScroller key={props.virtualScrollerOptions.lazy ? props.committedFilter : undefined} ref={virtualScrollerRef} {...virtualScrollerProps} pt={ptm('virtualScroller')} __parentMetadata={{ parent: props.metaData }} />;
             }
 
             const items = createItems();

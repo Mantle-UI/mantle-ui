@@ -4,9 +4,7 @@ import { DocSectionText } from '@/components/doc/common/docsectiontext';
 export function AccessibilityDoc() {
     const code = {
         basic: `
-<Toolbar aria-label="Actions">
-    Content
-</Toolbar>
+<Toolbar aria-label="Actions" start={<button type="button">New record</button>} />
     `
     };
 
@@ -15,7 +13,7 @@ export function AccessibilityDoc() {
             <h3>Screen Reader</h3>
             <p>
                 Toolbar uses <i>toolbar</i> role for the root element, <i>aria-orientation</i> is not included as it defaults to <i>horizontal</i>. Any valid attribute is passed to the root element so you may add additional properties like{' '}
-                <i>aria-labelledby</i> and <i>aria-labelled</i> to define the element if required.
+                <i>aria-labelledby</i> and <i>aria-label</i> to define the element if required.
             </p>
 
             <DocSectionCode code={code} hideToggleCode import hideStackBlitz />

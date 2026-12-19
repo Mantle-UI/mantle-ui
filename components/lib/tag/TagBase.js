@@ -13,19 +13,19 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-tag {
+    .mantle-tag {
         display: inline-flex;
         align-items: center;
         justify-content: center;
     }
     
-    .p-tag-icon,
-    .p-tag-value,
-    .p-tag-icon.pi {
+    .mantle-tag-icon,
+    .mantle-tag-value,
+    .mantle-tag-icon.pi {
         line-height: 1.5;
     }
     
-    .p-tag.p-tag-rounded {
+    .mantle-tag.mantle-tag-rounded {
         border-radius: 10rem;
     }
 }

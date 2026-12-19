@@ -30,6 +30,7 @@ export const TreeSelectPanel = React.forwardRef((props, ref) => {
             {
                 className: cx('panel', { panelProps: props, context }),
                 style: props.panelStyle,
+                dir: props.direction || undefined,
                 onKeyDown: onKeyDown,
                 onClick: props.onClick
             },

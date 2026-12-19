@@ -34,14 +34,14 @@ export const FieldsetBase = ComponentBase.extend({
         },
         styles: `
         @layer primereact {
-            .p-fieldset-legend > a,
-            .p-fieldset-legend > span {
+            .mantle-fieldset-legend > a,
+            .mantle-fieldset-legend > span {
                 display: flex;
                 align-items: center;
                 justify-content: center;
             }
             
-            .p-fieldset-toggleable .p-fieldset-legend a {
+            .mantle-fieldset-toggleable .mantle-fieldset-legend a {
                 cursor: pointer;
                 user-select: none;
                 overflow: hidden;
@@ -49,7 +49,7 @@ export const FieldsetBase = ComponentBase.extend({
                 text-decoration: none;
             }
             
-            .p-fieldset-legend-text {
+            .mantle-fieldset-legend-text {
                 line-height: 1;
             }
         }

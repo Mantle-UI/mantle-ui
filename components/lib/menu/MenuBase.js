@@ -4,20 +4,20 @@ import { classNames } from '../utils/Utils';
 
 const styles = `
 @layer primereact {
-    .p-menu-overlay {
+    .mantle-menu-overlay {
         position: absolute;
         /* Github #3122: Prevent animation flickering  */
         top: -9999px;
         left: -9999px;
     }
 
-    .p-menu ul {
+    .mantle-menu ul {
         margin: 0;
         padding: 0;
         list-style: none;
     }
 
-    .p-menu .p-menuitem-link {
+    .mantle-menu .mantle-menuitem-link {
         cursor: pointer;
         display: flex;
         align-items: center;
@@ -26,7 +26,7 @@ const styles = `
         position: relative;
     }
 
-    .p-menu .p-menuitem-text {
+    .mantle-menu .mantle-menuitem-text {
         line-height: 1;
     }
 }

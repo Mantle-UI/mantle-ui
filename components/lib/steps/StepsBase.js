@@ -19,25 +19,25 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-steps {
+    .mantle-steps {
         position: relative;
     }
 
-    .p-steps ol {
+    .mantle-steps ol {
         padding: 0;
         margin: 0;
         list-style-type: none;
         display: flex;
     }
 
-    .p-steps-item {
+    .mantle-steps-item {
         position: relative;
         display: flex;
         justify-content: center;
         flex: 1 1 auto;
     }
 
-    .p-steps-item .p-menuitem-link {
+    .mantle-steps-item .mantle-menuitem-link {
         display: inline-flex;
         flex-direction: column;
         align-items: center;
@@ -45,25 +45,25 @@ const styles = `
         text-decoration: none;
     }
 
-    .p-steps.p-readonly .p-steps-item {
+    .mantle-steps.mantle-readonly .mantle-steps-item {
         cursor: auto;
     }
 
-    .p-steps-item.p-steps-current .p-menuitem-link {
+    .mantle-steps-item.mantle-steps-current .mantle-menuitem-link {
         cursor: default;
     }
 
-    .p-steps-title {
+    .mantle-steps-title {
         white-space: nowrap;
     }
 
-    .p-steps-number {
+    .mantle-steps-number {
         display: flex;
         align-items: center;
         justify-content: center;
     }
 
-    .p-steps-title {
+    .mantle-steps-title {
         display: block;
     }
 }

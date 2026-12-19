@@ -446,6 +446,8 @@ export { Inplace, InplaceDisplay, InplaceContent } from './inplace/inplace';
 export type { InplacePassThroughType, InplacePassThroughMethodOptions, InplacePassThroughOptions, InplaceState, InplaceToggleEvent, InplaceProps, InplaceDisplayProps, InplaceContentProps } from './inplace/inplace';
 export { InputMask } from './inputmask/inputmask';
 export type { InputMaskCompleteEvent, InputMaskChangeEvent, InputMaskProps } from './inputmask/inputmask';
+export { InputGroup, InputGroupAddon } from './inputgroup/inputgroup';
+export type { InputGroupPassThroughOptions, InputGroupAddonPassThroughOptions, InputGroupProps, InputGroupAddonProps } from './inputgroup/inputgroup';
 export { InputIcon } from './inputicon/InputIcon';
 export type { InputIconPassThroughType, InputIconPassThroughMethodOptions, InputIconPassThroughOptions, InputIconProps } from './inputicon/InputIcon';
 export { InputOtp } from './inputotp/inputotp';
@@ -688,8 +690,6 @@ export { Terminal } from './terminal/terminal';
 export type { TerminalPassThroughType, TerminalState, TerminalPassThroughMethodOptions, TerminalPassThroughOptions, TerminalProps } from './terminal/terminal';
 export { TerminalService } from './terminalservice/terminalservice';
 export type { TerminalServiceOptions } from './terminalservice/terminalservice';
-export { definePreset, resolvePreset, createThemeCss, createPresetCss, createComponentThemeCss, applyPreset, usePreset, removePreset, updatePreset, updatePrimaryPalette, updateSurfacePalette, $dt, Aura, Theme } from './themes/themes';
-export type { AuraTokenPath, MantleThemeCssContext, MantleThemeCss, MantleComponentTokens, MantleTokenPath, ComponentThemeProps, MantleThemePreset, MantleThemeOptions, DesignToken } from './themes/themes';
 export { TieredMenu } from './tieredmenu/tieredmenu';
 export type { TieredMenuPassThroughType, TieredMenuPassThroughTransitionType, TieredMenuPassThroughMethodOptions, TieredMenuPassThroughOptions, TieredMenuState, TieredMenuContext, TieredMenuProps } from './tieredmenu/tieredmenu';
 export { Timeline } from './timeline/timeline';
@@ -774,7 +774,7 @@ export type {
 } from './treetable/treetable';
 export { TriStateCheckbox } from './tristatecheckbox/tristatecheckbox';
 export type { TriStateCheckboxPassThroughType, TriStateCheckboxPassThroughMethodOptions, TriStateCheckboxPassThroughOptions, TriStateCheckboxChangeEvent, TriStateCheckboxProps } from './tristatecheckbox/tristatecheckbox';
-export { classNames, mergeProps, EventBus, mask, UniqueComponentId, DomHandler, ObjectUtils, IconUtils, ZIndexUtils } from './utils/utils';
+export { classNames, mergeProps, EventBus, mask, UniqueComponentId, withMantleClassNames, mantleCssSelectors, mantleTransitionClassNames, DomHandler, ObjectUtils, IconUtils, ZIndexUtils } from './utils/utils';
 export type { IconOptions, IconType, TemplateType, PassThroughType } from './utils/utils';
 export { VirtualScroller } from './virtualscroller/virtualscroller';
 export type {
@@ -793,3 +793,5 @@ export type {
     VirtualScrollerLazyEvent,
     VirtualScrollerProps
 } from './virtualscroller/virtualscroller';
+
+export type { AuraTokenPath, MantleThemeCssContext, MantleThemeCss, MantleComponentTokens, MantleTokenPath, ComponentThemeProps, MantleThemePreset, MantleThemeOptions, DesignToken } from './themes/themes';

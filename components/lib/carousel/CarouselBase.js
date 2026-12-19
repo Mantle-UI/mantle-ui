@@ -3,19 +3,19 @@ import { classNames } from '../utils/Utils';
 
 const styles = `
 @layer primereact {
-    .p-carousel {
+    .mantle-carousel {
         display: flex;
         flex-direction: column;
     }
     
-    .p-carousel-content {
+    .mantle-carousel-content {
         display: flex;
         flex-direction: column;
         overflow: auto;
     }
     
-    .p-carousel-prev,
-    .p-carousel-next {
+    .mantle-carousel-prev,
+    .mantle-carousel-next {
         align-self: center;
         flex-grow: 0;
         flex-shrink: 0;
@@ -26,50 +26,71 @@ const styles = `
         position: relative;
     }
     
-    .p-carousel-container {
+    .mantle-carousel-container {
         display: flex;
         flex-direction: row;
     }
     
-    .p-carousel-items-content {
+    .mantle-carousel-items-content {
         overflow: hidden;
         width: 100%;
     }
     
-    .p-carousel-items-container {
+    .mantle-carousel-horizontal .mantle-carousel-items-content {
+        touch-action: pan-y pinch-zoom;
+    }
+
+    .mantle-carousel-vertical .mantle-carousel-items-content {
+        touch-action: pan-x pinch-zoom;
+    }
+
+    .mantle-carousel-navigator-icon-default:dir(rtl) {
+        transform: scaleX(-1);
+    }
+
+    @media (forced-colors: active) {
+        .mantle-carousel-prev:focus-visible,
+        .mantle-carousel-next:focus-visible,
+        .mantle-carousel-indicator > button:focus-visible {
+            outline: 2px solid Highlight;
+            outline-offset: -2px;
+        }
+    }
+
+    .mantle-carousel-items-container {
         display: flex;
         flex-direction: row;
     }
     
-    .p-carousel-indicators {
+    .mantle-carousel-indicators {
         display: flex;
         flex-direction: row;
         justify-content: center;
         flex-wrap: wrap;
     }
     
-    .p-carousel-indicator > button {
+    .mantle-carousel-indicator > button {
         display: flex;
         align-items: center;
         justify-content: center;
     }
     
     /* Vertical */
-    .p-carousel-vertical .p-carousel-container {
+    .mantle-carousel-vertical .mantle-carousel-container {
         flex-direction: column;
     }
     
-    .p-carousel-vertical .p-carousel-items-container {
+    .mantle-carousel-vertical .mantle-carousel-items-container {
         flex-direction: column;
         height: 100%;
     }
     
     /* Keyboard Support */
-    .p-items-hidden .p-carousel-item {
+    .mantle-items-hidden .mantle-carousel-item {
         visibility: hidden;
     }
     
-    .p-items-hidden .p-carousel-item.p-carousel-item-active {
+    .mantle-items-hidden .mantle-carousel-item.mantle-carousel-item-active {
         visibility: visible;
     }
 }

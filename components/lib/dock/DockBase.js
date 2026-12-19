@@ -26,7 +26,7 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-dock {
+    .mantle-dock {
         position: absolute;
         z-index: 1;
         display: flex;
@@ -35,12 +35,12 @@ const styles = `
         pointer-events: none;
     }
 
-    .p-dock-list-container {
+    .mantle-dock-list-container {
         display: flex;
         pointer-events: auto;
     }
 
-    .p-dock-list {
+    .mantle-dock-list {
         margin: 0;
         padding: 0;
         list-style: none;
@@ -50,12 +50,20 @@ const styles = `
         pointer-events: auto;
     }
 
-    .p-dock-magnification .p-dock-item {
+    @media (forced-colors: active) {
+        .mantle-dock-list:focus-visible,
+        .mantle-dock-list:focus-visible .mantle-dock-item.mantle-focus .mantle-dock-action {
+            outline: 2px solid Highlight;
+            outline-offset: -2px;
+        }
+    }
+
+    .mantle-dock-magnification .mantle-dock-item {
         transition: all .2s cubic-bezier(0.4, 0, 0.2, 1);
         will-change: transform;
     }
 
-    .p-dock-action {
+    .mantle-dock-action {
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -65,83 +73,83 @@ const styles = `
         cursor: default;
     }
 
-    .p-dock-magnification .p-dock-item-second-prev,
-    .p-dock-magnification .p-dock-item-second-next {
+    .mantle-dock-magnification .mantle-dock-item-second-prev,
+    .mantle-dock-magnification .mantle-dock-item-second-next {
         transform: scale(1.2);
     }
 
-    .p-dock-magnification .p-dock-item-prev,
-    .p-dock-magnification .p-dock-item-next {
+    .mantle-dock-magnification .mantle-dock-item-prev,
+    .mantle-dock-magnification .mantle-dock-item-next {
         transform: scale(1.4);
     }
 
-    .p-dock-magnification .p-dock-item-current {
+    .mantle-dock-magnification .mantle-dock-item-current {
         transform: scale(1.6);
         z-index: 1;
     }
 
     /* Position */
     /* top */
-    .p-dock-top {
+    .mantle-dock-top {
         left: 0;
         top: 0;
         width: 100%;
     }
 
-    .p-dock-top.p-dock-magnification .p-dock-item {
+    .mantle-dock-top.mantle-dock-magnification .mantle-dock-item {
         transform-origin: center top;
     }
 
-    .p-dock-top .p-dock-list-container {
+    .mantle-dock-top .mantle-dock-list-container {
         flex-direction: column-reverse;
     }
 
     /* bottom */
-    .p-dock-bottom {
+    .mantle-dock-bottom {
         left: 0;
         bottom: 0;
         width: 100%;
     }
 
-    .p-dock-bottom.p-dock-magnification .p-dock-item {
+    .mantle-dock-bottom.mantle-dock-magnification .mantle-dock-item {
         transform-origin: center bottom;
     }
 
-    .p-dock-bottom .p-dock-list-container {
+    .mantle-dock-bottom .mantle-dock-list-container {
         flex-direction: column;
     }
 
     /* right */
-    .p-dock-right {
+    .mantle-dock-right {
         right: 0;
         top: 0;
         height: 100%;
     }
 
-    .p-dock-right.p-dock-magnification .p-dock-item {
+    .mantle-dock-right.mantle-dock-magnification .mantle-dock-item {
         transform-origin: center right;
     }
 
-    .p-dock-right .p-dock-list {
+    .mantle-dock-right .mantle-dock-list {
         flex-direction: column;
     }
 
     /* left */
-    .p-dock-left {
+    .mantle-dock-left {
         left: 0;
         top: 0;
         height: 100%;
     }
 
-    .p-dock-left.p-dock-magnification .p-dock-item {
+    .mantle-dock-left.mantle-dock-magnification .mantle-dock-item {
         transform-origin: center left;
     }
 
-    .p-dock-left .p-dock-list {
+    .mantle-dock-left .mantle-dock-list {
         flex-direction: column;
     }
 
-    .p-dock-left .p-dock-list-container {
+    .mantle-dock-left .mantle-dock-list-container {
         flex-direction: row-reverse;
     }
 }

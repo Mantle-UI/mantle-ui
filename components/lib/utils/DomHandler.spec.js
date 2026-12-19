@@ -95,3 +95,26 @@ describe('DomHandler.flipfitCollision', () => {
         expect(element).toHaveStyle({ top: `${expectedTop}px`, left: '300px' });
     });
 });
+
+describe('DomHandler.getCursorOffset', () => {
+    it('measures literal textarea text with explicit line breaks', () => {
+        const input = document.createElement('textarea');
+        const append = jest.spyOn(document.body, 'appendChild');
+
+        try {
+            DomHandler.getCursorOffset(input, 'A & B <strong>example</strong>\r\nsecond\rthird\n', 'end', '@');
+
+            const [call] = append.mock.calls;
+            const [ghost] = call;
+            const [first, br1, second, br2, third, br3] = ghost.childNodes;
+
+            expect(first).toHaveProperty('textContent', 'A & B <strong>example</strong>');
+            expect(ghost.querySelector('strong')).toBeNull();
+            expect([br1, br2, br3].every((node) => node.nodeName === 'BR')).toBe(true);
+            expect([second.textContent, third.textContent]).toEqual(['second', 'third']);
+            expect(ghost.parentNode).toBeNull();
+        } finally {
+            append.mockRestore();
+        }
+    });
+});

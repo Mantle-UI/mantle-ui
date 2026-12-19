@@ -36,23 +36,23 @@ export const KnobBase = ComponentBase.extend({
                 })
         },
         styles: `
-        @keyframes dash-frame {
+        @keyframes mantle-knob-dash {
             100% {
                 stroke-dashoffset: 0;
             }
         }
         @layer primereact {
-            .p-knob-range {
+            .mantle-knob-range {
                 fill: none;
                 transition: stroke .1s ease-in;
                 cursor: pointer;
             }
-            .p-knob-value {
-                animation-name: dash-frame;
+            .mantle-knob-value {
+                animation-name: mantle-knob-dash;
                 animation-fill-mode: forwards;
                 fill: none;
             }
-            .p-knob-text {
+            .mantle-knob-text {
                 font-size: 1.3rem;
                 text-align: center;
             }

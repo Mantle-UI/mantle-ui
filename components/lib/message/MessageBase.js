@@ -24,23 +24,23 @@ export const MessageBase = ComponentBase.extend({
         },
         styles: `
         @layer primereact {
-            .p-inline-message {
+            .mantle-inline-message {
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
                 vertical-align: top;
             }
 
-            .p-inline-message-icon {
+            .mantle-inline-message-icon {
                 flex-shrink: 0;
             }
             
-            .p-inline-message-icon-only .p-inline-message-text {
+            .mantle-inline-message-icon-only .mantle-inline-message-text {
                 visibility: hidden;
                 width: 0;
             }
             
-            .p-fluid .p-inline-message {
+            :is(.mantle-fluid,.p-fluid) .mantle-inline-message {
                 display: flex;
             }        
         }

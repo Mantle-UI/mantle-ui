@@ -216,7 +216,7 @@ describe('ColorPicker alpha values', () => {
         if (property === 'value') {
             rerender(<ColorPicker inline alpha value="0000ff40" onChange={onChange} />);
             expect(screen.getByRole('slider', { name: 'Opacity' })).toHaveValue('25');
-            expect(container.querySelector('.p-colorpicker-alpha-preview').style.getPropertyValue('--p-colorpicker-preview-color')).toBe(`rgba(0, 0, 255, ${64 / 255})`);
+            expect(container.querySelector('.p-colorpicker-alpha-preview').style.getPropertyValue('--mantle-colorpicker-preview-color')).toBe(`rgba(0, 0, 255, ${64 / 255})`);
         } else {
             rerender(<ColorPicker inline alpha={false} value="ff0000" onChange={onChange} />);
             expect(screen.queryByRole('slider', { name: 'Opacity' })).not.toBeInTheDocument();
@@ -264,6 +264,41 @@ describe('ColorPicker alpha values', () => {
         expect(screen.getByRole('slider', { name: 'Opacity' })).toHaveValue('50');
     });
 
+    it.each([
+        ['hex', 'ff000080', '80'],
+        ['rgb', { r: 255, g: 0, b: 0, a: 0.5 }, 0.5],
+        ['hsb', { h: 0, s: 100, b: 100, a: 0.5 }, 0.5]
+    ])('continues a held %s drag when the parent acknowledges an earlier color', (format, value, opacity) => {
+        const onChange = jest.fn();
+        const picker = (selectedValue) => <ColorPicker inline alpha format={format} value={selectedValue} onChange={onChange} />;
+        const { container, rerender } = render(picker(value));
+        const selector = container.querySelector('.p-colorpicker-color-selector');
+
+        rectangle(selector);
+        fireEvent.mouseDown(selector, { clientX: 75, clientY: 75 });
+        fireEvent.mouseMove(document, { clientX: 100, clientY: 50 });
+
+        const earlierValue = onChange.mock.calls[0][0].value;
+
+        expect(onChange.mock.calls[1][0].value).not.toEqual(earlierValue);
+        const handle = container.querySelector('.p-colorpicker-color-handle');
+        const latestPosition = [handle.style.left, handle.style.top];
+
+        rerender(picker(earlierValue));
+        expect([handle.style.left, handle.style.top]).toEqual(latestPosition);
+        fireEvent.mouseMove(document, { clientX: 125, clientY: 25 });
+        expect(onChange).toHaveBeenCalledTimes(3);
+        expect(onChange.mock.calls[2][0].value).not.toEqual(earlierValue);
+
+        for (const [{ value: emitted }] of onChange.mock.calls) {
+            expect(typeof emitted === 'string' ? emitted.slice(-2) : emitted.a).toBe(opacity);
+        }
+
+        fireEvent.mouseUp(document);
+        fireEvent.mouseMove(document, { clientX: 150, clientY: 60 });
+        expect(onChange).toHaveBeenCalledTimes(3);
+    });
+
     it('uses defaultColor as hex even with an object value format', () => {
         const onChange = jest.fn();
 
@@ -295,10 +330,10 @@ describe('ColorPicker alpha values', () => {
         const { container } = render(<ColorPicker inline alpha format={format} value={value} onChange={onChange} />);
         const preview = container.querySelector('.p-colorpicker-alpha-preview');
 
-        expect(preview.style.getPropertyValue('--p-colorpicker-preview-color')).toBe('rgba(0, 17, 119, 1)');
+        expect(preview.style.getPropertyValue('--mantle-colorpicker-preview-color')).toBe('rgba(0, 17, 119, 1)');
         fireEvent.change(screen.getByRole('slider', { name: 'Opacity' }), { target: { value: '50' } });
         expect(onChange.mock.lastCall[0].value).toEqual(expected);
-        expect(preview.style.getPropertyValue('--p-colorpicker-preview-color')).toBe('rgba(0, 17, 119, 0.5)');
+        expect(preview.style.getPropertyValue('--mantle-colorpicker-preview-color')).toBe('rgba(0, 17, 119, 0.5)');
     });
 });
 
@@ -313,17 +348,17 @@ describe('ColorPicker opacity interaction', () => {
         const slider = screen.getByRole('slider', { name: 'Opacity' });
 
         expect(preview).toBeVisible();
-        expect(preview.style.getPropertyValue('--p-colorpicker-preview-color')).toBe('rgba(255, 0, 0, 0.5)');
+        expect(preview.style.getPropertyValue('--mantle-colorpicker-preview-color')).toBe('rgba(255, 0, 0, 0.5)');
         fireEvent.change(slider, { target: { value: '0' } });
-        expect(preview.style.getPropertyValue('--p-colorpicker-preview-color')).toBe('rgba(255, 0, 0, 0)');
+        expect(preview.style.getPropertyValue('--mantle-colorpicker-preview-color')).toBe('rgba(255, 0, 0, 0)');
         fireEvent.change(slider, { target: { value: '100' } });
-        expect(preview.style.getPropertyValue('--p-colorpicker-preview-color')).toBe('rgba(255, 0, 0, 1)');
+        expect(preview.style.getPropertyValue('--mantle-colorpicker-preview-color')).toBe('rgba(255, 0, 0, 1)');
         const panel = inline ? container : preview.closest('.p-colorpicker-panel');
 
         selectGreen(panel);
-        expect(preview.style.getPropertyValue('--p-colorpicker-preview-color')).toBe('rgba(0, 255, 0, 1)');
+        expect(preview.style.getPropertyValue('--mantle-colorpicker-preview-color')).toBe('rgba(0, 255, 0, 1)');
 
-        if (!inline) expect(inputRef.current.style.getPropertyValue('--p-colorpicker-preview-color')).toBe('rgba(0, 255, 0, 1)');
+        if (!inline) expect(inputRef.current.style.getPropertyValue('--mantle-colorpicker-preview-color')).toBe('rgba(0, 255, 0, 1)');
     });
 
     it('provides a labelled native percent slider and supports a translated label', () => {

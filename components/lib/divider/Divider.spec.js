@@ -1,4 +1,5 @@
 import '@testing-library/jest-dom';
+import { render, screen } from '@testing-library/react';
 import { Divider } from './Divider';
 
 import { snapshot } from '../../test';
@@ -13,4 +14,13 @@ describe('Divider', () => {
     snapshot(<Divider layout="vertical" align="bottom" />, 'vertical bottom');
     snapshot(<Divider type="dashed" />, 'type dashed');
     snapshot(<Divider type="dotted" />, 'type dotted');
+
+    it.each([false, true])('keeps the submitted class and style when unstyled=%s', (unstyled) => {
+        render(<Divider unstyled={unstyled} className="custom-divider" style={{ marginTop: '12px' }} />);
+
+        const divider = screen.getByRole('separator');
+
+        expect(divider).toHaveClass('custom-divider');
+        expect(divider).toHaveStyle({ marginTop: '12px' });
+    });
 });

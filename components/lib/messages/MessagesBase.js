@@ -3,42 +3,42 @@ import { classNames } from '../utils/Utils';
 
 const styles = `
 @layer primereact {
-    .p-message-wrapper {
+    .mantle-message-wrapper {
         display: flex;
         align-items: center;
     }
 
-    .p-message-icon {
+    .mantle-message-icon {
         flex-shrink: 0;
     }
     
-    .p-message-close {
+    .mantle-message-close {
         display: flex;
         align-items: center;
         justify-content: center;
     }
     
-    .p-message-close.p-link {
+    .mantle-message-close.mantle-link {
         margin-left: auto;
         overflow: hidden;
         position: relative;
     }
     
-    .p-message-enter {
+    .mantle-message-enter {
         opacity: 0;
     }
     
-    .p-message-enter-active {
+    .mantle-message-enter-active {
         opacity: 1;
         transition: opacity .3s;
     }
     
-    .p-message-exit {
+    .mantle-message-exit {
         opacity: 1;
         max-height: 1000px;
     }
     
-    .p-message-exit-active {
+    .mantle-message-exit-active {
         opacity: 0;
         max-height: 0;
         margin: 0;
@@ -46,7 +46,7 @@ const styles = `
         transition: max-height .3s cubic-bezier(0, 1, 0, 1), opacity .3s, margin .3s;
     }
     
-    .p-message-exit-active .p-message-close {
+    .mantle-message-exit-active .mantle-message-close {
         display: none;
     }
 }

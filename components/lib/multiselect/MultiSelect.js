@@ -7,8 +7,9 @@ import { SpinnerIcon } from '../icons/spinner';
 import { TimesIcon } from '../icons/times';
 import { TimesCircleIcon } from '../icons/timescircle';
 import { OverlayService } from '../overlayservice/OverlayService';
+import { encodeThemeId, useThemeId } from '../themes/ThemeScope';
 import { Tooltip } from '../tooltip/Tooltip';
-import { DomHandler, IconUtils, ObjectUtils, UniqueComponentId, ZIndexUtils, classNames } from '../utils/Utils';
+import { DomHandler, IconUtils, ObjectUtils, ZIndexUtils, classNames } from '../utils/Utils';
 import { MultiSelectBase } from './MultiSelectBase';
 import { MultiSelectPanel } from './MultiSelectPanel';
 
@@ -17,12 +18,16 @@ export const MultiSelect = React.memo(
         const mergeProps = useMergeProps();
         const context = React.useContext(MantleContext);
         const props = MultiSelectBase.getProps(inProps, context);
+        const generatedInputId = encodeThemeId(useThemeId());
+        const inputId = props.inputId ?? (generatedInputId ? `mantle-multiselect-${generatedInputId}` : undefined);
+        const listId = inputId ? `${inputId}-multi-selectbox` : undefined;
         const [focusedOptionIndex, setFocusedOptionIndex] = React.useState(-1);
         const [clicked, setClicked] = React.useState(false);
         const [filterValue, filterState, setFilterState] = useDebounce('', props.filterDelay || 0);
         const [startRangeIndex, setStartRangeIndex] = React.useState(-1);
         const [focusedState, setFocusedState] = React.useState(false);
         const [overlayVisibleState, setOverlayVisibleState] = React.useState(props.inline);
+        const listVisible = props.inline || overlayVisibleState;
         const elementRef = React.useRef(null);
         const searchValue = React.useRef(null);
         const searchTimeout = React.useRef(null);
@@ -31,6 +36,8 @@ export const MultiSelect = React.memo(
         const inputRef = React.useRef(props.inputRef);
         const labelContainerRef = React.useRef(null);
         const overlayRef = React.useRef(null);
+        const virtualScrollerRef = React.useRef(null);
+        const virtualScrollAlignment = React.useRef({ index: -1, viewport: null, cancel: null });
         const labelRef = React.useRef(null);
         const hasFilter = filterState && filterState.trim().length > 0;
         const empty = ObjectUtils.isEmpty(props.value);
@@ -330,7 +337,7 @@ export const MultiSelect = React.memo(
 
                     if (event.currentTarget !== inputRef.current && focusedOptionIndex === -1) {
                         const panelElement = overlayRef.current;
-                        const wrapperElement = panelElement && panelElement.querySelector('.p-multiselect-items-wrapper');
+                        const wrapperElement = panelElement && panelElement.querySelector('.mantle-multi-select-items-wrapper');
 
                         if (wrapperElement) {
                             const pageAmount = Math.max(1, wrapperElement.clientHeight - 40);
@@ -474,6 +481,7 @@ export const MultiSelect = React.memo(
                     }
 
                     hide();
+                    DomHandler.focus(inputRef.current);
                     break;
 
                 case 'Tab':
@@ -530,6 +538,7 @@ export const MultiSelect = React.memo(
         };
 
         const onFilterInputChange = (event) => {
+            cancelVirtualScrollAlignment();
             const filter = event.query;
 
             setFilterState(filter);
@@ -543,13 +552,42 @@ export const MultiSelect = React.memo(
         };
 
         const resetFilter = () => {
+            cancelVirtualScrollAlignment();
             setFilterState('');
             props.onFilter && props.onFilter({ filter: '' });
+        };
+
+        const cancelVirtualScrollAlignment = () => {
+            const alignment = virtualScrollAlignment.current;
+
+            alignment.cancel?.();
+            alignment.cancel = null;
+            alignment.viewport = null;
+            alignment.index = -1;
+        };
+
+        const alignVirtualOption = (viewport, item) => {
+            const itemRect = item.getBoundingClientRect();
+            const viewportTop = viewport.getBoundingClientRect().top + viewport.clientTop;
+            const viewportBottom = viewportTop + viewport.clientHeight;
+
+            if (itemRect.top < viewportTop) {
+                viewport.scrollTop -= Math.ceil(viewportTop - itemRect.top);
+            } else if (itemRect.bottom > viewportBottom) {
+                viewport.scrollTop += Math.ceil(itemRect.bottom - viewportBottom);
+            }
         };
 
         const scrollInView = (index = focusedOptionIndex) => {
             if (!overlayVisibleState || index === -1) {
                 return;
+            }
+
+            const alignment = virtualScrollAlignment.current;
+
+            if (props.virtualScrollerOptions && alignment.index !== index) {
+                cancelVirtualScrollAlignment();
+                alignment.index = index;
             }
 
             setTimeout(() => {
@@ -559,8 +597,98 @@ export const MultiSelect = React.memo(
                     return;
                 }
 
-                const wrapperElement = panelElement.querySelector('.p-multiselect-items-wrapper');
-                const itemElement = panelElement.querySelector(`[data-p-index="${index}"]`);
+                const itemSelector = '[data-p-index="' + index + '"]';
+                const scroller = virtualScrollerRef.current;
+                const viewport = scroller?.getElementRef().current;
+
+                if (viewport) {
+                    if (alignment.index !== index) {
+                        return;
+                    }
+
+                    if (alignment.viewport !== viewport) {
+                        alignment.cancel?.();
+                        alignment.cancel = null;
+                        alignment.viewport = viewport;
+                    }
+
+                    const item = viewport.querySelector(itemSelector);
+
+                    if (item) {
+                        alignment.cancel?.();
+                        alignment.cancel = null;
+                        alignVirtualOption(viewport, item);
+
+                        return;
+                    }
+
+                    const itemSize = props.virtualScrollerOptions?.itemSize;
+
+                    if (alignment.cancel || !Number.isFinite(itemSize) || itemSize <= 0) {
+                        return;
+                    }
+
+                    let frame = null;
+                    let hasJumped = false;
+                    const canScroll = () => viewport.clientHeight > 0 && viewport.scrollHeight > viewport.clientHeight;
+
+                    const jumpToOption = () => {
+                        hasJumped = true;
+
+                        const itemOffset = index * itemSize;
+                        const top = itemOffset < viewport.scrollTop ? itemOffset : Math.max(0, itemOffset + itemSize - viewport.clientHeight);
+
+                        scroller.scrollTo({ top, behavior: 'auto' });
+                    };
+
+                    const observer = new MutationObserver(() => {
+                        if (frame !== null || (!viewport.querySelector(itemSelector) && (hasJumped || !canScroll()))) {
+                            return;
+                        }
+
+                        // Wait for either the virtual spacer or the requested option to mount.
+                        frame = requestAnimationFrame(() => {
+                            frame = null;
+
+                            if (alignment.cancel !== cancel || !viewport.isConnected) {
+                                cancel();
+
+                                return;
+                            }
+
+                            const mountedItem = viewport.querySelector(itemSelector);
+
+                            if (mountedItem) {
+                                cancel();
+                                alignment.cancel = null;
+                                alignVirtualOption(viewport, mountedItem);
+                            } else if (!hasJumped && canScroll()) {
+                                jumpToOption();
+                            }
+                        });
+                    });
+
+                    const cancel = () => {
+                        observer.disconnect();
+
+                        if (frame !== null) {
+                            cancelAnimationFrame(frame);
+                            frame = null;
+                        }
+                    };
+
+                    alignment.cancel = cancel;
+                    observer.observe(viewport, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
+
+                    if (canScroll()) {
+                        jumpToOption();
+                    }
+
+                    return;
+                }
+
+                const wrapperElement = panelElement.querySelector('.mantle-multi-select-items-wrapper');
+                const itemElement = panelElement.querySelector(itemSelector);
 
                 if (wrapperElement && itemElement) {
                     const wrapperRect = wrapperElement.getBoundingClientRect();
@@ -579,6 +707,28 @@ export const MultiSelect = React.memo(
             }, 0);
         };
 
+        const reconcileVirtualScrollViewport = () => {
+            const alignment = virtualScrollAlignment.current;
+
+            if (!alignment.cancel) {
+                return;
+            }
+
+            const viewport = virtualScrollerRef.current?.getElementRef().current;
+
+            if (viewport === alignment.viewport && viewport?.isConnected) {
+                return;
+            }
+
+            const index = alignment.index;
+
+            cancelVirtualScrollAlignment();
+
+            if (viewport?.isConnected && overlayVisibleState && focusedOptionIndex === index) {
+                scrollInView(index);
+            }
+        };
+
         const show = () => {
             setOverlayVisibleState(true);
             setFocusedOptionIndex(focusedOptionIndex !== -1 ? focusedOptionIndex : props.autoOptionFocus ? findFirstFocusedOptionIndex() : findSelectedOptionIndex());
@@ -586,6 +736,7 @@ export const MultiSelect = React.memo(
         };
 
         const hide = () => {
+            cancelVirtualScrollAlignment();
             setFocusedOptionIndex(-1);
             setOverlayVisibleState(false);
             setClicked(false);
@@ -1015,8 +1166,10 @@ export const MultiSelect = React.memo(
 
                     return (
                         <div {...tokenProps} key={labelKey}>
-                            <span {...tokenLabelProps}>{label}</span>
-                            {icon}
+                            <span key="text" {...tokenLabelProps}>
+                                {label}
+                            </span>
+                            <React.Fragment key="remove">{icon}</React.Fragment>
                         </div>
                     );
                 });
@@ -1132,10 +1285,15 @@ export const MultiSelect = React.memo(
         useUpdateEffect(() => {
             if (overlayVisibleState && focusedOptionIndex !== -1) {
                 scrollInView(focusedOptionIndex);
+            } else {
+                cancelVirtualScrollAlignment();
             }
         }, [focusedOptionIndex, overlayVisibleState]);
 
+        useUpdateEffect(reconcileVirtualScrollViewport);
+
         useUnmountEffect(() => {
+            cancelVirtualScrollAlignment();
             ZIndexUtils.clear(overlayRef.current);
         });
 
@@ -1188,6 +1346,7 @@ export const MultiSelect = React.memo(
         };
 
         const visibleOptions = getVisibleOptions();
+        const activeOptionId = listVisible && listId && !props.virtualScrollerOptions && isValidOption(visibleOptions?.[focusedOptionIndex]) ? `${listId}-option-${focusedOptionIndex}` : undefined;
 
         const hasTooltip = ObjectUtils.isNotEmpty(props.tooltip);
         const otherProps = MultiSelectBase.getOtherProps(props);
@@ -1234,21 +1393,19 @@ export const MultiSelect = React.memo(
             },
             ptm('hiddenInputWrapper')
         );
-        const inputId = React.useMemo(() => {
-            return props.inputId ?? UniqueComponentId();
-        }, [props.inputId]);
         const inputProps = mergeProps(
             {
                 ref: inputRef,
-                id: props.inputId,
+                id: inputId,
                 name: props.name,
                 type: 'text',
                 onFocus: onFocus,
                 onBlur: onBlur,
                 onKeyDown: onKeyDown,
                 role: 'combobox',
-                'aria-expanded': overlayVisibleState,
-                'aria-controls': `${inputId}-multi-selectbox`,
+                'aria-expanded': listVisible,
+                'aria-controls': listVisible ? listId : undefined,
+                'aria-activedescendant': activeOptionId,
                 disabled: props.disabled,
                 tabIndex: !props.disabled ? props.tabIndex : -1,
                 value: getLabel(),
@@ -1259,24 +1416,28 @@ export const MultiSelect = React.memo(
 
         return (
             <>
-                <div {...rootProps}>
-                    <div {...hiddenInputWrapperProps}>
+                <div key="root" {...rootProps}>
+                    <div key="input" {...hiddenInputWrapperProps}>
                         <input {...inputProps} readOnly />
                     </div>
                     {!props.inline && (
-                        <>
-                            {label}
-                            {clearIcon}
-                            {triggerIcon}
-                        </>
+                        <React.Fragment key="controls">
+                            <React.Fragment key="label">{label}</React.Fragment>
+                            <React.Fragment key="clear">{clearIcon}</React.Fragment>
+                            <React.Fragment key="trigger">{triggerIcon}</React.Fragment>
+                        </React.Fragment>
                     )}
 
                     <MultiSelectPanel
+                        key="panel"
                         hostName="MultiSelect"
                         ref={overlayRef}
                         visibleOptions={visibleOptions}
                         {...props}
-                        listId={`${inputId}-multi-selectbox`}
+                        listId={listId}
+                        activeOptionId={activeOptionId}
+                        virtualScrollerRef={virtualScrollerRef}
+                        committedFilter={filterState}
                         onClick={onPanelClick}
                         onOverlayHide={hide}
                         filterValue={filterValue}
@@ -1320,7 +1481,7 @@ export const MultiSelect = React.memo(
                         changeFocusedOptionIndex={changeFocusedOptionIndex}
                     />
                 </div>
-                {hasTooltip && <Tooltip target={elementRef} content={props.tooltip} pt={ptm('tooltip')} {...props.tooltipOptions} />}
+                {hasTooltip && <Tooltip key="tooltip" target={elementRef} content={props.tooltip} pt={ptm('tooltip')} {...props.tooltipOptions} />}
             </>
         );
     })

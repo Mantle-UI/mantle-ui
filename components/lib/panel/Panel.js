@@ -155,10 +155,10 @@ export const Panel = React.forwardRef((inProps, ref) => {
 
         if (props.headerTemplate) {
             const defaultContentOptions = {
-                className: 'p-panel-header',
-                titleClassName: 'p-panel-title',
-                iconsClassName: 'p-panel-icons',
-                togglerClassName: 'p-panel-header-icon p-panel-toggler p-link',
+                className: classNames('p-panel-header'),
+                titleClassName: classNames('p-panel-title'),
+                iconsClassName: classNames('p-panel-icons'),
+                togglerClassName: classNames('p-panel-header-icon p-panel-toggler p-link'),
                 onTogglerClick: toggle,
                 titleElement,
                 iconsElement,

@@ -9,13 +9,14 @@ import { auraNavigationComponents } from './AuraNavigation';
 import { auraOverlayComponents } from './AuraOverlays';
 import { auraSelectionComponents } from './AuraSelections';
 import { auraSpecialFormComponents } from './AuraSpecialForms';
-import { createRuntimeAppearance } from './RuntimeAppearance';
-import { definePreset, withPresetStyles } from '../themeinternals/themeinternals';
+import { auraLegacyFlexTokens } from './AuraLegacyFlexTokens';
+import { createRuntimeAppearance, mergePreset as definePreset, withPresetStyles } from '../themecompiler/themecompiler';
 
 /**
  * Mantle's Aura preset supplies values for the styled component token contract.
  */
 const basePreset = {
+    extend: { legacyFlex: auraLegacyFlexTokens },
     primitive: {
         borderRadius: {
             sm: '4px',
@@ -103,13 +104,14 @@ const basePreset = {
     semantic: {
         transitionDuration: '0.2s',
         spacing: { inline: '0.5rem', content: '1.25rem' },
-        typography: { fontFamily: 'system-ui, sans-serif', fontSize: '1rem' },
+        typography: { fontFamily: 'system-ui, sans-serif', fontSize: '1rem', componentFontSize: 'initial', featureSettings: 'initial', variationSettings: 'initial' },
         border: { width: '1px', strongWidth: '2px', style: 'solid' },
         focusRing: {
             width: '1px',
             style: 'solid',
             color: '{primary.color}',
-            offset: '2px'
+            offset: '2px',
+            shadow: 'initial'
         },
         primary: {
             50: '{emerald.50}',
@@ -301,7 +303,19 @@ const basePreset = {
             large: { fontSize: '1.25rem', paddingX: '1.5625rem', paddingY: '0.9375rem' },
             outlined: { background: 'transparent', borderColor: '{buttonPalette.primaryQuiet}' },
             text: { background: 'transparent', borderColor: 'transparent' },
-            link: { background: 'transparent', borderColor: 'transparent' },
+            // A custom property's initial value lets Link keep the per-severity CSS fallback.
+            link: {
+                color: 'initial',
+                background: 'transparent',
+                borderColor: 'transparent',
+                hoverColor: 'initial',
+                hoverBackground: 'initial',
+                hoverBorderColor: 'initial',
+                activeColor: 'initial',
+                activeBackground: 'initial',
+                activeBorderColor: 'initial',
+                focusOutline: 'initial'
+            },
             quiet: { color: '{buttonPalette.primaryQuiet}', hoverBorderColor: '{buttonPalette.primaryQuiet}', hoverBackground: 'color-mix(in srgb, {primary.color}, transparent 90%)' },
             secondary: {
                 background: '{slate.700}',
@@ -429,6 +443,9 @@ const basePreset = {
         inputswitch: {
             root: {
                 width: '3rem',
+                borderColor: 'transparent',
+                hoverBorderColor: 'initial',
+                hoverHandleBackground: 'initial',
                 height: '1.75rem',
                 borderRadius: '30px',
                 background: '{surface.500}',
@@ -444,11 +461,17 @@ const basePreset = {
         dropdown: {
             root: {
                 background: '{formField.background}',
+                borderWidth: 'initial',
                 borderColor: '{formField.borderColor}',
                 borderRadius: '{formField.borderRadius}',
                 color: '{formField.color}',
                 hoverBorderColor: '{formField.hoverBorderColor}',
                 focusBorderColor: '{formField.focusBorderColor}',
+                focusShadow: 'initial',
+                invalidFocusShadow: 'initial',
+                filledInvalidFocusShadow: 'initial',
+                invalidKeyboardOutline: 'initial',
+                filledInvalidKeyboardOutline: 'initial',
                 filledBackground: '{formField.filledBackground}',
                 invalidBorderColor: '{red.500}',
                 disabledOpacity: '{disabledOpacity}'
@@ -457,7 +480,8 @@ const basePreset = {
                 color: '{formField.color}',
                 placeholderColor: '{formField.placeholderColor}',
                 paddingX: '{formField.paddingX}',
-                paddingY: '{formField.paddingY}'
+                paddingY: '{formField.paddingY}',
+                clearPadding: '1.75rem'
             },
             trigger: {
                 color: '{text.mutedColor}',
@@ -472,13 +496,18 @@ const basePreset = {
                 shadow: '0 2px 12px rgb(0 0 0 / 10%)',
                 listPadding: '0.75rem 0'
             },
-            header: { padding: '0.75rem 1.25rem', filterPadding: '1.75rem', filterIconOffset: '0.75rem' },
+            header: { padding: '0.75rem 1.25rem', borderWidth: 'initial', borderColor: 'initial', filterPadding: '1.75rem', filterIconOffset: '0.75rem', filterMarginInlineEnd: 'initial' },
+            optionGroup: { padding: '0.75rem 1.25rem', color: '{overlay.color}', background: '{selectionSurface.subtle}', fontWeight: '700' },
             option: {
                 padding: '0.75rem 1.25rem',
                 color: '{overlay.color}',
                 focusBackground: 'color-mix(in srgb, {overlay.color}, transparent 94%)',
                 selectedBackground: 'color-mix(in srgb, {primary.color}, transparent 84%)',
-                selectedFocusBackground: 'color-mix(in srgb, {primary.color}, transparent 76%)'
+                selectedFocusBackground: 'color-mix(in srgb, {primary.color}, transparent 76%)',
+                selectedColor: 'initial',
+                selectedFocusColor: 'initial',
+                disabledOpacity: 'initial',
+                checkIconGap: '0.5rem'
             }
         },
         autocomplete: {
@@ -544,6 +573,7 @@ const basePreset = {
                 selectedBackground: '{primary.color}',
                 selectedBorderColor: '{primary.color}',
                 selectedColor: '{selectionSurface.onAccent}',
+                selectedHoverColor: '{toggleButton.root.selectedColor}',
                 selectedHoverBackground: '{primary.hoverColor}',
                 selectedHoverBorderColor: '{primary.hoverColor}',
                 focusBorderColor: '{formField.focusBorderColor}',

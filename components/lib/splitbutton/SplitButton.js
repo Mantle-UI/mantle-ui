@@ -89,8 +89,16 @@ export const SplitButton = React.memo(
                 setIdState(UniqueComponentId());
             }
 
-            alignOverlay();
+            if (defaultButtonRef.current && overlayRef.current) {
+                alignOverlay();
+            }
         });
+
+        React.useEffect(() => {
+            if (props.visible === false) {
+                setOverlayVisibleState(false);
+            }
+        }, [props.visible]);
 
         useUnmountEffect(() => {
             ZIndexUtils.clear(overlayRef.current);

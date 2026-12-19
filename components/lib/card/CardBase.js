@@ -12,7 +12,7 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-card-header img {
+    .mantle-card-header img {
         width: 100%;
     }
 }

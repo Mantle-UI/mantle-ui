@@ -239,15 +239,9 @@ export const TableHeader = React.memo((props) => {
             const rows = React.Children.toArray(ColumnGroupBase.getCProp(props.headerColumnGroup, 'children'));
 
             return rows.map((row, i) => {
-                const { unstyled, __TYPE, ptOptions, ...rest } = RowBase.getProps(row.props, context);
-
-                const headerRowProps = mergeProps(
-                    {
-                        role: 'row'
-                    },
-                    unstyled ? { unstyled, ...rest } : rest,
-                    getRowPTOptions(row, 'root')
-                );
+                const rowProps = RowBase.getProps(row.props, context);
+                const { className, style } = rowProps;
+                const headerRowProps = mergeProps({ role: 'row', className, style }, RowBase.getOtherProps(rowProps), getRowPTOptions(row, 'root'));
 
                 return (
                     <tr {...headerRowProps} key={i}>

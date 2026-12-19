@@ -3,7 +3,7 @@ import { MantleContext } from '../api/Api';
 import { useHandleStyle } from '../componentbase/ComponentBase';
 import { useMergeProps, useMountEffect } from '../hooks/Hooks';
 import { Ripple } from '../ripple/Ripple';
-import { DomHandler, IconUtils, ObjectUtils, UniqueComponentId, classNames } from '../utils/Utils';
+import { IconUtils, ObjectUtils, UniqueComponentId, classNames } from '../utils/Utils';
 import { DockBase } from './DockBase';
 
 export const Dock = React.memo(
@@ -45,6 +45,12 @@ export const Dock = React.memo(
         };
 
         const onItemClick = (e, item) => {
+            if (item.disabled) {
+                e.preventDefault();
+
+                return;
+            }
+
             if (item.command) {
                 item.command({ originalEvent: e, item });
             }
@@ -53,49 +59,46 @@ export const Dock = React.memo(
         };
 
         const onListFocus = (event) => {
+            if (event.currentTarget !== event.target) {
+                return;
+            }
+
             setFocused(true);
             changeFocusedOptionIndex(0);
             props.onFocus && props.onFocus(event);
         };
 
         const onListBlur = (event) => {
+            if (event.currentTarget.contains(event.relatedTarget)) {
+                return;
+            }
+
             setFocused(false);
             setFocusedOptionIndex(-1);
             props.onBlur && props.onBlur(event);
         };
 
         const onListKeyDown = (event) => {
+            const horizontal = props.position === 'top' || props.position === 'bottom';
+            const rtl = horizontal && event.currentTarget.ownerDocument.defaultView?.getComputedStyle(event.currentTarget).direction === 'rtl';
+
             switch (event.code) {
                 case 'ArrowDown':
-                    if (props.position === 'left' || props.position === 'right') {
-                        onArrowDownKey();
-                    }
-
-                    event.preventDefault();
-                    break;
-
                 case 'ArrowUp':
-                    if (props.position === 'left' || props.position === 'right') {
-                        onArrowUpKey();
+                    if (!horizontal) {
+                        event.code === 'ArrowDown' ? onArrowDownKey() : onArrowUpKey();
+                        event.preventDefault();
                     }
 
-                    event.preventDefault();
                     break;
 
                 case 'ArrowRight':
-                    if (props.position === 'top' || props.position === 'bottom') {
-                        onArrowDownKey();
-                    }
-
-                    event.preventDefault();
-                    break;
-
                 case 'ArrowLeft':
-                    if (props.position === 'top' || props.position === 'bottom') {
-                        onArrowUpKey();
+                    if (horizontal) {
+                        (event.code === 'ArrowRight') !== rtl ? onArrowDownKey() : onArrowUpKey();
+                        event.preventDefault();
                     }
 
-                    event.preventDefault();
                     break;
 
                 case 'Home':
@@ -111,7 +114,7 @@ export const Dock = React.memo(
                 case 'Enter':
                 case 'NumpadEnter':
                 case 'Space':
-                    onSpaceKey(event);
+                    onSpaceKey();
                     event.preventDefault();
                     break;
 
@@ -137,35 +140,34 @@ export const Dock = React.memo(
         };
 
         const onEndKey = () => {
-            changeFocusedOptionIndex(DomHandler.find(listRef.current, 'li[data-pc-section="menuitem"][data-p-disabled="false"]').length - 1);
+            changeFocusedOptionIndex(getEnabledItems().length - 1);
         };
 
         const onSpaceKey = () => {
-            const element = DomHandler.findSingle(listRef.current, `li[id="${`${focusedOptionIndex}`}"]`);
-            const anchorElement = element && DomHandler.findSingle(element, '[data-pc-section="action"]');
+            const element = getEnabledItems().find((item) => item.id === focusedOptionIndex);
 
-            anchorElement ? anchorElement.click() : element && element.click();
+            element?.querySelector('[data-pc-section="action"], a, button')?.click();
         };
 
+        const getEnabledItems = () => Array.from(listRef.current?.children || []).filter((item) => item.hasAttribute('data-p-dock-item') && item.getAttribute('aria-disabled') !== 'true');
+
         const findNextOptionIndex = (index) => {
-            const menuitems = DomHandler.find(listRef.current, 'li[data-pc-section="menuitem"][data-p-disabled="false"]');
-            const matchedOptionIndex = [...menuitems].findIndex((link) => link.id === index);
+            const matchedOptionIndex = getEnabledItems().findIndex((link) => link.id === index);
 
             return matchedOptionIndex > -1 ? matchedOptionIndex + 1 : 0;
         };
 
         const findPrevOptionIndex = (index) => {
-            const menuitems = DomHandler.find(listRef.current, 'li[data-pc-section="menuitem"][data-p-disabled="false"]');
-            const matchedOptionIndex = [...menuitems].findIndex((link) => link.id === index);
+            const matchedOptionIndex = getEnabledItems().findIndex((link) => link.id === index);
 
             return matchedOptionIndex > -1 ? matchedOptionIndex - 1 : 0;
         };
 
         const changeFocusedOptionIndex = (index) => {
-            const menuitems = DomHandler.find(listRef.current, 'li[data-pc-section="menuitem"][data-p-disabled="false"]');
-            let order = index >= menuitems.length ? menuitems.length - 1 : index < 0 ? 0 : index;
+            const menuitems = getEnabledItems();
+            const order = Math.min(Math.max(0, index), menuitems.length - 1);
 
-            setFocusedOptionIndex(menuitems[order].getAttribute('id'));
+            setFocusedOptionIndex(menuitems[order]?.id ?? -1);
         };
 
         const isItemActive = (id) => {
@@ -238,10 +240,10 @@ export const Dock = React.memo(
                     role: 'menuitem',
                     'aria-label': label,
                     'aria-disabled': disabled,
+                    'data-p-dock-item': '',
                     'data-p-focused': active,
                     'data-p-disabled': disabled || false,
-                    className: cx('menuitem', { currentIndexState, index, active: isItemActive(key) }),
-                    role: 'none',
+                    className: cx('menuitem', { currentIndexState, index, active }),
                     onMouseEnter: () => onItemMouseEnter(index)
                 },
                 getPTOptions('menuitem', item, index)
@@ -281,9 +283,11 @@ export const Dock = React.memo(
                     ref: listRef,
                     className: cx('menu'),
                     role: 'menu',
+                    'aria-label': props['aria-label'],
+                    'aria-labelledby': props['aria-labelledby'],
                     'aria-orientation': props.position === 'bottom' || props.position === 'top' ? 'horizontal' : 'vertical',
                     'aria-activedescendant': focused ? (focusedOptionIndex !== -1 ? focusedOptionIndex : null) : undefined,
-                    tabIndex: props.tabIndex || 0,
+                    tabIndex: props.tabIndex ?? 0,
                     onFocus: onListFocus,
                     onBlur: onListBlur,
                     onKeyDown: onListKeyDown,

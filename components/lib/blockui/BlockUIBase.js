@@ -11,22 +11,22 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-blockui-container {
+    .mantle-blockui-container {
         position: relative;
     }
     
-    .p-blockui {
+    .mantle-blockui {
         opacity: 1;
         display: flex;
         align-items: center;
         justify-content: center;
     }
     
-    .p-blockui.p-component-overlay {
+    .mantle-blockui.mantle-component-overlay {
         position: absolute;
     }
     
-    .p-blockui-document.p-component-overlay {
+    .mantle-blockui-document.mantle-component-overlay {
         position: fixed;
     }
 }

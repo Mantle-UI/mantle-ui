@@ -1,4 +1,4 @@
-import { useContext, useEffect } from 'react';
+import { useContext, useEffect, useLayoutEffect, useRef } from 'react';
 import { MantleContext } from '../api/Api';
 import { DomHandler } from '../utils/Utils';
 
@@ -20,6 +20,8 @@ export const ESC_KEY_HANDLING_PRIORITIES = {
 };
 
 const escapeHandlersByDocument = new WeakMap();
+const useClientLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+let overlayActivationOrder = 0;
 
 function addEscapeListener(ownerDocument, callback, [primaryPriority, secondaryPriority]) {
     let priorities = escapeHandlersByDocument.get(ownerDocument);
@@ -69,6 +71,28 @@ function onGlobalKeyDown(event) {
         handlers.get(Math.max(...handlers.keys()))(event);
     }
 }
+
+// Register an ordered visible
+// overlay in one layout effect, before it can receive keyboard input. Using a
+// separate passive effect to assign its order leaves a window where Escape can
+// incorrectly reach an older overlay, even after focus has moved into this one.
+export const useOrderedOverlayEscapeKey = ({ callback, when, ownerDocument, priority = ESC_KEY_HANDLING_PRIORITIES.DIALOG }) => {
+    const context = useContext(MantleContext);
+    const target = ownerDocument || context?.appendTo?.ownerDocument;
+    const currentCallback = useRef(callback);
+
+    useClientLayoutEffect(() => {
+        currentCallback.current = callback;
+    }, [callback]);
+
+    useClientLayoutEffect(() => {
+        if (when) {
+            return addEscapeListener(target || DomHandler.getTargetElement('document'), (event) => currentCallback.current(event), [priority, ++overlayActivationOrder]);
+        }
+    }, [priority, target, when]);
+};
+
+export const useDialogEscapeKey = useOrderedOverlayEscapeKey;
 
 export const useGlobalOnEscapeKey = ({ callback, when, priority, ownerDocument }) => {
     const context = useContext(MantleContext);

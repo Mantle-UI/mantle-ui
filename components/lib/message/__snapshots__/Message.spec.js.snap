@@ -5,7 +5,7 @@ exports[`Message content 1`] = `
   <div
     aria-atomic="true"
     aria-live="polite"
-    class="p-inline-message p-component p-inline-message-info"
+    class="p-inline-message p-component p-inline-message-info mantle-inline-message mantle-component mantle-inline-message-info"
     data-pc-name="message"
     data-pc-section="root"
     role="alert"
@@ -22,13 +22,13 @@ exports[`Message default 1`] = `
   <div
     aria-atomic="true"
     aria-live="polite"
-    class="p-inline-message p-component p-inline-message-info"
+    class="p-inline-message p-component p-inline-message-info mantle-inline-message mantle-component mantle-inline-message-info"
     data-pc-name="message"
     data-pc-section="root"
     role="alert"
   >
     <svg
-      class="p-icon p-inline-message-icon"
+      class="p-icon p-inline-message-icon mantle-inline-message-icon mantle-icon"
       data-pc-section="icon"
       fill="none"
       height="14"
@@ -44,7 +44,7 @@ exports[`Message default 1`] = `
       />
     </svg>
     <span
-      class="p-inline-message-text"
+      class="p-inline-message-text mantle-inline-message-text"
       data-pc-section="text"
     />
   </div>
@@ -56,17 +56,17 @@ exports[`Message icon 1`] = `
   <div
     aria-atomic="true"
     aria-live="polite"
-    class="p-inline-message p-component p-inline-message-info"
+    class="p-inline-message p-component p-inline-message-info mantle-inline-message mantle-component mantle-inline-message-info"
     data-pc-name="message"
     data-pc-section="root"
     role="alert"
   >
     <span
-      class="p-inline-message-icon pi pi-check"
+      class="p-inline-message-icon mantle-inline-message-icon pi pi-check"
       data-pc-section="icon"
     />
     <span
-      class="p-inline-message-text"
+      class="p-inline-message-text mantle-inline-message-text"
       data-pc-section="text"
     />
   </div>
@@ -78,13 +78,13 @@ exports[`Message severity error 1`] = `
   <div
     aria-atomic="true"
     aria-live="polite"
-    class="p-inline-message p-component p-inline-message-error"
+    class="p-inline-message p-component p-inline-message-error mantle-inline-message mantle-component mantle-inline-message-error"
     data-pc-name="message"
     data-pc-section="root"
     role="alert"
   >
     <svg
-      class="p-icon p-inline-message-icon"
+      class="p-icon p-inline-message-icon mantle-inline-message-icon mantle-icon"
       data-pc-section="icon"
       fill="none"
       height="14"
@@ -100,7 +100,7 @@ exports[`Message severity error 1`] = `
       />
     </svg>
     <span
-      class="p-inline-message-text"
+      class="p-inline-message-text mantle-inline-message-text"
       data-pc-section="text"
     >
       Jest
@@ -114,13 +114,13 @@ exports[`Message severity info 1`] = `
   <div
     aria-atomic="true"
     aria-live="polite"
-    class="p-inline-message p-component p-inline-message-info"
+    class="p-inline-message p-component p-inline-message-info mantle-inline-message mantle-component mantle-inline-message-info"
     data-pc-name="message"
     data-pc-section="root"
     role="alert"
   >
     <svg
-      class="p-icon p-inline-message-icon"
+      class="p-icon p-inline-message-icon mantle-inline-message-icon mantle-icon"
       data-pc-section="icon"
       fill="none"
       height="14"
@@ -136,7 +136,7 @@ exports[`Message severity info 1`] = `
       />
     </svg>
     <span
-      class="p-inline-message-text"
+      class="p-inline-message-text mantle-inline-message-text"
       data-pc-section="text"
     >
       Jest
@@ -150,13 +150,13 @@ exports[`Message severity success 1`] = `
   <div
     aria-atomic="true"
     aria-live="polite"
-    class="p-inline-message p-component p-inline-message-success"
+    class="p-inline-message p-component p-inline-message-success mantle-inline-message mantle-component mantle-inline-message-success"
     data-pc-name="message"
     data-pc-section="root"
     role="alert"
   >
     <svg
-      class="p-icon p-inline-message-icon"
+      class="p-icon p-inline-message-icon mantle-inline-message-icon mantle-icon"
       data-pc-section="icon"
       fill="none"
       height="14"
@@ -170,7 +170,7 @@ exports[`Message severity success 1`] = `
       />
     </svg>
     <span
-      class="p-inline-message-text"
+      class="p-inline-message-text mantle-inline-message-text"
       data-pc-section="text"
     >
       Jest
@@ -184,13 +184,13 @@ exports[`Message severity warn 1`] = `
   <div
     aria-atomic="true"
     aria-live="polite"
-    class="p-inline-message p-component p-inline-message-warn"
+    class="p-inline-message p-component p-inline-message-warn mantle-inline-message mantle-component mantle-inline-message-warn"
     data-pc-name="message"
     data-pc-section="root"
     role="alert"
   >
     <svg
-      class="p-icon p-inline-message-icon"
+      class="p-icon p-inline-message-icon mantle-inline-message-icon mantle-icon"
       data-pc-section="icon"
       fill="none"
       height="14"
@@ -212,7 +212,7 @@ exports[`Message severity warn 1`] = `
       />
     </svg>
     <span
-      class="p-inline-message-text"
+      class="p-inline-message-text mantle-inline-message-text"
       data-pc-section="text"
     >
       Jest
@@ -226,13 +226,13 @@ exports[`Message templating 1`] = `
   <div
     aria-atomic="true"
     aria-live="polite"
-    class="p-inline-message p-component p-inline-message-info"
+    class="p-inline-message p-component p-inline-message-info mantle-inline-message mantle-component mantle-inline-message-info"
     data-pc-name="message"
     data-pc-section="root"
     role="alert"
   >
     <svg
-      class="p-icon p-inline-message-icon"
+      class="p-icon p-inline-message-icon mantle-inline-message-icon mantle-icon"
       data-pc-section="icon"
       fill="none"
       height="14"
@@ -248,7 +248,7 @@ exports[`Message templating 1`] = `
       />
     </svg>
     <span
-      class="p-inline-message-text"
+      class="p-inline-message-text mantle-inline-message-text"
       data-pc-section="text"
     />
   </div>

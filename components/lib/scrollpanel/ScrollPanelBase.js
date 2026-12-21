@@ -19,7 +19,7 @@ export const ScrollPanelBase = ComponentBase.extend({
         },
         styles: `
         @layer primereact {
-            .p-scrollpanel-wrapper {
+            .mantle-scrollpanel-wrapper {
                 overflow: hidden;
                 width: 100%;
                 height: 100%;
@@ -28,7 +28,7 @@ export const ScrollPanelBase = ComponentBase.extend({
                 float: left;
             }
 
-            .p-scrollpanel-content {
+            .mantle-scrollpanel-content {
                 height: calc(100% + 18px);
                 width: calc(100% + 18px);
                 padding: 0 18px 18px 0;
@@ -37,7 +37,7 @@ export const ScrollPanelBase = ComponentBase.extend({
                 box-sizing: border-box;
             }
 
-            .p-scrollpanel-bar {
+            .mantle-scrollpanel-bar {
                 position: relative;
                 background: #c1c1c1;
                 border-radius: 3px;
@@ -47,26 +47,26 @@ export const ScrollPanelBase = ComponentBase.extend({
                 transition: opacity 0.25s linear;
             }
 
-            .p-scrollpanel-bar-y {
+            .mantle-scrollpanel-bar-y {
                 width: 9px;
                 top: 0;
             }
 
-            .p-scrollpanel-bar-x {
+            .mantle-scrollpanel-bar-x {
                 height: 9px;
                 bottom: 0;
             }
 
-            .p-scrollpanel-hidden {
+            .mantle-scrollpanel-hidden {
                 visibility: hidden;
             }
 
-            .p-scrollpanel:hover .p-scrollpanel-bar,
-            .p-scrollpanel:active .p-scrollpanel-bar {
+            .mantle-scrollpanel:hover .mantle-scrollpanel-bar,
+            .mantle-scrollpanel:active .mantle-scrollpanel-bar {
                 opacity: 1;
             }
 
-            .p-scrollpanel-grabbed {
+            .mantle-scrollpanel-grabbed {
                 user-select: none;
             }
         }

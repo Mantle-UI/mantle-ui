@@ -4,7 +4,7 @@ import { DocSectionText } from '@/components/doc/common/docsectiontext';
 export function AccessibilityDoc() {
     const code = {
         basic: `
-<Chart type="line" data={data} pt={canvas: {'role': 'img', 'aria-label': 'Data'}}} />
+<Chart type="line" data={data} ariaLabel="Data"} />
 
 <Chart type="line" data={data}>
     <DataTable />

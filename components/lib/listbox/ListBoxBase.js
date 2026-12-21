@@ -33,34 +33,34 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-listbox-list-wrapper {
+    .mantle-listbox-list-wrapper {
         overflow: auto;
     }
     
-    .p-listbox-list {
+    .mantle-listbox-list {
         list-style-type: none;
         margin: 0;
         padding: 0;
     }
     
-    .p-listbox-item {
+    .mantle-listbox-item {
         cursor: pointer;
         position: relative;
         overflow: hidden;
         outline: none;
     }
     
-    .p-listbox-filter-container {
+    .mantle-listbox-filter-container {
         position: relative;
     }
     
-    .p-listbox-filter-icon {
+    .mantle-listbox-filter-icon {
         position: absolute;
         top: 50%;
         margin-top: -.5rem;
     }
     
-    .p-listbox-filter {
+    .mantle-listbox-filter {
         width: 100%;
     }
 }

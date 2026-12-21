@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { CSSTransition as ReactCSSTransition } from 'react-transition-group';
 import { useUpdateEffect } from '../hooks/Hooks';
-import { ObjectUtils } from '../utils/Utils';
+import { ObjectUtils, mantleTransitionClassNames } from '../utils/Utils';
 import { CSSTransitionBase } from './CSSTransitionBase';
 import { MantleContext } from '../api/Api';
 import MantleUI from '../api/Api';
@@ -66,6 +66,10 @@ export const CSSTransition = React.forwardRef((inProps, ref) => {
     const immutableProps = { nodeRef: props.nodeRef, in: props.in, appear: props.appear, onEnter: onEnter, onEntering: onEntering, onEntered: onEntered, onExit: onExit, onExiting: onExiting, onExited: onExited };
     const mutableProps = { classNames: props.classNames, timeout: props.timeout, unmountOnExit: props.unmountOnExit };
     const mergedProps = { ...mutableProps, ...(props.options || {}), ...immutableProps };
+
+    if (!Object.hasOwn(props.options ?? {}, 'classNames')) {
+        mergedProps.classNames = mantleTransitionClassNames(mergedProps.classNames);
+    }
 
     return <ReactCSSTransition {...mergedProps}>{props.children}</ReactCSSTransition>;
 });

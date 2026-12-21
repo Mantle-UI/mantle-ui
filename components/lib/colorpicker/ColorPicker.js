@@ -42,7 +42,7 @@ export const ColorPicker = React.memo(
         const focusAlphaOnShow = React.useRef(false);
         const tabExitState = React.useRef(null);
         const dragHandlers = React.useRef(null);
-        const lastEmitted = React.useRef(null);
+        const dragFeedback = React.useRef(null);
         const valueOptions = React.useRef({ alpha: props.alpha, format: props.format, defaultColor: props.defaultColor });
         const colorSelectorRef = React.useRef(null);
         const colorHandleRef = React.useRef(null);
@@ -103,6 +103,7 @@ export const ColorPicker = React.memo(
                 return;
             }
 
+            dragFeedback.current = new Set();
             hueDragging.current = true;
             pickHue(event);
             !isUnstyled && DomHandler.addClass(elementRef.current, 'p-colorpicker-dragging');
@@ -149,6 +150,7 @@ export const ColorPicker = React.memo(
                 return;
             }
 
+            dragFeedback.current = new Set();
             colorDragging.current = true;
             pickColor(event);
             !isUnstyled && DomHandler.addClass(elementRef.current, 'p-colorpicker-dragging');
@@ -170,6 +172,7 @@ export const ColorPicker = React.memo(
         const onDragEnd = () => {
             colorDragging.current = false;
             hueDragging.current = false;
+            dragFeedback.current = null;
             !isUnstyled && DomHandler.removeClass(elementRef.current, 'p-colorpicker-dragging');
             unbindDragListeners();
         };
@@ -277,8 +280,18 @@ export const ColorPicker = React.memo(
             rgbValue.current = props.alpha ? (isHex ? HEXtoRGB(source) : props.format === 'rgb' ? { r: source.r, g: source.g, b: source.b } : null) : null;
         };
 
+        const getDragFeedbackKey = (value) => {
+            if (!value || typeof value === 'string') {
+                return value;
+            }
+
+            return props.format === 'rgb' ? JSON.stringify([value.r, value.g, value.b, value.a]) : JSON.stringify([value.h, value.s, value.b, value.a]);
+        };
+
         const onChange = (value) => {
-            lastEmitted.current = { value, alpha: props.alpha, format: props.format };
+            if (props.alpha && (colorDragging.current || hueDragging.current)) {
+                dragFeedback.current?.add(getDragFeedbackKey(value));
+            }
 
             if (props.onChange) {
                 props.onChange({
@@ -322,7 +335,7 @@ export const ColorPicker = React.memo(
         const updateInput = () => {
             if (inputRef.current) {
                 inputRef.current.style.backgroundColor = props.alpha ? 'transparent' : '#' + HSBtoHEX(hsbValue.current);
-                inputRef.current.style.setProperty('--p-colorpicker-preview-color', getPreviewColor());
+                inputRef.current.style.setProperty('--mantle-colorpicker-preview-color', getPreviewColor());
             }
         };
 
@@ -340,11 +353,11 @@ export const ColorPicker = React.memo(
 
                 alphaSliderRef.current.value = percent;
                 alphaSliderRef.current.setAttribute('aria-valuetext', `${percent}%`);
-                alphaSliderRef.current.style.setProperty('--p-colorpicker-alpha-rgb', `${r}, ${g}, ${b}`);
+                alphaSliderRef.current.style.setProperty('--mantle-colorpicker-alpha-rgb', `${r}, ${g}, ${b}`);
             }
 
             if (alphaValueRef.current) alphaValueRef.current.textContent = `${percent}%`;
-            if (alphaPreviewRef.current) alphaPreviewRef.current.style.setProperty('--p-colorpicker-preview-color', getPreviewColor());
+            if (alphaPreviewRef.current) alphaPreviewRef.current.style.setProperty('--mantle-colorpicker-preview-color', getPreviewColor());
         };
 
         const onAlphaChange = (event) => {
@@ -421,9 +434,9 @@ export const ColorPicker = React.memo(
         const onOverlayEntered = () => {
             bindOverlayListener();
 
-            if (focusAlphaOnShow.current) {
+            if (focusAlphaOnShow.current && alphaSliderRef.current?.ownerDocument.activeElement === inputRef.current) {
                 DomHandler.focus(alphaSliderRef.current);
-                focusAlphaOnShow.current = false;
+                focusAlphaOnShow.current = alphaSliderRef.current.ownerDocument.activeElement === inputRef.current;
             }
 
             props.onShow && props.onShow();
@@ -663,7 +676,8 @@ export const ColorPicker = React.memo(
             const previous = valueOptions.current;
             const optionsChanged = previous.alpha !== props.alpha || previous.format !== props.format || previous.defaultColor !== props.defaultColor;
             const isDragging = colorDragging.current || hueDragging.current;
-            const isFeedback = lastEmitted.current?.alpha === props.alpha && lastEmitted.current?.format === props.format && ObjectUtils.deepEquals(lastEmitted.current?.value, props.value);
+            // React can commit a value emitted earlier than the latest pointer move.
+            const isFeedback = props.alpha && dragFeedback.current?.has(getDragFeedbackKey(props.value));
 
             if (!isDragging || ((props.alpha || previous.alpha) && (optionsChanged || !isFeedback))) {
                 // Accepted drag feedback preserves the precise HSB cursor; external replacements cancel the drag.
@@ -749,6 +763,27 @@ export const ColorPicker = React.memo(
             );
         };
 
+        const setAlphaSliderRef = React.useCallback((slider) => {
+            alphaSliderRef.current = slider;
+
+            if (!slider || !focusAlphaOnShow.current) {
+                return;
+            }
+
+            // The portal can mount with its transition already open. Focus when the actual slider is attached.
+            slider.ownerDocument.defaultView?.requestAnimationFrame(() => {
+                if (!focusAlphaOnShow.current || alphaSliderRef.current !== slider || !slider.isConnected) {
+                    return;
+                }
+
+                focusAlphaOnShow.current = false;
+
+                if (slider.ownerDocument.activeElement === inputRef.current) {
+                    DomHandler.focus(slider);
+                }
+            });
+        }, []);
+
         const createAlpha = () => {
             if (!props.alpha) return null;
 
@@ -758,13 +793,14 @@ export const ColorPicker = React.memo(
             const previewProps = mergeProps({ ref: alphaPreviewRef, className: cx('alphaPreview'), 'aria-hidden': true }, ptm('alphaPreview'));
             const sliderProps = mergeProps(
                 {
-                    ref: alphaSliderRef,
+                    ref: setAlphaSliderRef,
                     type: 'range',
                     className: cx('alphaSlider'),
                     min: 0,
                     max: 100,
                     step: 1,
                     defaultValue: 100,
+                    tabIndex: props.disabled || props.readOnly ? undefined : 0,
                     disabled: props.disabled || props.readOnly,
                     'aria-label': props.alphaLabel,
                     'aria-readonly': props.readOnly || undefined,

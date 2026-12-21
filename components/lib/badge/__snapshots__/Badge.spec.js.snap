@@ -3,7 +3,7 @@
 exports[`Badge default 1`] = `
 <div>
   <span
-    class="p-badge p-component p-badge-dot"
+    class="p-badge p-component p-badge-dot mantle-badge mantle-component mantle-badge-dot"
     data-pc-name="badge"
     data-pc-section="root"
   />
@@ -13,7 +13,7 @@ exports[`Badge default 1`] = `
 exports[`Badge severity danger 1`] = `
 <div>
   <span
-    class="p-badge p-component p-badge-dot p-badge-danger"
+    class="p-badge p-component p-badge-dot p-badge-danger mantle-badge mantle-component mantle-badge-dot mantle-badge-danger"
     data-pc-name="badge"
     data-pc-section="root"
   />
@@ -23,7 +23,7 @@ exports[`Badge severity danger 1`] = `
 exports[`Badge severity info 1`] = `
 <div>
   <span
-    class="p-badge p-component p-badge-dot p-badge-info"
+    class="p-badge p-component p-badge-dot p-badge-info mantle-badge mantle-component mantle-badge-dot mantle-badge-info"
     data-pc-name="badge"
     data-pc-section="root"
   />
@@ -33,7 +33,7 @@ exports[`Badge severity info 1`] = `
 exports[`Badge severity invalid 1`] = `
 <div>
   <span
-    class="p-badge p-component p-badge-dot p-badge-invalid"
+    class="p-badge p-component p-badge-dot p-badge-invalid mantle-badge mantle-component mantle-badge-dot mantle-badge-invalid"
     data-pc-name="badge"
     data-pc-section="root"
   />
@@ -43,7 +43,7 @@ exports[`Badge severity invalid 1`] = `
 exports[`Badge severity success 1`] = `
 <div>
   <span
-    class="p-badge p-component p-badge-dot p-badge-success"
+    class="p-badge p-component p-badge-dot p-badge-success mantle-badge mantle-component mantle-badge-dot mantle-badge-success"
     data-pc-name="badge"
     data-pc-section="root"
   />
@@ -53,7 +53,7 @@ exports[`Badge severity success 1`] = `
 exports[`Badge severity warning 1`] = `
 <div>
   <span
-    class="p-badge p-component p-badge-dot p-badge-warning"
+    class="p-badge p-component p-badge-dot p-badge-warning mantle-badge mantle-component mantle-badge-dot mantle-badge-warning"
     data-pc-name="badge"
     data-pc-section="root"
   />
@@ -63,7 +63,7 @@ exports[`Badge severity warning 1`] = `
 exports[`Badge size invalid 1`] = `
 <div>
   <span
-    class="p-badge p-component p-badge-dot"
+    class="p-badge p-component p-badge-dot mantle-badge mantle-component mantle-badge-dot"
     data-pc-name="badge"
     data-pc-section="root"
   />
@@ -73,7 +73,7 @@ exports[`Badge size invalid 1`] = `
 exports[`Badge size large 1`] = `
 <div>
   <span
-    class="p-badge p-component p-badge-dot p-badge-lg"
+    class="p-badge p-component p-badge-dot p-badge-lg mantle-badge mantle-component mantle-badge-dot mantle-badge-lg"
     data-pc-name="badge"
     data-pc-section="root"
   />
@@ -83,7 +83,7 @@ exports[`Badge size large 1`] = `
 exports[`Badge size xlarge 1`] = `
 <div>
   <span
-    class="p-badge p-component p-badge-dot p-badge-xl"
+    class="p-badge p-component p-badge-dot p-badge-xl mantle-badge mantle-component mantle-badge-dot mantle-badge-xl"
     data-pc-name="badge"
     data-pc-section="root"
   />
@@ -93,7 +93,7 @@ exports[`Badge size xlarge 1`] = `
 exports[`Badge value 1`] = `
 <div>
   <span
-    class="p-badge p-component"
+    class="p-badge p-component mantle-badge mantle-component"
     data-pc-name="badge"
     data-pc-section="root"
   >

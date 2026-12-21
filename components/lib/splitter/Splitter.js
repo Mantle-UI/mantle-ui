@@ -325,6 +325,7 @@ export const Splitter = React.memo(
 
         const setTimer = (event, index, step) => {
             if (!timer.current) {
+                repeat(event, index, step);
                 timer.current = setInterval(() => {
                     repeat(event, index, step);
                 }, 40);

@@ -118,7 +118,7 @@ const table = (name) => ({
     toggler: iconButton(),
     checkbox: checkbox(),
     columnResize: { color: '{primary.color}' },
-    reorderIndicator: { color: '{primary.color}' }
+    reorderIndicator: { color: '{primary.color}', ...(name === 'datatable' ? { rowColor: 'initial' } : {}) }
 });
 const transferList = () => ({
     root: { gap: '1rem' },
@@ -187,12 +187,12 @@ export const auraDataComponents = {
     },
     datascroller: { root: frame(), header: section(), footer: section(), content: content(), list: { gap: '0' }, item: { color: '{text.color}', borderColor: '{surface.border}', paddingX: '0', paddingY: '0' }, emptyMessage: emptyMessage() },
     tree: {
-        root: { ...frame(), borderWidth: '1px', padding: '0.75rem', disabledOpacity: '{disabledOpacity}' },
+        root: { ...frame(), borderWidth: '1px', padding: '0.75rem', disabledOpacity: '{disabledOpacity}', emptySectionScale: '1' },
         header: section(),
         footer: section(),
-        node: { ...item(), gap: '0.5rem', disabledColor: '{text.mutedColor}', dragoverBackground: 'color-mix(in srgb, {primary.color}, transparent 76%)', dragoverColor: '{primary.color}' },
+        node: { ...item(), selectedColor: '{tree.node.color}', gap: '0.5rem', disabledColor: '{text.mutedColor}', dragoverBackground: 'color-mix(in srgb, {primary.color}, transparent 76%)', dragoverColor: '{primary.color}' },
         children: { indent: '1rem' },
-        nodeIcon: { color: '{text.mutedColor}', selectedColor: '{selectionSurface.selectedText}', size: '1rem' },
+        nodeIcon: { color: '{text.mutedColor}', selectedColor: '{tree.node.selectedColor}', size: '1rem' },
         toggler: iconButton(),
         checkbox: checkbox(),
         partialCheckbox: { background: '{primary.color}', borderColor: '{primary.color}', color: '{primary.contrastColor}' },
@@ -202,9 +202,11 @@ export const auraDataComponents = {
         loading: loading(),
         droppoint: { background: 'transparent', activeBackground: '{primary.color}', size: '0.5rem' }
     },
-    orderlist: { ...transferList(), droppoint: { background: 'transparent', activeBackground: '{primary.color}', size: '0.5rem' } },
+    orderlist: { ...transferList(), item: { ...item(), selectedColor: '{orderlist.item.color}' }, droppoint: { background: 'transparent', activeBackground: '{primary.color}', size: '0.5rem' } },
     picklist: {
         ...transferList(),
+        // Selection is a tint over the list surface, not a solid accent fill.
+        item: { ...item(), selectedColor: '{picklist.item.color}' },
         source: { listBackground: '{formField.background}', listColor: '{formField.color}', listBorderColor: '{formField.borderColor}', headerBackground: '{selectionSurface.subtle}', headerColor: '{text.color}' },
         target: { listBackground: '{formField.background}', listColor: '{formField.color}', listBorderColor: '{formField.borderColor}', headerBackground: '{selectionSurface.subtle}', headerColor: '{text.color}' }
     },

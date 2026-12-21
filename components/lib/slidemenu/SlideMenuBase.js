@@ -31,37 +31,37 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-slidemenu {
+    .mantle-slidemenu {
         width: 12.5em;
     }
     
-    .p-slidemenu.p-slidemenu-overlay {
+    .mantle-slidemenu.mantle-slidemenu-overlay {
         position: absolute;
     }
     
-    .p-slidemenu .p-menu-separator {
+    .mantle-slidemenu .mantle-menu-separator {
         border-width: 1px 0 0 0;
     }
     
-    .p-slidemenu ul {
+    .mantle-slidemenu ul {
         list-style: none;
         margin: 0;
         padding: 0;
     }
     
-    .p-slidemenu .p-slidemenu-rootlist {
+    .mantle-slidemenu .mantle-slidemenu-rootlist {
         position: absolute;
         top: 0;
     }
     
-    .p-slidemenu .p-submenu-list {
+    .mantle-slidemenu .mantle-submenu-list {
         display: none;
         position: absolute;
         top: 0;
         width: 12.5em;
     }
     
-    .p-slidemenu .p-menuitem-link {
+    .mantle-slidemenu .mantle-menuitem-link {
         cursor: pointer;
         display: flex;
         align-items: center;
@@ -69,53 +69,73 @@ const styles = `
         overflow: hidden;
     }
     
-    .p-slidemenu .p-menuitem-icon {
+    .mantle-slidemenu .mantle-menuitem-icon {
         vertical-align: middle;
     }
     
-    .p-slidemenu .p-menuitem-text {
+    .mantle-slidemenu .mantle-menuitem-text {
         vertical-align: middle;
     }
     
-    .p-slidemenu .p-menuitem {
+    .mantle-slidemenu .mantle-menuitem {
         position: relative;
     }
     
-    .p-slidemenu .p-menuitem-link .p-submenu-icon {
-        margin-left: auto;
+    .mantle-slidemenu .mantle-menuitem-link .mantle-submenu-icon {
+        margin-inline-start: auto;
     }
     
-    .p-slidemenu .p-slidemenu-wrapper {
+    .mantle-slidemenu .mantle-slidemenu-direction-icon:dir(rtl) {
+        transform: scaleX(-1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .mantle-slidemenu .mantle-slidemenu-rootlist,
+        .mantle-slidemenu.mantle-connected-overlay-enter-active,
+        .mantle-slidemenu.mantle-connected-overlay-exit-active {
+            transition-duration: 0s !important;
+        }
+    }
+
+    @media (forced-colors: active) {
+        .mantle-slidemenu .mantle-menuitem-link:focus-visible,
+        .mantle-slidemenu .mantle-slidemenu-backward:focus-visible {
+            outline: 2px solid Highlight;
+            outline-offset: -2px;
+        }
+    }
+
+    .mantle-slidemenu .mantle-slidemenu-wrapper {
         position: relative;
     }
     
-    .p-slidemenu .p-slidemenu-content {
+    .mantle-slidemenu .mantle-slidemenu-content {
         overflow-x: hidden;
         overflow-y: auto;
         position: relative;
         height: 100%;
     }
     
-    .p-slidemenu-backward {
+    .mantle-slidemenu-backward {
         bottom: 0;
         width: 100%;
         padding: 0.25em;
         cursor: pointer;
     }
     
-    .p-slidemenu-backward .p-slidemenu-backward-icon {
+    .mantle-slidemenu-backward .mantle-slidemenu-backward-icon {
         vertical-align: middle;
     }
     
-    .p-slidemenu-backward span {
+    .mantle-slidemenu-backward span {
         vertical-align: middle;
     }
     
-    .p-slidemenu .p-menuitem-active {
+    .mantle-slidemenu .mantle-menuitem-active {
         position: static;
     }
     
-    .p-slidemenu .p-menuitem-active > .p-submenu-list {
+    .mantle-slidemenu .mantle-menuitem-active > .mantle-submenu-list {
         display: block;
     }
 }
@@ -124,8 +144,8 @@ const styles = `
 const inlineStyles = {
     menu: ({ subProps: props }) => ({
         width: props.menuWidth + 'px',
-        left: props.root ? -1 * props.level * props.menuWidth + 'px' : props.menuWidth + 'px',
-        transitionProperty: props.root ? 'left' : 'none',
+        insetInlineStart: props.root ? -1 * props.level * props.menuWidth + 'px' : props.menuWidth + 'px',
+        transitionProperty: props.root ? 'inset-inline-start' : 'none',
         transitionDuration: props.effectDuration + 'ms',
         transitionTimingFunction: props.easing
     })

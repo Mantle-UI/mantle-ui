@@ -22,19 +22,65 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-image-mask {
+    .mantle-image-mask {
         display: flex;
         align-items: center;
         justify-content: center;
     }
     
-    .p-image-preview-container {
+    .mantle-image-mask.mantle-component-overlay-enter:not(.mantle-component-overlay-leave) {
+        animation: mantle-image-mask-fade-in var(--mantle-image-mask-motion-duration, var(--mantle-image-mask-transition-duration, 150ms)) both;
+    }
+
+    .mantle-image-mask.mantle-component-overlay-leave {
+        animation: mantle-image-mask-fade-out var(--mantle-image-mask-motion-duration, var(--mantle-image-mask-transition-duration, 150ms)) both;
+    }
+
+    @keyframes mantle-image-mask-fade-in {
+        from { background-color: transparent; }
+        to { background-color: var(--mantle-image-mask-background, var(--maskbg, rgba(0, 0, 0, 0.9))); }
+    }
+
+    @keyframes mantle-image-mask-fade-out {
+        from { background-color: var(--mantle-image-mask-background, var(--maskbg, rgba(0, 0, 0, 0.9))); }
+        to { background-color: transparent; }
+    }
+
+    .mantle-image-mask.mantle-component-overlay-enter:not(.mantle-component-overlay-leave) > .mantle-image-toolbar {
+        animation: mantle-image-toolbar-fade-in var(--mantle-image-mask-motion-duration, var(--mantle-image-mask-transition-duration, 150ms)) both;
+    }
+
+    .mantle-image-mask.mantle-component-overlay-leave > .mantle-image-toolbar {
+        animation: mantle-image-toolbar-fade-out var(--mantle-image-mask-motion-duration, var(--mantle-image-mask-transition-duration, 150ms)) both;
+        pointer-events: none;
+    }
+
+    @keyframes mantle-image-toolbar-fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @keyframes mantle-image-toolbar-fade-out {
+        from { opacity: 1; }
+        to { opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .mantle-image-mask.mantle-component-overlay-enter:not(.mantle-component-overlay-leave),
+        .mantle-image-mask.mantle-component-overlay-leave,
+        .mantle-image-mask.mantle-component-overlay-enter:not(.mantle-component-overlay-leave) > .mantle-image-toolbar,
+        .mantle-image-mask.mantle-component-overlay-leave > .mantle-image-toolbar {
+            animation: none;
+        }
+    }
+
+    .mantle-image-preview-container {
         position: relative;
         display: inline-block;
         line-height: 0;
     }
     
-    .p-image-preview-indicator {
+    .mantle-image-preview-indicator {
         position: absolute;
         left: 0;
         top: 0;
@@ -49,20 +95,20 @@ const styles = `
         padding: 0;
     }
     
-    .p-image-preview-icon {
+    .mantle-image-preview-icon {
         font-size: 1.5rem;
     }
     
-    .p-image-preview-container:hover > .p-image-preview-indicator {
+    .mantle-image-preview-container:hover > .mantle-image-preview-indicator {
         opacity: 1;
         cursor: pointer;
     }
     
-    .p-image-preview-container > img {
+    .mantle-image-preview-container > img {
         cursor: pointer;
     }
     
-    .p-image-toolbar {
+    .mantle-image-toolbar {
         position: absolute;
         top: 0;
         right: 0;
@@ -70,13 +116,13 @@ const styles = `
         z-index: 1;
     }
     
-    .p-image-action.p-link {
+    .mantle-image-action.mantle-link {
         display: flex;
         justify-content: center;
         align-items: center;
     }
     
-    .p-image-preview {
+    .mantle-image-preview {
         transition: transform .15s;
         max-width: 100vw;
         max-height: 100vh;
@@ -84,26 +130,26 @@ const styles = `
         height: 100%;
     }
     
-    .p-image-preview-enter {
+    .mantle-image-preview-enter {
         opacity: 0;
         transform: scale(0.7);
     }
     
-    .p-image-preview-enter-active {
+    .mantle-image-preview-enter-active {
         opacity: 1;
         transform: scale(1);
         transition: all 150ms cubic-bezier(0, 0, 0.2, 1);
     }
     
-    .p-image-preview-enter-done {
+    .mantle-image-preview-enter-done {
         transform: none;
     }
     
-    .p-image-preview-exit {
+    .mantle-image-preview-exit {
         opacity: 1;
     }
     
-    .p-image-preview-exit-active {
+    .mantle-image-preview-exit-active {
         opacity: 0;
         transform: scale(0.7);
         transition: all 150ms cubic-bezier(0.4, 0.0, 0.2, 1);

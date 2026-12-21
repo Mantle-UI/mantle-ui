@@ -7,7 +7,9 @@ const classes = {
     content: ''
 };
 
+// Quill provides structural defaults; themed appearance takes precedence in both delivery modes.
 const styles = `
+@layer primereact {
 /*!
  * Quill Editor v2.0.2
  * https://quilljs.com
@@ -1066,6 +1068,40 @@ const styles = `
 }
 .ql-container.ql-snow {
   border: 1px solid #ccc;
+}
+
+/* Quill overlays must not inherit the frame's rounded-corner clipping. */
+[data-mantle-name="editor"]:has(> .ql-toolbar .ql-picker.ql-expanded),
+[data-mantle-name="editor"]:has(> .ql-container .ql-tooltip:not(.ql-hidden)) {
+  overflow: visible;
+}
+[data-mantle-name="editor"] > .ql-toolbar {
+  position: relative;
+  container-type: inline-size;
+  z-index: 1;
+}
+[data-mantle-name="editor"] .ql-container .ql-tooltip {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  white-space: normal;
+  z-index: 2;
+}
+[data-mantle-name="editor"] .ql-tooltip input[type="text"],
+[data-mantle-name="editor"] .ql-tooltip a.ql-preview {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+}
+@container (max-width: 24rem) {
+  [data-mantle-name="editor"] .ql-toolbar.ql-snow .ql-color-picker {
+    position: static;
+  }
+  [data-mantle-name="editor"] .ql-toolbar.ql-snow .ql-color-picker .ql-picker-options {
+    box-sizing: border-box;
+    inset-inline-start: 0;
+    max-inline-size: 100%;
+    top: 100%;
+  }
+}
 }
 `;
 

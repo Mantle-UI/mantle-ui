@@ -36,6 +36,7 @@ export const TreeTableFooter = React.memo((props) => {
             {
                 className: getColumnProp(column, 'footerClassName') || getColumnProp(column, 'className'),
                 style: getColumnProp(column, 'footerStyle') || getColumnProp(column, 'style'),
+                role: props.metaData.props.scrollable ? undefined : 'gridcell',
                 rowSpan: getColumnProp(column, 'rowSpan'),
                 colSpan: getColumnProp(column, 'colSpan')
             },
@@ -54,8 +55,9 @@ export const TreeTableFooter = React.memo((props) => {
     const createFooterRow = (row, index) => {
         const rowColumns = React.Children.toArray(RowBase.getCProp(row, 'children'));
         const rowFooterCells = rowColumns.map(createFooterCell);
-        const { unstyled, __TYPE, ptOptions, ...rest } = RowBase.getProps(row.props, context);
-        const footerRowProps = mergeProps(ptm('footerRow', { hostName: props.hostName, role: 'row' }), rest);
+        const rowProps = RowBase.getProps(row.props, context);
+        const { className, style } = rowProps;
+        const footerRowProps = mergeProps(ptm('footerRow', { hostName: props.hostName, role: 'row' }), { className, style }, RowBase.getOtherProps(rowProps));
 
         return (
             <tr {...footerRowProps} key={index}>

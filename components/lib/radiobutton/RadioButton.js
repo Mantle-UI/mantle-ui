@@ -74,6 +74,14 @@ export const RadioButton = React.memo(
             }
         };
 
+        const onInputClick = (event) => {
+            if (props.readOnly) {
+                // HTML radio inputs ignore the readOnly attribute. Cancel native activation
+                // before it deselects a writable sibling in the same group.
+                event.preventDefault();
+            }
+        };
+
         const onFocus = (event) => {
             props?.onFocus?.(event);
         };
@@ -135,6 +143,7 @@ export const RadioButton = React.memo(
                     onFocus: onFocus,
                     onBlur: onBlur,
                     onChange: onChange,
+                    onClick: onInputClick,
                     disabled: props.disabled,
                     readOnly: props.readOnly,
                     required: props.required,

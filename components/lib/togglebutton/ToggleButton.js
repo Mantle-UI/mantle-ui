@@ -13,6 +13,7 @@ export const ToggleButton = React.memo(
         const context = React.useContext(MantleContext);
         const props = ToggleButtonBase.getProps(inProps, context);
         const elementRef = React.useRef(null);
+        const inputRef = React.useRef(null);
         const { ptm, cx, isUnstyled } = ToggleButtonBase.setMetaData({
             props
         });
@@ -111,6 +112,7 @@ export const ToggleButton = React.memo(
 
         const inputProps = mergeProps(
             {
+                ref: inputRef,
                 id: props.inputId,
                 className: cx('input'),
                 style: props.style,
@@ -121,6 +123,7 @@ export const ToggleButton = React.memo(
                 tabIndex: tabIndex,
                 type: 'checkbox',
                 'aria-invalid': props.invalid,
+                'aria-describedby': props['aria-describedby'],
                 disabled: props.disabled,
                 readOnly: props.readonly,
                 value: props.checked,
@@ -148,7 +151,15 @@ export const ToggleButton = React.memo(
                         <Ripple />
                     </div>
                 </div>
-                {hasTooltip && <Tooltip target={elementRef} content={props.tooltip} pt={ptm('tooltip')} {...props.tooltipOptions} />}
+                {hasTooltip && (
+                    <Tooltip
+                        target={props.disabled ? elementRef : inputRef}
+                        content={props.tooltip}
+                        pt={ptm('tooltip')}
+                        {...props.tooltipOptions}
+                        showOnDisabled={props.disabled || props.tooltipOptions?.target ? props.tooltipOptions?.showOnDisabled : false}
+                    />
+                )}
             </>
         );
     })

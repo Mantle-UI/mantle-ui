@@ -1,3 +1,4 @@
+import { SelectiveStaticDoc } from '@/components/doc/theming/selectivestaticdoc';
 import { TokenPresetsDoc } from '@/components/doc/theming/tokenpresetsdoc';
 import Head from 'next/head';
 
@@ -14,6 +15,7 @@ export default function TokenizedStylingPage() {
                         <h1>Tokenized Styling</h1>
                     </div>
                     <TokenPresetsDoc id="tokenpresets" label="Getting Started" />
+                    <SelectiveStaticDoc id="selective-static-aura" label="Static Aura per component" />
                 </main>
             </div>
         </>

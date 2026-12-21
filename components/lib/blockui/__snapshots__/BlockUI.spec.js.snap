@@ -2,19 +2,19 @@
 
 exports[`BlockUI block and unblock fullscreen events: blocked-event-fullscreen 1`] = `
 <body
-  class="p-overflow-hidden"
+  class="p-overflow-hidden mantle-overflow-hidden"
   style="--scrollbar-width: 1024px;"
 >
   <div>
     <div
       aria-busy="false"
-      class="p-blockui-container"
+      class="p-blockui-container mantle-blockui-container"
       data-pc-name="blockui"
       data-pc-section="root"
     />
   </div>
   <div
-    class="p-blockui p-component-overlay p-component-overlay-enter p-blockui-document"
+    class="p-blockui p-component-overlay p-component-overlay-enter p-blockui-document mantle-blockui mantle-component-overlay mantle-component-overlay-enter mantle-blockui-document"
     data-pc-section="mask"
     style="position: fixed; top: 0px; left: 0px; width: 100%; height: 100%; z-index: 3203;"
   />
@@ -29,7 +29,7 @@ exports[`BlockUI block and unblock fullscreen events: unblocked-event-fullscreen
   <div>
     <div
       aria-busy="false"
-      class="p-blockui-container"
+      class="p-blockui-container mantle-blockui-container"
       data-pc-name="blockui"
       data-pc-section="root"
     />
@@ -41,12 +41,12 @@ exports[`BlockUI block and unblock panel events: blocked-event 1`] = `
 <div>
   <div
     aria-busy="false"
-    class="p-blockui-container"
+    class="p-blockui-container mantle-blockui-container"
     data-pc-name="blockui"
     data-pc-section="root"
   >
     <div
-      class="p-panel p-component"
+      class="p-panel p-component mantle-panel mantle-component"
       data-pc-name="panel"
       data-pc-section="root"
       id="pr_id_3"
@@ -54,13 +54,13 @@ exports[`BlockUI block and unblock panel events: blocked-event 1`] = `
       <div
         aria-hidden="false"
         aria-labelledby="pr_id_3_header"
-        class="p-toggleable-content"
+        class="p-toggleable-content mantle-toggleable-content"
         data-pc-section="toggleablecontent"
         id="pr_id_3_content"
         role="region"
       >
         <div
-          class="p-panel-content"
+          class="p-panel-content mantle-panel-content"
           data-pc-section="content"
         >
           unblocked
@@ -68,7 +68,7 @@ exports[`BlockUI block and unblock panel events: blocked-event 1`] = `
       </div>
     </div>
     <div
-      class="p-blockui p-component-overlay p-component-overlay-enter"
+      class="p-blockui p-component-overlay p-component-overlay-enter mantle-blockui mantle-component-overlay mantle-component-overlay-enter"
       data-pc-section="mask"
       style="position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; z-index: 2103;"
     />
@@ -80,12 +80,12 @@ exports[`BlockUI block and unblock panel events: unblocked-event 1`] = `
 <div>
   <div
     aria-busy="false"
-    class="p-blockui-container"
+    class="p-blockui-container mantle-blockui-container"
     data-pc-name="blockui"
     data-pc-section="root"
   >
     <div
-      class="p-panel p-component"
+      class="p-panel p-component mantle-panel mantle-component"
       data-pc-name="panel"
       data-pc-section="root"
       id="pr_id_3"
@@ -93,13 +93,13 @@ exports[`BlockUI block and unblock panel events: unblocked-event 1`] = `
       <div
         aria-hidden="false"
         aria-labelledby="pr_id_3_header"
-        class="p-toggleable-content"
+        class="p-toggleable-content mantle-toggleable-content"
         data-pc-section="toggleablecontent"
         id="pr_id_3_content"
         role="region"
       >
         <div
-          class="p-panel-content"
+          class="p-panel-content mantle-panel-content"
           data-pc-section="content"
         >
           unblocked
@@ -112,19 +112,19 @@ exports[`BlockUI block and unblock panel events: unblocked-event 1`] = `
 
 exports[`BlockUI block fullscreen 1`] = `
 <body
-  class="p-overflow-hidden"
+  class="p-overflow-hidden mantle-overflow-hidden"
   style="--scrollbar-width: 1024px;"
 >
   <div>
     <div
       aria-busy="true"
-      class="p-blockui-container"
+      class="p-blockui-container mantle-blockui-container"
       data-pc-name="blockui"
       data-pc-section="root"
     />
   </div>
   <div
-    class="p-blockui p-component-overlay p-component-overlay-enter p-blockui-document"
+    class="p-blockui p-component-overlay p-component-overlay-enter p-blockui-document mantle-blockui mantle-component-overlay mantle-component-overlay-enter mantle-blockui-document"
     data-pc-section="mask"
     style="position: fixed; top: 0px; left: 0px; width: 100%; height: 100%; z-index: 1101;"
   />
@@ -139,12 +139,12 @@ exports[`BlockUI block panel 1`] = `
   <div>
     <div
       aria-busy="true"
-      class="p-blockui-container"
+      class="p-blockui-container mantle-blockui-container"
       data-pc-name="blockui"
       data-pc-section="root"
     >
       <div
-        class="p-panel p-component"
+        class="p-panel p-component mantle-panel mantle-component"
         data-pc-name="panel"
         data-pc-section="root"
         id="pr_id_1"
@@ -152,13 +152,13 @@ exports[`BlockUI block panel 1`] = `
         <div
           aria-hidden="false"
           aria-labelledby="pr_id_1_header"
-          class="p-toggleable-content"
+          class="p-toggleable-content mantle-toggleable-content"
           data-pc-section="toggleablecontent"
           id="pr_id_1_content"
           role="region"
         >
           <div
-            class="p-panel-content"
+            class="p-panel-content mantle-panel-content"
             data-pc-section="content"
           >
             blocked
@@ -166,7 +166,7 @@ exports[`BlockUI block panel 1`] = `
         </div>
       </div>
       <div
-        class="p-blockui p-component-overlay p-component-overlay-enter"
+        class="p-blockui p-component-overlay p-component-overlay-enter mantle-blockui mantle-component-overlay mantle-component-overlay-enter"
         data-pc-section="mask"
         style="position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; z-index: 2102;"
       />
@@ -183,13 +183,13 @@ exports[`BlockUI container style and className 1`] = `
   <div>
     <div
       aria-busy="true"
-      class="container-jest p-blockui-container"
+      class="container-jest p-blockui-container mantle-blockui-container"
       data-pc-name="blockui"
       data-pc-section="root"
       style="cursor: pointer;"
     >
       <div
-        class="p-panel p-component"
+        class="p-panel p-component mantle-panel mantle-component"
         data-pc-name="panel"
         data-pc-section="root"
         id="pr_id_4"
@@ -197,13 +197,13 @@ exports[`BlockUI container style and className 1`] = `
         <div
           aria-hidden="false"
           aria-labelledby="pr_id_4_header"
-          class="p-toggleable-content"
+          class="p-toggleable-content mantle-toggleable-content"
           data-pc-section="toggleablecontent"
           id="pr_id_4_content"
           role="region"
         >
           <div
-            class="p-panel-content"
+            class="p-panel-content mantle-panel-content"
             data-pc-section="content"
           >
             style + class
@@ -211,7 +211,7 @@ exports[`BlockUI container style and className 1`] = `
         </div>
       </div>
       <div
-        class="block-jest p-blockui p-component-overlay p-component-overlay-enter"
+        class="block-jest p-blockui p-component-overlay p-component-overlay-enter mantle-blockui mantle-component-overlay mantle-component-overlay-enter"
         data-pc-section="mask"
         style="cursor: move; position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; z-index: 2103;"
       />
@@ -228,12 +228,12 @@ exports[`BlockUI unblock panel 1`] = `
   <div>
     <div
       aria-busy="false"
-      class="p-blockui-container"
+      class="p-blockui-container mantle-blockui-container"
       data-pc-name="blockui"
       data-pc-section="root"
     >
       <div
-        class="p-panel p-component"
+        class="p-panel p-component mantle-panel mantle-component"
         data-pc-name="panel"
         data-pc-section="root"
         id="pr_id_2"
@@ -241,13 +241,13 @@ exports[`BlockUI unblock panel 1`] = `
         <div
           aria-hidden="false"
           aria-labelledby="pr_id_2_header"
-          class="p-toggleable-content"
+          class="p-toggleable-content mantle-toggleable-content"
           data-pc-section="toggleablecontent"
           id="pr_id_2_content"
           role="region"
         >
           <div
-            class="p-panel-content"
+            class="p-panel-content mantle-panel-content"
             data-pc-section="content"
           >
             unblocked

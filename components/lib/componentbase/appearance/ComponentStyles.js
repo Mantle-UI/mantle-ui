@@ -1,3 +1,4 @@
+import { mantleCssSelectors } from '../../utils/MantleClassNames';
 import { SharedAliasesCss } from './SharedAliasesCss';
 import { ButtonAppearanceCss } from '../../button/ButtonAppearanceCss';
 import { InputTextAppearanceCss } from '../../inputtext/InputTextAppearanceCss';
@@ -15,18 +16,18 @@ import { OverlaysCss } from './OverlaysCss';
 import { SelectionsCss } from './SelectionsCss';
 import { SpecialFormsCss } from './SpecialFormsCss';
 
-const NativeSelectionCss = `
+const NativeSelectionCss = ({ prefix }) => `
 /* Native inputs retain pointer and keyboard behavior; the tokenized box is the visible control. */
-.p-checkbox,
-.p-radiobutton {
+.mantle-checkbox,
+.mantle-radiobutton {
     position: relative;
     display: inline-flex;
     user-select: none;
     vertical-align: bottom;
 }
 
-.p-checkbox > .p-checkbox-input,
-.p-radiobutton > .p-radiobutton-input {
+.mantle-checkbox > .mantle-checkbox-input,
+.mantle-radiobutton > .mantle-radiobutton-input {
     appearance: none;
     position: absolute;
     inset: 0;
@@ -39,15 +40,27 @@ const NativeSelectionCss = `
     cursor: inherit;
 }
 
-.p-checkbox-box,
-.p-radiobutton-box {
+.mantle-radiobutton .mantle-radiobutton-icon {
+    backface-visibility: hidden;
+    visibility: hidden;
+    transform: translateZ(0) scale(0.1);
+    transition: visibility var(--${prefix}-transition-duration, 0.2s), transform var(--${prefix}-transition-duration, 0.2s);
+}
+
+.mantle-radiobutton.mantle-highlight .mantle-radiobutton-icon {
+    visibility: visible;
+    transform: translateZ(0) scale(1);
+}
+
+.mantle-checkbox-box,
+.mantle-radiobutton-box {
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-.p-checkbox:not(.p-disabled),
-.p-radiobutton:not(.p-disabled) {
+.mantle-checkbox:not(.mantle-disabled),
+.mantle-radiobutton:not(.mantle-disabled) {
     cursor: pointer;
 }
 `;
@@ -98,10 +111,10 @@ export const createComponentStyles = ({ prefix = 'mantle', selector = ':root', l
         AdvancedCss({ prefix }),
         ChartCss({ prefix }),
         SpecialFormsCss({ prefix }),
-        legacyStatic ? '' : NativeSelectionCss
+        legacyStatic ? '' : NativeSelectionCss({ prefix })
     ]
         .filter(Boolean)
         .join('\n');
 
-    return trimTrailingCssWhitespace(css);
+    return trimTrailingCssWhitespace(mantleCssSelectors(css, true));
 };

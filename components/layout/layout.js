@@ -29,7 +29,7 @@ export default function Layout({ children }) {
         let newTheme = null;
 
         if (darkMode) {
-            newTheme = theme.replace('dark', 'light');
+            newTheme = theme.includes('dark') ? theme.replace('dark', 'light') : 'lara-light-cyan';
         } else if (theme.includes('light') && theme !== 'fluent-light') {
             newTheme = theme.replace('light', 'dark');
         } else {
@@ -78,7 +78,7 @@ export default function Layout({ children }) {
                 <meta property="og:ttl" content="604800" />
                 <link rel="icon" href={withBasePath('/favicon.svg')} type="image/svg+xml" />
             </Head>
-            <Topbar showConfigurator showMenuButton onMenuButtonClick={() => setSidebarActive(true)} onConfigButtonClick={() => setConfigActive(true)} onDarkSwitchClick={toggleDarkMode} />
+            <Topbar dark={darkMode} showConfigurator showMenuButton onMenuButtonClick={() => setSidebarActive(true)} onConfigButtonClick={() => setConfigActive(true)} onDarkSwitchClick={toggleDarkMode} />
             <Config active={configActive} onHide={() => setConfigActive(false)} onDarkSwitchClick={toggleDarkMode} />
             <div className="layout-content">
                 <Menu active={sidebarActive} onHide={() => setSidebarActive(false)} />

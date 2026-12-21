@@ -12,12 +12,17 @@ export const confirmDialog = (props = {}) => {
     props = { ...props, ...{ visible: props.visible === undefined ? true : props.visible } };
     props.visible && OverlayService.emit('confirm-dialog', props);
 
+    let address = { group: props.group, tagKey: props.tagKey };
+
     const show = (updatedProps = {}) => {
-        OverlayService.emit('confirm-dialog', { ...props, ...updatedProps, ...{ visible: true } });
+        const request = { ...props, ...updatedProps, visible: true };
+
+        address = { group: request.group, tagKey: request.tagKey };
+        OverlayService.emit('confirm-dialog', request);
     };
 
     const hide = () => {
-        OverlayService.emit('confirm-dialog', { visible: false });
+        OverlayService.emit('confirm-dialog', { ...address, visible: false });
     };
 
     return { show, hide };
@@ -30,9 +35,10 @@ export const ConfirmDialog = React.memo(
         const props = ConfirmDialogBase.getProps(inProps, context);
 
         const [visibleState, setVisibleState] = React.useState(props.visible);
+        const visibleRef = React.useRef(props.visible);
         const [reshowState, setReshowState] = React.useState(false);
         const confirmProps = React.useRef(null);
-        const isCallbackExecuting = React.useRef(false);
+        const activeAction = React.useRef(null);
         const focusElementOnHide = React.useRef(null);
 
         const getCurrentProps = () => {
@@ -62,16 +68,16 @@ export const ConfirmDialog = React.memo(
         useHandleStyle(ConfirmDialogBase.css.styles, isUnstyled, { name: 'confirmdialog' });
 
         const accept = () => {
-            if (!isCallbackExecuting.current) {
-                isCallbackExecuting.current = true;
+            if (!activeAction.current) {
+                activeAction.current = 'accept';
                 callbackFromProp('accept');
                 hide('accept');
             }
         };
 
         const reject = () => {
-            if (!isCallbackExecuting.current) {
-                isCallbackExecuting.current = true;
+            if (!activeAction.current) {
+                activeAction.current = 'reject';
                 callbackFromProp('reject');
                 hide('reject');
             }
@@ -81,8 +87,9 @@ export const ConfirmDialog = React.memo(
             const currentProps = getCurrentProps();
 
             if (currentProps.group === props.group) {
+                visibleRef.current = true;
                 setVisibleState(true);
-                isCallbackExecuting.current = false;
+                activeAction.current = null;
 
                 // Remember the focused element before we opened the dialog
                 // so we can return focus to it once we close the dialog.
@@ -90,12 +97,13 @@ export const ConfirmDialog = React.memo(
             }
         };
 
-        const hide = (result = 'cancel') => {
-            if (visibleState) {
+        const hide = (result = 'cancel', visible = visibleState) => {
+            if (visible && visibleRef.current) {
                 if (typeof result !== 'string') {
                     result = 'cancel';
                 }
 
+                visibleRef.current = false;
                 setVisibleState(false);
                 callbackFromProp('onHide', result);
                 DomHandler.focus(focusElementOnHide.current);
@@ -104,7 +112,14 @@ export const ConfirmDialog = React.memo(
         };
 
         const confirm = (updatedProps) => {
-            if (updatedProps.tagKey === props.tagKey && (updatedProps.group === undefined || updatedProps.group === props.group)) {
+            if (updatedProps.tagKey === props.tagKey && updatedProps.group === props.group) {
+                if (updatedProps.visible === false) {
+                    // The service listener may predate the current React visibility state.
+                    hide(activeAction.current ?? 'cancel', visibleRef.current);
+
+                    return;
+                }
+
                 const isVisibleChanged = visibleState !== updatedProps.visible;
                 const targetChanged = getPropValue('target') !== updatedProps.target;
 
@@ -145,7 +160,7 @@ export const ConfirmDialog = React.memo(
 
         React.useImperativeHandle(ref, () => ({
             props,
-            confirm
+            confirm: (request) => confirm({ group: props.group, tagKey: props.tagKey, ...request })
         }));
 
         const createFooter = () => {

@@ -16,25 +16,25 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-inplace .p-inplace-display {
+    .mantle-inplace .mantle-inplace-display {
         display: inline;
         cursor: pointer;
     }
     
-    .p-inplace .p-inplace-content {
+    .mantle-inplace .mantle-inplace-content {
         display: inline;
     }
     
-    .p-fluid .p-inplace.p-inplace-closable .p-inplace-content {
+    :is(.mantle-fluid,.p-fluid) .mantle-inplace.mantle-inplace-closable .mantle-inplace-content {
         display: flex;
     }
     
-    .p-fluid .p-inplace.p-inplace-closable .p-inplace-content > .p-inputtext {
+    :is(.mantle-fluid,.p-fluid) .mantle-inplace.mantle-inplace-closable .mantle-inplace-content > .mantle-inputtext {
         flex: 1 1 auto;
         width: 1%;
     }
     
-    .p-inplace-content-close {
+    .mantle-inplace-content-close {
         margin-left: .25rem;
     }
 }

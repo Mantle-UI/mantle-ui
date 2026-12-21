@@ -3,7 +3,7 @@ import { MantleContext } from '../api/Api';
 import { ariaLabel } from '../api/Locale';
 import { useMergeProps } from '../hooks/Hooks';
 import { InputNumber } from '../inputnumber/InputNumber';
-import { ObjectUtils } from '../utils/Utils';
+import { ObjectUtils, classNames } from '../utils/Utils';
 import { JumpToPageInputBase } from './PaginatorBase';
 
 export const JumpToPageInput = React.memo((inProps) => {
@@ -11,6 +11,7 @@ export const JumpToPageInput = React.memo((inProps) => {
     const context = React.useContext(MantleContext);
     const props = JumpToPageInputBase.getProps(inProps, context);
     const ariaLabelValue = ariaLabel('jumpToPageInputLabel');
+    const inputRef = React.useRef(null);
 
     const onChange = (event) => {
         if (props.onChange) {
@@ -19,8 +20,30 @@ export const JumpToPageInput = React.memo((inProps) => {
     };
 
     const value = props.totalPages > 0 ? props.page + 1 : 0;
+
+    const onBlur = () => {
+        const input = inputRef.current?.getInput();
+
+        if (input) {
+            // The input can contain an intermediate number the controlled paginator rejected.
+            input.value = inputRef.current.getFormatter().format(value);
+            input.setAttribute('aria-valuenow', value);
+        }
+    };
+
     const element = (
-        <InputNumber value={value} onChange={onChange} className="p-paginator-page-input" disabled={props.disabled} pt={props.ptm('JTPInput')} unstyled={props.unstyled} __parentMetadata={{ parent: props.metaData }} aria-label={ariaLabelValue} />
+        <InputNumber
+            ref={inputRef}
+            value={value}
+            onChange={onChange}
+            onBlur={onBlur}
+            className="p-paginator-page-input"
+            disabled={props.disabled}
+            pt={props.ptm('JTPInput')}
+            unstyled={props.unstyled}
+            __parentMetadata={{ parent: props.metaData }}
+            aria-label={ariaLabelValue}
+        />
     );
 
     if (props.template) {
@@ -28,7 +51,7 @@ export const JumpToPageInput = React.memo((inProps) => {
             value,
             onChange: onChange,
             disabled: props.disabled,
-            className: 'p-paginator-page-input',
+            className: classNames('p-paginator-page-input'),
             'aria-label': ariaLabelValue,
             element,
             props

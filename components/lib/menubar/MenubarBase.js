@@ -22,18 +22,18 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-menubar {
+    .mantle-menubar {
         display: flex;
         align-items: center;
     }
 
-    .p-menubar ul {
+    .mantle-menubar ul {
         margin: 0;
         padding: 0;
         list-style: none;
     }
 
-    .p-menubar .p-menuitem-link {
+    .mantle-menubar .mantle-menuitem-link {
         cursor: pointer;
         display: flex;
         align-items: center;
@@ -42,51 +42,51 @@ const styles = `
         position: relative;
     }
 
-    .p-menubar .p-menuitem-text {
+    .mantle-menubar .mantle-menuitem-text {
         line-height: 1;
     }
 
-    .p-menubar .p-menuitem {
+    .mantle-menubar .mantle-menuitem {
         position: relative;
     }
 
-    .p-menubar-root-list {
+    .mantle-menubar-root-list {
         display: flex;
         align-items: center;
         flex-wrap: wrap;
     }
 
-    .p-menubar-root-list > li ul {
+    .mantle-menubar-root-list > li ul {
         display: none;
         z-index: 1;
     }
 
-    .p-menubar-root-list > .p-menuitem-active > .p-submenu-list {
+    .mantle-menubar-root-list > .mantle-menuitem-active > .mantle-submenu-list {
         display: block;
     }
 
-    .p-menubar .p-submenu-list {
+    .mantle-menubar .mantle-submenu-list {
         display: none;
         position: absolute;
         z-index: 5;
     }
 
-    .p-menubar .p-submenu-list > .p-menuitem-active > .p-submenu-list {
+    .mantle-menubar .mantle-submenu-list > .mantle-menuitem-active > .mantle-submenu-list {
         display: block;
         left: 100%;
         top: 0;
     }
 
-    .p-menubar .p-submenu-list .p-menuitem .p-menuitem-content .p-menuitem-link .p-submenu-icon {
+    .mantle-menubar .mantle-submenu-list .mantle-menuitem .mantle-menuitem-content .mantle-menuitem-link .mantle-submenu-icon {
         margin-left: auto;
     }
 
-    .p-menubar .p-menubar-end {
+    .mantle-menubar .mantle-menubar-end {
         margin-left: auto;
         align-self: center;
     }
 
-    .p-menubar-button {
+    .mantle-menubar-button {
         display: none;
         cursor: pointer;
         align-items: center;
@@ -96,15 +96,15 @@ const styles = `
 
     /* Keep responsive navigation functional without a legacy theme stylesheet. */
     @media screen and (max-width: 960px) {
-        .p-menubar {
+        .mantle-menubar {
             position: relative;
         }
 
-        .p-menubar .p-menubar-button {
+        .mantle-menubar .mantle-menubar-button {
             display: flex;
         }
 
-        .p-menubar > .p-menubar-root-list {
+        .mantle-menubar > .mantle-menubar-root-list {
             display: none;
             position: absolute;
             width: 100%;
@@ -112,33 +112,33 @@ const styles = `
             left: 0;
         }
 
-        .p-menubar .p-menubar-root-list .p-menuitem {
+        .mantle-menubar .mantle-menubar-root-list .mantle-menuitem {
             width: 100%;
             position: static;
         }
 
-        .p-menubar .p-menubar-root-list .p-submenu-list {
+        .mantle-menubar .mantle-menubar-root-list .mantle-submenu-list {
             width: 100%;
             position: static;
         }
 
-        .p-menubar .p-menubar-root-list .p-menuitem > .p-menuitem-content > .p-menuitem-link > .p-submenu-icon {
+        .mantle-menubar .mantle-menubar-root-list .mantle-menuitem > .mantle-menuitem-content > .mantle-menuitem-link > .mantle-submenu-icon {
             margin-left: auto;
         }
 
-        .p-menubar .p-menubar-root-list > .p-menuitem-active > .p-menuitem-content > .p-menuitem-link > .p-submenu-icon {
+        .mantle-menubar .mantle-menubar-root-list > .mantle-menuitem-active > .mantle-menuitem-content > .mantle-menuitem-link > .mantle-submenu-icon {
             transform: rotate(-180deg);
         }
 
-        .p-menubar .p-menubar-root-list .p-submenu-list .p-submenu-icon {
+        .mantle-menubar .mantle-menubar-root-list .mantle-submenu-list .mantle-submenu-icon {
             transform: rotate(90deg);
         }
 
-        .p-menubar .p-menubar-root-list .p-submenu-list > .p-menuitem-active > .p-menuitem-content > .p-menuitem-link > .p-submenu-icon {
+        .mantle-menubar .mantle-menubar-root-list .mantle-submenu-list > .mantle-menuitem-active > .mantle-menuitem-content > .mantle-menuitem-link > .mantle-submenu-icon {
             transform: rotate(-90deg);
         }
 
-        .p-menubar.p-menubar-mobile-active > .p-menubar-root-list {
+        .mantle-menubar.mantle-menubar-mobile-active > .mantle-menubar-root-list {
             display: flex;
             flex-direction: column;
             z-index: 1;

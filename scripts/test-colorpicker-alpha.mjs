@@ -308,7 +308,7 @@ try {
     await check('Inline appear transition initializes without alpha', () => document.querySelector('#appear-opaque .p-colorpicker-color-selector').style.backgroundColor !== '' && !document.querySelector('#appear-opaque input[type=range]'));
     await check(
         'Inline appear transition initializes with alpha',
-        () => document.querySelector('#appear-alpha input[type=range]').value === '50' && document.querySelector('#appear-alpha .p-colorpicker-alpha-preview').style.getPropertyValue('--p-colorpicker-preview-color').includes('rgba(0, 17, 119')
+        () => document.querySelector('#appear-alpha input[type=range]').value === '50' && document.querySelector('#appear-alpha .p-colorpicker-alpha-preview').style.getPropertyValue('--mantle-colorpicker-preview-color').includes('rgba(0, 17, 119')
     );
     await check('Default picker has no alpha UI', () => !document.querySelector('#legacy input[type=range]'));
     await check('Opacity range is named and in percent', (target) => document.querySelector(target).getAttribute('aria-label') === 'Opacity' && document.querySelector(target).value === '50', slider);
@@ -336,22 +336,22 @@ try {
 
     record('Opaque endpoint places thumb at track end', Math.abs(opaqueRange.thumb.bounds.right - opaqueRange.track.bounds.right) <= 1);
     await evaluate(() => window.alphaFixture.setValue('ff000080'));
-    await waitFor((target) => document.querySelector(target).style.getPropertyValue('--p-colorpicker-alpha-rgb') === '255, 0, 0', slider);
+    await waitFor((target) => document.querySelector(target).style.getPropertyValue('--mantle-colorpicker-alpha-rgb') === '255, 0, 0', slider);
     const redRange = await rangeParts();
 
     record('Controlled RGB replacement refreshes the opacity gradient', redRange.track['background-image'].includes('rgba(255, 0, 0, 0)') && redRange.track['background-image'].includes('rgb(255, 0, 0)'));
     await click('#inline .p-colorpicker-hue', 0.5, 2 / 3);
-    await waitFor((target) => document.querySelector(target).style.getPropertyValue('--p-colorpicker-alpha-rgb') === '0, 255, 0', slider);
+    await waitFor((target) => document.querySelector(target).style.getPropertyValue('--mantle-colorpicker-alpha-rgb') === '0, 255, 0', slider);
     const greenRange = await rangeParts();
 
     record('Hue selection refreshes the opacity gradient live', greenRange.track['background-image'].includes('rgba(0, 255, 0, 0)') && greenRange.track['background-image'].includes('rgb(0, 255, 0)'));
     await click('#inline .p-colorpicker-color-selector');
-    await waitFor((target) => document.querySelector(target).style.getPropertyValue('--p-colorpicker-alpha-rgb') === '64, 128, 64', slider);
+    await waitFor((target) => document.querySelector(target).style.getPropertyValue('--mantle-colorpicker-alpha-rgb') === '64, 128, 64', slider);
     const selectedRange = await rangeParts();
 
     record('Saturation and brightness refresh the opacity gradient live', selectedRange.track['background-image'].includes('rgba(64, 128, 64, 0)'));
     await evaluate(() => window.alphaFixture.setValue('00117780'));
-    await waitFor((target) => document.querySelector(target).value === '50' && document.querySelector(target).style.getPropertyValue('--p-colorpicker-alpha-rgb') === '0, 17, 119', slider);
+    await waitFor((target) => document.querySelector(target).value === '50' && document.querySelector(target).style.getPropertyValue('--mantle-colorpicker-alpha-rgb') === '0, 17, 119', slider);
     await check(
         'Inline preview composites color over checkerboard',
         () =>
@@ -443,7 +443,7 @@ try {
         window.alphaFixture.setOptions({});
         window.alphaFixture.setValue('00117780');
     });
-    await waitFor((target) => document.querySelector(target).value === '50' && document.querySelector(target).style.getPropertyValue('--p-colorpicker-alpha-rgb') === '0, 17, 119', slider);
+    await waitFor((target) => document.querySelector(target).value === '50' && document.querySelector(target).style.getPropertyValue('--mantle-colorpicker-alpha-rgb') === '0, 17, 119', slider);
     await focus('#popup-input');
     await key('Enter');
     await waitFor(() => document.activeElement.classList.contains('p-colorpicker-alpha-slider') && !document.querySelector('#inline').contains(document.activeElement));

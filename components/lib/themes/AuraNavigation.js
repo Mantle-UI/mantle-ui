@@ -70,8 +70,16 @@ export const auraNavigationComponents = {
     },
     megamenu: {
         ...menuTokens('megamenu', true),
+        item: {
+            ...itemTokens('megamenu.item', '{overlay.color}'),
+            rootHoverBackground: 'initial',
+            rootPressedBackground: 'initial',
+            rootPressedColor: 'initial',
+            leafPressedBackground: 'initial',
+            leafPressedColor: 'initial'
+        },
         panel: surfaceTokens(true),
-        submenu: { padding: '0.25rem' },
+        submenu: { padding: '0.25rem', width: '12.5rem' },
         submenuHeader: { background: 'transparent', color: '{text.mutedColor}', padding: '0.75rem 1rem', fontWeight: '600' },
         grid: { gap: '0' },
         column: { padding: '0.5rem' }
@@ -122,6 +130,8 @@ export const auraNavigationComponents = {
             hoverBorderColor: '{surface.border}',
             activeBorderColor: '{primary.color}',
             activeBackground: 'transparent',
+            pressedBackground: 'initial',
+            pressedColor: 'initial',
             fontWeight: '600'
         },
         label: { color: 'inherit' },

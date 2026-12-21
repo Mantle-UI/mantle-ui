@@ -22,6 +22,7 @@ const classes = {
         title: 'p-stepper-title',
         separator: 'p-stepper-separator',
         toggleableContent: 'p-stepper-toggleable-content',
+        transition: 'p-toggleable-content',
         content: ({ props }) =>
             classNames('p-stepper-content', {
                 'p-toggleable-content': props.orientation === 'vertical'
@@ -38,7 +39,7 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-stepper .p-stepper-nav {
+    .mantle-stepper .mantle-stepper-nav {
         position: relative;
         display: flex;
         justify-content: space-between;
@@ -49,11 +50,11 @@ const styles = `
         overflow-x: auto;
     }
 
-    .p-stepper-vertical .p-stepper-nav {
+    .mantle-stepper-vertical .mantle-stepper-nav {
         flex-direction: column;
     }
 
-    .p-stepper-header {
+    .mantle-stepper-header {
         position: relative;
         display: flex;
         flex: 1 1 auto;
@@ -64,19 +65,19 @@ const styles = `
         }
     }
 
-    .p-stepper-header-bottom {
+    .mantle-stepper-header-bottom {
         align-items: flex-start;
     }
 
-    .p-stepper-header-top {
+    .mantle-stepper-header-top {
         align-items: flex-end;
     }
 
-    .p-stepper-header-right, .p-stepper-header-left {
+    .mantle-stepper-header-right, .mantle-stepper-header-left {
         align-items: center;
     }
 
-    .p-stepper-header .p-stepper-action {
+    .mantle-stepper-header .mantle-stepper-action {
         border: 0 none;
         display: inline-flex;
         align-items: center;
@@ -88,27 +89,27 @@ const styles = `
         }
     }
 
-    .p-stepper-header-bottom .p-stepper-action {
+    .mantle-stepper-header-bottom .mantle-stepper-action {
         flex-direction: column;
     }
 
-    .p-stepper-header-top .p-stepper-action {
+    .mantle-stepper-header-top .mantle-stepper-action {
         flex-direction: column-reverse;
     }
 
-    .p-stepper-header-left .p-stepper-action {
+    .mantle-stepper-header-left .mantle-stepper-action {
         flex-direction: row-reverse;
     }
 
-    .p-stepper.p-stepper-readonly .p-stepper-header {
+    .mantle-stepper.mantle-stepper-readonly .mantle-stepper-header {
         cursor: auto;
     }
 
-    .p-stepper-header.p-highlight .p-stepper-action {
+    .mantle-stepper-header.mantle-highlight .mantle-stepper-action {
         cursor: default;
     }
 
-    .p-stepper-title {
+    .mantle-stepper-title {
         display: block;
         white-space: nowrap;
         overflow: hidden;
@@ -116,14 +117,14 @@ const styles = `
         max-width: 100%;
     }
 
-    .p-stepper-number {
+    .mantle-stepper-number {
         position: relative;
         display: flex;
         align-items: center;
         justify-content: center;
     }
 
-    .p-stepper-separator {
+    .mantle-stepper-separator {
         flex: 1 1 0;
     }
 }

@@ -2,20 +2,10 @@
 
 const fs = require('fs');
 const path = require('path');
+const { parse } = require('@babel/parser');
 const PACKAGE_NAME = '@mantle-ui/react';
-const FILE_EXTENSIONS = new Set(['.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs', '.mts', '.cts', '.d.ts']);
-const IGNORED_DIRECTORIES = new Set([
-    '.git',
-    '.hg',
-    '.next',
-    '.turbo',
-    '.yarn',
-    'coverage',
-    'dist',
-    'build',
-    'out',
-    'node_modules'
-]);
+const FILE_EXTENSIONS = new Set(['.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs', '.mts', '.cts', '.d.ts', '.css']);
+const IGNORED_DIRECTORIES = new Set(['.git', '.hg', '.next', '.turbo', '.yarn', 'coverage', 'dist', 'build', 'out', 'node_modules']);
 
 function parseArgs(argv) {
     const normalizedArgv = argv[0] === 'migrate' ? argv.slice(1) : argv;
@@ -47,7 +37,7 @@ function parseArgs(argv) {
 function printHelp() {
     console.log(`mantle-ui-migrate
 
-Rewrites PrimeReact imports to Mantle UI.
+Rewrites PrimeReact module and CSS imports to Mantle UI.
 
 Usage:
   mantleui migrate [--dir <path>] [--dry-run]
@@ -88,14 +78,121 @@ function walk(directory, files) {
     }
 }
 
-function rewriteImports(source) {
-    let updated = source;
+function rewriteSpecifier(specifier) {
+    if (specifier.startsWith(PACKAGE_NAME + '/resources/')) {
+        return specifier.replace(/\/resources\/primereact(\.min)?\.css$/, '/resources/mantle-ui-react$1.css');
+    }
 
-    updated = updated.replace(/(['"])primereact\/resources\//g, `$1${PACKAGE_NAME}/resources/`);
-    updated = updated.replace(/(['"])primereact\//g, `$1${PACKAGE_NAME}/`);
-    updated = updated.replace(/(['"])primereact(['"])/g, `$1${PACKAGE_NAME}$2`);
+    if (specifier === 'primereact') {
+        return PACKAGE_NAME;
+    }
 
-    return updated;
+    return specifier.replace(/^primereact\/resources\/primereact(\.min)?\.css$/, 'primereact/resources/mantle-ui-react$1.css').replace(/^primereact\//, PACKAGE_NAME + '/');
+}
+
+function getModuleSpecifier(node) {
+    switch (node.type) {
+        case 'ImportDeclaration':
+        case 'ExportNamedDeclaration':
+        case 'ExportAllDeclaration':
+        case 'ImportExpression':
+            return node.source;
+        case 'TSModuleDeclaration':
+            return node.id;
+        case 'TSImportType':
+            return node.argument;
+        case 'TSExternalModuleReference':
+            return node.expression;
+        case 'CallExpression': {
+            const { callee } = node;
+            const isRequire = callee.type === 'Identifier' && callee.name === 'require';
+            const isRequireResolve = callee.type === 'MemberExpression' && !callee.computed && callee.object.type === 'Identifier' && callee.object.name === 'require' && callee.property.name === 'resolve';
+
+            return isRequire || isRequireResolve ? node.arguments[0] : null;
+        }
+        default:
+            return null;
+    }
+}
+
+function rewriteJavaScriptImports(source, filePath) {
+    const extension = path.extname(filePath);
+    const isTypeScript = /\.(?:tsx?|mts|cts)$/.test(extension);
+    const plugins = ['decorators-legacy'];
+
+    if (isTypeScript) {
+        plugins.push(['typescript', { dts: filePath.endsWith('.d.ts') }]);
+    }
+
+    if (!isTypeScript || extension === '.tsx') {
+        plugins.push('jsx');
+    }
+
+    const { program } = parse(source, { sourceType: 'unambiguous', createImportExpressions: true, plugins });
+    const edits = [];
+    const nodes = [program];
+
+    while (nodes.length) {
+        const node = nodes.pop();
+        const specifier = getModuleSpecifier(node);
+
+        if (specifier?.type === 'StringLiteral') {
+            const value = rewriteSpecifier(specifier.value);
+
+            if (value !== specifier.value) {
+                edits.push({ start: specifier.start + 1, end: specifier.end - 1, value });
+            }
+        }
+
+        for (const child of Object.values(node)) {
+            if (Array.isArray(child)) {
+                for (const entry of child) {
+                    if (entry?.type) {
+                        nodes.push(entry);
+                    }
+                }
+            } else if (child?.type) {
+                nodes.push(child);
+            }
+        }
+    }
+
+    return edits.sort((left, right) => right.start - left.start).reduce((updated, { start, end, value }) => updated.slice(0, start) + value + updated.slice(end), source);
+}
+
+// Only the first value of @import is a module reference. Skip comments and
+// quoted text everywhere else, and leave the original import conditions intact.
+function rewriteCssImports(source) {
+    const tokens = /\/\*[\s\S]*?\*\/|"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|(?<rule>@import\b(?![-\w]))/gi;
+    const target = /^((?:\s|\/\*[\s\S]*?\*\/)*(?:(?<url>url\()(?:\s|\/\*[\s\S]*?\*\/)*)?)(?:"(?<double>[^"\\]*)"|'(?<single>[^'\\]*)'|(?<bare>[^;()\s"'\\]+))/i;
+    let cursor = 0;
+    let updated = '';
+
+    for (const match of source.matchAll(tokens)) {
+        if (!match.groups.rule) {
+            continue;
+        }
+
+        const importStart = match.index + match[0].length;
+        const specifier = source.slice(importStart).match(target);
+
+        if (!specifier || (specifier.groups.bare && !specifier.groups.url)) {
+            continue;
+        }
+
+        const { double, single, bare } = specifier.groups;
+        const value = double ?? single ?? bare;
+        const replacement = rewriteSpecifier(value);
+
+        if (replacement !== value) {
+            const start = importStart + specifier[1].length + (bare ? 0 : 1);
+
+            updated += source.slice(cursor, start) + replacement;
+            cursor = start + value.length;
+        }
+    }
+
+    return updated + source.slice(cursor);
 }
 
 function updateSourceFiles(cwd, dryRun) {
@@ -104,10 +201,23 @@ function updateSourceFiles(cwd, dryRun) {
     walk(cwd, files);
 
     let changedFiles = 0;
+    let skippedFiles = 0;
 
     for (const filePath of files) {
         const original = fs.readFileSync(filePath, 'utf8');
-        const updated = rewriteImports(original);
+        if (!original.includes('primereact')) {
+            continue;
+        }
+
+        let updated;
+
+        try {
+            updated = path.extname(filePath) === '.css' ? rewriteCssImports(original) : rewriteJavaScriptImports(original, filePath);
+        } catch (error) {
+            console.error('Skipped ' + path.relative(cwd, filePath) + ': ' + error.message);
+            skippedFiles++;
+            continue;
+        }
 
         if (updated !== original) {
             changedFiles++;
@@ -118,7 +228,7 @@ function updateSourceFiles(cwd, dryRun) {
         }
     }
 
-    return changedFiles;
+    return { changedFiles, skippedFiles };
 }
 
 function run(argv = process.argv.slice(2)) {
@@ -129,9 +239,13 @@ function run(argv = process.argv.slice(2)) {
         process.exit(1);
     }
 
-    const changedFiles = updateSourceFiles(args.cwd, args.dryRun);
+    const { changedFiles, skippedFiles } = updateSourceFiles(args.cwd, args.dryRun);
 
-    console.log(`Rewrote imports in ${changedFiles} file(s).`);
+    console.log((args.dryRun ? 'Would rewrite' : 'Rewrote') + ' imports in ' + changedFiles + ' file(s).');
+
+    if (skippedFiles) {
+        process.exitCode = 1;
+    }
 }
 
 function main() {

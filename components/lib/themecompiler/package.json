@@ -1,0 +1,6 @@
+{
+    "main": "./themecompiler.cjs.js",
+    "module": "./themecompiler.esm.js",
+    "types": "./themecompiler.d.ts",
+    "sideEffects": true
+}

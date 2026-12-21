@@ -66,15 +66,9 @@ export const TableFooter = React.memo((props) => {
             const rows = React.Children.toArray(ColumnGroupBase.getCProp(props.footerColumnGroup, 'children'));
 
             return rows.map((row, i) => {
-                const { unstyled, __TYPE, ptOptions, ...rest } = RowBase.getProps(row.props, context);
-
-                const rootProps = mergeProps(
-                    {
-                        role: 'row'
-                    },
-                    unstyled ? { unstyled, ...rest } : rest,
-                    getRowPTOptions(row, 'root')
-                );
+                const rowProps = RowBase.getProps(row.props, context);
+                const { className, style } = rowProps;
+                const rootProps = mergeProps({ role: 'row', className, style }, RowBase.getOtherProps(rowProps), getRowPTOptions(row, 'root'));
 
                 return (
                     <tr {...rootProps} key={i}>

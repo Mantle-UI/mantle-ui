@@ -5,6 +5,8 @@ import { useMergeProps } from '../hooks/Hooks';
 import { ObjectUtils, classNames } from '../utils/Utils';
 import { CardBase } from './CardBase';
 
+const hasContent = (value) => Boolean(value) || value === 0;
+
 export const Card = React.forwardRef((inProps, ref) => {
     const mergeProps = useMergeProps();
     const context = React.useContext(MantleContext);
@@ -26,7 +28,7 @@ export const Card = React.forwardRef((inProps, ref) => {
             ptm('header')
         );
 
-        if (props.header) {
+        if (hasContent(props.header)) {
             return <div {...headerProps}>{ObjectUtils.getJSXElement(props.header, props)}</div>;
         }
 
@@ -41,7 +43,7 @@ export const Card = React.forwardRef((inProps, ref) => {
             ptm('title')
         );
 
-        const title = props.title && <div {...titleProps}>{ObjectUtils.getJSXElement(props.title, props)}</div>;
+        const title = hasContent(props.title) && <div {...titleProps}>{ObjectUtils.getJSXElement(props.title, props)}</div>;
 
         const subTitleProps = mergeProps(
             {
@@ -50,7 +52,7 @@ export const Card = React.forwardRef((inProps, ref) => {
             ptm('subTitle')
         );
 
-        const subTitle = props.subTitle && <div {...subTitleProps}>{ObjectUtils.getJSXElement(props.subTitle, props)}</div>;
+        const subTitle = hasContent(props.subTitle) && <div {...subTitleProps}>{ObjectUtils.getJSXElement(props.subTitle, props)}</div>;
 
         const contentProps = mergeProps(
             {
@@ -59,7 +61,7 @@ export const Card = React.forwardRef((inProps, ref) => {
             ptm('content')
         );
 
-        const children = props.children && <div {...contentProps}>{props.children}</div>;
+        const children = hasContent(props.children) && <div {...contentProps}>{props.children}</div>;
 
         const footerProps = mergeProps(
             {
@@ -68,7 +70,7 @@ export const Card = React.forwardRef((inProps, ref) => {
             ptm('footer')
         );
 
-        const footer = props.footer && <div {...footerProps}>{ObjectUtils.getJSXElement(props.footer, props)}</div>;
+        const footer = hasContent(props.footer) && <div {...footerProps}>{ObjectUtils.getJSXElement(props.footer, props)}</div>;
 
         const bodyProps = mergeProps(
             {

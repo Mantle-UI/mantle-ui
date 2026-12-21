@@ -7,7 +7,7 @@ const classes = {
 };
 const styles = `
 @layer primereact {
-    .p-progress-spinner {
+    .mantle-progress-spinner {
         position: relative;
         margin: 0 auto;
         width: 100px;
@@ -15,14 +15,14 @@ const styles = `
         display: inline-block;
     }
     
-    .p-progress-spinner::before {
+    .mantle-progress-spinner::before {
         content: '';
         display: block;
         padding-top: 100%;
     }
     
-    .p-progress-spinner-svg {
-        animation: p-progress-spinner-rotate 2s linear infinite;
+    .mantle-progress-spinner-svg {
+        animation: mantle-progress-spinner-rotate 2s linear infinite;
         height: 100%;
         transform-origin: center center;
         width: 100%;
@@ -34,22 +34,22 @@ const styles = `
         margin: auto;
     }
     
-    .p-progress-spinner-circle {
+    .mantle-progress-spinner-circle {
         stroke-dasharray: 89, 200;
         stroke-dashoffset: 0;
         stroke: #d62d20;
-        animation: p-progress-spinner-dash 1.5s ease-in-out infinite, p-progress-spinner-color 6s ease-in-out infinite;
+        animation: mantle-progress-spinner-dash 1.5s ease-in-out infinite, mantle-progress-spinner-color 6s ease-in-out infinite;
         stroke-linecap: round;
     }
 }
 
-@keyframes p-progress-spinner-rotate {
+@keyframes mantle-progress-spinner-rotate {
     100% {
         transform: rotate(360deg);
     }
 }
 
-@keyframes p-progress-spinner-dash {
+@keyframes mantle-progress-spinner-dash {
     0% {
         stroke-dasharray: 1, 200;
         stroke-dashoffset: 0;
@@ -64,7 +64,7 @@ const styles = `
     }
 }
 
-@keyframes p-progress-spinner-color {
+@keyframes mantle-progress-spinner-color {
     100%,
     0% {
         stroke: #d62d20;

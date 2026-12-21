@@ -60,13 +60,13 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-multiselect {
+    .mantle-multi-select {
         display: inline-flex;
         user-select: none;
         cursor: pointer;
     }
     
-    .p-multiselect-trigger {
+    .mantle-multi-select-trigger {
         display: flex;
         align-items: center;
         justify-content: center;
@@ -74,13 +74,13 @@ const styles = `
         cursor: pointer;
     }
     
-    .p-multiselect-label-container {
+    .mantle-multi-select-label-container {
         overflow: hidden;
         flex: 1 1 auto;
         cursor: pointer;
     }
     
-    .p-multiselect-label  {
+    .mantle-multi-select-label  {
         display: block;
         white-space: nowrap;
         cursor: pointer;
@@ -88,53 +88,53 @@ const styles = `
         text-overflow: ellipsis;
     }
     
-    .p-multiselect-label-empty {
+    .mantle-multi-select-label-empty {
         overflow: hidden;
         visibility: hidden;
     }
     
-    .p-multiselect-token {
+    .mantle-multi-select-token {
         cursor: default;
         display: inline-flex;
         align-items: center;
         flex: 0 0 auto;
     }
     
-    .p-multiselect-token-icon {
+    .mantle-multi-select-token-icon {
         cursor: pointer;
     }
     
-    .p-multiselect .p-multiselect-panel {
+    .mantle-multi-select .mantle-multi-select-panel {
         min-width: 100%;
     }
     
-    .p-multiselect-inline.p-multiselect-panel {
+    .mantle-multi-select-inline.mantle-multi-select-panel {
         border: none;
         position: initial;
         background: none;
         box-shadow: none;
     }
     
-    .p-multiselect-inline.p-multiselect-panel .p-multiselect-items {
+    .mantle-multi-select-inline.mantle-multi-select-panel .mantle-multi-select-items {
         padding: 0;
     }
     
-    .p-multiselect-flex.p-multiselect-panel .p-multiselect-items {
+    .mantle-multi-select-flex.mantle-multi-select-panel .mantle-multi-select-items {
         display: flex;
         flex-wrap: wrap;
     }
     
-    .p-multiselect-items-wrapper {
+    .mantle-multi-select-items-wrapper {
         overflow: auto;
     }
     
-    .p-multiselect-items {
+    .mantle-multi-select-items {
         margin: 0;
         padding: 0;
         list-style-type: none;
     }
     
-    .p-multiselect-item {
+    .mantle-multi-select-item {
         cursor: pointer;
         display: flex;
         align-items: center;
@@ -145,32 +145,37 @@ const styles = `
         outline: none;
     }
     
-    .p-multiselect-header {
+    .mantle-multi-select-item > .mantle-multi-select-checkbox {
+        flex-shrink: 0;
+        margin-inline-end: var(--mantle-multiselect-option-gap, .5rem);
+    }
+
+    .mantle-multi-select-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
     }
     
-    .p-multiselect-select-all-label {
+    .mantle-multi-select-select-all-label {
         margin-left: 0.5rem;
     }
     
-    .p-multiselect-filter-container {
+    .mantle-multi-select-filter-container {
         position: relative;
         flex: 1 1 auto;
     }
     
-    .p-multiselect-filter-icon {
+    .mantle-multi-select-filter-icon {
         position: absolute;
         top: 50%;
         margin-top: -.5rem;
     }
     
-    .p-multiselect-filter-container .p-inputtext {
+    .mantle-multi-select-filter-container .mantle-inputtext {
         width: 100%;
     }
     
-    .p-multiselect-close {
+    .mantle-multi-select-close {
         display: flex;
         align-items: center;
         justify-content: center;
@@ -180,14 +185,14 @@ const styles = `
         margin-left: auto;
     }
     
-    .p-multiselect-clear-icon {
+    .mantle-multi-select-clear-icon {
         position: absolute;
         top: 50%;
         margin-top: -.5rem;
         right: 3rem;
     }
     
-    .p-fluid .p-multiselect {
+    :is(.mantle-fluid,.p-fluid) .mantle-multi-select {
         display: flex;
     }
 }

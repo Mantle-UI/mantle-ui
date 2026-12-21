@@ -61,8 +61,17 @@ const checkbox = () => ({
     focusRing: focusRing()
 });
 
+const selectField = () => ({
+    ...formField(),
+    focusShadow: 'initial',
+    invalidFocusShadow: 'initial',
+    filledInvalidFocusShadow: 'initial',
+    invalidKeyboardOutline: 'initial',
+    filledInvalidKeyboardOutline: 'initial'
+});
+
 const select = (name) => ({
-    root: formField(),
+    root: selectField(),
     label: { color: `{${name}.root.color}`, placeholderColor: '{formField.placeholderColor}', paddingX: '{formField.paddingX}', paddingY: '{formField.paddingY}' },
     trigger: { color: '{text.mutedColor}', width: '3rem' },
     panel: panel()
@@ -89,18 +98,26 @@ export const auraSelectionComponents = {
     listbox: { root: formField(), list: { padding: '0.25rem' }, header: header(), filter: filter(), option: option(), optionGroup: group(), emptyMessage: emptyMessage() },
     treeselect: {
         ...select('treeselect'),
+        label: { ...select('treeselect').label, clearance: 'initial' },
+        root: { ...selectField(), filledFocusBackground: 'initial' },
         header: header(),
         filter: filter(),
         closeButton: closeButton(),
         token: token(),
         tree: { padding: '0.25rem', indent: '1rem' },
-        node: { ...option(), gap: '0.5rem' },
+        node: { ...option(), gap: '0.5rem', selectedHoverColor: 'initial', selectedFocusColor: 'initial', legacyFocusShadow: 'none' },
         toggler: { color: '{text.mutedColor}', hoverColor: '{text.color}', hoverBackground: '{selectionSurface.hover}', size: '2rem', borderRadius: '50%', focusRing: focusRing() },
         nodeIcon: { color: '{text.mutedColor}', selectedColor: '{primary.color}' },
         checkbox: checkbox(),
         emptyMessage: emptyMessage()
     },
-    cascadeselect: { ...select('cascadeselect'), option: { ...option(), paddingY: '{cascadeselect.label.paddingY}' }, groupIcon: { color: '{text.mutedColor}', selectedColor: '{primary.color}', size: '1rem' } },
+    cascadeselect: {
+        ...select('cascadeselect'),
+        root: { ...selectField(), borderWidth: 'initial' },
+        panel: { ...panel(), borderWidth: 'initial' },
+        option: { ...option(), paddingY: '{cascadeselect.label.paddingY}' },
+        groupIcon: { color: '{text.mutedColor}', selectedColor: '{primary.color}', size: '1rem' }
+    },
     slider: {
         root: { background: '{surface.200}', hoverBackground: '{surface.300}', borderRadius: '{borderRadius.md}', size: '0.25rem', disabledOpacity: '{disabledOpacity}', transitionDuration: '{transitionDuration}' },
         range: { background: '{primary.color}', hoverBackground: '{primary.hoverColor}' },
@@ -114,6 +131,7 @@ export const auraSelectionComponents = {
             width: '1.25rem',
             height: '1.25rem',
             borderRadius: '50%',
+            focusShadow: 'none',
             focusRing: focusRing()
         }
     },
@@ -131,7 +149,7 @@ export const auraSelectionComponents = {
     },
     tristatecheckbox: {
         root: checkbox(),
-        icon: { size: '0.875rem' },
+        icon: { size: '0.875rem', customSelectedColor: 'initial' },
         unchecked: {
             background: '{tristatecheckbox.root.checkedBackground}',
             borderColor: '{tristatecheckbox.root.checkedBorderColor}',
@@ -140,7 +158,7 @@ export const auraSelectionComponents = {
             hoverBorderColor: '{tristatecheckbox.root.checkedHoverBorderColor}'
         }
     },
-    multistatecheckbox: { root: checkbox(), icon: { size: '0.875rem' } },
+    multistatecheckbox: { root: checkbox(), icon: { size: '0.875rem', customSelectedColor: 'initial' } },
     checkbox: {
         root: {
             filledBackground: '{formField.filledBackground}',
@@ -155,7 +173,7 @@ export const auraSelectionComponents = {
         icon: { size: '0.875rem' }
     },
     radiobutton: { root: { filledBackground: '{formField.filledBackground}', disabledOpacity: '{disabledOpacity}', focusRing: focusRing() }, icon: { size: '0.625rem', color: '{radiobutton.root.checkedColor}', borderRadius: '50%' } },
-    inputswitch: { root: { disabledOpacity: '{disabledOpacity}', focusRing: focusRing() }, handle: { size: '1.25rem', offset: '0.25rem', borderRadius: '50%' } },
+    inputswitch: { root: { disabledOpacity: '{disabledOpacity}', focusRing: focusRing() }, handle: { size: '1.25rem', offset: '0.25rem', borderRadius: '50%', checkedTravelAdjustment: '0px', transitionDuration: '{transitionDuration}' } },
     selectButton: {
         root: { gap: '0' },
         button: { borderRadius: '{formField.borderRadius}', paddingX: '{formField.paddingX}', paddingY: '{formField.paddingY}', disabledOpacity: '{disabledOpacity}', focusRing: focusRing() },
@@ -164,6 +182,13 @@ export const auraSelectionComponents = {
     toggleButton: {
         root: { borderRadius: '{formField.borderRadius}', paddingX: '{formField.paddingX}', paddingY: '{formField.paddingY}', disabledOpacity: '{disabledOpacity}', focusRing: focusRing() },
         ...buttonParts('toggleButton', 'root'),
-        icon: { color: '{toggleButton.root.color}', selectedColor: '{toggleButton.root.selectedColor}', size: '1rem', gap: '0.5rem' }
+        label: { ...buttonParts('toggleButton', 'root').label, selectedHoverColor: '{toggleButton.root.selectedHoverColor}' },
+        icon: {
+            color: '{toggleButton.root.color}',
+            selectedColor: '{toggleButton.root.selectedColor}',
+            selectedHoverColor: '{toggleButton.icon.selectedColor}',
+            size: '1rem',
+            gap: '0.5rem'
+        }
     }
 };

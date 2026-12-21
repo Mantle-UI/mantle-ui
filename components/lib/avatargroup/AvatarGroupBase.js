@@ -6,11 +6,11 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-avatar-group .p-avatar + .p-avatar {
+    .mantle-avatar-group .mantle-avatar + .mantle-avatar {
         margin-left: -1rem;
     }
     
-    .p-avatar-group {
+    .mantle-avatar-group {
         display: flex;
         align-items: center;
     }

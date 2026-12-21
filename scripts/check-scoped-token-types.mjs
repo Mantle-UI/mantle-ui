@@ -6,6 +6,7 @@ import ts from 'typescript';
 const repository = path.resolve(import.meta.dirname, '..');
 const library = path.join(repository, 'components/lib');
 const excluded = new Set(['StepperPanel']); // Definition-only helper: no styled root.
+const subpathOnly = new Set(['TiptapEditor']); // Opt-in components with optional peer dependencies.
 
 const containsStyleHook = (node) => {
     if (!node || typeof node !== 'object') {
@@ -125,7 +126,9 @@ if (process.argv.includes('--fix')) {
 
             return [
                 `import { ${name} as Subpath${name} } from '${subpath}';`,
-                `const ${name}Tokens: Pick<React.ComponentProps<typeof Library.${name}${typeArguments}>, 'dt'> = ${tokens};`,
+                ...(subpathOnly.has(name)
+                    ? [`// @ts-expect-error ${name} is only exported through its opt-in subpath.`, `void Library.${name};`]
+                    : [`const ${name}Tokens: Pick<React.ComponentProps<typeof Library.${name}${typeArguments}>, 'dt'> = ${tokens};`]),
                 `const Subpath${name}Tokens: Pick<React.ComponentProps<typeof Subpath${name}${typeArguments}>, 'dt'> = ${tokens};`
             ];
         })
@@ -142,14 +145,16 @@ if (process.argv.includes('--fix')) {
     const program = ts.createProgram([consumerPath], options, host);
     const diagnostics = ts.getPreEmitDiagnostics(program);
 
+    const entrypoints = components.reduce((total, { name }) => total + (subpathOnly.has(name) ? 1 : 2), 0);
+
     if (diagnostics.length) {
         process.stderr.write(ts.formatDiagnosticsWithColorAndContext(diagnostics, { getCanonicalFileName: (file) => file, getCurrentDirectory: () => repository, getNewLine: () => '\n' }));
         process.exitCode = 1;
     } else {
-        process.stdout.write(`Strict dt consumer passed for all ${components.length} styled public components at both root and subpath entrypoints.\n`);
+        process.stdout.write(`Strict dt consumer passed for all ${components.length} styled public components across ${entrypoints} public entrypoints.\n`);
     }
 
     if (process.env.MANTLE_TYPE_REPORT) {
-        fs.writeFileSync(process.env.MANTLE_TYPE_REPORT, JSON.stringify({ passed: !diagnostics.length, count: components.length, entrypoints: components.length * 2, components: components.map(({ name }) => name), packageSpecifier }, null, 2));
+        fs.writeFileSync(process.env.MANTLE_TYPE_REPORT, JSON.stringify({ passed: !diagnostics.length, count: components.length, entrypoints, components: components.map(({ name }) => name), packageSpecifier }, null, 2));
     }
 }

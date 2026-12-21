@@ -5,7 +5,7 @@ import ts from 'typescript';
 const entrypoint = process.env.MANTLE_TYPE_PACKAGE || '../components/lib/mantle-ui-react.all';
 const buttonEntrypoint = process.env.MANTLE_TYPE_PACKAGE ? entrypoint + '/button' : '../components/lib/button/button';
 const themesEntrypoint = process.env.MANTLE_TYPE_PACKAGE ? entrypoint + '/themes' : '../components/lib/themes/themes';
-const imports = ["import { Aura, definePreset, $dt } from '" + entrypoint + "';", "import { Button } from '" + buttonEntrypoint + "';", "import { $dt as subpathDt } from '" + themesEntrypoint + "';"].join('\n');
+const imports = ["import { Aura, definePreset, $dt } from '" + themesEntrypoint + "';", "import { Button } from '" + buttonEntrypoint + "';"].join('\n');
 
 const scenarios = [
     ['preset primitive', 'definePreset(Aura, { primitive: { /*cursor*/ } });', ['emerald', 'borderRadius']],
@@ -15,18 +15,18 @@ const scenarios = [
     ['instance dt', '<Button dt={{ root: { /*cursor*/ } }} />;', ['paddingX', 'background']],
     ['instance color scheme dt', '<Button dt={{ colorScheme: { dark: { root: { /*cursor*/ } } } }} />;', ['paddingX']],
     ['CSS callback token path', "definePreset(Aura, { css: ({ dt }) => dt('/*cursor*/') });", ['button.root.paddingX']],
-    ['$dt token path', "$dt('/*cursor*/');", ['button.root.paddingX', 'primary.color']],
-    ['themes subpath $dt', "subpathDt('/*cursor*/');", ['button.root.paddingX']]
+    ['$dt token path', "$dt('/*cursor*/');", ['button.root.paddingX', 'primary.color']]
 ];
 
 const valid = [
+    "/** @type {import('" + entrypoint + "').MantleThemePreset} */",
     'const preset = definePreset(Aura, {',
     '    extend: { brand: { radius: "12px" } },',
     '    components: { button: { root: { borderRadius: "{brand.radius}" } } }',
     '});',
     '<Button dt={{ root: { paddingX: 16 }, extend: { localRadius: "10px" }, css: ({ dt }) => dt("localRadius") }} />;',
     '$dt("brand.radius");',
-    'subpathDt(["brand", "radius"].join("."));'
+    '$dt(["brand", "radius"].join("."));'
 ].join('\n');
 
 const options = {

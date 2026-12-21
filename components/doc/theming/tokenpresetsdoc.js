@@ -26,6 +26,46 @@ const code = {
     --color-brand: var(--mantle-primary-color);
 }
 `,
+
+    selective: `
+import { MantleProvider } from '@mantle-ui/react/api';
+import { assertSelectivePreset, createSelectivePreset, definePreset } from '@mantle-ui/react/themes/selective';
+import AuraCommon from '@mantle-ui/react/themes/selective/aura';
+import ButtonTokens from '@mantle-ui/react/themes/selective/aura/button';
+import DialogTokens from '@mantle-ui/react/themes/selective/aura/dialog';
+
+const customize = (preset) => assertSelectivePreset(definePreset(preset, {
+    extend: { brand: { actionPadding: '1.5rem' } },
+    components: { button: { root: { paddingX: '{brand.actionPadding}' } } }
+}));
+const AppAura = customize(createSelectivePreset(AuraCommon, ButtonTokens, DialogTokens));
+
+export function AppTheme({ children }) {
+    return <MantleProvider value={{ theme: { preset: AppAura } }}>{children}</MantleProvider>;
+}
+`,
+    selectiveLazy: `
+import { lazy } from 'react';
+import { applyPreset } from '@mantle-ui/react/themes/selective';
+
+// Instead of a scoped provider, set the document theme before mounting.
+const themeOptions = { darkModeSelector: "system" };
+applyPreset(AppAura, themeOptions);
+
+// An app using document-level applyPreset must install the expanded preset
+// before it mounts the route. Keep the existing fragments and customizations.
+const FormRoute = lazy(async () => {
+    const [page, { default: InputNumberTokens }] = await Promise.all([
+        import('./FormRoute'),
+        import('@mantle-ui/react/themes/selective/aura/inputnumber')
+    ]);
+    const expanded = customize(
+        createSelectivePreset(AuraCommon, ButtonTokens, DialogTokens, InputNumberTokens)
+    );
+    applyPreset(expanded, themeOptions);
+    return page;
+});
+`,
     setup: `
 import { MantleProvider } from '@mantle-ui/react/api';
 import { Aura, definePreset } from '@mantle-ui/react/themes';
@@ -134,10 +174,14 @@ export function TokenPresetsDoc(props) {
         <>
             <DocSectionText {...props}>
                 <p>
-                    Aura provides the token values; Mantle components provide the CSS that uses them. Use MantleProvider to theme your app without editing CSS or loading a legacy stylesheet.{' '}
+                    Import a preset from the themes entry point when you want runtime customization. The normal component import does not load the engine. Aura and the other presets supply values to the same CSS rules.{' '}
                     <Link href="/theming/token-reference/">Browse available tokens</Link>.
                 </p>
             </DocSectionText>
+            <p>
+                Prefer shipping CSS without the engine? <Link href="/theming/legacy/">Use a static theme</Link> generated from the same tokens. Runtime presets can be customized with <code>definePreset</code> and scoped overrides with <code>dt</code>
+                .
+            </p>
             <PresetExamples />
             <h3>1. Change the palette for the whole app</h3>
             <p>
@@ -170,6 +214,30 @@ export function TokenPresetsDoc(props) {
                 This preset gives buttons the radius defined by your own <code>brand.actionRadius</code> token. No new CSS is needed because Button already uses <code>root.borderRadius</code>.
             </p>
             <DocSectionCode code={{ basic: code.custom }} hideToggleCode hideStackBlitz />
+
+            <h3>Load runtime values for the components you use</h3>
+            <p>
+                The selective runtime entry point is opt-in. Import common values for one named preset and the token fragments for the components you render. A fragment also includes known built-in dependencies. This reduces the token data sent to
+                the browser, not the runtime compiler or the component CSS.
+            </p>
+            <DocSectionCode code={{ basic: code.selective }} hideToggleCode hideStackBlitz />
+            <p>
+                Use the usual <code>definePreset</code> and <code>dt</code> APIs with that result. Import extra fragments explicitly if your own tokens or templates reference other component tokens. If a library supplies components you cannot
+                enumerate, keep using the full preset.
+            </p>
+            <p>
+                When server rendering, put the CSS from <code>createPresetCss</code> in the HTML head before the app markup. Use the same fragments and theme options in the browser. A provider scoped preset needs the normal matching provider-scope
+                selector; a document theme can use the default selector. Do not fetch a component's tokens for the first time after it mounts.
+            </p>
+            <DocSectionCode code={{ basic: code.selectiveLazy }} hideToggleCode hideStackBlitz />
+            <p>
+                If several lazy views can stay mounted, keep one collection of loaded fragments for the active preset. When an import finishes, regenerate from that collection and apply app overrides last. The
+                <code>applyPreset</code> call replaces the active preset, so applying just the new view's fragments can remove values still used by another view.
+            </p>
+            <p>
+                When changing presets, start a new selection and discard results from the previous selection, even if the user switches back to the same preset name. Load the matching fragments for the views you will render. Alias validation checks
+                references, not which preset supplied a fragment.
+            </p>
 
             <h3>Use Aura colors in Tailwind CSS</h3>
             <p>

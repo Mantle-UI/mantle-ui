@@ -1,5 +1,10 @@
 @use "mixins";
 
+// Keep docs layout independent of the selected component theme.
+:where(*) {
+    box-sizing: border-box;
+}
+
 html {
     font-size: 14px;
 }
@@ -10,6 +15,8 @@ body {
     overflow-x: hidden;
     overflow-y: auto;
     background-color: var(--surface-ground);
+    font-family: var(--font-family, system-ui, sans-serif);
+    font-feature-settings: var(--font-feature-settings, normal);
     font-weight: normal;
     color: var(--text-color);
     -webkit-font-smoothing: antialiased;
@@ -25,16 +32,16 @@ a {
 }
 
 ::selection {
-    background-color: var(--highlight-bg);
-    color: var(--highlight-text-color);
-} 
+    background-color: var(--docs-selection-background, var(--mantle-selection-surface-selected-background, Highlight));
+    color: var(--docs-selection-color, var(--mantle-selection-surface-selected-text, HighlightText));
+}
 
 h1, h2, h3, h4, h5, h6 {
     margin: 1.5rem 0 1rem 0;
     font-family: inherit;
     font-weight: 600;
     line-height: 1.2;
-    color: var(--surface-900);
+    color: var(--text-color);
 
     &:first-child {
         margin-top: 0;

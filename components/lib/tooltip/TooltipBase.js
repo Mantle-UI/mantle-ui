@@ -25,7 +25,7 @@ const inlineStyles = {
 
 const styles = `
 @layer primereact {
-    .p-tooltip {
+    .mantle-tooltip {
         position: absolute;
         padding: .25em .5rem;
         /* #3687: Tooltip prevent scrollbar flickering */
@@ -33,22 +33,22 @@ const styles = `
         left: -9999px;
     }
     
-    .p-tooltip.p-tooltip-right,
-    .p-tooltip.p-tooltip-left {
+    .mantle-tooltip.mantle-tooltip-right,
+    .mantle-tooltip.mantle-tooltip-left {
         padding: 0 .25rem;
     }
     
-    .p-tooltip.p-tooltip-top,
-    .p-tooltip.p-tooltip-bottom {
+    .mantle-tooltip.mantle-tooltip-top,
+    .mantle-tooltip.mantle-tooltip-bottom {
         padding:.25em 0;
     }
     
-    .p-tooltip .p-tooltip-text {
+    .mantle-tooltip .mantle-tooltip-text {
        white-space: pre-line;
        word-break: break-word;
     }
     
-    .p-tooltip-arrow {
+    .mantle-tooltip-arrow {
         position: absolute;
         width: 0;
         height: 0;
@@ -56,39 +56,39 @@ const styles = `
         border-style: solid;
     }
     
-    .p-tooltip-right .p-tooltip-arrow {
+    .mantle-tooltip-right .mantle-tooltip-arrow {
         top: 50%;
         left: 0;
         margin-top: -.25rem;
         border-width: .25em .25em .25em 0;
     }
     
-    .p-tooltip-left .p-tooltip-arrow {
+    .mantle-tooltip-left .mantle-tooltip-arrow {
         top: 50%;
         right: 0;
         margin-top: -.25rem;
         border-width: .25em 0 .25em .25rem;
     }
     
-    .p-tooltip.p-tooltip-top {
+    .mantle-tooltip.mantle-tooltip-top {
         padding: .25em 0;
     }
     
-    .p-tooltip-top .p-tooltip-arrow {
+    .mantle-tooltip-top .mantle-tooltip-arrow {
         bottom: 0;
         left: 50%;
         margin-left: -.25rem;
         border-width: .25em .25em 0;
     }
     
-    .p-tooltip-bottom .p-tooltip-arrow {
+    .mantle-tooltip-bottom .mantle-tooltip-arrow {
         top: 0;
         left: 50%;
         margin-left: -.25rem;
         border-width: 0 .25em .25rem;
     }
 
-    .p-tooltip-target-wrapper {
+    .mantle-tooltip-target-wrapper {
         display: inline-flex;
     }
 }

@@ -61,7 +61,7 @@ export const Tree = React.memo(
                 props.onToggle({ originalEvent, value });
             } else {
                 if (navigateFocusToChild) {
-                    childFocusEvent.current = originalEvent;
+                    childFocusEvent.current = originalEvent.currentTarget;
                 }
 
                 setExpandedKeysState(value);
@@ -70,8 +70,7 @@ export const Tree = React.memo(
 
         useUpdateEffect(() => {
             if (childFocusEvent.current) {
-                const event = childFocusEvent.current;
-                const nodeElement = event.target.getAttribute('data-pc-section') === 'toggler' ? event.target.closest('[role="treeitem"]') : event.target;
+                const nodeElement = childFocusEvent.current;
                 const listElement = nodeElement.children[1];
 
                 if (listElement) {
@@ -472,7 +471,7 @@ export const Tree = React.memo(
 
             return (
                 <li {...emptyMessageProps}>
-                    <span className="p-treenode-content">{message}</span>
+                    <span className="p-treenode-content mantle-treenode-content">{message}</span>
                 </li>
             );
         };
@@ -586,12 +585,12 @@ export const Tree = React.memo(
 
                 if (props.filterTemplate) {
                     const defaultContentOptions = {
-                        className: 'p-tree-filter-container',
+                        className: classNames('p-tree-filter-container'),
                         element: content,
                         filterOptions: filterOptions,
                         filterInputKeyDown: onFilterInputKeyDown,
                         filterInputChange: onFilterInputChange,
-                        filterIconClassName: 'p-dropdown-filter-icon',
+                        filterIconClassName: classNames('p-dropdown-filter-icon'),
                         props
                     };
 
@@ -611,10 +610,10 @@ export const Tree = React.memo(
 
                 if (props.header) {
                     const defaultContentOptions = {
-                        filterContainerClassName: 'p-tree-filter-container',
-                        filterIconClassName: 'p-tree-filter-icon',
+                        filterContainerClassName: classNames('p-tree-filter-container'),
+                        filterIconClassName: classNames('p-tree-filter-icon'),
                         filterInput: {
-                            className: 'p-tree-filter p-inputtext p-component',
+                            className: classNames('p-tree-filter p-inputtext p-component'),
                             onKeyDown: onFilterInputKeyDown,
                             onChange: onFilterInputChange
                         },

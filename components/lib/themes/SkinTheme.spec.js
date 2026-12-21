@@ -1,8 +1,7 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import postcss from 'postcss';
 import { skinCases } from '../../../scripts/fixtures/skin-cases';
 import { createComponentStyles } from '../componentbase/appearance/ComponentStyles';
+import { createPresetCssWithStyles } from '../themeinternals/themeinternals';
 import { auraAdvancedComponents } from './AuraAdvanced';
 import { auraChartComponents } from './AuraChart';
 import { auraContainerComponents } from './AuraContainers';
@@ -14,7 +13,8 @@ import { auraNavigationComponents } from './AuraNavigation';
 import { auraOverlayComponents } from './AuraOverlays';
 import { auraSelectionComponents } from './AuraSelections';
 import { auraSpecialFormComponents } from './AuraSpecialForms';
-import { Aura, createPresetCss, createThemeCss, definePreset, resolvePreset } from './themes';
+import { createLegacyPresetFromOverrides } from './LegacyPresetsCore';
+import { Aura, createPresetCss, definePreset, resolvePreset } from './themes';
 
 const kebab = (path) =>
     path
@@ -65,13 +65,14 @@ describe('Aura component skins', () => {
         expect(createPresetCss(independent)).toBe(createPresetCss(Aura));
     });
 
-    it.each(['light', 'dark'])('keeps the legacy %s CSS fallback before tokenized Mantle styles', (colorScheme) => {
-        const file = path.resolve(__dirname, '../../../public/themes/aura-' + colorScheme + '-emerald/theme.css');
-        const asset = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
-        const overrides = createThemeCss(Aura, { colorScheme }) + '\n\n' + createComponentStyles({ legacyStatic: true });
+    it.each(['light', 'dark'])('uses the same rules and fixed Aura %s tokens for static CSS and runtime', (colorScheme) => {
+        const preset = createLegacyPresetFromOverrides({ colorScheme, tokens: {} });
+        const values = createPresetCssWithStyles(preset, { darkModeSelector: false });
+        const runtime = createPresetCss(preset, { darkModeSelector: false });
 
-        expect(asset.endsWith(overrides)).toBe(true);
-        expect(asset.slice(0, -overrides.length)).toContain('--font-feature-settings:');
+        expect(values).not.toContain('.mantle-button');
+        expect(values).toContain('--mantle-button-root-background: ' + resolvePreset(Aura, colorScheme)['button.root.background']);
+        expect(runtime).toBe(values + '\n\n' + createComponentStyles());
     });
 
     it.each(['light', 'dark'])('maps neutral and interactive surfaces to the %s scheme', (scheme) => {
@@ -131,24 +132,74 @@ describe('Aura component skins', () => {
         expect(unresolved).toEqual([]);
     });
 
-    it('provides variables for every consuming declaration with a custom prefix', () => {
-        const tokens = new Set(Object.keys(resolvePreset(Aura)).map((path) => `--probe-${kebab(path)}`));
+    it('provides preset or component-local declarations for every variable used with a custom prefix', () => {
+        const declared = new Set(Object.keys(resolvePreset(Aura)).map((path) => `--probe-${kebab(path)}`));
         const css = createComponentStyles({ prefix: 'probe' });
-        const consumed = [...css.matchAll(/var\((--probe-[\w-]+)/g)].map((match) => match[1]);
+        const parsed = postcss.parse(css);
 
-        expect([...new Set(consumed)].filter((token) => !tokens.has(token))).toEqual([]);
+        parsed.walkDecls(/^--probe-/, (declaration) => {
+            declared.add(declaration.prop);
+        });
+
+        // These preset-specific overrides are optional only at their explicit, resolvable fallback sites.
+        const optionalKeyboardColors = new Map([
+            ['--probe-checkbox-root-invalid-keyboard-focus-color', '--probe-checkbox-root-invalid-focus-color'],
+            ['--probe-inputswitch-root-invalid-keyboard-focus-color', '--probe-inputswitch-root-focus-ring-color'],
+            ['--probe-toggle-button-root-invalid-keyboard-focus-color', '--probe-toggle-button-root-focus-ring-color'],
+            ['--probe-select-button-button-invalid-keyboard-focus-color', '--probe-select-button-button-focus-ring-color']
+        ]);
+        const guardedKeyboardColors = new Set();
+
+        parsed.walkDecls('outline-color', (declaration) => {
+            for (const [optional, fallback] of optionalKeyboardColors) {
+                const fallbackValue = `var(${fallback})`;
+
+                if (declaration.value === `var(${optional}, ${fallbackValue})`) {
+                    expect(declared.has(fallback)).toBe(true);
+                    guardedKeyboardColors.add(optional);
+                    declaration.value = fallbackValue;
+                }
+            }
+        });
+
+        expect([...guardedKeyboardColors].sort()).toEqual([...optionalKeyboardColors.keys()].sort());
+        const consumed = [...parsed.toString().matchAll(/var\(\s*(--probe-[\w-]+)/g)].map((match) => match[1]);
+
+        expect([...new Set(consumed)].filter((token) => !declared.has(token))).toEqual([]);
+    });
+
+    it('keeps input text state variables local while resolving the disabled paint from preset tokens', () => {
+        const css = postcss.parse(createComponentStyles({ components: ['inputtext'], prefix: 'probe' }));
+        const defaults = new Map();
+        const disabled = new Map();
+
+        css.walkRules((rule) => {
+            const variables = rule.selector === '.mantle-inputtext' ? defaults : rule.selectors.includes('.mantle-inputtext:disabled') ? disabled : null;
+
+            if (variables) {
+                rule.walkDecls(/^--probe-inputtext-state-/, (declaration) => {
+                    variables.set(declaration.prop, declaration.value);
+                });
+            }
+        });
+
+        for (const property of ['background', 'border-color', 'color']) {
+            expect(defaults.get(`--probe-inputtext-state-${property}`)).toBe('initial');
+            expect(disabled.get(`--probe-inputtext-state-${property}`)).toBe(`var(--probe-inputtext-root-disabled-${property})`);
+        }
     });
 
     it('consumes every new component token instead of adding unused declarations', () => {
         const css = createComponentStyles({ prefix: 'probe' });
         const values = flatValues(Aura.components);
+        const consumingVariables = new Set([...css.matchAll(/var\(\s*(--probe-[\w-]+)/g)].map((match) => match[1]));
 
         const consumed = (path, seen = []) => {
             if (seen.includes(path)) {
                 return false;
             }
 
-            return css.includes(`var(--probe-${kebab(path)})`) || Object.entries(values).some(([alias, value]) => typeof value === 'string' && value.includes(`{${path}}`) && consumed(alias, [...seen, path]));
+            return consumingVariables.has(`--probe-${kebab(path)}`) || Object.entries(values).some(([alias, value]) => typeof value === 'string' && value.includes(`{${path}}`) && consumed(alias, [...seen, path]));
         };
 
         expect(leaves(completedTokens).filter((path) => !consumed(canonical(path)))).toEqual([]);
@@ -160,7 +211,11 @@ describe('Aura component skins', () => {
             const parsed = postcss.parse(css);
 
             expect(parsed.nodes.length).toBeGreaterThan(100);
-            expect(css).not.toMatch(/var\(--mantle-(?!chart-theme-)/);
+            // These names carry component-local state shared with injected native styles, not preset tokens.
+            const localProperties = ['--mantle-colorpicker-alpha-background-image', '--mantle-colorpicker-alpha-background-size'];
+            const fixedLookups = [...css.matchAll(/var\((--mantle-[\w-]+)/g)].map((match) => match[1]);
+
+            expect([...new Set(fixedLookups.filter((property) => !property.startsWith('--mantle-chart-theme-')))].sort()).toEqual(localProperties);
         });
     });
 
@@ -193,7 +248,7 @@ describe('Aura component skins', () => {
         const arrowSelectors = [];
 
         scoped.walkRules((rule) => {
-            if (rule.selector.startsWith('.p-overlaypanel') && rule.selector.includes(':before')) {
+            if (rule.selector.startsWith('.mantle-overlaypanel') && rule.selector.includes(':before')) {
                 arrowSelectors.push(rule.selector);
             }
         });

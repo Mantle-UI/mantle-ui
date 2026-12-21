@@ -1,7 +1,8 @@
 import * as React from 'react';
 import { ColumnBase } from '../column/ColumnBase';
 import { useMergeProps } from '../hooks/Hooks';
-import { classNames, DomHandler, ObjectUtils } from '../utils/Utils';
+import { classNames, ObjectUtils } from '../utils/Utils';
+import { getFrozenColumnOffset, getFrozenSide } from './FrozenColumn';
 
 export const FooterCell = React.memo((props) => {
     const [styleObjectState, setStyleObjectState] = React.useState({});
@@ -39,39 +40,13 @@ export const FooterCell = React.memo((props) => {
     };
 
     const updateStickyPosition = () => {
-        if (getColumnProp('frozen')) {
-            let styleObject = { ...styleObjectState };
-            let align = getColumnProp('alignFrozen');
+        if (getColumnProp('frozen') && elementRef.current) {
+            const side = getFrozenSide(getColumnProp('alignFrozen'));
+            const nextStyle = { [side]: `${getFrozenColumnOffset(elementRef.current, side)}px` };
 
-            if (align === 'right') {
-                let right = 0;
-                let next = elementRef.current && elementRef.current.nextElementSibling;
-
-                if (next && next.classList.contains('p-frozen-column')) {
-                    right = DomHandler.getOuterWidth(next) + parseFloat(next.style.right || 0);
-                }
-
-                styleObject.right = right + 'px';
-            } else {
-                let left = 0;
-                let prev = elementRef.current && elementRef.current.previousElementSibling;
-
-                while (prev) {
-                    if (prev && prev.classList.contains('p-frozen-column')) {
-                        left = DomHandler.getOuterWidth(prev) + parseFloat(prev.style.left || 0);
-                        elementRef.current.style.left = left + 'px';
-                        break;
-                    }
-
-                    prev = prev.previousElementSibling;
-                }
-
-                styleObject.left = left + 'px';
+            if (nextStyle.left !== styleObjectState.left || nextStyle.right !== styleObjectState.right) {
+                setStyleObjectState(nextStyle);
             }
-
-            const isSameStyle = styleObjectState.left === styleObject.left && styleObjectState.right === styleObject.right;
-
-            !isSameStyle && setStyleObjectState(styleObject);
         }
     };
 
@@ -91,6 +66,7 @@ export const FooterCell = React.memo((props) => {
             style,
             className: classNames(getColumnProp('footerClassName'), getColumnProp('className'), cx('footerCell', { getColumnProp, align })),
             role: 'cell',
+            'data-p-frozen-side': getColumnProp('frozen') ? getFrozenSide(getColumnProp('alignFrozen')) : undefined,
             colSpan,
             rowSpan
         },

@@ -70,6 +70,7 @@ export const BreadCrumb = React.memo(
                         className: cx('action'),
                         'aria-disabled': disabled,
                         'aria-current': isCurrent(url),
+                        tabIndex: disabled ? -1 : undefined,
                         target,
                         onClick: (event) => itemClick(event, home)
                     },
@@ -93,8 +94,8 @@ export const BreadCrumb = React.memo(
                 if (template) {
                     const defaultContentOptions = {
                         onClick: (event) => itemClick(event, home),
-                        className: 'p-menuitem-link',
-                        labelClassName: 'p-menuitem-text',
+                        className: classNames('p-menuitem-link'),
+                        labelClassName: classNames('p-menuitem-text'),
                         element: content,
                         props
                     };
@@ -131,8 +132,11 @@ export const BreadCrumb = React.memo(
                 },
                 ptm('separatorIcon')
             );
-            const icon = props.separatorIcon || <ChevronRightIcon {...separatorIconProps} />;
-            const separatorIcon = IconUtils.getJSXIcon(icon, { ...separatorIconProps }, { props });
+            const separatorIcon = props.separatorIcon ? (
+                IconUtils.getJSXIcon(props.separatorIcon, separatorIconProps, { props })
+            ) : (
+                <ChevronRightIcon {...separatorIconProps} className={classNames(separatorIconProps.className, !isUnstyled() && 'p-breadcrumb-chevron-default')} />
+            );
             const separatorProps = mergeProps(
                 {
                     id: key,
@@ -178,8 +182,8 @@ export const BreadCrumb = React.memo(
             if (item.template) {
                 const defaultContentOptions = {
                     onClick: (event) => itemClick(event, item),
-                    className: 'p-menuitem-link',
-                    labelClassName: 'p-menuitem-text',
+                    className: classNames('p-menuitem-link'),
+                    labelClassName: classNames('p-menuitem-text'),
                     element: content,
                     props
                 };
@@ -205,28 +209,14 @@ export const BreadCrumb = React.memo(
         };
 
         const createMenuitems = () => {
-            if (props.model) {
-                const items = props.model.map((item, index) => {
-                    if (item.visible === false) {
-                        return null;
-                    }
+            const visibleItems = (props.model || []).map((item, index) => ({ item, index })).filter(({ item }) => item.visible !== false);
 
-                    const menuitem = createMenuitem(item, index);
-                    const separator = index === props.model.length - 1 ? null : createSeparator(index);
-                    const key = idState + '_' + index;
-
-                    return (
-                        <React.Fragment key={key}>
-                            {menuitem}
-                            {separator}
-                        </React.Fragment>
-                    );
-                });
-
-                return items;
-            }
-
-            return null;
+            return visibleItems.map(({ item, index }, visibleIndex) => (
+                <React.Fragment key={item.id || idState + '_' + index}>
+                    {createMenuitem(item, index)}
+                    {visibleIndex < visibleItems.length - 1 && createSeparator(index)}
+                </React.Fragment>
+            ));
         };
 
         useMountEffect(() => {

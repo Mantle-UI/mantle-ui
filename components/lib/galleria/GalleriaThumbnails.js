@@ -6,7 +6,7 @@ import { ChevronLeftIcon } from '../icons/chevronleft';
 import { ChevronRightIcon } from '../icons/chevronright';
 import { ChevronUpIcon } from '../icons/chevronup';
 import { Ripple } from '../ripple/Ripple';
-import { DomHandler, IconUtils, ObjectUtils, UniqueComponentId, classNames } from '../utils/Utils';
+import { DomHandler, IconUtils, ObjectUtils, UniqueComponentId, classNames, mantleCssSelectors } from '../utils/Utils';
 
 const GalleriaThumbnailItem = React.memo((props) => {
     const mergeProps = useMergeProps();
@@ -131,7 +131,9 @@ const GalleriaThumbnailItem = React.memo((props) => {
     const thumbnailItemProps = mergeProps(
         {
             className: classNames(props.className, cx('thumbnailItem', { subProps: props })),
+            id: props.containerId + '_thumbnail_' + props.index,
             role: 'tab',
+            'aria-label': ariaPageLabel(props.index + 1),
             'data-p-active': props.current,
             'aria-selected': props.current,
             'aria-controls': props.containerId + '_item_' + props.index,
@@ -384,7 +386,7 @@ export const GalleriaThumbnails = React.memo(
                 }
             }
 
-            thumbnailsStyle.current.innerHTML = innerHTML;
+            thumbnailsStyle.current.innerHTML = mantleCssSelectors(innerHTML);
         };
 
         const calculatePosition = () => {

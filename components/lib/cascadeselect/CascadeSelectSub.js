@@ -300,6 +300,7 @@ export const CascadeSelectSub = React.memo((props) => {
                 ref: elementRef,
                 className: cx(props.level === 0 ? 'list' : 'sublist', { context }),
                 role: 'listbox',
+                id: props.listId,
                 'aria-orientation': 'horizontal'
             },
             props.level === 0 ? getPTOptions('list') : getPTOptions('sublist')

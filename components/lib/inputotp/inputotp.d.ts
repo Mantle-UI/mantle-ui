@@ -94,6 +94,11 @@ export interface InputOtpProps extends Omit<React.DetailedHTMLProps<React.InputH
      * When present, it specifies that an input field is read-only.
      * @defaultValue false
      */
+    readOnly?: boolean | undefined;
+    /**
+     * Legacy alias for readOnly. When both are provided, readOnly takes precedence.
+     * @deprecated Use readOnly instead.
+     */
     readonly?: boolean | undefined;
     /**
      * Specifies the input variant of the component.

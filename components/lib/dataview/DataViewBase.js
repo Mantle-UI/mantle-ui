@@ -21,12 +21,12 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-dataview-loading {
+    .mantle-dataview-loading {
         position: relative;
         min-height: 4rem;
     }
 
-    .p-dataview .p-dataview-loading-overlay {
+    .mantle-dataview .mantle-dataview-loading-overlay {
         position: absolute;
         z-index: 1;
         display: flex;

@@ -1,6 +1,6 @@
 import postcss from 'postcss';
 
-const componentClass = /\.p-([a-z][a-z0-9-]*)/gi;
+const componentClass = /\.(?:mantle|p)-([a-z][a-z0-9-]*)/gi;
 
 /**
  * Split the generated Aura stylesheet into ordered pieces with known component owners.

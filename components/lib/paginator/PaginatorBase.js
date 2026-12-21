@@ -24,27 +24,39 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-paginator {
+    .mantle-paginator {
         display: flex;
         align-items: center;
         justify-content: center;
         flex-wrap: wrap;
     }
     
-    .p-paginator-left-content {
-        margin-right: auto;
+    .mantle-paginator-left-content {
+        margin-inline-end: auto;
     }
     
-    .p-paginator-right-content {
-        margin-left: auto;
+    .mantle-paginator-right-content {
+        margin-inline-start: auto;
     }
     
-    .p-paginator-page,
-    .p-paginator-next,
-    .p-paginator-last,
-    .p-paginator-first,
-    .p-paginator-prev,
-    .p-paginator-current {
+    .mantle-paginator [data-mantle-paginator-directional-icon]:dir(rtl) {
+        transform: scaleX(-1);
+    }
+
+    .mantle-paginator-pages {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        min-inline-size: 0;
+        max-inline-size: 100%;
+    }
+
+    .mantle-paginator-page,
+    .mantle-paginator-next,
+    .mantle-paginator-last,
+    .mantle-paginator-first,
+    .mantle-paginator-prev,
+    .mantle-paginator-current {
         cursor: pointer;
         display: inline-flex;
         align-items: center;
@@ -55,7 +67,7 @@ const styles = `
         position: relative;
     }
     
-    .p-paginator-element:focus {
+    .mantle-paginator-element:focus {
         z-index: 1;
         position: relative;
     }

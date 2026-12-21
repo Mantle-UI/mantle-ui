@@ -19,14 +19,14 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-divider-horizontal {
+    .mantle-divider-horizontal {
         display: flex;
         width: 100%;
         position: relative;
         align-items: center;
     }
     
-    .p-divider-horizontal:before {
+    .mantle-divider-horizontal:before {
         position: absolute;
         display: block;
         top: 50%;
@@ -35,23 +35,23 @@ const styles = `
         content: "";
     }
     
-    .p-divider-horizontal.p-divider-left {
+    .mantle-divider-horizontal.mantle-divider-left {
         justify-content: flex-start;
     }
     
-    .p-divider-horizontal.p-divider-right {
+    .mantle-divider-horizontal.mantle-divider-right {
         justify-content: flex-end;
     }
     
-    .p-divider-horizontal.p-divider-center {
+    .mantle-divider-horizontal.mantle-divider-center {
         justify-content: center;
     }
     
-    .p-divider-content {
+    .mantle-divider-content {
         z-index: 1;
     }
     
-    .p-divider-vertical {
+    .mantle-divider-vertical {
         min-height: 100%;
         margin: 0 1rem;
         display: flex;
@@ -59,7 +59,7 @@ const styles = `
         justify-content: center;
     }
     
-    .p-divider-vertical:before {
+    .mantle-divider-vertical:before {
         position: absolute;
         display: block;
         top: 0;
@@ -68,39 +68,39 @@ const styles = `
         content: "";
     }
     
-    .p-divider-vertical.p-divider-top {
+    .mantle-divider-vertical.mantle-divider-top {
         align-items: flex-start;
     }
     
-    .p-divider-vertical.p-divider-center {
+    .mantle-divider-vertical.mantle-divider-center {
         align-items: center;
     }
     
-    .p-divider-vertical.p-divider-bottom {
+    .mantle-divider-vertical.mantle-divider-bottom {
         align-items: flex-end;
     }
     
-    .p-divider-solid.p-divider-horizontal:before {
+    .mantle-divider-solid.mantle-divider-horizontal:before {
         border-top-style: solid;
     }
     
-    .p-divider-solid.p-divider-vertical:before {
+    .mantle-divider-solid.mantle-divider-vertical:before {
         border-left-style: solid;
     }
     
-    .p-divider-dashed.p-divider-horizontal:before {
+    .mantle-divider-dashed.mantle-divider-horizontal:before {
         border-top-style: dashed;
     }
     
-    .p-divider-dashed.p-divider-vertical:before {
+    .mantle-divider-dashed.mantle-divider-vertical:before {
         border-left-style: dashed;
     }
     
-    .p-divider-dotted.p-divider-horizontal:before {
+    .mantle-divider-dotted.mantle-divider-horizontal:before {
         border-top-style: dotted;
     }
     
-    .p-divider-dotted.p-divider-horizontal:before {
+    .mantle-divider-dotted.mantle-divider-horizontal:before {
         border-left-style: dotted;
     }
 }

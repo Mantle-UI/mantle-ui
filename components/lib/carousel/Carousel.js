@@ -7,7 +7,7 @@ import { ChevronLeftIcon } from '../icons/chevronleft';
 import { ChevronRightIcon } from '../icons/chevronright';
 import { ChevronUpIcon } from '../icons/chevronup';
 import { Ripple } from '../ripple/Ripple';
-import { DomHandler, IconUtils, ObjectUtils, UniqueComponentId, classNames } from '../utils/Utils';
+import { DomHandler, IconUtils, ObjectUtils, UniqueComponentId, classNames, mantleCssSelectors } from '../utils/Utils';
 import { CarouselBase } from './CarouselBase';
 
 const CarouselItem = React.memo((props) => {
@@ -65,6 +65,7 @@ export const Carousel = React.memo(
         const carouselStyle = React.useRef(null);
         const indicatorContent = React.useRef(null);
         const isRemainingItemsAdded = React.useRef(false);
+        const requestedPage = React.useRef(null);
         const responsiveOptions = React.useRef(null);
         const prevNumScroll = usePrevious(numScrollState);
         const prevNumVisible = usePrevious(numVisibleState);
@@ -109,10 +110,10 @@ export const Carousel = React.memo(
                 page = Math.abs(Math.floor(originalShiftedItems / numScrollState));
             }
 
-            if (isCircular && pageState === totalIndicators - 1 && dir === -1) {
+            if (isCircular && currentPage === totalIndicators - 1 && dir === -1) {
                 totalShiftedItems = -1 * (props.value.length + numVisibleState);
                 page = 0;
-            } else if (isCircular && pageState === 0 && dir === 1) {
+            } else if (isCircular && currentPage === 0 && dir === 1) {
                 totalShiftedItems = 0;
                 page = totalIndicators - 1;
             } else if (page === totalIndicators - 1 && remainingItems.current > 0) {
@@ -202,143 +203,101 @@ export const Carousel = React.memo(
                 DomHandler.addClass(itemsContainerRef.current, 'p-items-hidden');
                 itemsContainerRef.current.style.transition = '';
 
-                if ((pageState === 0 || pageState === totalIndicators - 1) && isCircular) {
+                if ((currentPage === 0 || currentPage === totalIndicators - 1) && isCircular) {
                     changePosition(totalShiftedItemsState);
                 }
             }
         };
 
-        const onTouchStart = (e) => {
-            const touchobj = e.changedTouches[0];
+        const isRtl = () => elementRef.current?.ownerDocument.defaultView?.getComputedStyle(elementRef.current).direction === 'rtl';
 
-            startPos.current = {
-                x: touchobj.pageX,
-                y: touchobj.pageY
-            };
+        const onTouchStart = (event) => {
+            const touch = event.changedTouches[0];
+
+            startPos.current = event.touches.length === 1 && touch ? { x: touch.pageX, y: touch.pageY, id: touch.identifier } : null;
         };
 
-        const onTouchMove = (e) => {
-            if (e.cancelable) {
-                e.preventDefault();
+        const clearTouch = () => {
+            startPos.current = null;
+        };
+
+        const onTouchEnd = (event) => {
+            const origin = startPos.current;
+            const touch = origin && Array.from(event.changedTouches).find(({ identifier }) => identifier === origin.id);
+
+            if (!touch) {
+                return;
             }
-        };
 
-        const onTouchEnd = (e) => {
-            const touchobj = e.changedTouches[0];
+            clearTouch();
 
-            if (isVertical) {
-                changePageOnTouch(e, touchobj.pageY - startPos.current.y);
+            const deltaX = touch.pageX - origin.x;
+            const deltaY = touch.pageY - origin.y;
+            const primary = isVertical ? deltaY : deltaX;
+            const secondary = isVertical ? deltaX : deltaY;
+
+            if (Math.abs(primary) <= swipeThreshold.current || Math.abs(primary) <= Math.abs(secondary)) {
+                return;
+            }
+
+            if ((!isVertical && isRtl() ? -primary : primary) < 0) {
+                navForward(event);
             } else {
-                changePageOnTouch(e, touchobj.pageX - startPos.current.x);
+                navBackward(event);
             }
         };
 
-        const changePageOnTouch = (e, diff) => {
-            if (Math.abs(diff) > swipeThreshold.current) {
-                if (diff < 0) {
-                    // left
-                    navForward(e);
-                } else {
-                    // right
-                    navBackward(e);
-                }
-            }
-        };
+        const getIndicatorButtons = () => Array.from(indicatorContent.current?.querySelectorAll('[data-p-carousel-indicator]') || []);
 
         const onIndicatorKeydown = (event) => {
-            switch (event.code) {
-                case 'ArrowRight':
-                    onRightKey();
-                    break;
+            const buttons = getIndicatorButtons();
+            const activeIndex = buttons.indexOf(event.target.closest('button'));
 
-                case 'ArrowLeft':
-                    onLeftKey();
-                    break;
-
-                case 'Home':
-                    onHomeKey();
-                    event.preventDefault();
-                    break;
-
-                case 'End':
-                    onEndKey();
-                    event.preventDefault();
-                    break;
-
-                case 'ArrowUp':
-                case 'ArrowDown':
-                    event.preventDefault();
-                    break;
-
-                case 'Tab':
-                    onTabKey();
-                    break;
-
-                default:
-                    break;
+            if (activeIndex < 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+                return;
             }
+
+            let nextIndex;
+
+            switch (event.key) {
+                case 'ArrowRight':
+                case 'ArrowLeft':
+                    nextIndex = activeIndex + ((event.key === 'ArrowRight') !== isRtl() ? 1 : -1);
+                    break;
+                case 'Home':
+                    nextIndex = 0;
+                    break;
+                case 'End':
+                    nextIndex = buttons.length - 1;
+                    break;
+                default:
+                    return;
+            }
+
+            event.preventDefault();
+
+            const nextButton = buttons[Math.min(Math.max(0, nextIndex), buttons.length - 1)];
+
+            buttons[activeIndex].tabIndex = -1;
+            nextButton.tabIndex = 0;
+            nextButton.focus();
         };
 
-        const onRightKey = () => {
-            const indicators = [...DomHandler.find(indicatorContent.current, '[data-pc-section="indicator"]')];
-            const activeIndex = findFocusedIndicatorIndex();
-
-            changedFocusedIndicator(activeIndex, activeIndex + 1 === indicators.length ? indicators.length - 1 : activeIndex + 1);
-        };
-
-        const onLeftKey = () => {
-            const activeIndex = findFocusedIndicatorIndex();
-
-            changedFocusedIndicator(activeIndex, activeIndex - 1 <= 0 ? 0 : activeIndex - 1);
-        };
-
-        const onHomeKey = () => {
-            const activeIndex = findFocusedIndicatorIndex();
-
-            changedFocusedIndicator(activeIndex, 0);
-        };
-
-        const onEndKey = () => {
-            const indicators = [...DomHandler.find(indicatorContent.current, '[data-pc-section="indicator"]r')];
-            const activeIndex = findFocusedIndicatorIndex();
-
-            changedFocusedIndicator(activeIndex, indicators.length - 1);
-        };
-
-        const onTabKey = () => {
-            const indicators = [...DomHandler.find(indicatorContent.current, '[data-pc-section="indicator"]')];
-            const highlightedIndex = indicators.findIndex((ind) => DomHandler.getAttribute(ind, 'data-p-highlight') === true);
-
-            const activeIndicator = DomHandler.findSingle(indicatorContent.current, '[data-pc-section="indicator"] > button[tabindex="0"]');
-
-            const activeIndex = indicators.findIndex((ind) => ind === activeIndicator.parentElement);
-
-            indicators[activeIndex].children[0].tabIndex = '-1';
-            indicators[highlightedIndex].children[0].tabIndex = '0';
-        };
-
-        const findFocusedIndicatorIndex = () => {
-            const indicators = [...DomHandler.find(indicatorContent.current, '[data-pc-section="indicator"]')];
-            const activeIndicator = DomHandler.findSingle(indicatorContent.current, '[data-pc-section="indicator"] > button[tabindex="0"]');
-
-            return indicators.findIndex((ind) => ind === activeIndicator.parentElement);
-        };
-
-        const changedFocusedIndicator = (prevInd, nextInd) => {
-            const indicators = [...DomHandler.find(indicatorContent.current, '[data-pc-section="indicator"]')];
-
-            indicators[prevInd].children[0].tabIndex = '-1';
-            indicators[nextInd].children[0].tabIndex = '0';
-            indicators[nextInd].children[0].focus();
+        const onIndicatorBlur = (event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) {
+                getIndicatorButtons().forEach((button, index) => {
+                    button.tabIndex = currentPage === index ? 0 : -1;
+                });
+            }
         };
 
         const startAutoplay = () => {
             if (props.autoplayInterval > 0) {
                 interval.current = setInterval(() => {
-                    if (pageState === totalIndicators - 1) {
+                    if (currentPage === totalIndicators - 1) {
                         step(-1, 0);
                     } else {
-                        step(-1, pageState + 1);
+                        step(-1, currentPage + 1);
                     }
                 }, props.autoplayInterval);
             }
@@ -356,7 +315,7 @@ export const Carousel = React.memo(
             }
 
             let innerHTML = `
-            .p-carousel[${attributeSelector.current}] .p-carousel-item {
+            .mantle-carousel[${attributeSelector.current}] .mantle-carousel-item {
                 flex: 1 0 ${100 / numVisibleState}%
             }
         `;
@@ -379,7 +338,7 @@ export const Carousel = React.memo(
                         innerHTML +
                         `
                     @media screen and (max-width: ${res.breakpoint}) {
-                        .p-carousel[${attributeSelector.current}] .p-carousel-item {
+                        .mantle-carousel[${attributeSelector.current}] .mantle-carousel-item {
                             flex: 1 0 ${100 / res.numVisible}%
                         }
                     }
@@ -389,7 +348,7 @@ export const Carousel = React.memo(
                 calculatePosition();
             }
 
-            carouselStyle.current.innerHTML = innerHTML;
+            carouselStyle.current.innerHTML = mantleCssSelectors(innerHTML);
         };
 
         const destroyStyle = () => {
@@ -398,11 +357,14 @@ export const Carousel = React.memo(
 
         const changePosition = (totalShiftedItems) => {
             if (itemsContainerRef.current) {
-                itemsContainerRef.current.style.transform = isVertical ? `translate3d(0, ${totalShiftedItems * (100 / numVisibleState)}%, 0)` : `translate3d(${totalShiftedItems * (100 / numVisibleState)}%, 0, 0)`;
+                const shift = totalShiftedItems * (100 / numVisibleState);
+
+                itemsContainerRef.current.style.transform = isVertical ? `translate3d(0, ${shift}%, 0)` : `translate3d(${isRtl() ? -shift : shift}%, 0, 0)`;
             }
         };
 
         const changePage = (page) => {
+            requestedPage.current = page;
             !isControlled && setPageState(page);
             props.onPageChange && props.onPageChange({ page });
         };
@@ -482,7 +444,7 @@ export const Carousel = React.memo(
             }
 
             if (isCircular) {
-                if (pageState === 0) {
+                if (currentPage === 0) {
                     totalShiftedItems = -1 * numVisibleState;
                 } else if (totalShiftedItems === 0) {
                     totalShiftedItems = -1 * props.value.length;
@@ -498,12 +460,20 @@ export const Carousel = React.memo(
                 }
             }
 
-            if (prevPage !== props.page) {
-                if (props.page > prevPage && props.page <= totalIndicators - 1) {
-                    step(-1, props.page);
-                } else if (props.page < prevPage) {
-                    step(1, props.page);
+            if (!isAutoplay && prevPage !== props.page && props.page >= 0 && props.page < totalIndicators) {
+                const lastItemOffset = Math.max(props.value.length - numVisibleState, 0);
+                const pageOffset = Math.min(props.page * numScrollState, lastItemOffset);
+                const position = -pageOffset - (isCircular ? numVisibleState : 0);
+
+                !isControlled && setPageState(props.page);
+
+                // Acknowledging a requested page must not emit a second request or interrupt a circular wrap.
+                if (position !== totalShiftedItems && props.page !== requestedPage.current) {
+                    setTotalShiftedItemsState(position);
+                    changePosition(position);
                 }
+
+                requestedPage.current = null;
             }
 
             if (!stateChanged && isAutoplay) {
@@ -629,9 +599,9 @@ export const Carousel = React.memo(
                 {
                     className: cx('itemsContent'),
                     style: sx('itemsContent', { height }),
-                    onTouchStart: (e) => onTouchStart(e),
-                    onTouchMove: (e) => onTouchMove(e),
-                    onTouchEnd: (e) => onTouchEnd(e)
+                    onTouchStart,
+                    onTouchEnd,
+                    onTouchCancel: clearTouch
                 },
                 ptm('itemsContent')
             );
@@ -670,7 +640,7 @@ export const Carousel = React.memo(
                 const isDisabled = (!circular || (props.value && props.value.length < numVisibleState)) && currentPage === 0;
                 const previousButtonIconProps = mergeProps(
                     {
-                        className: cx('previousButtonIcon')
+                        className: classNames(cx('previousButtonIcon'), !props.prevIcon && !isVertical && !isUnstyled() && 'p-carousel-navigator-icon-default')
                     },
                     ptm('previousButtonIcon')
                 );
@@ -704,7 +674,7 @@ export const Carousel = React.memo(
                 const isDisabled = (!circular || (props.value && props.value.length < numVisibleState)) && (currentPage === totalIndicators - 1 || totalIndicators === 0);
                 const nextButtonIconProps = mergeProps(
                     {
-                        className: cx('nextButtonIcon')
+                        className: classNames(cx('nextButtonIcon'), !props.nextIcon && !isVertical && !isUnstyled() && 'p-carousel-navigator-icon-default')
                     },
                     ptm('nextButtonIcon')
                 );
@@ -763,7 +733,8 @@ export const Carousel = React.memo(
                     tabIndex: currentPage === index ? '0' : '-1',
                     onClick: (e) => onIndicatorClick(e, index),
                     'aria-label': ariaPageLabel(index + 1),
-                    'aria-current': currentPage === index ? 'page' : undefined
+                    'aria-current': currentPage === index ? 'page' : undefined,
+                    'data-p-carousel-indicator': ''
                 },
                 getPTOptions('indicatorButton')
             );
@@ -789,7 +760,8 @@ export const Carousel = React.memo(
                     {
                         ref: indicatorContent,
                         className: classNames(props.indicatorsContentClassName, cx('indicators')),
-                        onKeyDown: onIndicatorKeydown
+                        onKeyDown: onIndicatorKeydown,
+                        onBlur: onIndicatorBlur
                     },
                     ptm('indicators')
                 );

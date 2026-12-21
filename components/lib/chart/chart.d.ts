@@ -79,8 +79,7 @@ export interface ChartProps extends Omit<React.DetailedHTMLProps<React.HTMLAttri
      */
     ariaLabel?: string | undefined;
     /**
-     * Used to get the child elements of the component.
-     * @readonly
+     * Alternative content exposed inside the canvas, such as a table containing the chart data.
      */
     children?: React.ReactNode | undefined;
     /**

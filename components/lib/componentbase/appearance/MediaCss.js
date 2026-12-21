@@ -19,7 +19,7 @@ const surfaceCss = (selector, name, variable) =>
     );
 
 const actionCss = ({ selectors, name, iconSelectors, variable }) => {
-    const enabled = selectors.map((selector) => `${selector}:enabled:not(.p-disabled)`);
+    const enabled = selectors.map((selector) => `${selector}:enabled:not(.mantle-disabled)`);
 
     return [
         rule(
@@ -58,8 +58,8 @@ const indicatorsCss = ({ name, variable }) => {
             `    background: ${variable(`${name}.indicator.background`)};\n    width: ${variable(`${name}.indicator.width`)};\n    height: ${variable(`${name}.indicator.height`)};\n    border-radius: ${variable(`${name}.indicator.borderRadius`)};\n    border: 0;\n    padding: 0;\n    transition: background ${variable(`${name}.indicator.transitionDuration`)};`
         ),
         rule(`${button}:hover`, `    background: ${variable(`${name}.indicator.hoverBackground`)};`),
-        rule(`${indicator}.p-highlight > button`, `    background: ${variable(`${name}.indicator.activeBackground`)};`),
-        rule(`${indicator}.p-highlight > button:hover`, `    background: ${variable(`${name}.indicator.activeHoverBackground`)};`),
+        rule(`${indicator}.mantle-highlight > button`, `    background: ${variable(`${name}.indicator.activeBackground`)};`),
+        rule(`${indicator}.mantle-highlight > button:hover`, `    background: ${variable(`${name}.indicator.activeHoverBackground`)};`),
         rule(`${button}:focus-visible`, focusCss(`${name}.indicator`, variable)),
         name === 'galleria' ? rule(`${indicator}:focus-visible`, focusCss(`${name}.indicator`, variable)) : ''
     ].join('\n');
@@ -69,126 +69,148 @@ const maskCss = (selector, name, variable) => rule(selector, `    background: ${
 
 export const MediaCss = ({ prefix = 'mantle' } = {}) => {
     const variable = (path) => cssVariable(prefix, path);
+    const fullscreenNavigator = '.mantle-galleria.mantle-galleria-fullscreen .mantle-galleria-item-nav';
+    const enabledFullscreenNavigator = fullscreenNavigator + ':enabled:not(.mantle-disabled)';
 
     return [
         rule(
-            '.p-avatar',
+            '.mantle-avatar',
             `    box-sizing: border-box;\n    background: ${variable('avatar.root.background')};\n    color: ${variable('avatar.root.color')};\n    border: ${variable('avatar.root.borderWidth')} solid ${variable('avatar.root.borderColor')};\n    border-radius: ${variable('avatar.root.borderRadius')};\n    width: ${variable('avatar.root.width')};\n    height: ${variable('avatar.root.height')};\n    font-size: ${variable('avatar.root.fontSize')};\n    font-weight: ${variable('avatar.root.fontWeight')};\n    transition: background ${variable('avatar.root.transitionDuration')};`
         ),
-        rule('.p-avatar .p-avatar-text', `    color: ${variable('avatar.label.color')};`),
-        rule('.p-avatar .p-avatar-icon', `    color: ${variable('avatar.icon.color')};\n    width: ${variable('avatar.icon.size')};\n    height: ${variable('avatar.icon.size')};\n    font-size: ${variable('avatar.icon.size')};`),
-        rule('.p-avatar.p-avatar-image', `    background: ${variable('avatar.image.background')};`),
-        rule('.p-avatar > img', `    object-fit: ${variable('avatar.image.objectFit')};\n    border-radius: inherit;`),
-        rule('.p-avatar.p-avatar-circle', `    border-radius: ${variable('avatar.circle.borderRadius')};`),
-        rule('.p-avatar.p-avatar-circle > img', `    border-radius: inherit;`),
+        rule('.mantle-avatar .mantle-avatar-text', `    color: ${variable('avatar.label.color')};`),
+        rule('.mantle-avatar .mantle-avatar-icon', `    color: ${variable('avatar.icon.color')};\n    width: ${variable('avatar.icon.size')};\n    height: ${variable('avatar.icon.size')};\n    font-size: ${variable('avatar.icon.size')};`),
+        rule('.mantle-avatar.mantle-avatar-image', `    background: ${variable('avatar.image.background')};`),
+        rule('.mantle-avatar > img', `    object-fit: ${variable('avatar.image.objectFit')};\n    border-radius: inherit;`),
+        rule('.mantle-avatar.mantle-avatar-circle', `    border-radius: ${variable('avatar.circle.borderRadius')};`),
+        rule('.mantle-avatar.mantle-avatar-circle > img', `    border-radius: inherit;`),
         ...['large', 'xlarge'].flatMap((size) => {
-            const selector = `.p-avatar.p-avatar-${size === 'large' ? 'lg' : 'xl'}`;
+            const selector = `.mantle-avatar.mantle-avatar-${size === 'large' ? 'lg' : 'xl'}`;
 
             return [
                 rule(selector, `    width: ${variable(`avatar.${size}.width`)};\n    height: ${variable(`avatar.${size}.height`)};\n    font-size: ${variable(`avatar.${size}.fontSize`)};`),
-                rule(`${selector} .p-avatar-icon`, `    width: ${variable(`avatar.${size}.iconSize`)};\n    height: ${variable(`avatar.${size}.iconSize`)};\n    font-size: ${variable(`avatar.${size}.iconSize`)};`)
+                rule(`${selector} .mantle-avatar-icon`, `    width: ${variable(`avatar.${size}.iconSize`)};\n    height: ${variable(`avatar.${size}.iconSize`)};\n    font-size: ${variable(`avatar.${size}.iconSize`)};`)
             ];
         }),
-        rule('.p-avatar.p-avatar-clickable:not(.p-avatar-image):hover', `    background: ${variable('avatar.root.hoverBackground')};`),
-        rule('.p-avatar.p-avatar-clickable:focus-visible', focusCss('avatar.root', variable)),
-        rule('.p-avatar-group', `    gap: ${variable('avatargroup.root.gap')};\n    padding: ${variable('avatargroup.root.padding')};`),
-        rule('.p-avatar-group .p-avatar', `    border-color: ${variable('avatargroup.avatar.borderColor')};\n    border-width: ${variable('avatargroup.avatar.borderWidth')};`),
-        rule('.p-avatar-group .p-avatar + .p-avatar', `    margin-left: 0;\n    margin-inline-start: ${variable('avatargroup.avatar.overlap')};`),
-        rule('.p-avatar-group .p-avatar + .p-avatar.p-avatar-lg', `    margin-inline-start: ${variable('avatargroup.avatar.largeOverlap')};`),
-        rule('.p-avatar-group .p-avatar + .p-avatar.p-avatar-xl', `    margin-inline-start: ${variable('avatargroup.avatar.xlargeOverlap')};`),
-        rule('.p-carousel', `    color: ${variable('carousel.root.color')};`),
-        contentCss('.p-carousel .p-carousel-header', 'carousel.header', variable),
-        contentCss('.p-carousel .p-carousel-footer', 'carousel.footer', variable),
-        rule('.p-carousel .p-carousel-content', `    padding: ${variable('carousel.content.padding')};`),
-        rule('.p-carousel .p-carousel-container', `    gap: ${variable('carousel.content.gap')};`),
-        rule('.p-carousel .p-carousel-item', `    padding: ${variable('carousel.item.padding')};`),
-        actionCss({ selectors: ['.p-carousel .p-carousel-prev', '.p-carousel .p-carousel-next'], name: 'carousel.navigator', iconSelectors: ['.p-carousel .p-carousel-prev-icon', '.p-carousel .p-carousel-next-icon'], variable }),
-        indicatorsCss({ name: 'carousel', variable }),
-        surfaceCss('.p-galleria', 'galleria.root', variable),
-        contentCss('.p-galleria .p-galleria-header', 'galleria.header', variable),
-        contentCss('.p-galleria .p-galleria-footer', 'galleria.footer', variable),
+        rule('.mantle-avatar.mantle-avatar-clickable:not(.mantle-avatar-image):hover', `    background: ${variable('avatar.root.hoverBackground')};`),
+        rule('.mantle-avatar.mantle-avatar-clickable:focus-visible', focusCss('avatar.root', variable)),
+        rule('.mantle-avatar-group', `    gap: ${variable('avatargroup.root.gap')};\n    padding: ${variable('avatargroup.root.padding')};`),
+        rule('.mantle-avatar-group .mantle-avatar', `    border-color: ${variable('avatargroup.avatar.borderColor')};\n    border-width: ${variable('avatargroup.avatar.borderWidth')};`),
+        rule('.mantle-avatar-group .mantle-avatar + .mantle-avatar', `    margin-left: 0;\n    margin-inline-start: ${variable('avatargroup.avatar.overlap')};`),
+        rule('.mantle-avatar-group .mantle-avatar + .mantle-avatar.mantle-avatar-lg', `    margin-inline-start: ${variable('avatargroup.avatar.largeOverlap')};`),
+        rule('.mantle-avatar-group .mantle-avatar + .mantle-avatar.mantle-avatar-xl', `    margin-inline-start: ${variable('avatargroup.avatar.xlargeOverlap')};`),
+        rule('.mantle-carousel', `    color: ${variable('carousel.root.color')};`),
+        contentCss('.mantle-carousel .mantle-carousel-header', 'carousel.header', variable),
+        contentCss('.mantle-carousel .mantle-carousel-footer', 'carousel.footer', variable),
+        rule('.mantle-carousel .mantle-carousel-content', `    padding: ${variable('carousel.content.padding')};`),
+        rule('.mantle-carousel .mantle-carousel-container', `    gap: ${variable('carousel.content.gap')};`),
+        rule('.mantle-carousel .mantle-carousel-item', `    padding: ${variable('carousel.item.padding')};`),
         actionCss({
-            selectors: ['.p-galleria .p-galleria-item-prev', '.p-galleria .p-galleria-item-next'],
-            name: 'galleria.itemNavigator',
-            iconSelectors: ['.p-galleria .p-galleria-item-prev-icon', '.p-galleria .p-galleria-item-next-icon'],
+            selectors: ['.mantle-carousel .mantle-carousel-prev', '.mantle-carousel .mantle-carousel-next'],
+            name: 'carousel.navigator',
+            iconSelectors: ['.mantle-carousel .mantle-carousel-prev-icon', '.mantle-carousel .mantle-carousel-next-icon'],
             variable
         }),
-        rule('.p-galleria-item-nav-onhover .p-galleria-item-wrapper:not(:hover) .p-galleria-item-nav:disabled', '    opacity: 0;'),
-        rule('.p-galleria.p-galleria-enter-active .p-galleria-item-nav', '    opacity: 0;'),
-        rule('.p-galleria .p-galleria-item-prev', `    border-start-start-radius: 0;\n    border-end-start-radius: 0;`),
-        rule('.p-galleria .p-galleria-item-next', `    border-start-end-radius: 0;\n    border-end-end-radius: 0;`),
-        actionCss({ selectors: ['.p-galleria .p-galleria-close'], name: 'galleria.closeButton', iconSelectors: ['.p-galleria .p-galleria-close-icon'], variable }),
-        contentCss('.p-galleria .p-galleria-caption', 'galleria.caption', variable),
-        contentCss('.p-galleria .p-galleria-thumbnail-container', 'galleria.thumbnailContainer', variable),
-        rule('.p-galleria .p-galleria-thumbnail-container', `    gap: ${variable('galleria.thumbnailContainer.gap')};`),
-        rule('.p-galleria .p-galleria-thumbnail-item', `    opacity: ${variable('galleria.thumbnail.opacity')};\n    transition: opacity ${variable('galleria.thumbnail.transitionDuration')};`),
-        rule('.p-galleria .p-galleria-thumbnail-item:hover', `    opacity: ${variable('galleria.thumbnail.hoverOpacity')};`),
-        rule(['.p-galleria .p-galleria-thumbnail-item-current', '.p-galleria .p-galleria-thumbnail-item:focus-within'], `    opacity: ${variable('galleria.thumbnail.selectedOpacity')};`),
-        rule('.p-galleria .p-galleria-thumbnail-item-content', `    border-radius: ${variable('galleria.thumbnail.borderRadius')};`),
-        rule('.p-galleria .p-galleria-thumbnail-item-content:focus-visible', focusCss('galleria.thumbnail', variable)),
+        indicatorsCss({ name: 'carousel', variable }),
+        surfaceCss('.mantle-galleria', 'galleria.root', variable),
+        contentCss('.mantle-galleria .mantle-galleria-header', 'galleria.header', variable),
+        contentCss('.mantle-galleria .mantle-galleria-footer', 'galleria.footer', variable),
         actionCss({
-            selectors: ['.p-galleria .p-galleria-thumbnail-prev', '.p-galleria .p-galleria-thumbnail-next'],
+            selectors: ['.mantle-galleria .mantle-galleria-item-prev', '.mantle-galleria .mantle-galleria-item-next'],
+            name: 'galleria.itemNavigator',
+            iconSelectors: ['.mantle-galleria .mantle-galleria-item-prev-icon', '.mantle-galleria .mantle-galleria-item-next-icon'],
+            variable
+        }),
+        // Inline navigation needs a reliable surface even over arbitrary image content.
+        // Fullscreen navigation uses the same translucent backgrounds as the close control over the mask.
+        rule(fullscreenNavigator, `    background: ${variable('galleria.closeButton.background')};\n    color: ${variable('galleria.mask.color')};`),
+        rule(`${enabledFullscreenNavigator}:hover`, `    background: ${variable('galleria.closeButton.hoverBackground')};\n    color: ${variable('galleria.mask.color')};`),
+        rule(`${enabledFullscreenNavigator}:active`, `    background: ${variable('galleria.closeButton.activeBackground')};\n    color: ${variable('galleria.mask.color')};`),
+        rule('.mantle-galleria-item-nav-onhover .mantle-galleria-item-wrapper:not(:hover) .mantle-galleria-item-nav:disabled', '    opacity: 0;'),
+        rule('.mantle-galleria.mantle-galleria-enter-active .mantle-galleria-item-nav', '    opacity: 0;'),
+        rule('.mantle-galleria .mantle-galleria-item-prev', `    border-start-start-radius: 0;\n    border-end-start-radius: 0;`),
+        rule('.mantle-galleria .mantle-galleria-item-next', `    border-start-end-radius: 0;\n    border-end-end-radius: 0;`),
+        actionCss({ selectors: ['.mantle-galleria .mantle-galleria-close'], name: 'galleria.closeButton', iconSelectors: ['.mantle-galleria .mantle-galleria-close-icon'], variable }),
+        contentCss('.mantle-galleria .mantle-galleria-caption', 'galleria.caption', variable),
+        contentCss('.mantle-galleria .mantle-galleria-thumbnail-container', 'galleria.thumbnailContainer', variable),
+        rule('.mantle-galleria .mantle-galleria-thumbnail-container', `    gap: ${variable('galleria.thumbnailContainer.gap')};`),
+        rule('.mantle-galleria .mantle-galleria-thumbnail-item', `    opacity: ${variable('galleria.thumbnail.opacity')};\n    transition: opacity ${variable('galleria.thumbnail.transitionDuration')};`),
+        rule('.mantle-galleria .mantle-galleria-thumbnail-item:hover', `    opacity: ${variable('galleria.thumbnail.hoverOpacity')};`),
+        rule(['.mantle-galleria .mantle-galleria-thumbnail-item-current', '.mantle-galleria .mantle-galleria-thumbnail-item:focus-within'], `    opacity: ${variable('galleria.thumbnail.selectedOpacity')};`),
+        rule('.mantle-galleria .mantle-galleria-thumbnail-item-content', `    border-radius: ${variable('galleria.thumbnail.borderRadius')};`),
+        rule('.mantle-galleria .mantle-galleria-thumbnail-item-content:focus-visible', focusCss('galleria.thumbnail', variable)),
+        actionCss({
+            selectors: ['.mantle-galleria .mantle-galleria-thumbnail-prev', '.mantle-galleria .mantle-galleria-thumbnail-next'],
             name: 'galleria.thumbnailNavigator',
-            iconSelectors: ['.p-galleria .p-galleria-thumbnail-prev-icon', '.p-galleria .p-galleria-thumbnail-next-icon'],
+            iconSelectors: ['.mantle-galleria .mantle-galleria-thumbnail-prev-icon', '.mantle-galleria .mantle-galleria-thumbnail-next-icon'],
             variable
         }),
         indicatorsCss({ name: 'galleria', variable }),
-        rule('.p-galleria .p-galleria-indicators', `    background: ${variable('galleria.indicators.background')};`),
-        rule('.p-galleria.p-galleria-indicator-onitem .p-galleria-indicators', `    background: ${variable('galleria.indicators.onItemBackground')};`),
+        rule('.mantle-galleria .mantle-galleria-indicators', `    background: ${variable('galleria.indicators.background')};`),
+        rule('.mantle-galleria.mantle-galleria-indicator-onitem .mantle-galleria-indicators', `    background: ${variable('galleria.indicators.onItemBackground')};`),
         // Fullscreen portals remain mounted while closed, without a backdrop.
-        rule('.p-galleria-mask', `    --maskbg: ${variable('galleria.mask.background')};`),
-        maskCss('.p-galleria-mask.p-galleria-visible', 'galleria', variable),
-        rule(['.p-image', '.p-image > img'], `    border-radius: ${variable('image.root.borderRadius')};`),
+        rule('.mantle-galleria-mask', `    --maskbg: ${variable('galleria.mask.background')};`),
+        maskCss('.mantle-galleria-mask.mantle-galleria-visible', 'galleria', variable),
+        rule(['.mantle-image', '.mantle-image > img'], `    border-radius: ${variable('image.root.borderRadius')};`),
         rule(
-            '.p-image > .p-image-preview-indicator',
+            '.mantle-image > .mantle-image-preview-indicator',
             `    background: ${variable('image.indicator.background')};\n    color: ${variable('image.indicator.color')};\n    border-radius: inherit;\n    transition-duration: ${variable('image.indicator.transitionDuration')};`
         ),
-        rule('.p-image > .p-image-preview-indicator:focus-visible', `    opacity: 1;\n${focusCss('image.indicator', variable)}`),
-        rule('.p-image .p-image-preview-icon', `    width: ${variable('image.indicator.iconSize')};\n    height: ${variable('image.indicator.iconSize')};\n    font-size: ${variable('image.indicator.iconSize')};`),
-        rule('.p-image-mask .p-image-preview', `    border-radius: ${variable('image.preview.borderRadius')};`),
-        rule('.p-image-mask .p-image-toolbar', `    background: ${variable('image.toolbar.background')};\n    padding: ${variable('image.toolbar.padding')};\n    gap: ${variable('image.toolbar.gap')};`),
-        actionCss({ selectors: ['.p-image-mask .p-image-action'], name: 'image.action', iconSelectors: ['.p-image-mask .p-image-action > svg', '.p-image-mask .p-image-action > .p-icon', '.p-image-mask .p-image-action > .pi'], variable }),
-        maskCss('.p-image-mask', 'image', variable),
-        rule('.p-timeline', `    color: ${variable('timeline.root.color')};`),
-        rule('.p-timeline .p-timeline-event', `    min-height: ${variable('timeline.event.minHeight')};`),
-        rule('.p-timeline .p-timeline-event:last-child', '    min-height: 0;'),
+        rule('.mantle-image > .mantle-image-preview-indicator:focus-visible', `    opacity: 1;\n${focusCss('image.indicator', variable)}`),
+        rule('.mantle-image .mantle-image-preview-icon', `    width: ${variable('image.indicator.iconSize')};\n    height: ${variable('image.indicator.iconSize')};\n    font-size: ${variable('image.indicator.iconSize')};`),
+        rule('.mantle-image-mask .mantle-image-preview', `    border-radius: ${variable('image.preview.borderRadius')};`),
+        rule('.mantle-image-mask .mantle-image-toolbar', `    background: ${variable('image.toolbar.background')};\n    padding: ${variable('image.toolbar.padding')};\n    gap: ${variable('image.toolbar.gap')};`),
+        actionCss({
+            selectors: ['.mantle-image-mask .mantle-image-action'],
+            name: 'image.action',
+            iconSelectors: ['.mantle-image-mask .mantle-image-action > svg', '.mantle-image-mask .mantle-image-action > .mantle-icon', '.mantle-image-mask .mantle-image-action > .pi'],
+            variable
+        }),
+        maskCss('.mantle-image-mask', 'image', variable),
+        rule('.mantle-timeline', `    color: ${variable('timeline.root.color')};`),
+        rule('.mantle-timeline .mantle-timeline-event', `    min-height: ${variable('timeline.event.minHeight')};`),
+        rule('.mantle-timeline .mantle-timeline-event:last-child', '    min-height: 0;'),
         rule(
-            '.p-timeline .p-timeline-event-marker',
+            '.mantle-timeline .mantle-timeline-event-marker',
             `    box-sizing: border-box;\n    background: ${variable('timeline.marker.background')};\n    color: ${variable('timeline.marker.color')};\n    border: ${variable('timeline.marker.borderWidth')} solid ${variable('timeline.marker.borderColor')};\n    border-radius: ${variable('timeline.marker.borderRadius')};\n    width: ${variable('timeline.marker.size')};\n    height: ${variable('timeline.marker.size')};\n    flex-shrink: 0;`
         ),
-        rule('.p-timeline .p-timeline-event-connector', `    background: ${variable('timeline.connector.color')};\n    width: ${variable('timeline.connector.size')};`),
-        rule('.p-timeline.p-timeline-horizontal .p-timeline-event-connector', `    width: 100%;\n    height: ${variable('timeline.connector.size')};`),
+        rule('.mantle-timeline .mantle-timeline-event-connector', `    background: ${variable('timeline.connector.color')};\n    width: ${variable('timeline.connector.size')};`),
+        rule('.mantle-timeline.mantle-timeline-horizontal .mantle-timeline-event-connector', `    width: 100%;\n    height: ${variable('timeline.connector.size')};`),
         ...['content', 'opposite'].flatMap((part) => [
-            rule(`.p-timeline .p-timeline-event-${part}`, `    color: ${variable(`timeline.${part}.color`)};\n    padding: ${variable(`timeline.${part}.padding`)};`),
-            rule(`.p-timeline.p-timeline-horizontal .p-timeline-event-${part}`, `    padding: ${variable(`timeline.${part}.horizontalPadding`)};`)
+            rule(`.mantle-timeline .mantle-timeline-event-${part}`, `    color: ${variable(`timeline.${part}.color`)};\n    padding: ${variable(`timeline.${part}.padding`)};`),
+            rule(`.mantle-timeline.mantle-timeline-horizontal .mantle-timeline-event-${part}`, `    padding: ${variable(`timeline.${part}.horizontalPadding`)};`)
         ]),
-        rule('.p-inplace', `    color: ${variable('inplace.root.color')};`),
+        rule('.mantle-inplace', `    color: ${variable('inplace.root.color')};`),
         rule(
-            '.p-inplace .p-inplace-display',
+            '.mantle-inplace .mantle-inplace-display',
             `    background: ${variable('inplace.display.background')};\n    color: ${variable('inplace.display.color')};\n    border-radius: ${variable('inplace.display.borderRadius')};\n    padding: ${variable('inplace.display.padding')};\n    transition: background ${variable('inplace.display.transitionDuration')}, color ${variable('inplace.display.transitionDuration')};`
         ),
-        rule('.p-inplace .p-inplace-display:not(.p-disabled):hover', `    background: ${variable('inplace.display.hoverBackground')};\n    color: ${variable('inplace.display.hoverColor')};`),
-        rule('.p-inplace .p-inplace-display:not(.p-disabled):active', `    background: ${variable('inplace.display.activeBackground')};\n    color: ${variable('inplace.display.activeColor')};`),
-        rule('.p-inplace .p-inplace-display:not(.p-disabled):focus-visible', focusCss('inplace.display', variable)),
-        rule('.p-inplace .p-inplace-display.p-disabled', `    opacity: ${variable('inplace.display.disabledOpacity')};`),
-        contentCss('.p-inplace .p-inplace-content', 'inplace.content', variable),
-        actionCss({ selectors: ['.p-inplace .p-inplace-content .p-inplace-content-close.p-button'], name: 'inplace.closeButton', iconSelectors: ['.p-inplace .p-inplace-content .p-inplace-content-close.p-button .p-button-icon'], variable }),
-        rule('.p-inplace .p-inplace-content .p-inplace-content-close.p-button', `    margin-left: 0;\n    margin-inline-start: ${variable('inplace.closeButtonMargin')};`),
-        surfaceCss('.p-terminal', 'terminal.root', variable),
+        rule('.mantle-inplace .mantle-inplace-display:not(.mantle-disabled):hover', `    background: ${variable('inplace.display.hoverBackground')};\n    color: ${variable('inplace.display.hoverColor')};`),
+        rule('.mantle-inplace .mantle-inplace-display:not(.mantle-disabled):active', `    background: ${variable('inplace.display.activeBackground')};\n    color: ${variable('inplace.display.activeColor')};`),
+        rule('.mantle-inplace .mantle-inplace-display:not(.mantle-disabled):focus-visible', focusCss('inplace.display', variable)),
+        rule('.mantle-inplace .mantle-inplace-display.mantle-disabled', `    opacity: ${variable('inplace.display.disabledOpacity')};`),
+        contentCss('.mantle-inplace .mantle-inplace-content', 'inplace.content', variable),
+        actionCss({
+            selectors: ['.mantle-inplace .mantle-inplace-content .mantle-inplace-content-close.mantle-button'],
+            name: 'inplace.closeButton',
+            iconSelectors: ['.mantle-inplace .mantle-inplace-content .mantle-inplace-content-close.mantle-button .mantle-button-icon'],
+            variable
+        }),
+        rule('.mantle-inplace .mantle-inplace-content .mantle-inplace-content-close.mantle-button', `    margin-left: 0;\n    margin-inline-start: ${variable('inplace.closeButtonMargin')};`),
+        surfaceCss('.mantle-terminal', 'terminal.root', variable),
         rule(
-            '.p-terminal',
+            '.mantle-terminal',
             `    padding: ${variable('terminal.root.padding')};\n    font-family: ${variable('terminal.root.fontFamily')};\n    font-size: ${variable('terminal.root.fontSize')};\n    line-height: ${variable('terminal.root.lineHeight')};\n    transition: border-color ${variable('terminal.root.transitionDuration')};`
         ),
-        rule('.p-terminal:focus-within', `    border-color: ${variable('terminal.root.focusBorderColor')};\n${focusCss('terminal.root', variable)}`),
-        rule('.p-terminal > [data-pc-section="welcomemessage"]', `    color: ${variable('terminal.welcomeMessage.color')};\n    margin: ${variable('terminal.welcomeMessage.margin')};`),
-        rule('.p-terminal .p-terminal-content', `    color: ${variable('terminal.content.color')};\n    margin: ${variable('terminal.content.margin')};`),
-        rule('.p-terminal .p-terminal-prompt', `    color: ${variable('terminal.prompt.color')};\n    font-weight: ${variable('terminal.prompt.fontWeight')};`),
-        rule('.p-terminal .p-terminal-command', `    color: ${variable('terminal.command.color')};`),
-        rule('.p-terminal .p-terminal-response', `    color: ${variable('terminal.response.color')};\n    margin: ${variable('terminal.response.margin')};`),
+        rule('.mantle-terminal:focus-within', `    border-color: ${variable('terminal.root.focusBorderColor')};\n${focusCss('terminal.root', variable)}`),
+        rule('.mantle-terminal > [data-mantle-section="welcomemessage"]', `    color: ${variable('terminal.welcomeMessage.color')};\n    margin: ${variable('terminal.welcomeMessage.margin')};`),
+        rule('.mantle-terminal .mantle-terminal-content', `    color: ${variable('terminal.content.color')};\n    margin: ${variable('terminal.content.margin')};`),
+        rule('.mantle-terminal .mantle-terminal-prompt', `    color: ${variable('terminal.prompt.color')};\n    font-weight: ${variable('terminal.prompt.fontWeight')};`),
+        rule('.mantle-terminal .mantle-terminal-command', `    color: ${variable('terminal.command.color')};`),
+        rule('.mantle-terminal .mantle-terminal-response', `    color: ${variable('terminal.response.color')};\n    margin: ${variable('terminal.response.margin')};`),
         rule(
-            '.p-terminal .p-terminal-input',
+            '.mantle-terminal .mantle-terminal-input',
             `    background: ${variable('terminal.input.background')};\n    color: ${variable('terminal.input.color')};\n    caret-color: ${variable('terminal.input.caretColor')};\n    padding: ${variable('terminal.input.padding')};\n    font-family: inherit;\n    font-size: inherit;\n    line-height: inherit;\n    box-shadow: none;\n    outline: 0;`
         ),
-        rule('.p-terminal .p-terminal-input::placeholder', `    color: ${variable('terminal.input.placeholderColor')};`)
+        rule('.mantle-terminal .mantle-terminal-input::placeholder', `    color: ${variable('terminal.input.placeholderColor')};`)
     ].join('\n');
 };

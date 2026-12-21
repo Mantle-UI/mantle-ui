@@ -34,6 +34,7 @@ export const Accordion = React.forwardRef((inProps, ref) => {
     useHandleStyle(AccordionBase.css.styles, isUnstyled, { name: 'accordion' });
 
     const getTabProp = (tab, name) => AccordionTabBase.getCProp(tab, name);
+    const tabCx = (tab, section, params) => (getTabProp(tab, 'unstyled') ? undefined : cx('accordiontab.' + section, params));
 
     const getTabPT = (tab, key, index) => {
         const tabMetaData = {
@@ -202,7 +203,7 @@ export const Accordion = React.forwardRef((inProps, ref) => {
         const tabIndex = getTabProp(tab, 'disabled') ? -1 : getTabProp(tab, 'tabIndex');
         const headerTitleProps = mergeProps(
             {
-                className: cx('accordiontab.headertitle')
+                className: tabCx(tab, 'headertitle')
             },
             getTabPT(tab, 'headertitle', index)
         );
@@ -211,7 +212,7 @@ export const Accordion = React.forwardRef((inProps, ref) => {
         const headerIconProps = mergeProps(
             {
                 'aria-hidden': 'true',
-                className: cx('accordiontab.headericon')
+                className: tabCx(tab, 'headericon')
             },
             getTabPT(tab, 'headericon', index)
         );
@@ -219,7 +220,7 @@ export const Accordion = React.forwardRef((inProps, ref) => {
         const toggleIcon = IconUtils.getJSXIcon(icon, { ...headerIconProps }, { props, selected });
         const headerProps = mergeProps(
             {
-                className: classNames(getTabProp(tab, 'headerClassName'), getTabProp(tab, 'className'), cx('accordiontab.header', { selected, getTabProp, tab })),
+                className: classNames(getTabProp(tab, 'headerClassName'), getTabProp(tab, 'className'), tabCx(tab, 'header', { selected, getTabProp, tab })),
                 style,
                 'data-p-highlight': selected,
                 'data-p-disabled': getTabProp(tab, 'disabled')
@@ -231,7 +232,7 @@ export const Accordion = React.forwardRef((inProps, ref) => {
             {
                 id: headerId,
                 href: '#' + ariaControls,
-                className: cx('accordiontab.headeraction'),
+                className: tabCx(tab, 'headeraction'),
                 role: 'button',
                 tabIndex,
                 onClick: (e) => onTabHeaderClick(e, tab, index),
@@ -262,7 +263,7 @@ export const Accordion = React.forwardRef((inProps, ref) => {
             {
                 id: contentId,
                 ref: contentRef,
-                className: classNames(getTabProp(tab, 'contentClassName'), getTabProp(tab, 'className'), cx('accordiontab.toggleablecontent')),
+                className: classNames(getTabProp(tab, 'contentClassName'), getTabProp(tab, 'className'), tabCx(tab, 'toggleablecontent')),
                 style,
                 role: 'region',
                 'aria-labelledby': ariaLabelledby
@@ -272,14 +273,14 @@ export const Accordion = React.forwardRef((inProps, ref) => {
 
         const contentProps = mergeProps(
             {
-                className: cx('accordiontab.content')
+                className: tabCx(tab, 'content')
             },
             getTabPT(tab, 'content', index)
         );
 
         const transitionProps = mergeProps(
             {
-                classNames: cx('accordiontab.transition'),
+                classNames: tabCx(tab, 'transition'),
                 timeout: { enter: 1000, exit: 450 },
                 in: selected,
                 unmountOnExit: true,
@@ -306,7 +307,7 @@ export const Accordion = React.forwardRef((inProps, ref) => {
 
             const rootProps = mergeProps(
                 {
-                    className: cx('accordiontab.root', { selected })
+                    className: tabCx(tab, 'root', { selected })
                 },
                 AccordionTabBase.getCOtherProps(tab),
                 getTabPT(tab, 'root', index)

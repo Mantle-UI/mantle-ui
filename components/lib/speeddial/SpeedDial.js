@@ -2,7 +2,7 @@ import * as React from 'react';
 import { MantleContext } from '../api/Api';
 import { Button } from '../button/Button';
 import { useHandleStyle } from '../componentbase/ComponentBase';
-import { ESC_KEY_HANDLING_PRIORITIES, useDisplayOrder, useEventListener, useGlobalOnEscapeKey, useMergeProps, useMountEffect, useUpdateEffect } from '../hooks/Hooks';
+import { ESC_KEY_HANDLING_PRIORITIES, useDisplayOrder, useEventListener, useGlobalOnEscapeKey, useMergeProps } from '../hooks/Hooks';
 import { MinusIcon } from '../icons/minus';
 import { PlusIcon } from '../icons/plus';
 import { Ripple } from '../ripple/Ripple';
@@ -50,7 +50,7 @@ export const SpeedDial = React.memo(
 
                 isItemClicked.current = false;
             },
-            when: visibleState
+            when: visible && props.hideOnClickOutside
         });
 
         const show = () => {
@@ -383,30 +383,65 @@ export const SpeedDial = React.memo(
             };
         };
 
-        useMountEffect(() => {
-            if (props.type !== 'linear') {
-                const button = DomHandler.findSingle(elementRef.current, '.p-speeddial-button');
-                const firstItem = DomHandler.findSingle(listRef.current, '.p-speeddial-item');
+        React.useEffect(() => {
+            if (props.type === 'linear' || !idState) {
+                return;
+            }
 
-                if (button && firstItem) {
-                    const wDiff = Math.abs(button.offsetWidth - firstItem.offsetWidth);
-                    const hDiff = Math.abs(button.offsetHeight - firstItem.offsetHeight);
+            const button = DomHandler.findSingle(elementRef.current, '.p-speeddial-button');
+            const items = DomHandler.find(listRef.current, '.p-speeddial-item');
 
-                    listRef.current.style.setProperty('--item-diff-x', `${wDiff / 2}px`);
-                    listRef.current.style.setProperty('--item-diff-y', `${hDiff / 2}px`);
+            if (!button || !items.length) {
+                return;
+            }
+
+            const measure = () => {
+                const { offsetWidth: width, offsetHeight: height } = button;
+
+                if (!width || !height) {
+                    return;
                 }
-            }
-        });
 
-        useUpdateEffect(() => {
-            if (visibleState) {
-                props.hideOnClickOutside && bindDocumentClickListener();
-            }
+                const offsets = Array.from(items, (item) => ({
+                    item,
+                    x: `${(width - item.offsetWidth) / 2}px`,
+                    y: `${(height - item.offsetHeight) / 2}px`
+                }));
 
-            return () => {
-                props.hideOnClickOutside && unbindDocumentClickListener();
+                for (const { item, x, y } of offsets) {
+                    if (item.style.getPropertyValue('--item-diff-x') !== x) {
+                        item.style.setProperty('--item-diff-x', x);
+                    }
+
+                    if (item.style.getPropertyValue('--item-diff-y') !== y) {
+                        item.style.setProperty('--item-diff-y', y);
+                    }
+                }
             };
-        }, [visibleState]);
+
+            measure();
+
+            const ResizeObserver = button.ownerDocument.defaultView?.ResizeObserver;
+
+            if (!ResizeObserver) {
+                return;
+            }
+
+            const observer = new ResizeObserver(measure);
+
+            observer.observe(button);
+            items.forEach((item) => observer.observe(item));
+
+            return () => observer.disconnect();
+        }, [idState, props.type, props.model]);
+
+        React.useEffect(() => {
+            if (visible && props.hideOnClickOutside) {
+                bindDocumentClickListener();
+            }
+
+            return unbindDocumentClickListener;
+        }, [visible, props.hideOnClickOutside, bindDocumentClickListener, unbindDocumentClickListener]);
 
         React.useImperativeHandle(ref, () => ({
             props,

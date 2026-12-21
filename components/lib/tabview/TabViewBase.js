@@ -25,13 +25,13 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-tabview-nav-container {
+    .mantle-tabview-nav-container {
       position: relative;
     }
-    .p-tabview-scrollable .p-tabview-nav-container {
+    .mantle-tabview-scrollable .mantle-tabview-nav-container {
       overflow: hidden;
     }
-    .p-tabview-nav-content {
+    .mantle-tabview-nav-content {
       overflow-x: auto;
       overflow-y: hidden;
       scroll-behavior: smooth;
@@ -39,14 +39,14 @@ const styles = `
       overscroll-behavior: contain auto;
       position: relative;
     }
-    .p-tabview-nav {
+    .mantle-tabview-nav {
       display: flex;
       margin: 0;
       padding: 0;
       list-style-type: none;
       flex: 1 1 auto;
     }
-    .p-tabview-nav-link {
+    .mantle-tabview-nav-link {
       cursor: pointer;
       user-select: none;
       display: flex;
@@ -55,21 +55,21 @@ const styles = `
       text-decoration: none;
       overflow: hidden;
     }
-    .p-tabview-ink-bar {
+    .mantle-tabview-ink-bar {
       display: none;
       z-index: 1;
     }
-    .p-tabview-nav-link:focus {
+    .mantle-tabview-nav-link:focus {
       z-index: 1;
     }
-    .p-tabview-close {
+    .mantle-tabview-close {
       z-index: 1;
     }
-    .p-tabview-title {
+    .mantle-tabview-title {
       line-height: 1;
       white-space: nowrap;
     }
-    .p-tabview-nav-btn {
+    .mantle-tabview-nav-btn {
       position: absolute;
       top: 0;
       z-index: 2;
@@ -78,13 +78,13 @@ const styles = `
       align-items: center;
       justify-content: center;
     }
-    .p-tabview-nav-prev {
+    .mantle-tabview-nav-prev {
       left: 0;
     }
-    .p-tabview-nav-next {
+    .mantle-tabview-nav-next {
       right: 0;
     }
-    .p-tabview-nav-content::-webkit-scrollbar {
+    .mantle-tabview-nav-content::-webkit-scrollbar {
       display: none;
     }
 }

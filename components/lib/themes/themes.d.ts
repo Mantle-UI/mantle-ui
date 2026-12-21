@@ -19,8 +19,13 @@ export interface MantleComponentTokens {
     [key: string]: unknown;
 }
 
+type LegacyChoiceRoot = 'checkbox' | 'inputswitch' | 'toggleButton';
+type LegacyChoiceKeyboardTokenPath = 'checkbox.root.invalidKeyboardFocusColor' | 'inputswitch.root.invalidKeyboardFocusColor' | 'toggleButton.root.invalidKeyboardFocusColor' | 'selectButton.button.invalidKeyboardFocusColor';
+type LegacyChoiceFocusShape = { invalidKeyboardFocusColor: true };
+type ComponentTokenShapes = AuraComponentShapes & { [Name in LegacyChoiceRoot]: { root: LegacyChoiceFocusShape } } & { selectButton: { button: LegacyChoiceFocusShape } };
+
 /** Built-in paths are suggested; paths from custom presets and extend are also accepted. */
-export type MantleTokenPath = AuraTokenPath | (string & Record<never, never>);
+export type MantleTokenPath = AuraTokenPath | LegacyChoiceKeyboardTokenPath | (string & Record<never, never>);
 
 type AuraOverrides<Shape> = {
     [Key in keyof Shape]?: Shape[Key] extends object ? AuraOverrides<Shape[Key]> : string | number | boolean | null;
@@ -32,11 +37,11 @@ type AuraLocalOverrides<Shape> = MantleComponentTokens &
         colorScheme?: { [Scheme in 'light' | 'dark']?: AuraOverrides<Omit<Shape, 'colorScheme'> & AuraScheme<Shape, Scheme>> };
     };
 
-type AuraComponentOverrides = { [Name in keyof AuraComponentShapes]?: AuraLocalOverrides<AuraComponentShapes[Name]> };
+type AuraComponentOverrides = { [Name in keyof ComponentTokenShapes]?: AuraLocalOverrides<ComponentTokenShapes[Name]> };
 
 export interface ComponentThemeProps<Name extends string = string> {
     /** Component-only token overrides, scoped to this instance and its portal parts. Requires a token preset. */
-    dt?: Name extends keyof AuraComponentShapes ? AuraLocalOverrides<AuraComponentShapes[Name]> : MantleComponentTokens;
+    dt?: Name extends keyof ComponentTokenShapes ? AuraLocalOverrides<ComponentTokenShapes[Name]> : MantleComponentTokens;
 }
 
 export interface MantleThemePreset {

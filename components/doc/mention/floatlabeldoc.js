@@ -1,5 +1,6 @@
 import { DocSectionCode } from '@/components/doc/common/docsectioncode';
 import { DocSectionText } from '@/components/doc/common/docsectiontext';
+import { FloatLabel } from '@/components/lib/floatlabel/FloatLabel';
 import { Mention } from '@/components/lib/mention/Mention';
 import { useEffect, useState } from 'react';
 import { CustomerService } from '../../../service/CustomerService';
@@ -50,14 +51,15 @@ export function FloatLabelDoc(props) {
 
     const code = {
         basic: `
-<span className="p-float-label">
+<FloatLabel>
     <Mention inputId="newpost" value={value} onChange={(e) => setValue(e.target.value)} suggestions={suggestions} onSearch={onSearch} 
         field="nickname" rows={5} cols={40} itemTemplate={itemTemplate} />
     <label htmlFor="newpost">New Post</label>
-</span>
+</FloatLabel>
         `,
         javascript: `
 import React, { useState, useEffect } from "react";
+import { FloatLabel } from '@mantle-ui/react/floatlabel';
 import { Mention } from '@mantle-ui/react/mention';
 import { CustomerService } from './service/CustomerService';
 
@@ -108,17 +110,18 @@ export default function FloatLabelDemo() {
 
     return (
         <div className="card flex justify-content-center">
-            <span className="p-float-label">
+            <FloatLabel>
                 <Mention inputId="newpost" value={value} onChange={(e) => setValue(e.target.value)} suggestions={suggestions} onSearch={onSearch} 
                     field="nickname" rows={5} cols={40} itemTemplate={itemTemplate} />
                 <label htmlFor="newpost">New Post</label>
-            </span>
+            </FloatLabel>
         </div>
     )
 }
         `,
         typescript: `
 import React, { useState, useEffect } from "react";
+import { FloatLabel } from '@mantle-ui/react/floatlabel';
 import { Mention, MentionSearchEvent } from '@mantle-ui/react/mention';
 import { CustomerService } from './service/CustomerService';
 
@@ -169,11 +172,11 @@ export default function FloatLabelDoc() {
 
     return (
         <div className="card flex justify-content-center">
-            <span className="p-float-label">
+            <FloatLabel>
                 <Mention inputId="newpost" value={value} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setValue(e.target.value)} suggestions={suggestions} onSearch={onSearch} 
                     field="nickname" rows={5} cols={40} itemTemplate={itemTemplate} />
                 <label htmlFor="newpost">New Post</label>
-            </span>
+            </FloatLabel>
         </div>
     )
 }
@@ -208,10 +211,10 @@ export default function FloatLabelDoc() {
                 <p>A floating label appears on top of the input field when focused.</p>
             </DocSectionText>
             <div className="card flex justify-content-center">
-                <span className="p-float-label">
+                <FloatLabel>
                     <Mention inputId="newpost" value={value} onChange={(e) => setValue(e.target.value)} suggestions={suggestions} onSearch={onSearch} field="nickname" rows={5} cols={40} itemTemplate={itemTemplate} />
                     <label htmlFor="newpost">New Post</label>
-                </span>
+                </FloatLabel>
             </div>
             <DocSectionCode code={code} service={['CustomerService']} />
         </>

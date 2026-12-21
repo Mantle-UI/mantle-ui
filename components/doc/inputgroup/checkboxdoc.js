@@ -1,5 +1,6 @@
 import { DocSectionCode } from '@/components/doc/common/docsectioncode';
 import { DocSectionText } from '@/components/doc/common/docsectiontext';
+import { InputGroup, InputGroupAddon } from '@/components/lib/inputgroup/InputGroup';
 import { Checkbox } from '@/components/lib/checkbox/Checkbox';
 import { InputText } from '@/components/lib/inputtext/InputText';
 import { RadioButton } from '@/components/lib/radiobutton/RadioButton';
@@ -12,32 +13,33 @@ export function CheckboxDoc(props) {
 
     const code = {
         basic: `
-<div className="p-inputgroup flex-1">
+<InputGroup className="flex-1">
     <InputText placeholder="Price" />
-    <span className="p-inputgroup-addon">
+    <InputGroupAddon>
         <RadioButton name="rb1" value="rb1" checked={radioValue === 'rb1'} onChange={(e) => setRadioValue(e.value)} />
-    </span>
-</div>
+    </InputGroupAddon>
+</InputGroup>
 
-<div className="p-inputgroup flex-1">
-    <span className="p-inputgroup-addon">
+<InputGroup className="flex-1">
+    <InputGroupAddon>
         <Checkbox checked={checked1} onChange={(e) => setChecked1(!checked1)} />
-    </span>
+    </InputGroupAddon>
     <InputText placeholder="Username" />
-</div>
+</InputGroup>
 
-<div className="p-inputgroup flex-1">
-    <span className="p-inputgroup-addon">
+<InputGroup className="flex-1">
+    <InputGroupAddon>
         <Checkbox checked={checked2} onChange={(e) => setChecked2(!checked2)} />
-    </span>
+    </InputGroupAddon>
     <InputText placeholder="Website" />
-    <span className="p-inputgroup-addon">
+    <InputGroupAddon>
         <RadioButton name="rb2" value="rb2" checked={radioValue === 'rb2'} onChange={(e) => setRadioValue(e.value)} />
-    </span>
-</div>
+    </InputGroupAddon>
+</InputGroup>
         `,
         javascript: `
 import React, { useState } from 'react';
+import { InputGroup, InputGroupAddon } from '@mantle-ui/react/inputgroup';
 import { InputText } from '@mantle-ui/react/inputtext';
 import { Checkbox } from '@mantle-ui/react/checkbox';
 import { RadioButton } from '@mantle-ui/react/radiobutton';
@@ -49,35 +51,36 @@ export default function CheckboxDoc() {
 
     return (
         <div className="card flex flex-column md:flex-row gap-3">
-            <div className="p-inputgroup flex-1">
+            <InputGroup className="flex-1">
                 <InputText placeholder="Price" />
-                <span className="p-inputgroup-addon">
+                <InputGroupAddon>
                     <RadioButton name="rb1" value="rb1" checked={radioValue === 'rb1'} onChange={(e) => setRadioValue(e.value)} />
-                </span>
-            </div>
+                </InputGroupAddon>
+            </InputGroup>
 
-            <div className="p-inputgroup flex-1">
-                <span className="p-inputgroup-addon">
+            <InputGroup className="flex-1">
+                <InputGroupAddon>
                     <Checkbox checked={checked1} onChange={(e) => setChecked1(!checked1)} />
-                </span>
+                </InputGroupAddon>
                 <InputText placeholder="Username" />
-            </div>
+            </InputGroup>
 
-            <div className="p-inputgroup flex-1">
-                <span className="p-inputgroup-addon">
+            <InputGroup className="flex-1">
+                <InputGroupAddon>
                     <Checkbox checked={checked2} onChange={(e) => setChecked2(!checked2)} />
-                </span>
+                </InputGroupAddon>
                 <InputText placeholder="Website" />
-                <span className="p-inputgroup-addon">
+                <InputGroupAddon>
                     <RadioButton name="rb2" value="rb2" checked={radioValue === 'rb2'} onChange={(e) => setRadioValue(e.value)} />
-                </span>
-            </div>
+                </InputGroupAddon>
+            </InputGroup>
         </div>
     )
 }
         `,
         typescript: `
 import React, { useState } from 'react';
+import { InputGroup, InputGroupAddon } from '@mantle-ui/react/inputgroup';
 import { InputText } from '@mantle-ui/react/inputtext';
 import { Checkbox } from '@mantle-ui/react/checkbox';
 import { RadioButton } from '@mantle-ui/react/radiobutton';
@@ -89,29 +92,29 @@ export default function CheckboxDoc() {
 
     return (
         <div className="card flex flex-column md:flex-row gap-3">
-            <div className="p-inputgroup flex-1">
+            <InputGroup className="flex-1">
                 <InputText placeholder="Price" />
-                <span className="p-inputgroup-addon">
+                <InputGroupAddon>
                     <RadioButton name="rb1" value="rb1" checked={radioValue === 'rb1'} onChange={(e: RadioButtonChangeEvent) => setRadioValue(e.value)} />
-                </span>
-            </div>
+                </InputGroupAddon>
+            </InputGroup>
 
-            <div className="p-inputgroup flex-1">
-                <span className="p-inputgroup-addon">
+            <InputGroup className="flex-1">
+                <InputGroupAddon>
                     <Checkbox checked={checked1} onChange={(e : CheckboxChangeEvent) => setChecked1(!checked1)} />
-                </span>
+                </InputGroupAddon>
                 <InputText placeholder="Username" />
-            </div>
+            </InputGroup>
 
-            <div className="p-inputgroup flex-1">
-                <span className="p-inputgroup-addon">
+            <InputGroup className="flex-1">
+                <InputGroupAddon>
                     <Checkbox checked={checked2} onChange={(e : CheckboxChangeEvent) => setChecked2(!checked2)} />
-                </span>
+                </InputGroupAddon>
                 <InputText placeholder="Website" />
-                <span className="p-inputgroup-addon">
+                <InputGroupAddon>
                     <RadioButton name="rb2" value="rb2" checked={radioValue === 'rb2'} onChange={(e: RadioButtonChangeEvent) => setRadioValue(e.value)} />
-                </span>
-            </div>
+                </InputGroupAddon>
+            </InputGroup>
         </div>
     )
 }
@@ -124,29 +127,29 @@ export default function CheckboxDoc() {
                 <p>Checkbox and RadioButton components can be combined with an input element under the same group.</p>
             </DocSectionText>
             <div className="card flex flex-column md:flex-row gap-3">
-                <div className="p-inputgroup flex-1">
+                <InputGroup className="flex-1">
                     <InputText placeholder="Price" />
-                    <span className="p-inputgroup-addon">
+                    <InputGroupAddon>
                         <RadioButton name="rb1" value="rb1" checked={radioValue === 'rb1'} onChange={(e) => setRadioValue(e.value)} />
-                    </span>
-                </div>
+                    </InputGroupAddon>
+                </InputGroup>
 
-                <div className="p-inputgroup flex-1">
-                    <span className="p-inputgroup-addon">
+                <InputGroup className="flex-1">
+                    <InputGroupAddon>
                         <Checkbox checked={checked1} onChange={(e) => setChecked1(!checked1)} />
-                    </span>
+                    </InputGroupAddon>
                     <InputText placeholder="Username" />
-                </div>
+                </InputGroup>
 
-                <div className="p-inputgroup flex-1">
-                    <span className="p-inputgroup-addon">
+                <InputGroup className="flex-1">
+                    <InputGroupAddon>
                         <Checkbox checked={checked2} onChange={(e) => setChecked2(!checked2)} />
-                    </span>
+                    </InputGroupAddon>
                     <InputText placeholder="Website" />
-                    <span className="p-inputgroup-addon">
+                    <InputGroupAddon>
                         <RadioButton name="rb2" value="rb2" checked={radioValue === 'rb2'} onChange={(e) => setRadioValue(e.value)} />
-                    </span>
-                </div>
+                    </InputGroupAddon>
+                </InputGroup>
             </div>
             <DocSectionCode code={code} />
         </>

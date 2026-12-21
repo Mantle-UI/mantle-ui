@@ -297,6 +297,14 @@ export interface PickListProps extends ComponentThemeProps<'picklist'> {
      */
     targetStyle?: React.CSSProperties | undefined;
     /**
+     * HTML attributes of the source listbox, including aria-label and aria-labelledby.
+     */
+    sourceListProps?: React.HTMLAttributes<HTMLUListElement> | undefined;
+    /**
+     * HTML attributes of the target listbox, including aria-label and aria-labelledby.
+     */
+    targetListProps?: React.HTMLAttributes<HTMLUListElement> | undefined;
+    /**
      * Selected item in the source list.
      */
     sourceSelection?: any | undefined;

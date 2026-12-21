@@ -12,7 +12,7 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-scrolltop {
+    .mantle-scrolltop {
         position: fixed;
         bottom: 20px;
         right: 20px;
@@ -21,34 +21,46 @@ const styles = `
         justify-content: center;
     }
     
-    .p-scrolltop-sticky {
+    .mantle-scrolltop-sticky {
         position: sticky;
     }
     
-    .p-scrolltop-sticky.p-link {
+    .mantle-scrolltop-sticky.mantle-link {
         margin-left: auto;
     }
     
-    .p-scrolltop-helper {
+    .mantle-scrolltop-helper {
         display: none;
     }
     
-    .p-scrolltop-enter {
-        opacity: 0;
+    .mantle-scrolltop-enter-active {
+        animation: mantle-scrolltop-fade-in var(--mantle-scrolltop-motion-duration, var(--mantle-scrolltop-root-motion-duration, 150ms)) both;
     }
-    
-    .p-scrolltop-enter-active {
-        opacity: 1;
-        transition: opacity .15s;
+
+    .mantle-scrolltop-exit-active {
+        animation: mantle-scrolltop-fade-out var(--mantle-scrolltop-motion-duration, var(--mantle-scrolltop-root-motion-duration, 150ms)) both;
     }
-    
-    .p-scrolltop-exit {
-        opacity: 1;
+
+    @keyframes mantle-scrolltop-fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
     }
-    
-    .p-scrolltop-exit-active {
-        opacity: 0;
-        transition: opacity .15s;
+
+    @keyframes mantle-scrolltop-fade-out {
+        from { opacity: 1; }
+        to { opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .mantle-scrolltop-enter-active,
+        .mantle-scrolltop-exit-active {
+            animation: none;
+            transition: none;
+        }
+
+        .mantle-scrolltop-exit-active {
+            opacity: 0;
+        }
     }
 }
 `;

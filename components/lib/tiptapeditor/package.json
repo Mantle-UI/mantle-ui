@@ -1,0 +1,6 @@
+{
+    "main": "./tiptapeditor.cjs.js",
+    "module": "./tiptapeditor.esm.js",
+    "types": "./tiptapeditor.d.ts",
+    "sideEffects": false
+}

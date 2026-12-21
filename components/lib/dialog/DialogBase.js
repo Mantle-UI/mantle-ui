@@ -45,20 +45,20 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-dialog-mask {
+    .mantle-dialog-mask {
         background-color: transparent;
         transition-property: background-color;
     }
 
-    .p-dialog-visible {
+    .mantle-dialog-visible {
         display: flex;
     }
 
-    .p-dialog-mask.p-component-overlay {
+    .mantle-dialog-mask.mantle-component-overlay {
         pointer-events: auto;
     }
 
-    .p-dialog {
+    .mantle-dialog {
         display: flex;
         flex-direction: column;
         pointer-events: auto;
@@ -67,29 +67,29 @@ const styles = `
         position: relative;
     }
 
-    .p-dialog-content {
+    .mantle-dialog-content {
         overflow-y: auto;
         flex-grow: 1;
     }
 
-    .p-dialog-header {
+    .mantle-dialog-header {
         display: flex;
         align-items: center;
         flex-shrink: 0;
     }
 
-    .p-dialog-footer {
+    .mantle-dialog-footer {
         flex-shrink: 0;
     }
 
-    .p-dialog .p-dialog-header-icons {
+    .mantle-dialog .mantle-dialog-header-icons {
         display: flex;
         align-items: center;
         align-self: flex-start;
         flex-shrink: 0;
     }
 
-    .p-dialog .p-dialog-header-icon {
+    .mantle-dialog .mantle-dialog-header-icon {
         display: flex;
         align-items: center;
         justify-content: center;
@@ -97,103 +97,103 @@ const styles = `
         position: relative;
     }
 
-    .p-dialog .p-dialog-title {
+    .mantle-dialog .mantle-dialog-title {
         flex-grow: 1;
     }
 
     /* Fluid */
-    .p-fluid .p-dialog-footer .p-button {
+    :is(.mantle-fluid,.p-fluid) .mantle-dialog-footer .mantle-button {
         width: auto;
     }
 
     /* Animation */
     /* Center */
-    .p-dialog-enter {
+    .mantle-dialog-enter {
         opacity: 0;
         transform: scale(0.7);
     }
 
-    .p-dialog-enter-active {
+    .mantle-dialog-enter-active {
         opacity: 1;
         transform: scale(1);
         transition: all 150ms cubic-bezier(0, 0, 0.2, 1);
     }
 
-    .p-dialog-enter-done {
+    .mantle-dialog-enter-done {
         transform: none;
     }
 
-    .p-dialog-exit-active {
+    .mantle-dialog-exit-active {
         opacity: 0;
         transform: scale(0.7);
         transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     /* Top, Bottom, Left, Right, Top* and Bottom* */
-    .p-dialog-top .p-dialog,
-    .p-dialog-bottom .p-dialog,
-    .p-dialog-left .p-dialog,
-    .p-dialog-right .p-dialog,
-    .p-dialog-top-left .p-dialog,
-    .p-dialog-top-right .p-dialog,
-    .p-dialog-bottom-left .p-dialog,
-    .p-dialog-bottom-right .p-dialog {
+    .mantle-dialog-top .mantle-dialog,
+    .mantle-dialog-bottom .mantle-dialog,
+    .mantle-dialog-left .mantle-dialog,
+    .mantle-dialog-right .mantle-dialog,
+    .mantle-dialog-top-left .mantle-dialog,
+    .mantle-dialog-top-right .mantle-dialog,
+    .mantle-dialog-bottom-left .mantle-dialog,
+    .mantle-dialog-bottom-right .mantle-dialog {
         margin: 0.75em;
     }
 
-    .p-dialog-top .p-dialog-enter,
-    .p-dialog-top .p-dialog-exit-active {
+    .mantle-dialog-top .mantle-dialog-enter,
+    .mantle-dialog-top .mantle-dialog-exit-active {
         transform: translate3d(0px, -100%, 0px);
     }
 
-    .p-dialog-bottom .p-dialog-enter,
-    .p-dialog-bottom .p-dialog-exit-active {
+    .mantle-dialog-bottom .mantle-dialog-enter,
+    .mantle-dialog-bottom .mantle-dialog-exit-active {
         transform: translate3d(0px, 100%, 0px);
     }
 
-    .p-dialog-left .p-dialog-enter,
-    .p-dialog-left .p-dialog-exit-active,
-    .p-dialog-top-left .p-dialog-enter,
-    .p-dialog-top-left .p-dialog-exit-active,
-    .p-dialog-bottom-left .p-dialog-enter,
-    .p-dialog-bottom-left .p-dialog-exit-active {
+    .mantle-dialog-left .mantle-dialog-enter,
+    .mantle-dialog-left .mantle-dialog-exit-active,
+    .mantle-dialog-top-left .mantle-dialog-enter,
+    .mantle-dialog-top-left .mantle-dialog-exit-active,
+    .mantle-dialog-bottom-left .mantle-dialog-enter,
+    .mantle-dialog-bottom-left .mantle-dialog-exit-active {
         transform: translate3d(-100%, 0px, 0px);
     }
 
-    .p-dialog-right .p-dialog-enter,
-    .p-dialog-right .p-dialog-exit-active,
-    .p-dialog-top-right .p-dialog-enter,
-    .p-dialog-top-right .p-dialog-exit-active,
-    .p-dialog-bottom-right .p-dialog-enter,
-    .p-dialog-bottom-right .p-dialog-exit-active {
+    .mantle-dialog-right .mantle-dialog-enter,
+    .mantle-dialog-right .mantle-dialog-exit-active,
+    .mantle-dialog-top-right .mantle-dialog-enter,
+    .mantle-dialog-top-right .mantle-dialog-exit-active,
+    .mantle-dialog-bottom-right .mantle-dialog-enter,
+    .mantle-dialog-bottom-right .mantle-dialog-exit-active {
         transform: translate3d(100%, 0px, 0px);
     }
 
-    .p-dialog-top .p-dialog-enter-active,
-    .p-dialog-bottom .p-dialog-enter-active,
-    .p-dialog-left .p-dialog-enter-active,
-    .p-dialog-top-left .p-dialog-enter-active,
-    .p-dialog-bottom-left .p-dialog-enter-active,
-    .p-dialog-right .p-dialog-enter-active,
-    .p-dialog-top-right .p-dialog-enter-active,
-    .p-dialog-bottom-right .p-dialog-enter-active {
+    .mantle-dialog-top .mantle-dialog-enter-active,
+    .mantle-dialog-bottom .mantle-dialog-enter-active,
+    .mantle-dialog-left .mantle-dialog-enter-active,
+    .mantle-dialog-top-left .mantle-dialog-enter-active,
+    .mantle-dialog-bottom-left .mantle-dialog-enter-active,
+    .mantle-dialog-right .mantle-dialog-enter-active,
+    .mantle-dialog-top-right .mantle-dialog-enter-active,
+    .mantle-dialog-bottom-right .mantle-dialog-enter-active {
         transform: translate3d(0px, 0px, 0px);
         transition: all 0.3s ease-out;
     }
 
-    .p-dialog-top .p-dialog-exit-active,
-    .p-dialog-bottom .p-dialog-exit-active,
-    .p-dialog-left .p-dialog-exit-active,
-    .p-dialog-top-left .p-dialog-exit-active,
-    .p-dialog-bottom-left .p-dialog-exit-active,
-    .p-dialog-right .p-dialog-exit-active,
-    .p-dialog-top-right .p-dialog-exit-active,
-    .p-dialog-bottom-right .p-dialog-exit-active {
+    .mantle-dialog-top .mantle-dialog-exit-active,
+    .mantle-dialog-bottom .mantle-dialog-exit-active,
+    .mantle-dialog-left .mantle-dialog-exit-active,
+    .mantle-dialog-top-left .mantle-dialog-exit-active,
+    .mantle-dialog-bottom-left .mantle-dialog-exit-active,
+    .mantle-dialog-right .mantle-dialog-exit-active,
+    .mantle-dialog-top-right .mantle-dialog-exit-active,
+    .mantle-dialog-bottom-right .mantle-dialog-exit-active {
         transition: all 0.3s ease-out;
     }
 
     /* Maximize */
-    .p-dialog-maximized {
+    .mantle-dialog-maximized {
         transition: none;
         transform: none;
         margin: 0;
@@ -204,12 +204,12 @@ const styles = `
         left: 0px !important;
     }
 
-    .p-dialog-maximized .p-dialog-content {
+    .mantle-dialog-maximized .mantle-dialog-content {
         flex-grow: 1;
     }
 
     /* Minimize */
-    .p-dialog-minimized {
+    .mantle-dialog-minimized {
         width: min(20rem, calc(100vw - 1.5rem)) !important;
         min-width: 0 !important;
         max-width: calc(100vw - 1.5rem);
@@ -217,30 +217,30 @@ const styles = `
         max-height: none;
     }
 
-    .p-dialog-minimized .p-dialog-header {
+    .mantle-dialog-minimized .mantle-dialog-header {
         padding: 0.5rem 0.75rem !important;
     }
 
-    .p-dialog-minimized .p-dialog-title {
+    .mantle-dialog-minimized .mantle-dialog-title {
         min-width: 0;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
     }
 
-    .p-dialog-minimized .p-dialog-content,
-    .p-dialog-minimized .p-dialog-footer,
-    .p-dialog-minimized .p-resizable-handle {
+    .mantle-dialog-minimized .mantle-dialog-content,
+    .mantle-dialog-minimized .mantle-dialog-footer,
+    .mantle-dialog-minimized .mantle-resizable-handle {
         display: none;
     }
 
-    .p-confirm-dialog .p-dialog-content {
+    .mantle-confirm-dialog .mantle-dialog-content {
         display: flex;
         align-items: center;
     }
 
     /* Resizable */
-    .p-dialog .p-resizable-handle {
+    .mantle-dialog .mantle-resizable-handle {
         position: absolute;
         font-size: 0.1px;
         display: block;
@@ -251,7 +251,7 @@ const styles = `
         bottom: 1px;
     }
 
-    .p-dialog-draggable .p-dialog-header {
+    .mantle-dialog-draggable .mantle-dialog-header {
         cursor: move;
     }
 }

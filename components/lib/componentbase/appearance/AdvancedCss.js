@@ -23,145 +23,151 @@ const actionCss = ({ selector, name, variable, enabled = `${selector}:enabled`, 
 
 export const AdvancedCss = ({ prefix = 'mantle' } = {}) => {
     const variable = (path) => cssVariable(prefix, path);
-    const completedHeaders = ['.p-stepper.p-stepper-horizontal .p-stepper-header:has(~ .p-highlight)', '.p-stepper.p-stepper-vertical .p-stepper-panel:has(~ .p-stepper-panel-active) .p-stepper-header'];
+    const completedHeaders = ['.mantle-stepper.mantle-stepper-horizontal .mantle-stepper-header:has(~ .mantle-highlight)', '.mantle-stepper.mantle-stepper-vertical .mantle-stepper-panel:has(~ .mantle-stepper-panel-active) .mantle-stepper-header'];
 
     return [
-        rule('.p-metergroup', `    color: ${variable('metergroup.root.color')};`),
-        rule('.p-metergroup.p-metergroup-vertical', `    gap: ${variable('metergroup.root.gap')};`),
-        rule('.p-metergroup .p-metergroup-meter-container', `    background: ${variable('metergroup.meterContainer.background')};\n    border-radius: ${variable('metergroup.meterContainer.borderRadius')};\n    overflow: hidden;`),
-        rule('.p-metergroup.p-metergroup-horizontal .p-metergroup-meter-container', `    height: ${variable('metergroup.meterContainer.size')};`),
-        rule('.p-metergroup.p-metergroup-vertical .p-metergroup-meter-container', `    width: ${variable('metergroup.meterContainer.size')};\n    height: 100%;\n    flex-shrink: 0;`),
-        rule('.p-metergroup .p-metergroup-meter', `    background-color: ${variable('metergroup.meter.background')};\n    border: 0;`),
-        rule('.p-metergroup .p-metergroup-label-list', `    gap: ${variable('metergroup.labelList.gap')};\n    flex-wrap: wrap;`),
-        rule('.p-metergroup.p-metergroup-horizontal .p-metergroup-label-list-start', `    margin-bottom: ${variable('metergroup.root.gap')};`),
-        rule('.p-metergroup.p-metergroup-horizontal .p-metergroup-label-list-end', `    margin-top: ${variable('metergroup.root.gap')};`),
-        rule('.p-metergroup .p-metergroup-label-list-item', `    gap: ${variable('metergroup.label.gap')};\n    line-height: ${variable('metergroup.label.lineHeight')};`),
-        rule('.p-metergroup .p-metergroup-label', `    color: ${variable('metergroup.label.color')};`),
+        rule('.mantle-metergroup', `    color: ${variable('metergroup.root.color')};`),
+        rule('.mantle-metergroup.mantle-metergroup-vertical', `    gap: ${variable('metergroup.root.gap')};`),
+        rule('.mantle-metergroup .mantle-metergroup-meter-container', `    background: ${variable('metergroup.meterContainer.background')};\n    border-radius: ${variable('metergroup.meterContainer.borderRadius')};\n    overflow: hidden;`),
+        rule('.mantle-metergroup.mantle-metergroup-horizontal .mantle-metergroup-meter-container', `    height: ${variable('metergroup.meterContainer.size')};`),
+        rule('.mantle-metergroup.mantle-metergroup-vertical .mantle-metergroup-meter-container', `    width: ${variable('metergroup.meterContainer.size')};\n    height: 100%;\n    flex-shrink: 0;`),
+        rule('.mantle-metergroup .mantle-metergroup-meter', `    background-color: ${variable('metergroup.meter.background')};\n    border: 0;`),
+        rule('.mantle-metergroup .mantle-metergroup-label-list', `    gap: ${variable('metergroup.labelList.gap')};\n    flex-wrap: wrap;`),
+        rule('.mantle-metergroup.mantle-metergroup-horizontal .mantle-metergroup-label-list-start', `    margin-bottom: ${variable('metergroup.root.gap')};`),
+        rule('.mantle-metergroup.mantle-metergroup-horizontal .mantle-metergroup-label-list-end', `    margin-top: ${variable('metergroup.root.gap')};`),
+        rule('.mantle-metergroup .mantle-metergroup-label-list-item', `    gap: ${variable('metergroup.label.gap')};\n    line-height: ${variable('metergroup.label.lineHeight')};`),
+        rule('.mantle-metergroup .mantle-metergroup-label', `    color: ${variable('metergroup.label.color')};`),
         rule(
-            '.p-metergroup .p-metergroup-label-type',
+            '.mantle-metergroup .mantle-metergroup-label-type',
             `    background-color: ${variable('metergroup.labelMarker.color')};\n    width: ${variable('metergroup.labelMarker.size')};\n    height: ${variable('metergroup.labelMarker.size')};\n    border-radius: ${variable('metergroup.labelMarker.borderRadius')};\n    flex-shrink: 0;`
         ),
         rule(
-            '.p-metergroup .p-metergroup-label-icon',
+            '.mantle-metergroup .mantle-metergroup-label-icon',
             `    color: ${variable('metergroup.labelIcon.color')};\n    width: ${variable('metergroup.labelIcon.size')};\n    height: ${variable('metergroup.labelIcon.size')};\n    font-size: ${variable('metergroup.labelIcon.size')};`
         ),
-        rule('.p-organizationchart', `    color: ${variable('organizationchart.root.color')};`),
-        rule('.p-organizationchart .p-organizationchart-table > tbody > tr > td', `    padding: ${variable('organizationchart.cell.padding')};`),
+        rule('.mantle-organizationchart', `    color: ${variable('organizationchart.root.color')};`),
+        rule('.mantle-organizationchart .mantle-organizationchart-table > tbody > tr > td', `    padding: ${variable('organizationchart.cell.padding')};`),
         rule(
-            '.p-organizationchart .p-organizationchart-node-content',
+            '.mantle-organizationchart .mantle-organizationchart-node-content',
             `    background: ${variable('organizationchart.node.background')};\n    color: ${variable('organizationchart.node.color')};\n    border: ${variable('border.width')} ${variable('border.style')} ${variable('organizationchart.node.borderColor')};\n    border-radius: ${variable('organizationchart.node.borderRadius')};\n    padding: ${variable('organizationchart.node.padding')};\n    transition: background ${variable('organizationchart.node.transitionDuration')}, color ${variable('organizationchart.node.transitionDuration')}, border-color ${variable('organizationchart.node.transitionDuration')};`
         ),
-        rule('.p-organizationchart .p-organizationchart-selectable-node:not(.p-highlight):hover', `    background: ${variable('organizationchart.node.hoverBackground')};\n    color: ${variable('organizationchart.node.hoverColor')};`),
+        rule('.mantle-organizationchart .mantle-organizationchart-selectable-node:not(.mantle-highlight):hover', `    background: ${variable('organizationchart.node.hoverBackground')};\n    color: ${variable('organizationchart.node.hoverColor')};`),
         rule(
-            '.p-organizationchart .p-organizationchart-node-content.p-highlight',
+            '.mantle-organizationchart .mantle-organizationchart-node-content.mantle-highlight',
             `    background: ${variable('organizationchart.node.selectedBackground')};\n    color: ${variable('organizationchart.node.selectedColor')};\n    border-color: ${variable('organizationchart.node.selectedBorderColor')};`
         ),
-        rule('.p-organizationchart .p-organizationchart-selectable-node:focus-visible', focusCss('organizationchart.node', variable)),
+        rule('.mantle-organizationchart .mantle-organizationchart-selectable-node:focus-visible', focusCss('organizationchart.node', variable)),
         rule(
-            '.p-organizationchart .p-organizationchart-line-down',
+            '.mantle-organizationchart .mantle-organizationchart-line-down',
             `    background: ${variable('organizationchart.connector.color')};\n    width: ${variable('organizationchart.connector.width')};\n    height: ${variable('organizationchart.connector.height')};`
         ),
-        rule('.p-organizationchart .p-organizationchart-line-left', `    border-right: ${variable('organizationchart.connector.width')} solid ${variable('organizationchart.connector.color')};`),
-        rule('.p-organizationchart .p-organizationchart-line-top', `    border-top: ${variable('organizationchart.connector.width')} solid ${variable('organizationchart.connector.color')};`),
+        rule('.mantle-organizationchart .mantle-organizationchart-line-left', `    border-right: ${variable('organizationchart.connector.width')} solid ${variable('organizationchart.connector.color')};`),
+        rule('.mantle-organizationchart .mantle-organizationchart-line-top', `    border-top: ${variable('organizationchart.connector.width')} solid ${variable('organizationchart.connector.color')};`),
         actionCss({
-            selector: '.p-organizationchart .p-organizationchart-node-content .p-node-toggler',
+            selector: '.mantle-organizationchart .mantle-organizationchart-node-content .mantle-node-toggler',
             name: 'organizationchart.toggler',
-            enabled: '.p-organizationchart .p-organizationchart-node-content .p-node-toggler:not(.p-disabled)',
+            enabled: '.mantle-organizationchart .mantle-organizationchart-node-content .mantle-node-toggler:not(.mantle-disabled)',
             variable
         }),
         rule(
-            '.p-organizationchart .p-organizationchart-node-content .p-node-toggler',
+            '.mantle-organizationchart .mantle-organizationchart-node-content .mantle-node-toggler',
             `    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    bottom: calc(-1 * ${variable('organizationchart.toggler.size')} / 2);\n    margin-left: calc(-1 * ${variable('organizationchart.toggler.size')} / 2);`
         ),
-        rule('.p-organizationchart .p-node-toggler > i', '    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    color: inherit;'),
+        rule('.mantle-organizationchart .mantle-node-toggler > i', '    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    color: inherit;'),
         rule(
-            '.p-organizationchart .p-node-toggler .p-node-toggler-icon',
+            '.mantle-organizationchart .mantle-node-toggler .mantle-node-toggler-icon',
             `    top: 0;\n    color: ${variable('organizationchart.togglerIcon.color')};\n    width: ${variable('organizationchart.togglerIcon.size')};\n    height: ${variable('organizationchart.togglerIcon.size')};\n    font-size: ${variable('organizationchart.togglerIcon.size')};`
         ),
-        rule('.p-organizationchart .p-organizationchart-node-content.p-highlight .p-node-toggler .p-node-toggler-icon', `    color: ${variable('organizationchart.togglerIcon.selectedColor')};`),
-        actionCss({ selector: '.p-scrolltop.p-link', name: 'scrolltop.root', variable, motion: true }),
-        rule('.p-scrolltop', `    bottom: ${variable('scrolltop.root.bottom')};\n    right: ${variable('scrolltop.root.right')};\n    box-shadow: ${variable('scrolltop.root.shadow')};`),
-        rule('.p-scrolltop:disabled', `    opacity: ${variable('scrolltop.root.disabledOpacity')};`),
-        rule('.p-scrolltop .p-scrolltop-icon', `    color: ${variable('scrolltop.icon.color')};\n    width: ${variable('scrolltop.icon.size')};\n    height: ${variable('scrolltop.icon.size')};\n    font-size: ${variable('scrolltop.icon.size')};`),
-        rule('.p-speeddial.p-speeddial-linear', `    gap: ${variable('speeddial.root.gap')};`),
-        rule('.p-speeddial.p-disabled', `    opacity: ${variable('speeddial.root.disabledOpacity')};`),
-        actionCss({ selector: '.p-speeddial .p-speeddial-button.p-button.p-button-rounded.p-button-icon-only', name: 'speeddial.button', variable, rotation: true }),
+        rule('.mantle-organizationchart .mantle-organizationchart-node-content.mantle-highlight .mantle-node-toggler .mantle-node-toggler-icon', `    color: ${variable('organizationchart.togglerIcon.selectedColor')};`),
+        actionCss({ selector: '.mantle-scrolltop.mantle-link', name: 'scrolltop.root', variable, motion: true }),
+        rule('.mantle-scrolltop', `    bottom: ${variable('scrolltop.root.bottom')};\n    right: ${variable('scrolltop.root.right')};\n    box-shadow: ${variable('scrolltop.root.shadow')};`),
+        rule('.mantle-scrolltop:disabled', `    opacity: ${variable('scrolltop.root.disabledOpacity')};`),
         rule(
-            '.p-speeddial.p-speeddial-opened .p-speeddial-button.p-button.p-button-icon-only:enabled:not(:hover):not(:active)',
+            '.mantle-scrolltop .mantle-scrolltop-icon',
+            `    color: ${variable('scrolltop.icon.color')};\n    width: ${variable('scrolltop.icon.size')};\n    height: ${variable('scrolltop.icon.size')};\n    font-size: ${variable('scrolltop.icon.size')};`
+        ),
+        rule('.mantle-speeddial.mantle-speeddial-linear', `    gap: ${variable('speeddial.root.gap')};`),
+        rule('.mantle-speeddial.mantle-disabled', `    opacity: ${variable('speeddial.root.disabledOpacity')};`),
+        actionCss({ selector: '.mantle-speeddial .mantle-speeddial-button.mantle-button.mantle-button-rounded.mantle-button-icon-only', name: 'speeddial.button', variable, rotation: true }),
+        rule(
+            '.mantle-speeddial.mantle-speeddial-opened .mantle-speeddial-button.mantle-button.mantle-button-icon-only:enabled:not(:hover):not(:active)',
             `    background: ${variable('speeddial.button.openedBackground')};\n    color: ${variable('speeddial.button.openedColor')};`
         ),
-        rule('.p-speeddial .p-speeddial-button.p-button:disabled', '    opacity: 1;'),
+        rule('.mantle-speeddial .mantle-speeddial-button.mantle-button:disabled', '    opacity: 1;'),
         rule(
-            '.p-speeddial .p-speeddial-button.p-button .p-button-icon',
+            '.mantle-speeddial .mantle-speeddial-button.mantle-button .mantle-button-icon',
             `    width: ${variable('speeddial.button.iconSize')};\n    height: ${variable('speeddial.button.iconSize')};\n    font-size: ${variable('speeddial.button.iconSize')};\n    color: inherit;`
         ),
-        rule('.p-speeddial.p-speeddial-linear .p-speeddial-list', `    gap: ${variable('speeddial.menu.gap')};\n    outline: 0;`),
-        rule('.p-speeddial .p-speeddial-item', `    margin: 0;\n    transition-duration: ${variable('speeddial.item.transformDuration')}, ${variable('speeddial.item.opacityDuration')};`),
-        actionCss({ selector: '.p-speeddial .p-speeddial-action', name: 'speeddial.action', enabled: '.p-speeddial:not(.p-disabled) .p-speeddial-action:not(.p-disabled)', variable }),
+        rule('.mantle-speeddial.mantle-speeddial-linear .mantle-speeddial-list', `    gap: ${variable('speeddial.menu.gap')};\n    outline: 0;`),
+        rule('.mantle-speeddial .mantle-speeddial-item', `    margin: 0;\n    transition-duration: ${variable('speeddial.item.transformDuration')}, ${variable('speeddial.item.opacityDuration')};`),
+        actionCss({ selector: '.mantle-speeddial .mantle-speeddial-action', name: 'speeddial.action', enabled: '.mantle-speeddial:not(.mantle-disabled) .mantle-speeddial-action:not(.mantle-disabled)', variable }),
         rule(
-            ['.p-speeddial:not(.p-disabled) .p-speeddial-item.p-focus > .p-speeddial-action:not(.p-disabled)', '.p-speeddial:not(.p-disabled) .p-speeddial-action:not(.p-disabled):focus-visible'],
+            ['.mantle-speeddial:not(.mantle-disabled) .mantle-speeddial-item.mantle-focus > .mantle-speeddial-action:not(.mantle-disabled)', '.mantle-speeddial:not(.mantle-disabled) .mantle-speeddial-action:not(.mantle-disabled):focus-visible'],
             `    background: ${variable('speeddial.action.focusBackground')};\n    color: ${variable('speeddial.action.focusColor')};\n${focusCss('speeddial.action', variable)}`
         ),
-        rule('.p-speeddial:not(.p-disabled) .p-speeddial-action.p-disabled', `    opacity: ${variable('speeddial.action.disabledOpacity')};`),
-        rule('.p-speeddial.p-disabled .p-speeddial-action.p-disabled', '    opacity: 1;'),
+        rule('.mantle-speeddial:not(.mantle-disabled) .mantle-speeddial-action.mantle-disabled', `    opacity: ${variable('speeddial.action.disabledOpacity')};`),
+        rule('.mantle-speeddial.mantle-disabled .mantle-speeddial-action.mantle-disabled', '    opacity: 1;'),
         rule(
-            '.p-speeddial .p-speeddial-action-icon',
+            '.mantle-speeddial .mantle-speeddial-action-icon',
             `    color: ${variable('speeddial.actionIcon.color')};\n    width: ${variable('speeddial.actionIcon.size')};\n    height: ${variable('speeddial.actionIcon.size')};\n    font-size: ${variable('speeddial.actionIcon.size')};`
         ),
-        rule('.p-speeddial-mask', `    background: ${variable('speeddial.mask.background')};\n    border-radius: ${variable('speeddial.mask.borderRadius')};`),
-        rule('.p-stepper', `    color: ${variable('stepper.root.color')};`),
-        rule('.p-stepper .p-stepper-nav', `    padding: ${variable('stepper.nav.padding')};\n    gap: ${variable('stepper.nav.gap')};`),
-        rule('.p-stepper .p-stepper-header', `    padding: ${variable('stepper.header.padding')};`),
-        rule('.p-stepper .p-stepper-header.p-disabled', `    opacity: ${variable('stepper.header.disabledOpacity')};`),
+        rule('.mantle-speeddial-mask', `    background: ${variable('speeddial.mask.background')};\n    border-radius: ${variable('speeddial.mask.borderRadius')};`),
+        rule('.mantle-stepper', `    color: ${variable('stepper.root.color')};`),
+        rule('.mantle-stepper .mantle-stepper-nav', `    padding: ${variable('stepper.nav.padding')};\n    gap: ${variable('stepper.nav.gap')};`),
+        rule('.mantle-stepper .mantle-stepper-header', `    padding: ${variable('stepper.header.padding')};`),
+        rule('.mantle-stepper .mantle-stepper-header.mantle-disabled', `    opacity: ${variable('stepper.header.disabledOpacity')};`),
         rule(
-            '.p-stepper .p-stepper-header .p-stepper-action',
+            '.mantle-stepper .mantle-stepper-header .mantle-stepper-action',
             `    background: ${variable('stepper.action.background')};\n    color: ${variable('stepper.action.color')};\n    border-radius: ${variable('stepper.action.borderRadius')};\n    padding: ${variable('stepper.action.padding')};\n    gap: ${variable('stepper.action.gap')};\n    transition: background ${variable('stepper.action.transitionDuration')}, color ${variable('stepper.action.transitionDuration')};`
         ),
-        rule('.p-stepper .p-stepper-header:not(.p-disabled) .p-stepper-action:hover', `    background: ${variable('stepper.action.hoverBackground')};\n    color: ${variable('stepper.action.hoverColor')};`),
-        rule('.p-stepper .p-stepper-header:not(.p-disabled) .p-stepper-action:focus-visible', focusCss('stepper.action', variable)),
+        rule('.mantle-stepper .mantle-stepper-header:not(.mantle-disabled) .mantle-stepper-action:hover', `    background: ${variable('stepper.action.hoverBackground')};\n    color: ${variable('stepper.action.hoverColor')};`),
+        rule('.mantle-stepper .mantle-stepper-header:not(.mantle-disabled) .mantle-stepper-action:focus-visible', focusCss('stepper.action', variable)),
         rule(
-            '.p-stepper .p-stepper-action .p-stepper-number',
+            '.mantle-stepper .mantle-stepper-action .mantle-stepper-number',
             `    box-sizing: border-box;\n    background: ${variable('stepper.number.background')};\n    color: ${variable('stepper.number.color')};\n    border: ${variable('stepper.number.borderWidth')} solid ${variable('stepper.number.borderColor')};\n    border-radius: ${variable('stepper.number.borderRadius')};\n    min-width: ${variable('stepper.number.size')};\n    height: ${variable('stepper.number.size')};\n    font-size: ${variable('stepper.number.fontSize')};\n    font-weight: ${variable('stepper.number.fontWeight')};\n    flex-shrink: 0;\n    transition: background ${variable('stepper.action.transitionDuration')}, color ${variable('stepper.action.transitionDuration')}, border-color ${variable('stepper.action.transitionDuration')};`
         ),
-        rule('.p-stepper .p-stepper-action .p-stepper-title', `    color: ${variable('stepper.title.color')};\n    font-weight: ${variable('stepper.title.fontWeight')};\n    font-size: ${variable('stepper.title.fontSize')};`),
-        rule('.p-stepper .p-stepper-header:not(.p-disabled) .p-stepper-action:hover .p-stepper-title', `    color: ${variable('stepper.title.hoverColor')};`),
+        rule('.mantle-stepper .mantle-stepper-action .mantle-stepper-title', `    color: ${variable('stepper.title.color')};\n    font-weight: ${variable('stepper.title.fontWeight')};\n    font-size: ${variable('stepper.title.fontSize')};`),
+        rule('.mantle-stepper .mantle-stepper-header:not(.mantle-disabled) .mantle-stepper-action:hover .mantle-stepper-title', `    color: ${variable('stepper.title.hoverColor')};`),
         rule(
-            completedHeaders.map((selector) => `${selector} .p-stepper-number`),
+            completedHeaders.map((selector) => `${selector} .mantle-stepper-number`),
             `    background: ${variable('stepper.number.completedBackground')};\n    color: ${variable('stepper.number.completedColor')};\n    border-color: ${variable('stepper.number.completedBorderColor')};`
         ),
         rule(
-            completedHeaders.map((selector) => `${selector} .p-stepper-title`),
+            completedHeaders.map((selector) => `${selector} .mantle-stepper-title`),
             `    color: ${variable('stepper.title.completedColor')};`
         ),
         rule(
-            '.p-stepper .p-stepper-header.p-highlight .p-stepper-number',
+            '.mantle-stepper .mantle-stepper-header.mantle-highlight .mantle-stepper-number',
             `    background: ${variable('stepper.number.activeBackground')};\n    color: ${variable('stepper.number.activeColor')};\n    border-color: ${variable('stepper.number.activeBorderColor')};`
         ),
-        rule('.p-stepper .p-stepper-header.p-highlight .p-stepper-title', `    color: ${variable('stepper.title.activeColor')};`),
+        rule('.mantle-stepper .mantle-stepper-header.mantle-highlight .mantle-stepper-title', `    color: ${variable('stepper.title.activeColor')};`),
         rule(
-            '.p-stepper .p-stepper-separator',
+            '.mantle-stepper .mantle-stepper-separator',
             `    background: ${variable('stepper.separator.color')};\n    width: 100%;\n    height: ${variable('stepper.separator.size')};\n    margin-inline-start: ${variable('stepper.separator.horizontalMargin')};`
         ),
         rule(
-            ['.p-stepper.p-stepper-horizontal .p-stepper-header:has(~ .p-highlight) .p-stepper-separator', '.p-stepper.p-stepper-vertical .p-stepper-panel:has(~ .p-stepper-panel-active) .p-stepper-separator'],
+            [
+                '.mantle-stepper.mantle-stepper-horizontal .mantle-stepper-header:has(~ .mantle-highlight) .mantle-stepper-separator',
+                '.mantle-stepper.mantle-stepper-vertical .mantle-stepper-panel:has(~ .mantle-stepper-panel-active) .mantle-stepper-separator'
+            ],
             `    background: ${variable('stepper.separator.completedColor')};`
         ),
         rule(
-            '.p-stepper .p-stepper-panels',
+            '.mantle-stepper .mantle-stepper-panels',
             `    background: ${variable('stepper.panels.background')};\n    color: ${variable('stepper.panels.color')};\n    border-radius: ${variable('stepper.panels.borderRadius')};\n    padding: ${variable('stepper.panels.padding')};`
         ),
-        rule('.p-stepper .p-stepper-content', `    background: ${variable('stepper.content.background')};\n    color: ${variable('stepper.content.color')};\n    padding: ${variable('stepper.content.padding')};`),
-        rule('.p-stepper.p-stepper-vertical', '    display: flex;\n    flex-direction: column;'),
-        rule('.p-stepper.p-stepper-vertical .p-stepper-panel', '    display: flex;\n    flex-direction: column;\n    flex: initial;'),
-        rule('.p-stepper.p-stepper-vertical .p-stepper-panel.p-stepper-panel-active', '    flex: 1 1 auto;'),
-        rule('.p-stepper.p-stepper-vertical .p-stepper-header', '    flex: initial;'),
-        rule('.p-stepper.p-stepper-vertical .p-stepper-toggleable-content', `    display: flex;\n    flex: 1 1 auto;\n    background: ${variable('stepper.content.background')};\n    color: ${variable('stepper.content.color')};`),
-        rule('.p-stepper.p-stepper-vertical .p-stepper-panel .p-stepper-content', `    width: 100%;\n    padding: ${variable('stepper.content.verticalPadding')};`),
+        rule('.mantle-stepper .mantle-stepper-content', `    background: ${variable('stepper.content.background')};\n    color: ${variable('stepper.content.color')};\n    padding: ${variable('stepper.content.padding')};`),
+        rule('.mantle-stepper.mantle-stepper-vertical', '    display: flex;\n    flex-direction: column;'),
+        rule('.mantle-stepper.mantle-stepper-vertical .mantle-stepper-panel', '    display: flex;\n    flex-direction: column;\n    flex: initial;'),
+        rule('.mantle-stepper.mantle-stepper-vertical .mantle-stepper-panel.mantle-stepper-panel-active', '    flex: 1 1 auto;'),
+        rule('.mantle-stepper.mantle-stepper-vertical .mantle-stepper-header', '    flex: initial;'),
+        rule('.mantle-stepper.mantle-stepper-vertical .mantle-stepper-toggleable-content', `    display: flex;\n    flex: 1 1 auto;\n    background: ${variable('stepper.content.background')};\n    color: ${variable('stepper.content.color')};`),
+        rule('.mantle-stepper.mantle-stepper-vertical .mantle-stepper-panel .mantle-stepper-content', `    width: 100%;\n    padding: ${variable('stepper.content.verticalPadding')};`),
         rule(
-            '.p-stepper.p-stepper-vertical .p-stepper-panel .p-stepper-separator',
+            '.mantle-stepper.mantle-stepper-vertical .mantle-stepper-panel .mantle-stepper-separator',
             `    flex: 0 0 auto;\n    width: ${variable('stepper.separator.size')};\n    height: auto;\n    margin-inline-start: ${variable('stepper.separator.verticalMargin')};`
         ),
-        rule('.p-stepper.p-stepper-vertical .p-stepper-panel:not(:has(~ .p-stepper-panel)) .p-stepper-content', `    padding: ${variable('stepper.content.lastVerticalPadding')};`),
-        ...['start', 'end'].map((part) => rule(`.p-stepper > .p-stepper-${part}`, `    color: ${variable(`stepper.${part}.color`)};\n    padding: ${variable(`stepper.${part}.padding`)};`))
+        rule('.mantle-stepper.mantle-stepper-vertical .mantle-stepper-panel:not(:has(~ .mantle-stepper-panel)) .mantle-stepper-content', `    padding: ${variable('stepper.content.lastVerticalPadding')};`),
+        ...['start', 'end'].map((part) => rule(`.mantle-stepper > .mantle-stepper-${part}`, `    color: ${variable(`stepper.${part}.color`)};\n    padding: ${variable(`stepper.${part}.padding`)};`))
     ].join('\n');
 };

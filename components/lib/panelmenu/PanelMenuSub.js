@@ -44,7 +44,7 @@ export const PanelMenuSub = React.memo(
         };
 
         const isItemActive = (processedItem) => {
-            return (props.activeItemPath && props.activeItemPath.some((path) => path.key === processedItem.key)) || !!processedItem.item?.expanded;
+            return props.activeItemPath?.some((path) => path.key === processedItem.key) ?? false;
         };
 
         const isItemVisible = (processedItem) => {
@@ -64,12 +64,21 @@ export const PanelMenuSub = React.memo(
         };
 
         const onItemClick = (event, processedItem) => {
+            if (isItemDisabled(processedItem)) {
+                event.preventDefault();
+
+                return;
+            }
+
             if (!getItemProp(processedItem, 'url')) {
                 event.preventDefault();
             }
 
             getItemProp(processedItem, 'command', { originalEvent: event, item: processedItem.item });
-            onItemToggle({ processedItem, expanded: !isItemActive(processedItem) });
+
+            if (isItemGroup(processedItem)) {
+                onItemToggle({ processedItem, expanded: !isItemActive(processedItem) });
+            }
         };
 
         const onItemToggle = (event) => {
@@ -81,7 +90,7 @@ export const PanelMenuSub = React.memo(
         };
 
         const getAriaPosInset = (index) => {
-            return index - props.model.slice(0, index).filter((processedItem) => isItemVisible(processedItem) && getItemProp(processedItem, 'separator')).length + 1;
+            return 1 + props.model.slice(0, index).filter((processedItem) => isItemVisible(processedItem) && !getItemProp(processedItem, 'separator')).length;
         };
 
         React.useImperativeHandle(ref, () => ({
@@ -160,7 +169,7 @@ export const PanelMenuSub = React.memo(
             const key = getItemId(processedItem);
             const active = isItemActive(processedItem);
             const itemFocused = isItemFocused(processedItem);
-            const disabled = isItemDisabled(item);
+            const disabled = isItemDisabled(processedItem);
             const linkClassName = classNames('p-menuitem-link', { 'p-disabled': item.disabled });
             const iconClassName = classNames('p-menuitem-icon', item.icon);
             const iconProps = mergeProps(
@@ -177,7 +186,7 @@ export const PanelMenuSub = React.memo(
                 getPTOptions(processedItem, 'label', index)
             );
             const label = item.label && <span {...labelProps}>{item.label}</span>;
-            const submenuIconClassName = 'p-panelmenu-icon';
+            const submenuIconClassName = classNames('p-panelmenu-icon');
             const submenuIconProps = mergeProps(
                 {
                     className: cx('submenuicon')
@@ -211,7 +220,7 @@ export const PanelMenuSub = React.memo(
             if (item.template) {
                 const defaultContentOptions = {
                     className: linkClassName,
-                    labelClassName: 'p-menuitem-text',
+                    labelClassName: classNames('p-menuitem-text'),
                     iconClassName,
                     submenuIconClassName,
                     element: content,
@@ -238,7 +247,8 @@ export const PanelMenuSub = React.memo(
                     style: item.style,
                     role: 'treeitem',
                     'aria-label': item.label,
-                    'aria-expanded': isItemGroup(item) ? active : undefined,
+                    'aria-disabled': disabled,
+                    'aria-expanded': isItemGroup(processedItem) ? active : undefined,
                     'aria-level': props.level + 1,
                     'aria-setsize': getAriaSetSize(),
                     'aria-posinset': getAriaPosInset(index),
@@ -257,7 +267,7 @@ export const PanelMenuSub = React.memo(
         };
 
         const createItem = (item, index) => {
-            if (item.visible === false) {
+            if (!isItemVisible(item)) {
                 return null;
             }
 

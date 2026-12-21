@@ -43,27 +43,27 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-treeselect {
+    .mantle-treeselect {
         display: inline-flex;
         cursor: pointer;
         position: relative;
         user-select: none;
     }
 
-    .p-treeselect-trigger {
+    .mantle-treeselect-trigger {
         display: flex;
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
     }
 
-    .p-treeselect-label-container {
+    .mantle-treeselect-label-container {
         overflow: hidden;
         flex: 1 1 auto;
         cursor: pointer;
     }
 
-    .p-treeselect-label  {
+    .mantle-treeselect-label  {
         display: block;
         white-space: nowrap;
         cursor: pointer;
@@ -71,48 +71,48 @@ const styles = `
         text-overflow: ellipsis;
     }
 
-    .p-treeselect-label-empty {
+    .mantle-treeselect-label-empty {
         overflow: hidden;
         visibility: hidden;
     }
 
-    .p-treeselect-token {
+    .mantle-treeselect-token {
         cursor: default;
         display: inline-flex;
         align-items: center;
         flex: 0 0 auto;
     }
 
-    .p-treeselect .p-treeselect-panel {
+    .mantle-treeselect .mantle-treeselect-panel {
         min-width: 100%;
     }
 
-    .p-treeselect-items-wrapper {
+    .mantle-treeselect-items-wrapper {
         overflow: auto;
     }
 
-    .p-treeselect-header {
+    .mantle-treeselect-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
     }
 
-    .p-treeselect-filter-container {
+    .mantle-treeselect-filter-container {
         position: relative;
         flex: 1 1 auto;
     }
 
-    .p-treeselect-filter-icon {
+    .mantle-treeselect-filter-icon {
         position: absolute;
         top: 50%;
         margin-top: -.5rem;
     }
 
-    .p-treeselect-filter-container .p-inputtext {
+    .mantle-treeselect-filter-container .mantle-inputtext {
         width: 100%;
     }
 
-    .p-treeselect-close {
+    .mantle-treeselect-close {
         display: flex;
         align-items: center;
         justify-content: center;
@@ -122,13 +122,13 @@ const styles = `
         margin-left: auto;
     }
 
-    .p-treeselect-clear-icon {
+    .mantle-treeselect-clear-icon {
         position: absolute;
         top: 50%;
         margin-top: -.5rem;
     }
 
-    .p-fluid .p-treeselect {
+    :is(.mantle-fluid,.p-fluid) .mantle-treeselect {
         display: flex;
 }
 }

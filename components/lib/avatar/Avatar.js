@@ -11,8 +11,14 @@ export const Avatar = React.forwardRef((inProps, ref) => {
     const props = AvatarBase.getProps(inProps, context);
 
     const elementRef = React.useRef(null);
-    const [imageFailed, setImageFailed] = React.useState(false);
+    const [imageFailure, setImageFailure] = React.useState(null);
     const [nested, setNested] = React.useState(false);
+
+    const fallback = props.imageFallback === 'default' ? null : props.imageFallback;
+    const isPrimaryFailed = imageFailure !== null && imageFailure.source === props.image;
+    const canRenderFallback = ObjectUtils.isNotEmpty(fallback) && fallback !== props.image && fallback !== imageFailure?.failedFallback;
+    const imageSource = isPrimaryFailed ? (canRenderFallback ? fallback : null) : props.image;
+    const imageFailed = isPrimaryFailed && imageSource === null;
 
     const { ptm, cx, isUnstyled } = AvatarBase.setMetaData({
         props,
@@ -25,10 +31,15 @@ export const Avatar = React.forwardRef((inProps, ref) => {
     useHandleStyle(AvatarBase.css.styles, isUnstyled, { name: 'avatar' });
 
     const createContent = () => {
-        if (ObjectUtils.isNotEmpty(props.image) && !imageFailed) {
+        if (ObjectUtils.isNotEmpty(imageSource)) {
             const imageProps = mergeProps(
                 {
-                    src: props.image,
+                    src: imageSource,
+                    onLoad: () => {
+                        if (!isPrimaryFailed && imageFailure !== null) {
+                            setImageFailure(null);
+                        }
+                    },
                     onError: onImageError
                 },
                 ptm('image')
@@ -59,18 +70,12 @@ export const Avatar = React.forwardRef((inProps, ref) => {
     };
 
     const onImageError = (event) => {
-        if (props.imageFallback === 'default') {
-            if (!props.onImageError) {
-                // fallback to label or icon
-                setImageFailed(true);
-                event.target.src = null;
-            }
-        } else {
-            // try fallback as an image
-            event.target.src = props.imageFallback;
+        // Consumers of the default fallback with an error handler manage the source themselves.
+        if (props.imageFallback !== 'default' || !props.onImageError) {
+            setImageFailure({ source: props.image, failedFallback: isPrimaryFailed ? fallback : null });
         }
 
-        props.onImageError && props.onImageError(event);
+        props.onImageError?.(event);
     };
 
     React.useEffect(() => {

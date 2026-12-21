@@ -39,21 +39,21 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-cascadeselect {
+    .mantle-cascadeselect {
         display: inline-flex;
         cursor: pointer;
         position: relative;
         user-select: none;
     }
 
-    .p-cascadeselect-trigger {
+    .mantle-cascadeselect-trigger {
         display: flex;
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
     }
 
-    .p-cascadeselect-label {
+    .mantle-cascadeselect-label {
         display: block;
         white-space: nowrap;
         overflow: hidden;
@@ -63,64 +63,64 @@ const styles = `
         cursor: pointer;
     }
 
-    .p-cascadeselect-label-empty {
+    .mantle-cascadeselect-label-empty {
         overflow: hidden;
         visibility: hidden;
     }
 
-    .p-cascadeselect .p-cascadeselect-panel {
+    .mantle-cascadeselect .mantle-cascadeselect-panel {
         min-width: 100%;
     }
 
-    .p-cascadeselect-item {
+    .mantle-cascadeselect-item {
         cursor: pointer;
         font-weight: normal;
         white-space: nowrap;
     }
 
-    .p-cascadeselect-item-content {
+    .mantle-cascadeselect-item-content {
         display: flex;
         align-items: center;
         overflow: hidden;
         position: relative;
     }
 
-    .p-cascadeselect-group-icon {
+    .mantle-cascadeselect-group-icon {
         margin-left: auto;
     }
 
-    .p-cascadeselect-items {
+    .mantle-cascadeselect-items {
         margin: 0;
         padding: 0;
         list-style-type: none;
         min-width: 100%;
     }
 
-    .p-fluid .p-cascadeselect {
+    :is(.mantle-fluid,.p-fluid) .mantle-cascadeselect {
         display: flex;
     }
 
-    .p-fluid .p-cascadeselect .p-cascadeselect-label {
+    :is(.mantle-fluid,.p-fluid) .mantle-cascadeselect .mantle-cascadeselect-label {
         width: 1%;
     }
 
-    .p-cascadeselect-sublist-wrapper {
+    .mantle-cascadeselect-sublist-wrapper {
         position: absolute;
         min-width: 100%;
         z-index: 1;
         display: none;
     }
 
-    .p-cascadeselect-item-active {
+    .mantle-cascadeselect-item-active {
         overflow: visible;
     }
 
-    .p-cascadeselect-item-active > .p-cascadeselect-sublist-wrapper {
+    .mantle-cascadeselect-item-active > .mantle-cascadeselect-sublist-wrapper {
         display: block;
         left: 100%;
         top: 0;
     }
-    .p-cascadeselect-clear-icon {
+    .mantle-cascadeselect-clear-icon {
         position: absolute;
         top: 50%;
         margin-top: -.5rem;

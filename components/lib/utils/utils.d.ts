@@ -39,6 +39,7 @@ export declare class DomHandler {
     static addClass(el: HTMLElement, className: string): void;
     static removeClass(el: HTMLElement, className: string): void;
     static addStyles(el: HTMLElement, styles: object): void;
+    static toggleClass(element: Element, className: string, force?: boolean): boolean;
     static hasClass(el: HTMLElement, className: string): boolean;
     static find(el: HTMLElement, selector: string): any[];
     static findSingle(el: HTMLElement, selector: string): any;
@@ -216,3 +217,7 @@ export type PassThroughType<T, O> =
     | {
           [key: string]: any;
       };
+
+export declare function withMantleClassNames<T>(value: T): T;
+export declare function mantleCssSelectors(css: string, preserveMarkupHelpers?: boolean): string;
+export declare function mantleTransitionClassNames(value: unknown): unknown;

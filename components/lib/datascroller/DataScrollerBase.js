@@ -14,27 +14,27 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-datascroller .p-datascroller-header {
+    .mantle-datascroller .mantle-datascroller-header {
         text-align: center;
         padding: .5em .75em;
         border-bottom: 0 none;
     }
     
-    .p-datascroller .p-datascroller-footer {
+    .mantle-datascroller .mantle-datascroller-footer {
         text-align: center;
         padding: .25em .625em;
         border-top: 0px none;
     }
     
-    .p-datascroller .p-datascroller-content {
+    .mantle-datascroller .mantle-datascroller-content {
         padding: .25em .625em;
     }
     
-    .p-datascroller-inline .p-datascroller-content {
+    .mantle-datascroller-inline .mantle-datascroller-content {
         overflow: auto;
     }
     
-    .p-datascroller .p-datascroller-list {
+    .mantle-datascroller .mantle-datascroller-list {
         list-style-type: none; 
         margin: 0;
         padding: 0;

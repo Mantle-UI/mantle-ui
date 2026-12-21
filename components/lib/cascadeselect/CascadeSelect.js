@@ -8,7 +8,7 @@ import { SpinnerIcon } from '../icons/spinner';
 import { TimesIcon } from '../icons/times';
 import { OverlayService } from '../overlayservice/OverlayService';
 import { Portal } from '../portal/Portal';
-import { DomHandler, IconUtils, ObjectUtils, UniqueComponentId, ZIndexUtils, classNames } from '../utils/Utils';
+import { DomHandler, IconUtils, ObjectUtils, UniqueComponentId, ZIndexUtils, classNames, mantleCssSelectors } from '../utils/Utils';
 import { CascadeSelectBase } from './CascadeSelectBase';
 import { CascadeSelectSub } from './CascadeSelectSub';
 
@@ -19,6 +19,7 @@ export const CascadeSelect = React.memo(
         const props = CascadeSelectBase.getProps(inProps, context);
         const [focusedState, setFocusedState] = React.useState(false);
         const [overlayVisibleState, setOverlayVisibleState] = React.useState(false);
+        const [listId] = React.useState(() => UniqueComponentId('cascadeselect_list_'));
         const [attributeSelectorState, setAttributeSelectorState] = React.useState(null);
         const { ptm, cx, isUnstyled } = CascadeSelectBase.setMetaData({
             props,
@@ -36,6 +37,7 @@ export const CascadeSelect = React.memo(
 
         const elementRef = React.useRef(null);
         const overlayRef = React.useRef(null);
+        const overlayRequested = React.useRef(false);
         const inputRef = React.useRef(null);
         const labelRef = React.useRef(null);
         const styleElementRef = React.useRef(null);
@@ -161,6 +163,18 @@ export const CascadeSelect = React.memo(
         };
 
         const onInputKeyDown = (event) => {
+            if (props.disabled || props.loading) {
+                return;
+            }
+
+            // Escape on the trigger works even before the portaled overlay registers its global listener.
+            if (event.key === 'Escape' && overlayRequested.current) {
+                hide();
+                event.preventDefault();
+
+                return;
+            }
+
             switch (event.which) {
                 //down
                 case 40:
@@ -198,11 +212,13 @@ export const CascadeSelect = React.memo(
         };
 
         const show = () => {
+            overlayRequested.current = true;
             props.onBeforeShow && props.onBeforeShow();
             setOverlayVisibleState(true);
         };
 
         const hide = () => {
+            overlayRequested.current = false;
             props.onBeforeHide && props.onBeforeHide();
             setOverlayVisibleState(false);
             DomHandler.focus(inputRef.current);
@@ -247,34 +263,34 @@ export const CascadeSelect = React.memo(
                 const selector = `${attributeSelectorState}_panel`;
                 const innerHTML = `
 @media screen and (max-width: ${props.breakpoint}) {
-    .p-cascadeselect-panel[${selector}] .p-cascadeselect-items-wrapper > ul {
+    .mantle-cascadeselect-panel[${selector}] .mantle-cascadeselect-items-wrapper > ul {
         max-height: ${props.scrollHeight};
         overflow: ${props.scrollHeight ? 'auto' : ''};
     }
 
-    .p-cascadeselect-panel[${selector}] .p-cascadeselect-sublist-wrapper {
+    .mantle-cascadeselect-panel[${selector}] .mantle-cascadeselect-sublist-wrapper {
         position:relative;
         left:0 !important;
     }
 
-    .p-cascadeselect-panel[${selector}] .p-cascadeselect-sublist {
+    .mantle-cascadeselect-panel[${selector}] .mantle-cascadeselect-sublist {
         overflow: hidden !important;
     }
 
-    .p-cascadeselect-panel[${selector}] .p-cascadeselect-item-active  .p-cascadeselect-sublist {
+    .mantle-cascadeselect-panel[${selector}] .mantle-cascadeselect-item-active  .mantle-cascadeselect-sublist {
         left: 0;
         box-shadow: none;
         border-radius: 0;
         padding: 0 0 0 calc(var(--inline-spacing) * 2); /* @todo */
     }
 
-    .p-cascadeselect-panel[${selector}] .p-cascadeselect-group-icon:before {
+    .mantle-cascadeselect-panel[${selector}] .mantle-cascadeselect-group-icon:before {
         content: "\\e930";
     }
 }
 `;
 
-                styleElementRef.current.innerHTML = innerHTML;
+                styleElementRef.current.innerHTML = mantleCssSelectors(innerHTML);
             }
         };
 
@@ -328,6 +344,7 @@ export const CascadeSelect = React.memo(
                 {
                     ref: inputRef,
                     type: 'text',
+                    role: 'combobox',
                     id: props.inputId,
                     name: props.name,
                     defaultValue: value,
@@ -338,6 +355,8 @@ export const CascadeSelect = React.memo(
                     onKeyDown: (e) => onInputKeyDown(e),
                     tabIndex: props.tabIndex,
                     'aria-haspopup': 'listbox',
+                    'aria-expanded': overlayVisibleState,
+                    'aria-controls': overlayVisibleState ? listId : undefined,
                     ...ariaProps
                 },
                 ptm('input')
@@ -496,6 +515,7 @@ export const CascadeSelect = React.memo(
                         <div {...wrapperProps}>
                             <CascadeSelectSub
                                 hostName="CascadeSelect"
+                                listId={listId}
                                 options={props.options}
                                 selectionPath={selectionPath.current}
                                 optionGroupIcon={props.optionGroupIcon}

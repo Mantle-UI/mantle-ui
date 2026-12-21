@@ -61,21 +61,21 @@ const classes = {
 
 const styles = `
 @layer primereact {
-    .p-dropdown {
+    .mantle-dropdown {
         display: inline-flex;
         cursor: pointer;
         position: relative;
         user-select: none;
     }
     
-    .p-dropdown-trigger {
+    .mantle-dropdown-trigger {
         display: flex;
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
     }
     
-    .p-dropdown-label {
+    .mantle-dropdown-label {
         display: block;
         white-space: nowrap;
         overflow: hidden;
@@ -85,30 +85,30 @@ const styles = `
         cursor: pointer;
     }
     
-    .p-dropdown-label-empty {
+    .mantle-dropdown-label-empty {
         overflow: hidden;
         visibility: hidden;
     }
     
-    input.p-dropdown-label  {
+    input.mantle-dropdown-label  {
         cursor: default;
     }
     
-    .p-dropdown .p-dropdown-panel {
+    .mantle-dropdown .mantle-dropdown-panel {
         min-width: 100%;
     }
     
-    .p-dropdown-panel {
+    .mantle-dropdown-panel {
         position: absolute;
         top: 0;
         left: 0;
     }
     
-    .p-dropdown-items-wrapper {
+    .mantle-dropdown-items-wrapper {
         overflow: auto;
     }
     
-    .p-dropdown-item {
+    .mantle-dropdown-item {
         cursor: pointer;
         font-weight: normal;
         white-space: nowrap;
@@ -116,34 +116,34 @@ const styles = `
         overflow: hidden;
     }
     
-    .p-dropdown-items {
+    .mantle-dropdown-items {
         margin: 0;
         padding: 0;
         list-style-type: none;
     }
     
-    .p-dropdown-filter {
+    .mantle-dropdown-filter {
         width: 100%;
     }
     
-    .p-dropdown-filter-container {
+    .mantle-dropdown-filter-container {
         position: relative;
     }
     
-    .p-dropdown-clear-icon,
-    .p-dropdown-filter-icon,
-    .p-dropdown-filter-clear-icon {
+    .mantle-dropdown-clear-icon,
+    .mantle-dropdown-filter-icon,
+    .mantle-dropdown-filter-clear-icon {
         position: absolute;
         top: 50%;
         margin-top: -.5rem;
         right: 2rem;
     }
     
-    .p-fluid .p-dropdown {
+    :is(.mantle-fluid,.p-fluid) .mantle-dropdown {
         display: flex;
     }
     
-    .p-fluid .p-dropdown .p-dropdown-label {
+    :is(.mantle-fluid,.p-fluid) .mantle-dropdown .mantle-dropdown-label {
         width: 1%;
     }
 }

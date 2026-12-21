@@ -7,6 +7,7 @@ import { Wireframe } from '@/components/doc/editor/pt/wireframe';
 import { QuillDoc } from '@/components/doc/editor/quilldoc';
 import { ReadOnlyDoc } from '@/components/doc/editor/readonlydoc';
 import { TemplateDoc } from '@/components/doc/editor/templatedoc';
+import { TiptapDoc } from '@/components/doc/editor/tiptapdoc';
 import { StyledDoc } from '@/components/doc/editor/theming/styleddoc';
 import { TailwindDoc } from '@/components/doc/editor/theming/tailwinddoc';
 
@@ -41,6 +42,11 @@ const EditorDemo = () => {
             id: 'accessibility',
             label: 'Accessibility',
             component: AccessibilityDoc
+        },
+        {
+            id: 'tiptap',
+            label: 'Tiptap Editor',
+            component: TiptapDoc
         }
     ];
     const ptDocs = [

@@ -108,6 +108,8 @@ export const Menu = React.memo(
         };
 
         const onListFocus = (event) => {
+            if (event.target !== event.currentTarget) return;
+
             setFocused(true);
 
             if (!props.popup) {
@@ -123,9 +125,16 @@ export const Menu = React.memo(
         };
 
         const onListBlur = (event) => {
-            const { currentTarget, relatedTarget } = event;
+            const { target, currentTarget, relatedTarget } = event;
 
-            if (relatedTarget && currentTarget.contains(relatedTarget)) return;
+            if (relatedTarget && currentTarget.contains(relatedTarget)) {
+                if (target === currentTarget) {
+                    setFocused(false);
+                    setFocusedOptionIndex(-1);
+                }
+
+                return;
+            }
 
             setFocused(false);
             setFocusedOptionIndex(-1);

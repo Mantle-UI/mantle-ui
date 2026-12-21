@@ -108,16 +108,16 @@ export const Menu = React.memo(
         };
 
         const onListFocus = (event) => {
-            if (event.target !== event.currentTarget) return;
+            if (event.target === event.currentTarget) {
+                setFocused(true);
 
-            setFocused(true);
-
-            if (!props.popup) {
-                if (selectedOptionIndex !== -1) {
-                    changeFocusedOptionIndex(selectedOptionIndex);
-                    setSelectedOptionIndex(-1);
-                } else {
-                    changeFocusedOptionIndex(0);
+                if (!props.popup) {
+                    if (selectedOptionIndex !== -1) {
+                        changeFocusedOptionIndex(selectedOptionIndex);
+                        setSelectedOptionIndex(-1);
+                    } else {
+                        changeFocusedOptionIndex(0);
+                    }
                 }
             }
 

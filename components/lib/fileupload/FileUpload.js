@@ -340,7 +340,8 @@ export const FileUpload = React.memo(
             }
 
             const files = event.dataTransfer ? event.dataTransfer.files : event.target.files;
-            const allowDrop = props.multiple || (ObjectUtils.isEmpty(filesState) && files && files.length === 1);
+            // Match the picker: a single new file replaces the previous selection.
+            const allowDrop = props.multiple || (!chooseDisabled && files && files.length === 1);
 
             allowDrop && onFileSelect(event);
         };

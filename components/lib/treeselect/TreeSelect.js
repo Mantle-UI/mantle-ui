@@ -66,7 +66,7 @@ export const TreeSelect = React.memo(
             listener: (event, { valid, type }) => {
                 if (valid) {
                     if (type === 'outside' || (context ? context.hideOverlaysOnDocumentScrolling : MantleUI.hideOverlaysOnDocumentScrolling)) {
-                        hide();
+                        hide(type !== 'outside');
                     } else if (!DomHandler.isDocument(event.target)) {
                         alignOverlay();
                     }
@@ -83,9 +83,12 @@ export const TreeSelect = React.memo(
             setOverlayVisibleState(true);
         };
 
-        const hide = () => {
+        const hide = (restoreFocus = true) => {
             setOverlayVisibleState(false);
-            focusInputRef.current && DomHandler.focus(focusInputRef.current);
+
+            if (restoreFocus !== false) {
+                focusInputRef.current && DomHandler.focus(focusInputRef.current);
+            }
         };
 
         const onInputFocus = () => {

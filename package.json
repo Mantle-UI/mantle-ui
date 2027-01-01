@@ -111,7 +111,7 @@
         "gulp-rename": "^2.1.0",
         "gulp-uglify": "^3.0.2",
         "gulp-uglifycss": "^1.1.0",
-        "jest": "^30.5.0",
+        "jest": "^30.5.2",
         "jest-environment-jsdom": "^30.4.1",
         "postcss": "^8.5.28",
         "prettier": "3.9.9",

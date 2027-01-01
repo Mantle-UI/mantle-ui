@@ -112,7 +112,7 @@
         "gulp-uglify": "^3.0.2",
         "gulp-uglifycss": "^1.1.0",
         "jest": "^30.5.0",
-        "jest-environment-jsdom": "^30.4.1",
+        "jest-environment-jsdom": "^30.5.2",
         "postcss": "^8.5.28",
         "prettier": "3.9.9",
         "rollup": "^4.63.1",
